@@ -1,0 +1,134 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Tooltips</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Tooltips</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand the meaning or function of an icon, or display the alt text of an image.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-8 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Tooltip variants</h2>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Simple tooltips</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Arrow</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Tooltip</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">With trigger</span>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">None</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Bottom center</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Bottom left</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom-left" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom-left" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Bottom right</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom-right" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom-right" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Top center</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-top" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-top" aria-hidden="true"></span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Left</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-left" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex items-center gap-2"><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-left" aria-hidden="true"></span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4">
+            <span class="text-xs font-medium text-neutral-500">Right</span>
+            <div><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-right" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex items-center gap-2"><div class="tooltip-box" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-right" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-6 pt-4 pb-6 border border-neutral-200/80 flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Hover or Tab onto a button to reveal its tooltip</span>
+          </div>
+          <div class="grid grid-cols-4 gap-6 items-center py-10">
+            <div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Top</span></button><div class="tooltip-box tooltip-popup bottom-full mb-2.5 left-1/2 -translate-x-1/2" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span></div></div></div><div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Bottom</span></button><div class="tooltip-box tooltip-popup top-full mt-2.5 left-1/2 -translate-x-1/2" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-top" aria-hidden="true"></span></div></div></div><div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Left</span></button><div class="tooltip-box tooltip-popup right-full mr-2.5 top-1/2 -translate-y-1/2" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-right" aria-hidden="true"></span></div></div></div><div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Right</span></button><div class="tooltip-box tooltip-popup left-full ml-2.5 top-1/2 -translate-y-1/2" role="tooltip"><span>This is a tooltip</span><span class="tooltip-arrow tooltip-arrow-left" aria-hidden="true"></span></div></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Rich tooltips (with supporting text)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Arrow</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Tooltip</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">With trigger</span>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">None</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Bottom center</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Bottom left</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom-left" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom-left" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Bottom right</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom-right" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom-right" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Top center</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-top" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex flex-col items-center gap-2"><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-top" aria-hidden="true"></span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Left</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-left" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex items-center gap-2"><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-left" aria-hidden="true"></span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[110px_1fr_1fr] items-center gap-6 py-4">
+            <span class="text-xs font-medium text-neutral-500">Right</span>
+            <div><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-right" aria-hidden="true"></span></div></div>
+            <div><div class="inline-flex items-center gap-2"><div class="tooltip-box tooltip-rich" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-right" aria-hidden="true"></span></div><span class="tooltip-trigger-btn" aria-hidden="true"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></span></div></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-6 pt-4 pb-6 border border-neutral-200/80 flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Hover or Tab onto a button to reveal its tooltip</span>
+          </div>
+          <div class="grid grid-cols-4 gap-6 items-center py-24">
+            <div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Top</span></button><div class="tooltip-box tooltip-rich tooltip-popup bottom-full mb-2.5 left-1/2 -translate-x-1/2" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span></div></div></div><div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Bottom</span></button><div class="tooltip-box tooltip-rich tooltip-popup top-full mt-2.5 left-1/2 -translate-x-1/2" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-top" aria-hidden="true"></span></div></div></div><div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Left</span></button><div class="tooltip-box tooltip-rich tooltip-popup right-full mr-2.5 top-1/2 -translate-y-1/2" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-right" aria-hidden="true"></span></div></div></div><div class="flex justify-center"><div class="tooltip-wrap"><button type="button" class="btn btn-sm btn-secondary"><span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Right</span></button><div class="tooltip-box tooltip-rich tooltip-popup left-full ml-2.5 top-1/2 -translate-y-1/2" role="tooltip"><span>This is a tooltip</span><span class="font-normal text-neutral-300 leading-4">Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.</span><span class="tooltip-arrow tooltip-arrow-left" aria-hidden="true"></span></div></div></div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>

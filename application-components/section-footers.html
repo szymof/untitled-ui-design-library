@@ -1,0 +1,262 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Section footers</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Section footers</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Section footers provide space for actions related to the current section on a screen.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#section-footers-default" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Section footers</a>
+        <a href="#section-footers-card" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Card-padded footers</a>
+        <a href="#section-footers-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Section Footers (Unpadded) -->
+    <section id="section-footers-default" class="w-full max-w-[1968px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Section footers</h2>
+        <p class="text-base text-neutral-600">Standard section footers with optional timeframe button group, <code>Learn more</code> link, and action buttons in Desktop (<code>1216px</code>) and Compact (<code>688px</code>) widths.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-8">
+        <!-- Row 1: With button group -->
+        <div class="grid grid-cols-[minmax(0,1fr)_688px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">With button group · Desktop (1216px)</span>
+            <footer class="w-full flex flex-col gap-5">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="flex items-center justify-between gap-5">
+                <div class="flex items-center gap-5">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+                    <button type="button" class="btn-group-item">
+                      <span data-icon="general/plus" class="size-4 text-neutral-400 inline-flex items-center justify-center" aria-hidden="true"></span>
+                      <span>Custom</span>
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+
+          <div class="w-[688px] flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">With button group · Compact (688px)</span>
+            <footer class="w-full flex flex-col gap-4">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="flex items-center justify-between gap-5">
+                <div class="flex items-center gap-5">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn-group-item" aria-pressed="true">12m</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">30d</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">7d</button>
+                    <button type="button" class="btn-group-item px-2.5" aria-label="Custom range">
+                      <span data-icon="general/plus" class="size-4 text-neutral-400 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+
+        <!-- Row 2: Actions only -->
+        <div class="grid grid-cols-[minmax(0,1fr)_688px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Actions only · Desktop (1216px)</span>
+            <footer class="w-full flex flex-col gap-5">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="flex items-center justify-between gap-5">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+
+          <div class="w-[688px] flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Actions only · Compact (688px)</span>
+            <footer class="w-full flex flex-col gap-4">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="flex items-center justify-between gap-5">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Card-Padded Section Footers -->
+    <section id="section-footers-card" class="w-full max-w-[1968px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Card-padded section footers</h2>
+        <p class="text-base text-neutral-600">Section footers inset with horizontal card padding (<code>px-6 pb-4</code> on Desktop, <code>px-4 pb-3</code> on Compact) for use inside bordered cards and tables.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-8">
+        <!-- Row 1: With button group -->
+        <div class="grid grid-cols-[minmax(0,1fr)_688px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Card-padded with button group · Desktop</span>
+            <footer class="w-full bg-white border border-neutral-200 rounded-xl pt-4 pb-4 flex flex-col gap-4">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="px-6 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+                    <button type="button" class="btn-group-item">
+                      <span data-icon="general/plus" class="size-4 text-neutral-400 inline-flex items-center justify-center" aria-hidden="true"></span>
+                      <span>Custom</span>
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+
+          <div class="w-[688px] flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Card-padded with button group · Compact</span>
+            <footer class="w-full bg-white border border-neutral-200 rounded-xl pt-3 pb-3 flex flex-col gap-3">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="px-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn-group-item" aria-pressed="true">12m</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">30d</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">7d</button>
+                    <button type="button" class="btn-group-item px-2.5" aria-label="Custom range">
+                      <span data-icon="general/plus" class="size-4 text-neutral-400 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+
+        <!-- Row 2: Actions only -->
+        <div class="grid grid-cols-[minmax(0,1fr)_688px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Card-padded actions only · Desktop</span>
+            <footer class="w-full bg-white border border-neutral-200 rounded-xl pt-4 pb-4 flex flex-col gap-4">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="px-6 flex items-center justify-between gap-4">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+
+          <div class="w-[688px] flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Card-padded actions only · Compact</span>
+            <footer class="w-full bg-white border border-neutral-200 rounded-xl pt-3 pb-3 flex flex-col gap-3">
+              <div class="h-px bg-neutral-200"></div>
+              <div class="px-4 flex items-center justify-between gap-4">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Learn more</button>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="section-footers-demo" class="w-full max-w-[1968px] flex flex-col gap-6" data-demo-section-footer-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive section footer—switch timeframe ranges, toggle card padding or button group visibility, and trigger footer actions.</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl border border-neutral-200 p-6 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center gap-6">
+          <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 cursor-pointer select-none">
+            <input type="checkbox" class="checkbox-input checkbox-sm" data-demo-sf-group-toggle checked />
+            <span>Show button group</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 cursor-pointer select-none">
+            <input type="checkbox" class="checkbox-input checkbox-sm" data-demo-sf-card-toggle checked />
+            <span>Card-padded</span>
+          </label>
+        </div>
+
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden" data-demo-sf-container>
+          <div class="px-6 py-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900">Usage &amp; billing summary</h3>
+              <p class="text-sm text-neutral-600" data-demo-sf-status>Showing metrics for: 12 months</p>
+            </div>
+          </div>
+          <footer class="pb-4 flex flex-col gap-4" data-demo-sf-footer>
+            <div class="h-px bg-neutral-200"></div>
+            <div class="px-6 flex flex-wrap items-center justify-between gap-4" data-demo-sf-row>
+              <div class="flex items-center gap-4">
+                <div class="btn-group btn-group-sm" data-demo-btn-group data-demo-sf-group role="group" aria-label="Timeframe">
+                  <button type="button" class="btn-group-item" data-demo-sf-period="12 months" aria-pressed="true">12 months</button>
+                  <button type="button" class="btn-group-item" data-demo-sf-period="30 days" aria-pressed="false">30 days</button>
+                  <button type="button" class="btn-group-item" data-demo-sf-period="7 days" aria-pressed="false">7 days</button>
+                  <button type="button" class="btn-group-item" data-demo-sf-period="Custom">
+                    <span data-icon="general/plus" class="size-4 text-neutral-400 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    <span>Custom</span>
+                  </button>
+                </div>
+                <button type="button" class="btn btn-link-sm btn-link-gray" data-demo-sf-action="Opened documentation">Learn more</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary" data-demo-sf-action="Changes discarded">Cancel</button>
+                <button type="button" class="btn btn-sm btn-primary" data-demo-sf-action="Settings saved">Save changes</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

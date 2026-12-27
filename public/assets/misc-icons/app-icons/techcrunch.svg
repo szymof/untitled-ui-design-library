@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32.0" height="32.0" viewBox="448.0 1120.0 32.0 32.0" fill="none"><circle cx="464" cy="1136" r="14" fill="url(#paint279_linear_6201_242370)" />
+<path d="M464 1131V1134H461V1141H458V1134H455V1131H464Z" fill="white" />
+<path d="M467 1134V1138H473V1141H464V1134H467Z" fill="white" />
+<path d="M467 1134V1131H473V1134H467Z" fill="white" />
+<defs><linearGradient id="paint279_linear_6201_242370" x1="458" y1="1125" x2="472.5" y2="1146" gradientUnits="userSpaceOnUse">
+<stop stop-color="#13B069" />
+<stop offset="1" stop-color="#12C833" />
+</linearGradient>
+</defs></svg>

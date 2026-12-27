@@ -1,0 +1,250 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Charts</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Activity gauges</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Activity gauges are used to show progress toward multiple, recurring goals. They're useful visual indicators of to prompt users to complete desired actions. These are commonly used in dashboard UI design.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#gauges-sizes" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Sizes &amp; legends</a>
+        <a href="#gauges-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <section id="gauges-sizes" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Sizes &amp; legend variants</h2>
+        <p class="text-base text-neutral-600">Concentric progress rings in four sizes (<code>xs</code>–<code>lg</code>) with no legend, bottom horizontal legend, and right vertical legend.</p>
+      </div>
+
+      <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col">
+        <div class="grid grid-cols-[100px_1fr_1fr_1fr] gap-8 pb-3 border-b border-neutral-200 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          <span>Size</span>
+          <span>No legend</span>
+          <span>Bottom legend</span>
+          <span>Right legend</span>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr_1fr] items-center gap-8 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">xs</span>
+            <span class="text-xs text-neutral-500">160px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:160px;height:160px;">
+  <svg viewBox="0 0 160 160" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="80.0" cy="80.0" r="70" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="70" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 80.0 80.0)" /><circle cx="80.0" cy="80.0" r="54" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="54" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 80.0 80.0)" /><circle cx="80.0" cy="80.0" r="38" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="38" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 80.0 80.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-xs leading-4">Active users</span>
+    <span class="text-neutral-900 font-semibold text-xl leading-7">1,000</span>
+  </div>
+</div></div>
+          <div class="flex flex-col items-center justify-start gap-4 w-fit"><div class="relative shrink-0" style="width:160px;height:160px;">
+  <svg viewBox="0 0 160 160" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="80.0" cy="80.0" r="70" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="70" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 80.0 80.0)" /><circle cx="80.0" cy="80.0" r="54" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="54" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 80.0 80.0)" /><circle cx="80.0" cy="80.0" r="38" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="38" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 80.0 80.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-xs leading-4">Active users</span>
+    <span class="text-neutral-900 font-semibold text-xl leading-7">1,000</span>
+  </div>
+</div><div class="inline-flex items-center gap-3">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+          <div class="flex items-start justify-start gap-4"><div class="relative shrink-0" style="width:160px;height:160px;">
+  <svg viewBox="0 0 160 160" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="80.0" cy="80.0" r="70" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="70" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 80.0 80.0)" /><circle cx="80.0" cy="80.0" r="54" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="54" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 80.0 80.0)" /><circle cx="80.0" cy="80.0" r="38" fill="none" class="stroke-neutral-100" stroke-width="8" /><circle cx="80.0" cy="80.0" r="38" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 80.0 80.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-xs leading-4">Active users</span>
+    <span class="text-neutral-900 font-semibold text-xl leading-7">1,000</span>
+  </div>
+</div><div class="inline-flex flex-col items-start gap-1">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr_1fr] items-center gap-8 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">sm</span>
+            <span class="text-xs text-neutral-500">192px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:192px;height:192px;">
+  <svg viewBox="0 0 192 192" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="96.0" cy="96.0" r="84" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="84" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 96.0 96.0)" /><circle cx="96.0" cy="96.0" r="64" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="64" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 96.0 96.0)" /><circle cx="96.0" cy="96.0" r="44" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="44" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 96.0 96.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-xs leading-4">Active users</span>
+    <span class="text-neutral-900 font-semibold text-2xl leading-8">1,000</span>
+  </div>
+</div></div>
+          <div class="flex flex-col items-center justify-start gap-4 w-fit"><div class="relative shrink-0" style="width:192px;height:192px;">
+  <svg viewBox="0 0 192 192" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="96.0" cy="96.0" r="84" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="84" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 96.0 96.0)" /><circle cx="96.0" cy="96.0" r="64" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="64" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 96.0 96.0)" /><circle cx="96.0" cy="96.0" r="44" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="44" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 96.0 96.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-xs leading-4">Active users</span>
+    <span class="text-neutral-900 font-semibold text-2xl leading-8">1,000</span>
+  </div>
+</div><div class="inline-flex items-center gap-3">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+          <div class="flex items-start justify-start gap-4"><div class="relative shrink-0" style="width:192px;height:192px;">
+  <svg viewBox="0 0 192 192" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="96.0" cy="96.0" r="84" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="84" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 96.0 96.0)" /><circle cx="96.0" cy="96.0" r="64" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="64" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 96.0 96.0)" /><circle cx="96.0" cy="96.0" r="44" fill="none" class="stroke-neutral-100" stroke-width="12" /><circle cx="96.0" cy="96.0" r="44" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 96.0 96.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-xs leading-4">Active users</span>
+    <span class="text-neutral-900 font-semibold text-2xl leading-8">1,000</span>
+  </div>
+</div><div class="inline-flex flex-col items-start gap-1">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr_1fr] items-center gap-8 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">md</span>
+            <span class="text-xs text-neutral-500">240px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 240 240" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users" data-demo-gauge-svg>
+    <circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 120.0 120.0)" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 120.0 120.0)" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 120.0 120.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-3xl leading-9">1,000</span>
+  </div>
+</div></div>
+          <div class="flex flex-col items-center justify-start gap-4 w-fit"><div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 240 240" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users" data-demo-gauge-svg>
+    <circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 120.0 120.0)" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 120.0 120.0)" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 120.0 120.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-3xl leading-9">1,000</span>
+  </div>
+</div><div class="inline-flex items-center gap-3">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+          <div class="flex items-start justify-start gap-4"><div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 240 240" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users" data-demo-gauge-svg>
+    <circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 120.0 120.0)" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 120.0 120.0)" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 120.0 120.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-3xl leading-9">1,000</span>
+  </div>
+</div><div class="inline-flex flex-col items-start gap-1">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr_1fr] items-center gap-8 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">lg</span>
+            <span class="text-xs text-neutral-500">288px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:288px;height:288px;">
+  <svg viewBox="0 0 288 288" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="144.0" cy="144.0" r="126" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="126" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 144.0 144.0)" /><circle cx="144.0" cy="144.0" r="98" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="98" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 144.0 144.0)" /><circle cx="144.0" cy="144.0" r="70" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="70" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 144.0 144.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-4xl leading-10">1,000</span>
+  </div>
+</div></div>
+          <div class="flex flex-col items-center justify-start gap-4 w-fit"><div class="relative shrink-0" style="width:288px;height:288px;">
+  <svg viewBox="0 0 288 288" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="144.0" cy="144.0" r="126" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="126" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 144.0 144.0)" /><circle cx="144.0" cy="144.0" r="98" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="98" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 144.0 144.0)" /><circle cx="144.0" cy="144.0" r="70" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="70" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 144.0 144.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-4xl leading-10">1,000</span>
+  </div>
+</div><div class="inline-flex items-center gap-3">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+          <div class="flex items-start justify-start gap-4"><div class="relative shrink-0" style="width:288px;height:288px;">
+  <svg viewBox="0 0 288 288" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+    <circle cx="144.0" cy="144.0" r="126" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="126" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 144.0 144.0)" /><circle cx="144.0" cy="144.0" r="98" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="98" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 144.0 144.0)" /><circle cx="144.0" cy="144.0" r="70" fill="none" class="stroke-neutral-100" stroke-width="18" /><circle cx="144.0" cy="144.0" r="70" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 144.0 144.0)" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-4xl leading-10">1,000</span>
+  </div>
+</div><div class="inline-flex flex-col items-start gap-1">
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-700 border border-black/10"></span>Series 1</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span>
+  <span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span>
+</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gauges-demo" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Adjust each series progress slider to update the concentric SVG rings and active user total in real time.</p>
+      </div>
+
+      <div class="p-8 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-wrap items-center gap-12" data-demo-gauge-scope>
+        <div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 240 240" class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users" data-demo-gauge-svg>
+    <circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="104" fill="none" class="stroke-brand-700 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 120.0 120.0)" data-demo-gauge-ring="1" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="80" fill="none" class="stroke-brand-500 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 120.0 120.0)" data-demo-gauge-ring="2" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-neutral-100" stroke-width="16" /><circle cx="120.0" cy="120.0" r="56" fill="none" class="stroke-brand-400 transition-all duration-200" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100" transform="rotate(-90 120.0 120.0)" data-demo-gauge-ring="3" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+    <span class="text-neutral-600 font-medium text-sm leading-5">Active users</span>
+    <span class="text-neutral-900 font-semibold text-3xl leading-9" data-demo-gauge-total>1,000</span>
+  </div>
+</div>
+        <div class="flex-1 min-w-[320px] max-w-md flex flex-col gap-5">
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="inline-flex items-center gap-2 font-medium text-neutral-700"><span class="size-2.5 rounded-full bg-brand-700"></span>Series 1</span>
+              <span class="font-semibold text-neutral-900" data-demo-gauge-val="1">78%</span>
+            </div>
+            <input type="range" min="5" max="100" value="78" class="w-full accent-brand-700 cursor-pointer" data-demo-gauge-range="1" />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="inline-flex items-center gap-2 font-medium text-neutral-700"><span class="size-2.5 rounded-full bg-brand-500"></span>Series 2</span>
+              <span class="font-semibold text-neutral-900" data-demo-gauge-val="2">68%</span>
+            </div>
+            <input type="range" min="5" max="100" value="68" class="w-full accent-brand-500 cursor-pointer" data-demo-gauge-range="2" />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="inline-flex items-center gap-2 font-medium text-neutral-700"><span class="size-2.5 rounded-full bg-brand-400"></span>Series 3</span>
+              <span class="font-semibold text-neutral-900" data-demo-gauge-val="3">56%</span>
+            </div>
+            <input type="range" min="5" max="100" value="56" class="w-full accent-brand-400 cursor-pointer" data-demo-gauge-range="3" />
+          </label>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" class="btn btn-xs btn-secondary focus-visible:outline-none focus-visible:focus-ring" data-demo-gauge-preset="78,68,56">Reset (1,000)</button>
+            <button type="button" class="btn btn-xs btn-secondary focus-visible:outline-none focus-visible:focus-ring" data-demo-gauge-preset="100,100,100">Goal met (100%)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

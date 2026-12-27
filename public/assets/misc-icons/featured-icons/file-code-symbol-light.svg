@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36.0" height="44.0" viewBox="666.0 14.0 36.0 44.0" fill="none"><use xlink:href="#stroke36_4916_411695" fill="white" />
+<path d="M688 16H672C669.791 16 668 17.7909 668 20V52C668 54.2091 669.791 56 672 56H696C698.209 56 700 54.2091 700 52V28C700 27.6799 699.873 27.3728 699.646 27.1464L688.854 16.3536C688.627 16.1272 688.32 16 688 16Z" stroke-width="3" stroke="#D4D4D4" mask="url(#stroke37_4916_411695)" />
+<path d="M688 16.5V24C688 26.2091 689.791 28 692 28H699.5" stroke-width="1.5" stroke="#D4D4D4" />
+<path d="M687.75 43.75L691.5 40L687.75 36.25M680.25 36.25L676.5 40L680.25 43.75M685.5 33.25L682.5 46.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#4F46E5" />
+<defs><path id="stroke36_4916_411695" d="M668 20C668 17.7909 669.791 16 672 16H688C688.32 16 688.627 16.1272 688.854 16.3536L699.646 27.1464C699.873 27.3728 700 27.6799 700 28V52C700 54.2091 698.209 56 696 56H672C669.791 56 668 54.2091 668 52V20Z" />
+<mask id="stroke37_4916_411695" fill="white">
+<use xlink:href="#stroke36_4916_411695" />
+</mask>
+</defs></svg>

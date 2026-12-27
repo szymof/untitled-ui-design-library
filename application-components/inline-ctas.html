@@ -1,0 +1,490 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Inline CTAs</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Inline CTAs</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Inline CTAs are useful for grabbing user attention and leading them towards a desired action.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#inline-ctas-announcements" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Announcements &amp; updates</a>
+        <a href="#inline-ctas-plans" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Plans &amp; upgrades</a>
+        <a href="#inline-ctas-billing" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Billing &amp; receipts</a>
+        <a href="#inline-ctas-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-14">
+    <!-- 1. Announcements & updates -->
+    <section id="inline-ctas-announcements" class="w-full max-w-[1160px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Announcements &amp; updates</h2>
+        <p class="text-base text-neutral-600">Inline update cards with optional thumbnail media, action buttons, and email subscription forms in Desktop (<code>768px</code>) and Mobile (<code>320px</code>) layouts.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,768px)_320px] gap-10 items-start">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+
+        <!-- Variant 1: With image (Desktop) -->
+        <article class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs flex overflow-hidden">
+          <img src="/assets/avatars-users/Image-1.jpg" alt="Team member smiling in office" class="w-60 self-stretch object-cover shrink-0 border-r border-neutral-200" />
+          <div class="flex-1 p-6 flex flex-col gap-5">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+              <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-sm btn-secondary">Dismiss</button>
+              <a href="#changelog" class="btn btn-sm btn-primary">Changelog</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 1: With image (Mobile) -->
+        <article class="w-80 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col overflow-hidden">
+          <img src="/assets/avatars-users/Image-1.jpg" alt="Team member smiling in office" class="w-full h-48 object-cover border-b border-neutral-200" />
+          <div class="px-4 py-5 flex flex-col gap-5">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+              <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <a href="#changelog" class="btn btn-sm btn-primary w-full">Changelog</a>
+              <button type="button" class="btn btn-sm btn-secondary w-full">Dismiss</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 2: Simple (Desktop) -->
+        <article class="w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+            <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" class="btn btn-sm btn-secondary">Dismiss</button>
+            <a href="#changelog" class="btn btn-sm btn-primary">Changelog</a>
+          </div>
+        </article>
+
+        <!-- Variant 2: Simple (Mobile) -->
+        <article class="w-80 p-4 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+            <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <a href="#changelog" class="btn btn-sm btn-primary w-full">Changelog</a>
+            <button type="button" class="btn btn-sm btn-secondary w-full">Dismiss</button>
+          </div>
+        </article>
+
+        <!-- Variant 3: Email subscribe (Desktop) -->
+        <article class="w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+            <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+          </div>
+          <form class="w-full max-w-96 flex items-end gap-4" onsubmit="return false;">
+            <div class="input-field flex-1 min-w-0 w-auto">
+              <label for="cta-subscribe-desktop" class="input-label">Subscribe to updates</label>
+              <div class="input-control input-md px-3 gap-2">
+                <span data-icon="communication/communication-12" class="size-5 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                <input id="cta-subscribe-desktop" type="email" placeholder="you@untitledui.com" class="input-native" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-md btn-primary shrink-0">Subscribe</button>
+          </form>
+        </article>
+
+        <!-- Variant 3: Email subscribe (Mobile) -->
+        <article class="w-80 px-4 py-5 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+            <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+          </div>
+          <form class="flex flex-col gap-3" onsubmit="return false;">
+            <div class="input-field">
+              <label for="cta-subscribe-mobile" class="input-label">Subscribe to updates</label>
+              <div class="input-control input-md px-3 gap-2">
+                <span data-icon="communication/communication-12" class="size-5 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                <input id="cta-subscribe-mobile" type="email" placeholder="you@untitledui.com" class="input-native" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-md btn-primary w-full">Subscribe</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Plans & upgrades -->
+    <section id="inline-ctas-plans" class="w-full max-w-[1160px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Plans &amp; upgrades</h2>
+        <p class="text-base text-neutral-600">Subscription plan summary and feature checklist upgrade prompts across Desktop and Mobile widths.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,768px)_320px] gap-10 items-start">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+
+        <!-- Variant 4: Plan card (Desktop) -->
+        <article class="w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Change your plan</h3>
+            <p class="text-sm text-neutral-600 leading-5">Flexible pricing that grows with you.</p>
+          </div>
+          <div class="bg-white rounded-lg border border-neutral-200 flex flex-col">
+            <div class="px-4 py-4 border-b border-neutral-200 flex items-center gap-3">
+              <div class="featured-icon featured-icon-brand">
+                <span data-icon="shapes/shapes-01" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </div>
+              <span class="text-base font-semibold text-neutral-700 leading-6">Basic plan</span>
+            </div>
+            <div class="p-4 flex flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-3xl font-semibold text-neutral-700 leading-9">$10</span>
+                  <span class="text-sm text-neutral-600 leading-5">per month</span>
+                </div>
+                <p class="text-sm text-neutral-600 leading-5">Includes up to 10 users, 20 GB individual data and access to all features.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="#learn-more" class="btn btn-sm btn-secondary">Learn more</a>
+                <button type="button" class="btn btn-sm btn-primary">Upgrade plan</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 4: Plan card (Mobile) -->
+        <article class="w-80 px-4 pt-5 pb-4 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Change your plan</h3>
+            <p class="text-sm text-neutral-600 leading-5">Flexible pricing that grows with you.</p>
+          </div>
+          <div class="bg-white rounded-lg border border-neutral-200 flex flex-col">
+            <div class="px-4 py-4 border-b border-neutral-200 flex items-center gap-3">
+              <div class="featured-icon featured-icon-brand">
+                <span data-icon="shapes/shapes-01" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </div>
+              <span class="text-base font-semibold text-neutral-700 leading-6">Basic plan</span>
+            </div>
+            <div class="p-4 flex flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-3xl font-semibold text-neutral-700 leading-9">$10</span>
+                  <span class="text-sm text-neutral-600 leading-5">per month</span>
+                </div>
+                <p class="text-sm text-neutral-600 leading-5">Includes up to 10 users, 20 GB individual data and access to all features.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="#learn-more" class="btn btn-sm btn-secondary">Learn more</a>
+                <button type="button" class="btn btn-sm btn-primary">Upgrade plan</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 5: Feature list (Desktop) -->
+        <article class="w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Upgrade your plan</h3>
+            <p class="text-sm text-neutral-600 leading-5">Need more space? Upgrade your plan today.</p>
+          </div>
+          <ul class="flex flex-col gap-4">
+            <li class="flex items-start gap-3">
+              <span data-icon="general/check-circle" class="size-6 text-success-600 inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="text-base font-medium text-neutral-700 leading-6">10 users</span>
+                <span class="text-base text-neutral-600 leading-6">Add up to 10 team members.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span data-icon="general/check-circle" class="size-6 text-success-600 inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="text-base font-medium text-neutral-700 leading-6">20 GB data</span>
+                <span class="text-base text-neutral-600 leading-6">Up to 20 GB individual data.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span data-icon="general/check-circle" class="size-6 text-success-600 inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="text-base font-medium text-neutral-700 leading-6">All features</span>
+                <span class="text-base text-neutral-600 leading-6">Access to advanced features and analytics.</span>
+              </div>
+            </li>
+          </ul>
+          <div class="flex items-center gap-3">
+            <a href="#all-plans" class="btn btn-sm btn-secondary">All plans</a>
+            <button type="button" class="btn btn-sm btn-primary">Upgrade plan</button>
+          </div>
+        </article>
+
+        <!-- Variant 5: Feature list (Mobile) -->
+        <article class="w-80 px-4 py-5 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Upgrade your plan</h3>
+            <p class="text-sm text-neutral-600 leading-5">Need more space? Upgrade your plan today.</p>
+          </div>
+          <ul class="flex flex-col gap-4">
+            <li class="flex items-start gap-3">
+              <span data-icon="general/check-circle" class="size-6 text-success-600 inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="text-base font-medium text-neutral-700 leading-6">10 users</span>
+                <span class="text-base text-neutral-600 leading-6">Add up to 10 team members.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span data-icon="general/check-circle" class="size-6 text-success-600 inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="text-base font-medium text-neutral-700 leading-6">20 GB data</span>
+                <span class="text-base text-neutral-600 leading-6">Up to 20 GB individual data.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span data-icon="general/check-circle" class="size-6 text-success-600 inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="text-base font-medium text-neutral-700 leading-6">All features</span>
+                <span class="text-base text-neutral-600 leading-6">Access to advanced features and analytics.</span>
+              </div>
+            </li>
+          </ul>
+          <div class="flex flex-col gap-3">
+            <button type="button" class="btn btn-sm btn-primary w-full">Upgrade plan</button>
+            <a href="#all-plans" class="btn btn-sm btn-secondary w-full">All plans</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Billing & receipts -->
+    <section id="inline-ctas-billing" class="w-full max-w-[1160px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Billing &amp; receipts</h2>
+        <p class="text-base text-neutral-600">Payment method summary and downloadable PDF receipt cards for Desktop and Mobile layouts.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,768px)_320px] gap-10 items-start">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+
+        <!-- Variant 6: Payment method (Desktop) -->
+        <article class="w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Payment method</h3>
+            <p class="text-sm text-neutral-600 leading-5">Change how you pay for your plan.</p>
+          </div>
+          <div class="p-4 bg-white rounded-lg border border-neutral-200 flex items-start gap-3">
+            <img src="/assets/misc-icons/payment-method-icons/visa.svg" alt="Visa" class="w-11 h-8 shrink-0 object-contain" />
+            <div class="flex-1 flex flex-col gap-2 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="text-sm font-medium text-neutral-700 leading-5">Visa ending in 1234</span>
+                  <span class="text-sm text-neutral-600 leading-5">Expiry 06/2028</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary shrink-0">Edit</button>
+              </div>
+              <div class="flex items-center gap-1.5 text-sm text-neutral-600 leading-5">
+                <span data-icon="communication/communication-12" class="size-4 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                <span class="truncate">billing@untitledui.com</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 6: Payment method (Mobile) -->
+        <article class="w-80 px-4 pt-5 pb-4 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Payment method</h3>
+            <p class="text-sm text-neutral-600 leading-5">Change how you pay for your plan.</p>
+          </div>
+          <div class="p-4 bg-white rounded-lg border border-neutral-200 flex items-start gap-3">
+            <img src="/assets/misc-icons/payment-method-icons/visa.svg" alt="Visa" class="w-11 h-8 shrink-0 object-contain" />
+            <div class="flex-1 flex flex-col gap-2 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="text-sm font-medium text-neutral-700 leading-5">Visa ending in 1234</span>
+                  <span class="text-sm text-neutral-600 leading-5">Expiry 06/2028</span>
+                </div>
+                <button type="button" class="btn btn-link-sm btn-link-gray shrink-0">Edit</button>
+              </div>
+              <div class="flex items-center gap-1.5 text-sm text-neutral-600 leading-5">
+                <span data-icon="communication/communication-12" class="size-4 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                <span class="truncate">billing@untitledui.com</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 7: Latest receipt (Desktop) -->
+        <article class="w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Your latest receipt is available</h3>
+            <p class="text-sm text-neutral-600 leading-5">Download receipt for January 2027.</p>
+          </div>
+          <div class="p-4 bg-white rounded-lg border border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true">
+                <path d="M9 3.5h15.5L33 12v24.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-31a2 2 0 0 1 2-2Z" fill="#ffffff" stroke="#d5d7da" stroke-width="1.5"/>
+                <path d="M24.5 3.5V10a2 2 0 0 0 2 2H33" fill="none" stroke="#d5d7da" stroke-width="1.5"/>
+                <rect x="1" y="18" width="26" height="14" rx="2" fill="#dc2626"/>
+                <text x="14" y="28" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+              </svg>
+              <div class="flex flex-col min-w-0">
+                <span class="text-sm font-medium text-neutral-700 leading-5 truncate">Receipt_January_2027.pdf</span>
+                <span class="text-sm text-neutral-600 leading-5">200 KB</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="btn btn-sm btn-secondary">Download</button>
+              <button type="button" class="btn btn-sm btn-primary">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 7: Latest receipt (Mobile) -->
+        <article class="w-80 p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-base font-semibold text-neutral-900 leading-6">Your latest receipt is available</h3>
+            <p class="text-sm text-neutral-600 leading-5">Download receipt for January 2027.</p>
+          </div>
+          <div class="flex items-start gap-3 min-w-0">
+            <svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true">
+              <path d="M9 3.5h15.5L33 12v24.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-31a2 2 0 0 1 2-2Z" fill="#ffffff" stroke="#d5d7da" stroke-width="1.5"/>
+              <path d="M24.5 3.5V10a2 2 0 0 0 2 2H33" fill="none" stroke="#d5d7da" stroke-width="1.5"/>
+              <rect x="1" y="18" width="26" height="14" rx="2" fill="#dc2626"/>
+              <text x="14" y="28" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+            </svg>
+            <div class="flex flex-col min-w-0">
+              <span class="text-sm font-medium text-neutral-700 leading-5 truncate">Receipt_January_2027.pdf</span>
+              <span class="text-sm text-neutral-600 leading-5">200 KB</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3">
+            <button type="button" class="btn btn-sm btn-primary w-full">View</button>
+            <button type="button" class="btn btn-sm btn-secondary w-full">Download</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Working example -->
+    <section id="inline-ctas-demo" class="w-full max-w-[1160px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive inline CTAs: dismiss and restore announcement banners, validate email subscriptions, and switch or edit payment methods.</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-2xl p-6 border border-neutral-200 flex flex-col gap-6" data-demo-cta-root>
+        <!-- Interactive Update Banner -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Dismissible announcement</span>
+            <button type="button" data-demo-cta-restore class="hidden btn btn-link-sm btn-link-color">Restore banner</button>
+          </div>
+
+          <article data-demo-cta-banner class="w-full max-w-[768px] bg-white rounded-xl border border-neutral-200 shadow-xs flex overflow-hidden">
+            <img src="/assets/avatars-users/Image-1.jpg" alt="Team member smiling in office" class="w-60 self-stretch object-cover shrink-0 border-r border-neutral-200" />
+            <div class="flex-1 p-6 flex flex-col gap-4">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+                <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+              </div>
+              <div data-demo-cta-changelog class="hidden rounded-lg bg-neutral-50 border border-neutral-200 px-3.5 py-2.5 text-xs text-neutral-700 leading-5">
+                <strong class="font-semibold text-neutral-900">v4.2 Changelog:</strong> 42% faster dashboard hydration, keyboard shortcuts in tables, and dark-mode token refinements.
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" data-demo-cta-dismiss class="btn btn-sm btn-secondary">Dismiss</button>
+                <button type="button" data-demo-cta-toggle-changelog class="btn btn-sm btn-primary" aria-expanded="false">Changelog</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Email Subscribe -->
+        <div class="flex flex-col gap-3 border-t border-neutral-200 pt-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Email subscription with validation</span>
+
+          <article class="w-full max-w-[768px] p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">We’ve just released a new update!</h3>
+              <p class="text-sm text-neutral-600 leading-5">Check out the all new dashboard view. Pages and now load faster.</p>
+            </div>
+            <form data-demo-cta-form class="w-full max-w-96 flex flex-col gap-3" novalidate>
+              <div class="flex items-end gap-3">
+                <div class="input-field flex-1 min-w-0 w-auto">
+                  <label for="demo-cta-email" class="input-label">Subscribe to updates</label>
+                  <div data-demo-cta-input-wrap class="input-control input-md px-3 gap-2">
+                    <span data-icon="communication/communication-12" class="size-5 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                    <input id="demo-cta-email" data-demo-cta-email type="email" placeholder="you@untitledui.com" class="input-native" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-md btn-primary shrink-0">Subscribe</button>
+              </div>
+              <p data-demo-cta-error class="hidden input-hint-error">Please enter a valid email address.</p>
+              <div data-demo-cta-success class="hidden">
+                <div class="flex items-center justify-between gap-3 rounded-lg bg-success-50 border border-success-200 px-3.5 py-2.5 text-sm text-success-700">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span data-icon="general/check-circle" class="size-4 text-success-600 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                    <span class="truncate">Subscribed <strong data-demo-cta-subscribed-email class="font-semibold"></strong> to product updates.</span>
+                  </div>
+                  <button type="button" data-demo-cta-reset-sub class="btn btn-link-sm btn-link-gray shrink-0">Reset</button>
+                </div>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <!-- Interactive Payment Method -->
+        <div class="flex flex-col gap-3 border-t border-neutral-200 pt-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Editable payment method</span>
+
+          <article class="w-full max-w-[768px] p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">Payment method</h3>
+              <p class="text-sm text-neutral-600 leading-5">Change how you pay for your plan.</p>
+            </div>
+            <div class="p-4 bg-white rounded-lg border border-neutral-200 flex flex-col gap-4">
+              <div class="flex items-start gap-3">
+                <img data-demo-cta-card-logo src="/assets/misc-icons/payment-method-icons/visa.svg" alt="Visa" class="w-11 h-8 shrink-0 object-contain" />
+                <div class="flex-1 flex flex-col gap-2 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex flex-col">
+                      <span data-demo-cta-card-title class="text-sm font-medium text-neutral-700 leading-5">Visa ending in 1234</span>
+                      <span data-demo-cta-card-expiry class="text-sm text-neutral-600 leading-5">Expiry 06/2028</span>
+                    </div>
+                    <button type="button" data-demo-cta-edit-btn class="btn btn-sm btn-secondary shrink-0">Edit</button>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-sm text-neutral-600 leading-5">
+                    <span data-icon="communication/communication-12" class="size-4 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                    <span data-demo-cta-billing-email class="truncate">billing@untitledui.com</span>
+                  </div>
+                </div>
+              </div>
+
+              <div data-demo-cta-edit-panel class="hidden border-t border-neutral-200 pt-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Select payment card">
+                    <button type="button" data-demo-cta-card-option="visa" class="btn-group-item is-active">Visa •••• 1234</button>
+                    <button type="button" data-demo-cta-card-option="mastercard" class="btn-group-item">Mastercard •••• 5678</button>
+                  </div>
+                  <button type="button" data-demo-cta-edit-done class="btn btn-sm btn-primary">Done</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

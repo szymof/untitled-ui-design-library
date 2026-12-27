@@ -1,0 +1,80 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Empty states</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Notes and documentation</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Space for notes, documentation, and best practices for using these components.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap gap-2">
+        <a href="#section-why-empty-states" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Why empty states are important</a>
+        <a href="#section-bad-empty-states" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Bad empty states</a>
+        <a href="#section-good-empty-states" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Good empty states</a>
+        <a href="#section-first-impression" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Empty states make a good first impression</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch p-20 bg-white flex flex-col items-start gap-16">
+    <div class="w-full max-w-(--container-paragraph) flex flex-col items-start">
+      <section id="section-why-empty-states" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Why empty states are important</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          Empty states are moments in an app where there is no data to display to the user, or when a search query returns zero results. They are a simple yet extremely powerful way to keep a user informed, supported, and on a productive path.<br />
+          A good empty state should clearly state why there is no data to be displayed, and provide constructive guidance about next steps and clear actions that the user can take. With just enough guidance, empty states ensure a smoothness of experience, especially when things aren’t working as expected.
+        </p>
+
+        <h3 id="section-bad-empty-states" class="text-neutral-900 text-2xl font-semibold leading-8 mt-8 mb-4">Bad empty states</h3>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          Empty states are often overlooked in UX design. Without careful attention to these detail, the result can be a frustrating experience for users.
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/empty-states/Image%20wrap.png" alt="Unhelpful empty state displaying only 'No data to display' without explanation or next actions" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          While this serves as an empty state, it’s not helpful or clear. The user is left asking why is there no data to display? Is there no data because of my search query? Did the search fail? What do I do now?
+        </p>
+
+        <h3 id="section-good-empty-states" class="text-neutral-900 text-2xl font-semibold leading-8 mt-8 mb-4">Good empty states</h3>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          It doesn’t have to be complicated. A short and concise explanation clears things up and makes it easy for the user to instantly understand what is going on.
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/empty-states/Image%20wrap-1.png" alt="Clear empty state showing 'No projects found' with search query context and Clear search and New project buttons" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          In this example, it’s very clear that there is are no projects showing because their search query “Landing page design” did not match any existing projects.<br />
+          This copy also directs the user to the available actions or “next steps” below, where they can proceed to search again or create the project they’re looking for.
+        </p>
+      </section>
+
+      <div class="self-stretch py-12" role="separator">
+        <div class="h-px bg-neutral-200"></div>
+      </div>
+
+      <section id="section-first-impression" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Empty states make a good first impression</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          For apps and websites with a lot of user-generated content, it’s common that empty states are a user’s first interaction. In these cases, these should be as useful and explanatory as possible.<br />
+          A good start is to include an icon or illustration to grab attention, explain what will be in the space once it is populated with data, and to provide clear guidance for the next step the user can take to get started:
+        </p>
+        <div class="self-stretch pt-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/empty-states/Image%20wrap-2.png" alt="First-impression empty state prompting the user to invite their first team member with Create link and Add user actions" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

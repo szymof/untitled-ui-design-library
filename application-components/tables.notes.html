@@ -1,0 +1,88 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Tables</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Notes and documentation</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Space for notes, documentation, and best practices for using these components.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch p-20 bg-white flex flex-col items-start gap-12">
+    <article class="w-full max-w-(--container-paragraph) flex flex-col gap-10">
+      <section class="flex flex-col gap-4">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Data tables are hard</h2>
+        <p class="text-lg text-neutral-600 leading-7">Designing and building data tables in Figma is a notoriously difficult task, particularly before Figma introduced their Auto Layout features. One of the reasons they’re difficult is because there are infinite combinations of data and information that needs to be displayed coherently and neatly in a small amount of space. Not only that, but this data needs to be accessible and readable across multiple screen sizes.</p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h3 class="text-2xl font-semibold text-neutral-900">Tables are information-dense</h3>
+        <p class="text-lg text-neutral-600 leading-7">Tables in the app are often very information-dense, with lots of words, data, and elements competing for the user’s attention. While it may seem superficial, maintaining a clear visual hierarchy within every component in an app is the most effective tool we have to improve designs and make them feel “designed”, familiar between each feature, and ultimately, easier to use.</p>
+        <p class="text-lg text-neutral-600 leading-7">At Untitled UI, we believe table design should be as minimalistic as possible. What we mean by that is there should be absolutely no “excess” elements or additions added to an already dense UI, which only increases eye strain and reduces readability. In a well-designed data table, the user should quickly and easily be able to do the following:</p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <span class="badge badge-md badge-modern self-start"><span class="badge-dot"></span>No.1</span>
+        <h3 class="text-2xl font-semibold text-neutral-900">Maintain a clear visual hierarchy and distinguish clearly between sections in the table</h3>
+        <p class="text-lg text-neutral-600 leading-7">Users should be able to distinguish clearly between sections in the table. A good way to think about it is that if you open up this table, your eyes should be able to instantly group information together visually, before you have time to read and interpret the data. This doesn’t need to be complicated—a simple divider or alternating fill is best:</p>
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image wrap.png" alt="Clear visual hierarchy between table header, row, and data" class="w-full h-auto block" />
+        </figure>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <span class="badge badge-md badge-modern self-start"><span class="badge-dot"></span>No.2</span>
+        <h3 class="text-2xl font-semibold text-neutral-900">Have a clear “primary” column</h3>
+        <p class="text-lg text-neutral-600 leading-7">In tables, there should always be a “primary” column that contains the most important data. Just like the entire table, each row should have a clear visual hierarchy horizontally as well, with the primary column (usually name, title etc.) in a heavier weight to distinguish it further. The primary column should almost always be the first column. Why? Because your eyes scan it first and it feels familiar. Don’t reinvent the wheel arbitrarily as it only creates frustration for the user:</p>
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image wrap-1.png" alt="Primary column visual weight in data tables" class="w-full h-auto block" />
+        </figure>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <span class="badge badge-md badge-modern self-start"><span class="badge-dot"></span>No.3</span>
+        <h3 class="text-2xl font-semibold text-neutral-900">Be able to easily interact with the data</h3>
+        <p class="text-lg text-neutral-600 leading-7">Users should be able to clearly see how they can interact with the data. This includes interactive components such as search bars, buttons, bulk-select checkboxes or dropdowns. It might seem obvious, but it’s amazing how many table designs make this difficult to figure out. As a result, the user has to click around to figure out how to perform an action that should be simple, like sorting by a column.</p>
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image wrap-2.png" alt="Clear table actions, sorting actions, row actions, and pagination" class="w-full h-auto block" />
+        </figure>
+      </section>
+
+      <hr class="border-neutral-200" />
+
+      <section class="flex flex-col gap-4">
+        <h2 class="text-display-xs font-semibold text-neutral-900">How to work with these table components</h2>
+        <p class="text-lg text-neutral-600 leading-7">We’ve put together some common table cells and structures, laid out in a responsive way, so you can hit the ground running when adding tables to your designs. Because tables are so context-specific, and there are an infinite combinations of data and information that needs to be displayed, we suggest you pick one of the table component variants closest to what you need and detach it so you can fine-tune it to your needs:</p>
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image wrap-3.png" alt="Detaching table component instances in Figma" class="w-full h-auto block" />
+        </figure>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h3 class="text-2xl font-semibold text-neutral-900">Creating responsive tables with Auto Layout</h3>
+        <p class="text-lg text-neutral-600 leading-7">A good approach to begin with is to set all columns in your table to <strong class="text-brand-700 font-semibold">hug contents</strong>. This means they will take up the least amount of space. Then, set the lead or primary column to <strong class="text-brand-700 font-semibold">fill container</strong>, which allows it to fill the remaining space.</p>
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image wrap-4.png" alt="Primary column fill container and secondary columns hug contents" class="w-full h-auto block" />
+        </figure>
+        <p class="text-lg text-neutral-600 leading-7">This isn’t always the best approach! However, it works well to efficiently and quickly organize data in densely-populated tables. If your table doesn’t have that much data, experiment with fixed column widths to see what works the best.</p>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image and links.png" alt="Figma Auto Layout button tutorial" class="w-full h-auto block" />
+        </figure>
+        <figure class="rounded-xl border border-neutral-200 overflow-hidden bg-white">
+          <img src="/assets/tables/Image and links-1.png" alt="Figma Auto Layout playground community file" class="w-full h-auto block" />
+        </figure>
+      </section>
+    </article>
+  </main>
+</div>

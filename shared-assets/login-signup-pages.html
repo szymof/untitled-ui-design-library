@@ -1,0 +1,382 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Shared assets</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Log in and sign up pages</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Log in pages</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">Log in is often the first interaction a user has with your product. This entry point experience is an important moment in establishing your product’s brand and experience and sets the tone for their overall experience with the product.<br>All images are sourced from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-900">Unsplash</a> and can be used freely for commercial and non-commercial purposes. You can read more about Unsplash’s license <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-900">here</a>.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#login-simple" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Simple</a>
+        <a href="#login-social" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Social &amp; passwordless</a>
+        <a href="#login-split" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Split screen</a>
+        <a href="#login-working" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-10">
+    <!-- 1. Simple -->
+    <section id="login-simple" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Simple log in</h2>
+      <div class="grid grid-cols-[1fr_1fr_400px] gap-8 items-start">
+        <!-- Variant A: Minimal -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center">
+          <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+            <div class="flex flex-col items-center text-center gap-6">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="input-field">
+                <label class="input-label">Email</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                </div>
+              </div>
+              <div class="input-field">
+                <label class="input-label">Password</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="password" class="input-native" value="••••••••" aria-label="Password" tabindex="-1" readonly>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700">
+                  <input type="checkbox" class="checkbox-input checkbox-sm" tabindex="-1">
+                  <span>Remember for 30 days</span>
+                </label>
+                <a href="#forgot" class="btn-link-color text-sm font-semibold">Forgot password</a>
+              </div>
+              <div class="flex flex-col gap-4">
+                <button type="button" class="btn btn-md btn-primary w-full">Sign in</button>
+                <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                  <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                  <span>Sign in with Google</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-center text-sm text-neutral-600">Don’t have an account? <a href="#signup" class="font-semibold text-brand-700 hover:underline">Sign up</a></p>
+          </div>
+        </div>
+
+        <!-- Variant B: With Sign up / Log in tabs -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center">
+          <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+            <div class="flex flex-col items-center text-center gap-6">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+              <div class="w-full p-1 rounded-xl bg-neutral-50 border border-neutral-200 grid grid-cols-2 gap-1">
+                <span class="py-2 rounded-lg text-sm font-semibold text-neutral-500 text-center">Sign up</span>
+                <span class="py-2 rounded-lg bg-white shadow-xs text-sm font-semibold text-neutral-900 text-center">Log in</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="input-field">
+                <label class="input-label">Email</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                </div>
+              </div>
+              <div class="input-field">
+                <label class="input-label">Password</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="password" class="input-native" value="••••••••" aria-label="Password" tabindex="-1" readonly>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700">
+                  <input type="checkbox" class="checkbox-input checkbox-sm" tabindex="-1">
+                  <span>Remember for 30 days</span>
+                </label>
+                <a href="#forgot" class="btn-link-color text-sm font-semibold">Forgot password</a>
+              </div>
+              <div class="flex flex-col gap-4">
+                <button type="button" class="btn btn-md btn-primary w-full">Sign in</button>
+                <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                  <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                  <span>Sign in with Google</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-center text-sm text-neutral-600">Don’t have an account? <a href="#signup" class="font-semibold text-brand-700 hover:underline">Sign up</a></p>
+          </div>
+        </div>
+
+        <!-- Mobile preview -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-6">
+          <div class="flex flex-col items-center text-center gap-4">
+            <div class="size-10 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+              <div class="size-4 rounded-full bg-white/90"></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-display-xs font-semibold text-neutral-900">Log in to your account</h3>
+              <p class="text-sm text-neutral-600">Welcome back! Please enter your details.</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="input-field">
+              <label class="input-label">Email</label>
+              <div class="input-control input-md px-3.5">
+                <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+              </div>
+            </div>
+            <div class="input-field">
+              <label class="input-label">Password</label>
+              <div class="input-control input-md px-3.5">
+                <input type="password" class="input-native" value="••••••••" aria-label="Password" tabindex="-1" readonly>
+              </div>
+            </div>
+            <button type="button" class="btn btn-md btn-primary w-full">Sign in</button>
+            <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+              <span>Sign in with Google</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Social & passwordless -->
+    <section id="login-social" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Social &amp; passwordless log in</h2>
+      <div class="grid grid-cols-2 gap-8 items-start">
+        <!-- Continue with email + 3 socials -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center">
+          <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+            <div class="flex flex-col items-center text-center gap-6">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="input-field">
+                <label class="input-label">Email</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                </div>
+              </div>
+              <button type="button" class="btn btn-md btn-primary w-full">Continue with email</button>
+              <div class="flex items-center gap-3 py-1">
+                <div class="h-px flex-1 bg-neutral-200"></div>
+                <span class="text-xs font-medium text-neutral-500">OR</span>
+                <div class="h-px flex-1 bg-neutral-200"></div>
+              </div>
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                <span>Continue with Google</span>
+              </button>
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073Z"/></svg>
+                <span>Continue with Facebook</span>
+              </button>
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/></svg>
+                <span>Continue with Apple</span>
+              </button>
+            </div>
+            <p class="text-center text-sm text-neutral-600">Don’t have an account? <a href="#signup" class="font-semibold text-brand-700 hover:underline">Sign up</a></p>
+          </div>
+        </div>
+
+        <!-- SSO + Email -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center">
+          <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+            <div class="flex flex-col items-center text-center gap-6">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4">
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                <span>Continue with Google</span>
+              </button>
+              <div class="flex items-center gap-3 py-1">
+                <div class="h-px flex-1 bg-neutral-200"></div>
+                <span class="text-xs font-medium text-neutral-500">OR</span>
+                <div class="h-px flex-1 bg-neutral-200"></div>
+              </div>
+              <div class="input-field">
+                <label class="input-label">Email</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                </div>
+              </div>
+              <button type="button" class="btn btn-md btn-primary w-full">Continue with email</button>
+              <button type="button" class="btn btn-md btn-secondary w-full">Continue with SAML SSO</button>
+            </div>
+            <p class="text-center text-sm text-neutral-600">Don’t have an account? <a href="#signup" class="font-semibold text-brand-700 hover:underline">Sign up</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Split screen -->
+    <section id="login-split" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Split screen log in</h2>
+      <div class="grid grid-cols-2 gap-8 items-stretch">
+        <!-- Split Quote -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-2 min-h-[680px]">
+          <div class="p-10 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-3.5 rounded-full bg-white/90"></div>
+              </div>
+              <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+            </div>
+            <div class="w-full max-w-[22.5rem] mx-auto flex flex-col gap-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Log in</h3>
+                <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="input-field">
+                  <label class="input-label">Email</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label class="input-label">Password</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" value="••••••••" aria-label="Password" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-md btn-primary w-full">Sign in</button>
+                <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                  <span>Sign in with Google</span>
+                </button>
+              </div>
+              <p class="text-center text-sm text-neutral-600">Don’t have an account? <a href="#signup" class="font-semibold text-brand-700 hover:underline">Sign up</a></p>
+            </div>
+            <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+          </div>
+          <div class="bg-neutral-50 p-10 flex flex-col items-center justify-center text-center gap-6 border-l border-neutral-200">
+            <p class="text-xl font-medium text-neutral-900 leading-8">“We’ve been using Untitled to kickstart every new project and can’t imagine working without it.”</p>
+            <div class="flex flex-col items-center gap-2">
+              <img src="/assets/avatars-users/Image-1.jpg" alt="Pippa Wilkinson" class="size-14 rounded-full object-cover border border-neutral-200">
+              <div>
+                <p class="text-sm font-semibold text-neutral-900">Pippa Wilkinson</p>
+                <p class="text-xs text-neutral-600">Head of Design, Layers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Photo Testimonial -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-2 min-h-[680px]">
+          <div class="p-10 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-3.5 rounded-full bg-white/90"></div>
+              </div>
+              <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+            </div>
+            <div class="w-full max-w-[22.5rem] mx-auto flex flex-col gap-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Welcome back</h3>
+                <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="input-field">
+                  <label class="input-label">Email</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label class="input-label">Password</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" value="••••••••" aria-label="Password" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-md btn-primary w-full">Sign in</button>
+                <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                  <span>Sign in with Google</span>
+                </button>
+              </div>
+              <p class="text-center text-sm text-neutral-600">Don’t have an account? <a href="#signup" class="font-semibold text-brand-700 hover:underline">Sign up</a></p>
+            </div>
+            <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+          </div>
+          <div class="relative overflow-hidden">
+            <img src="/assets/avatars-users/Image-3.jpg" alt="Amélie Laurent testimonial" class="w-full h-full object-cover">
+            <div class="absolute inset-x-6 bottom-6 p-6 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white flex flex-col gap-3">
+              <p class="text-lg font-medium leading-6">“We’ve been using Untitled to kick start every new project and can’t imagine working without it.”</p>
+              <div>
+                <p class="text-sm font-semibold">Amélie Laurent</p>
+                <p class="text-xs text-white/80">Lead Designer, Untitled</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working example -->
+    <section id="login-working" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-sm text-neutral-500">Test real form validation, password visibility toggle, and sign-in submission.</p>
+      </div>
+      <div class="bg-neutral-50 rounded-xl p-12 border border-neutral-200/80 flex items-center justify-center" data-demo-auth-scope>
+        <form class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-8 shadow-sm flex flex-col gap-6" data-demo-auth-form="Signed in">
+          <div class="flex flex-col items-center text-center gap-4">
+            <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+              <div class="size-5 rounded-full bg-white/90"></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-display-xs font-semibold text-neutral-900">Log in to your account</h3>
+              <p class="text-sm text-neutral-600">Welcome back! Please enter your details.</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="input-field">
+              <label for="demo-login-email" class="input-label">Email</label>
+              <div class="input-control input-md px-3.5">
+                <input id="demo-login-email" type="email" required class="input-native" placeholder="olivia@untitledui.com">
+              </div>
+            </div>
+            <div class="input-field">
+              <label for="demo-login-pw" class="input-label">Password</label>
+              <div class="input-control input-md px-3.5 gap-2">
+                <input id="demo-login-pw" type="password" required minlength="6" class="input-native" placeholder="Enter your password">
+                <button type="button" class="text-xs font-medium text-neutral-500 hover:text-neutral-900 shrink-0" data-demo-password-toggle="#demo-login-pw">Show</button>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 cursor-pointer">
+              <input type="checkbox" class="checkbox-input checkbox-sm">
+              <span>Remember for 30 days</span>
+            </label>
+            <button type="submit" class="btn btn-md btn-primary w-full">Sign in</button>
+          </div>
+          <p class="text-sm text-brand-700 font-medium text-center hidden" data-demo-auth-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

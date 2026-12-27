@@ -1,0 +1,362 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Progress steps</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Progress steps</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Progress steps indicate where the user is in a step-by-step process. These are useful for sign up pages and checkout forms where the user needs to enter data across multiple steps.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#progress-icons-horizontal" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Icons · Horizontal</a>
+        <a href="#progress-icons-vertical" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Icons · Vertical</a>
+        <a href="#progress-minimal" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Minimal</a>
+        <a href="#progress-lines" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Text with lines</a>
+        <a href="#progress-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Icons · Horizontal -->
+    <section id="progress-icons-horizontal" class="w-full max-w-[1400px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Icons · Horizontal</h2>
+        <p class="text-base text-neutral-600">Horizontal step indicators with dot badges or featured icons in <code>sm</code> and <code>md</code> sizes.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-10">
+        <!-- Dot sm -->
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Dot · sm</span>
+          <ol class="grid grid-cols-4 items-start">
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1"></div>
+                <span class="size-6 rounded-full bg-brand-600 text-white inline-flex items-center justify-center shrink-0"><span data-icon="general/check" class="size-3.5 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+                <div class="flex-1 h-0.5 bg-brand-600"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-sm font-semibold text-neutral-700">Your details</span>
+                <span class="text-sm text-neutral-600">Name and email</span>
+              </div>
+            </li>
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-brand-600"></div>
+                <span class="size-6 rounded-full bg-brand-600 ring-4 ring-brand-100 inline-flex items-center justify-center shrink-0" aria-current="step"><span class="size-2 rounded-full bg-white"></span></span>
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-sm font-semibold text-brand-700">Company details</span>
+                <span class="text-sm text-brand-600">Website and location</span>
+              </div>
+            </li>
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+                <span class="size-6 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center shrink-0"><span class="size-2 rounded-full bg-neutral-300"></span></span>
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-sm font-semibold text-neutral-700">Invite your team</span>
+                <span class="text-sm text-neutral-600">Start collaborating</span>
+              </div>
+            </li>
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+                <span class="size-6 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center shrink-0"><span class="size-2 rounded-full bg-neutral-300"></span></span>
+                <div class="flex-1"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-sm font-semibold text-neutral-700">Add your socials</span>
+                <span class="text-sm text-neutral-600">Automatic sharing</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Featured icon md -->
+        <div class="flex flex-col gap-2 pt-6 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Featured icon · md</span>
+          <ol class="grid grid-cols-4 items-start">
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1"></div>
+                <span class="size-10 rounded-lg bg-white border border-neutral-300 shadow-xs text-neutral-700 inline-flex items-center justify-center shrink-0">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <div class="flex-1 h-0.5 bg-neutral-900"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-base font-semibold text-neutral-700">Your details</span>
+                <span class="text-base text-neutral-600">Name and email</span>
+              </div>
+            </li>
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-neutral-900"></div>
+                <span class="size-10 rounded-lg bg-white border-2 border-neutral-900 shadow-xs text-neutral-900 inline-flex items-center justify-center shrink-0" aria-current="step">
+                  <span data-icon="general/building-05" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </span>
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-base font-semibold text-neutral-900">Company details</span>
+                <span class="text-base text-neutral-600">Website and location</span>
+              </div>
+            </li>
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+                <span class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs text-neutral-400 inline-flex items-center justify-center shrink-0">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                </span>
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-base font-semibold text-neutral-500">Invite your team</span>
+                <span class="text-base text-neutral-500">Start collaborating</span>
+              </div>
+            </li>
+            <li class="flex flex-col items-center text-center gap-3">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-neutral-200"></div>
+                <span class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs text-neutral-400 inline-flex items-center justify-center shrink-0">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </span>
+                <div class="flex-1"></div>
+              </div>
+              <div class="px-2 flex flex-col gap-0.5">
+                <span class="text-base font-semibold text-neutral-500">Add your socials</span>
+                <span class="text-base text-neutral-500">Automatic sharing</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Icons · Vertical -->
+    <section id="progress-icons-vertical" class="w-full max-w-[1400px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Icons · Vertical</h2>
+        <p class="text-base text-neutral-600">Vertical steppers for onboarding sidebars and multi-step forms.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-2 gap-12">
+        <!-- Dot Vertical -->
+        <ol class="flex flex-col">
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-6 rounded-full bg-brand-600 text-white inline-flex items-center justify-center shrink-0"><span data-icon="general/check" class="size-3.5 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+              <div class="w-0.5 flex-1 min-h-8 bg-brand-600 my-1"></div>
+            </div>
+            <div class="pb-6 flex flex-col">
+              <span class="text-sm font-semibold text-neutral-700">Your details</span>
+              <span class="text-sm text-neutral-600">Please provide your name and email</span>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-6 rounded-full bg-brand-600 ring-4 ring-brand-100 inline-flex items-center justify-center shrink-0" aria-current="step"><span class="size-2 rounded-full bg-white"></span></span>
+              <div class="w-0.5 flex-1 min-h-8 bg-neutral-200 my-1"></div>
+            </div>
+            <div class="pb-6 flex flex-col">
+              <span class="text-sm font-semibold text-brand-700">Company details</span>
+              <span class="text-sm text-brand-600">A few details about your company</span>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-6 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center shrink-0"><span class="size-2 rounded-full bg-neutral-300"></span></span>
+              <div class="w-0.5 flex-1 min-h-8 bg-neutral-200 my-1"></div>
+            </div>
+            <div class="pb-6 flex flex-col">
+              <span class="text-sm font-semibold text-neutral-700">Invite your team</span>
+              <span class="text-sm text-neutral-600">Start collaborating with your team</span>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-6 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center shrink-0"><span class="size-2 rounded-full bg-neutral-300"></span></span>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold text-neutral-700">Add your socials</span>
+              <span class="text-sm text-neutral-600">Share posts to your social accounts</span>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Featured Icon Vertical -->
+        <ol class="flex flex-col">
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-8 rounded-lg bg-white border border-neutral-300 shadow-xs text-neutral-700 inline-flex items-center justify-center shrink-0">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <div class="w-0.5 flex-1 min-h-7 bg-neutral-900 my-1"></div>
+            </div>
+            <div class="pb-5 flex flex-col">
+              <span class="text-sm font-semibold text-neutral-700">Your details</span>
+              <span class="text-sm text-neutral-600">Please provide your name and email</span>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-8 rounded-lg bg-white border-2 border-neutral-900 shadow-xs text-neutral-900 inline-flex items-center justify-center shrink-0" aria-current="step">
+                <span data-icon="general/building-05" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </span>
+              <div class="w-0.5 flex-1 min-h-7 bg-neutral-200 my-1"></div>
+            </div>
+            <div class="pb-5 flex flex-col">
+              <span class="text-sm font-semibold text-neutral-900">Company details</span>
+              <span class="text-sm text-neutral-600">A few details about your company</span>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-8 rounded-lg bg-white border border-neutral-200 shadow-xs text-neutral-400 inline-flex items-center justify-center shrink-0">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              </span>
+              <div class="w-0.5 flex-1 min-h-7 bg-neutral-200 my-1"></div>
+            </div>
+            <div class="pb-5 flex flex-col">
+              <span class="text-sm font-semibold text-neutral-500">Invite your team</span>
+              <span class="text-sm text-neutral-500">Start collaborating with your team</span>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="size-8 rounded-lg bg-white border border-neutral-200 shadow-xs text-neutral-400 inline-flex items-center justify-center shrink-0">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </span>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold text-neutral-500">Add your socials</span>
+              <span class="text-sm text-neutral-500">Share posts to your social accounts</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Minimal -->
+    <section id="progress-minimal" class="w-full max-w-[1400px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Minimal</h2>
+        <p class="text-base text-neutral-600">Compact step indicators with inline text or connected dots in <code>sm</code> and <code>md</code> sizes.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-2 gap-10 items-center">
+        <!-- Minimal with text -->
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-medium text-neutral-700">Step 3 of 4</span>
+            <div class="flex items-center gap-2">
+              <span class="size-5 rounded-full bg-brand-600 text-white inline-flex items-center justify-center"><span data-icon="general/check" class="size-3 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+              <span class="size-5 rounded-full bg-brand-600 text-white inline-flex items-center justify-center"><span data-icon="general/check" class="size-3 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+              <span class="size-5 rounded-full bg-brand-600 ring-4 ring-brand-100 inline-flex items-center justify-center"><span class="size-1.5 rounded-full bg-white"></span></span>
+              <span class="size-5 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center"><span class="size-1.5 rounded-full bg-neutral-300"></span></span>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-base font-medium text-neutral-700">Step 3 of 4</span>
+            <div class="flex items-center gap-2.5">
+              <span class="size-7 rounded-full bg-brand-600 text-white inline-flex items-center justify-center"><span data-icon="general/check" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+              <span class="size-7 rounded-full bg-brand-600 text-white inline-flex items-center justify-center"><span data-icon="general/check" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+              <span class="size-7 rounded-full bg-brand-600 ring-4 ring-brand-100 inline-flex items-center justify-center"><span class="size-2 rounded-full bg-white"></span></span>
+              <span class="size-7 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center"><span class="size-2 rounded-full bg-neutral-300"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connected dots -->
+        <div class="flex flex-col gap-6">
+          <div class="w-80 flex items-center">
+            <span class="size-6 rounded-full bg-brand-600 text-white inline-flex items-center justify-center shrink-0"><span data-icon="general/check" class="size-3.5 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+            <div class="flex-1 h-0.5 bg-brand-600"></div>
+            <span class="size-6 rounded-full bg-brand-600 text-white inline-flex items-center justify-center shrink-0"><span data-icon="general/check" class="size-3.5 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+            <div class="flex-1 h-0.5 bg-brand-600"></div>
+            <span class="size-6 rounded-full bg-brand-600 ring-4 ring-brand-100 inline-flex items-center justify-center shrink-0"><span class="size-2 rounded-full bg-white"></span></span>
+            <div class="flex-1 h-0.5 bg-neutral-200"></div>
+            <span class="size-6 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center shrink-0"><span class="size-2 rounded-full bg-neutral-300"></span></span>
+          </div>
+          <div class="w-96 flex items-center">
+            <span class="size-8 rounded-full bg-brand-600 text-white inline-flex items-center justify-center shrink-0"><span data-icon="general/check" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+            <div class="flex-1 h-0.5 bg-brand-600"></div>
+            <span class="size-8 rounded-full bg-brand-600 text-white inline-flex items-center justify-center shrink-0"><span data-icon="general/check" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></span>
+            <div class="flex-1 h-0.5 bg-brand-600"></div>
+            <span class="size-8 rounded-full bg-brand-600 ring-4 ring-brand-100 inline-flex items-center justify-center shrink-0"><span class="size-2.5 rounded-full bg-white"></span></span>
+            <div class="flex-1 h-0.5 bg-neutral-200"></div>
+            <span class="size-8 rounded-full bg-white border-2 border-neutral-200 inline-flex items-center justify-center shrink-0"><span class="size-2.5 rounded-full bg-neutral-300"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Text with lines -->
+    <section id="progress-lines" class="w-full max-w-[1400px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Text with lines</h2>
+        <p class="text-base text-neutral-600">Top-bordered progress bars in horizontal and vertical layouts.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-8">
+        <ol class="grid grid-cols-4 gap-4">
+          <li class="pt-3 border-t-4 border-brand-600 flex flex-col gap-0.5">
+            <span class="text-sm font-semibold text-neutral-700">Your details</span>
+            <span class="text-sm text-neutral-600">Please provide your name and email</span>
+          </li>
+          <li class="pt-3 border-t-4 border-brand-600 flex flex-col gap-0.5" aria-current="step">
+            <span class="text-sm font-semibold text-brand-700">Company details</span>
+            <span class="text-sm text-brand-600">A few details about your company</span>
+          </li>
+          <li class="pt-3 border-t-4 border-neutral-200 flex flex-col gap-0.5">
+            <span class="text-sm font-semibold text-neutral-700">Invite your team</span>
+            <span class="text-sm text-neutral-600">Start collaborating with your team</span>
+          </li>
+          <li class="pt-3 border-t-4 border-neutral-200 flex flex-col gap-0.5">
+            <span class="text-sm font-semibold text-neutral-700">Add your socials</span>
+            <span class="text-sm text-neutral-600">Share posts to your social accounts</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Working Example -->
+    <section id="progress-demo" class="w-full max-w-[1400px] flex flex-col gap-6" data-demo-progress-steps-scope data-step="1" data-style="dot">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Click any step or use the navigation buttons to advance through the 4-step flow and switch visual styles.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-prog-style="dot" aria-pressed="true">Icons · Dot</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-prog-style="lines" aria-pressed="false">Text with lines</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-prog-prev>Back</button>
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-prog-next>Next step</button>
+            <button type="button" class="btn btn-sm btn-tertiary whitespace-nowrap" data-demo-prog-reset>Reset</button>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-xl border border-neutral-200 bg-white" data-demo-prog-track></div>
+
+        <div class="flex items-center justify-between text-xs text-neutral-600">
+          <span data-demo-prog-status aria-live="polite">Step 2 of 4 · Company details</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,221 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Loading indicators</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Loading indicators</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Loading indicators are a helpful way to indicate to the user that content is on the way. These should be user sparingly, and only in cases where the loading time is very short. For longer load times, we suggest using a <a href="#/progress-indicators" class="underline hover:text-neutral-900">progress bar</a> or a similar to give the user a more realistic indication of how long the process will take.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#loading-variants" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Loading indicator variants</a>
+        <a href="#loading-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Loading Indicator Variants Matrix -->
+    <section id="loading-variants" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Loading indicator variants</h2>
+        <p class="text-base text-neutral-600">Three spinner styles across four sizes (sm, md, lg, xl) with optional status labels.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col">
+        <div class="grid grid-cols-[160px_repeat(4,minmax(0,1fr))] items-center gap-6 pb-3 border-b border-neutral-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">sm (32px)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">md (48px)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">lg (56px)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">xl (64px)</div>
+        </div>
+
+        <!-- Line simple -->
+        <div class="grid grid-cols-[160px_repeat(4,minmax(0,1fr))] items-center gap-6 py-8 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Line simple</span>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-8 loading-spinner" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke-width="4" class="stroke-neutral-100" />
+              <circle cx="16" cy="16" r="14" stroke-width="4" pathLength="100" stroke-dasharray="26 74" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-12 loading-spinner" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="21" stroke-width="6" class="stroke-neutral-100" />
+              <circle cx="24" cy="24" r="21" stroke-width="6" pathLength="100" stroke-dasharray="26 74" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-14 loading-spinner" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="25" stroke-width="6" class="stroke-neutral-100" />
+              <circle cx="28" cy="28" r="25" stroke-width="6" pathLength="100" stroke-dasharray="26 74" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-lg font-medium text-neutral-700 leading-7">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-5">
+            <svg class="size-16 loading-spinner" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke-width="8" class="stroke-neutral-100" />
+              <circle cx="32" cy="32" r="28" stroke-width="8" pathLength="100" stroke-dasharray="26 74" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-lg font-medium text-neutral-700 leading-7">Submitting...</span>
+          </div>
+        </div>
+
+        <!-- Circle -->
+        <div class="grid grid-cols-[160px_repeat(4,minmax(0,1fr))] items-center gap-6 py-8 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Circle</span>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-8 loading-spinner" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke-width="4" pathLength="100" stroke-dasharray="72 28" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-12 loading-spinner" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="21" stroke-width="6" pathLength="100" stroke-dasharray="72 28" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-14 loading-spinner" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="25" stroke-width="6" pathLength="100" stroke-dasharray="72 28" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-lg font-medium text-neutral-700 leading-7">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-5">
+            <svg class="size-16 loading-spinner" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke-width="8" pathLength="100" stroke-dasharray="72 28" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-lg font-medium text-neutral-700 leading-7">Submitting...</span>
+          </div>
+        </div>
+
+        <!-- Dot circle -->
+        <div class="grid grid-cols-[160px_repeat(4,minmax(0,1fr))] items-center gap-6 py-8">
+          <span class="text-xs font-medium text-neutral-500">Dot circle</span>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-8 loading-dots-pulse text-brand-600" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="6" r="4" style="--i:11" />
+              <circle cx="45" cy="9.48" r="4" style="--i:10" />
+              <circle cx="54.52" cy="19" r="4" style="--i:9" />
+              <circle cx="58" cy="32" r="4" style="--i:8" />
+              <circle cx="54.52" cy="45" r="4" style="--i:7" />
+              <circle cx="45" cy="54.52" r="4" style="--i:6" />
+              <circle cx="32" cy="58" r="4" style="--i:5" />
+              <circle cx="19" cy="54.52" r="4" style="--i:4" />
+              <circle cx="9.48" cy="45" r="4" style="--i:3" />
+              <circle cx="6" cy="32" r="4" style="--i:2" />
+              <circle cx="9.48" cy="19" r="4" style="--i:1" />
+              <circle cx="19" cy="9.48" r="4" style="--i:0" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-12 loading-dots-pulse text-brand-600" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="6" r="4" style="--i:11" />
+              <circle cx="45" cy="9.48" r="4" style="--i:10" />
+              <circle cx="54.52" cy="19" r="4" style="--i:9" />
+              <circle cx="58" cy="32" r="4" style="--i:8" />
+              <circle cx="54.52" cy="45" r="4" style="--i:7" />
+              <circle cx="45" cy="54.52" r="4" style="--i:6" />
+              <circle cx="32" cy="58" r="4" style="--i:5" />
+              <circle cx="19" cy="54.52" r="4" style="--i:4" />
+              <circle cx="9.48" cy="45" r="4" style="--i:3" />
+              <circle cx="6" cy="32" r="4" style="--i:2" />
+              <circle cx="9.48" cy="19" r="4" style="--i:1" />
+              <circle cx="19" cy="9.48" r="4" style="--i:0" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <svg class="size-14 loading-dots-pulse text-brand-600" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="6" r="4" style="--i:11" />
+              <circle cx="45" cy="9.48" r="4" style="--i:10" />
+              <circle cx="54.52" cy="19" r="4" style="--i:9" />
+              <circle cx="58" cy="32" r="4" style="--i:8" />
+              <circle cx="54.52" cy="45" r="4" style="--i:7" />
+              <circle cx="45" cy="54.52" r="4" style="--i:6" />
+              <circle cx="32" cy="58" r="4" style="--i:5" />
+              <circle cx="19" cy="54.52" r="4" style="--i:4" />
+              <circle cx="9.48" cy="45" r="4" style="--i:3" />
+              <circle cx="6" cy="32" r="4" style="--i:2" />
+              <circle cx="9.48" cy="19" r="4" style="--i:1" />
+              <circle cx="19" cy="9.48" r="4" style="--i:0" />
+            </svg>
+            <span class="text-lg font-medium text-neutral-700 leading-7">Submitting...</span>
+          </div>
+          <div class="flex flex-col items-center gap-5">
+            <svg class="size-16 loading-dots-pulse text-brand-600" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="6" r="4" style="--i:11" />
+              <circle cx="45" cy="9.48" r="4" style="--i:10" />
+              <circle cx="54.52" cy="19" r="4" style="--i:9" />
+              <circle cx="58" cy="32" r="4" style="--i:8" />
+              <circle cx="54.52" cy="45" r="4" style="--i:7" />
+              <circle cx="45" cy="54.52" r="4" style="--i:6" />
+              <circle cx="32" cy="58" r="4" style="--i:5" />
+              <circle cx="19" cy="54.52" r="4" style="--i:4" />
+              <circle cx="9.48" cy="45" r="4" style="--i:3" />
+              <circle cx="6" cy="32" r="4" style="--i:2" />
+              <circle cx="9.48" cy="19" r="4" style="--i:1" />
+              <circle cx="19" cy="9.48" r="4" style="--i:0" />
+            </svg>
+            <span class="text-lg font-medium text-neutral-700 leading-7">Submitting...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="loading-demo" class="w-full max-w-[1200px] flex flex-col gap-6" data-demo-loader-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Switch spinner variant and size, toggle label visibility, or simulate a short asynchronous request.</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200/80 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-neutral-200">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Spinner variant">
+              <button type="button" class="btn-group-item" data-demo-loader-variant="line" aria-pressed="true">Line simple</button>
+              <button type="button" class="btn-group-item" data-demo-loader-variant="circle" aria-pressed="false">Circle</button>
+              <button type="button" class="btn-group-item" data-demo-loader-variant="dots" aria-pressed="false">Dot circle</button>
+            </div>
+
+            <div class="btn-group btn-group-sm" role="group" aria-label="Spinner size">
+              <button type="button" class="btn-group-item" data-demo-loader-size="sm" aria-pressed="false">sm</button>
+              <button type="button" class="btn-group-item" data-demo-loader-size="md" aria-pressed="true">md</button>
+              <button type="button" class="btn-group-item" data-demo-loader-size="lg" aria-pressed="false">lg</button>
+              <button type="button" class="btn-group-item" data-demo-loader-size="xl" aria-pressed="false">xl</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-loader-toggle-label aria-pressed="true">Hide label</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-loader-pause aria-pressed="false">Pause</button>
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-loader-simulate>Simulate 2s load</button>
+            <button type="button" class="btn btn-md btn-primary whitespace-nowrap" data-demo-loading>Save changes</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg border border-neutral-200 min-h-48 p-8 flex flex-col items-center justify-center gap-4">
+          <div class="flex flex-col items-center gap-4" role="status" aria-live="polite" data-demo-loader-stage>
+            <svg class="size-12 loading-spinner" viewBox="0 0 48 48" fill="none" aria-hidden="true" data-demo-loader-svg>
+              <circle cx="24" cy="24" r="21" stroke-width="6" class="stroke-neutral-100" />
+              <circle cx="24" cy="24" r="21" stroke-width="6" pathLength="100" stroke-dasharray="26 74" stroke-linecap="round" class="stroke-brand-600 origin-center -rotate-90" />
+            </svg>
+            <span class="text-sm font-medium text-neutral-700 leading-5" data-demo-loader-text>Submitting...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

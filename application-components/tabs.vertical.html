@@ -1,0 +1,456 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Tabs</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Vertical tabs</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Tabs organize similar content together into individual sections in the same page.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#vtabs-button-gray" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Button gray</a>
+        <a href="#vtabs-line" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Line</a>
+        <a href="#vtabs-button-white" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Button white</a>
+        <a href="#vtabs-button-minimal" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Button minimal</a>
+        <a href="#vtabs-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Button gray -->
+    <section id="vtabs-button-gray" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Button gray</h2>
+        <p class="text-base text-neutral-600">Vertical stack of subtle gray-filled tab items in <code>sm</code> and <code>md</code> sizes alongside mobile select triggers.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="grid grid-cols-2 gap-10">
+          <!-- sm -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">sm · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 flex flex-col gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm bg-neutral-50 border border-transparent text-sm font-semibold text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5">My details</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select vertical tab (sm)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- md -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">md · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 flex flex-col gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm bg-neutral-50 border border-transparent text-base font-semibold text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5">My details</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm border border-transparent text-base font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-11 py-2.5 px-3.5 text-base font-medium" aria-label="Select vertical tab (md)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working example strip -->
+        <div class="border-t border-neutral-200 pt-4">
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex items-center justify-between gap-6" data-demo-tabs-scope>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 shrink-0">Working example</span>
+            <div role="tablist" aria-orientation="vertical" aria-label="Button gray vertical interactive tabs" class="w-52 bg-white p-1.5 rounded-lg border border-neutral-200 flex flex-col gap-1">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" data-demo-tab="My details" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent aria-selected:bg-neutral-100 aria-selected:text-neutral-900 text-sm font-semibold text-neutral-500 hover:bg-neutral-100/70 hover:text-neutral-900 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">My details</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Profile" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent aria-selected:bg-neutral-100 aria-selected:text-neutral-900 text-sm font-semibold text-neutral-500 hover:bg-neutral-100/70 hover:text-neutral-900 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">Profile</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Notifications" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent aria-selected:bg-neutral-100 aria-selected:text-neutral-900 text-sm font-semibold text-neutral-500 hover:bg-neutral-100/70 hover:text-neutral-900 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">
+                <span>Notifications</span>
+                <span class="badge badge-pill badge-sm badge-gray">2</span>
+              </button>
+            </div>
+            <span class="text-xs font-medium text-neutral-500 whitespace-nowrap" data-demo-tabs-status>Active: My details</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Line -->
+    <section id="vtabs-line" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Line</h2>
+        <p class="text-base text-neutral-600">Left-bordered active indicator using <code>brand-600</code> and <code>brand-700</code> text for vertical navigation.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="grid grid-cols-2 gap-10">
+          <!-- sm -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">sm · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 flex flex-col gap-2">
+                <button type="button" aria-current="page" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 after:border-l-2 after:border-brand-600">My details</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer relative w-full h-6 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select vertical line tab (sm)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- md -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">md · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 flex flex-col gap-2">
+                <button type="button" aria-current="page" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-brand-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 after:border-l-2 after:border-brand-600">My details</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer relative w-full h-8 px-3.5 py-1 text-base font-semibold text-neutral-500 hover:text-brand-700 leading-6 whitespace-nowrap inline-flex items-center after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-11 py-2.5 px-3.5 text-base font-medium" aria-label="Select vertical line tab (md)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working example strip -->
+        <div class="border-t border-neutral-200 pt-4">
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex items-center justify-between gap-6" data-demo-tabs-scope>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 shrink-0">Working example</span>
+            <div role="tablist" aria-orientation="vertical" aria-label="Line vertical interactive tabs" class="w-52 flex flex-col gap-2">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" data-demo-tab="My details" class="cursor-pointer relative w-full h-7 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">My details</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Profile" class="cursor-pointer relative w-full h-7 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">Profile</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Notifications" class="cursor-pointer relative w-full h-7 px-3 py-0.5 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">
+                <span>Notifications</span>
+                <span class="badge badge-pill badge-sm badge-gray">2</span>
+              </button>
+            </div>
+            <span class="text-xs font-medium text-neutral-500 whitespace-nowrap" data-demo-tabs-status>Active: My details</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Button white -->
+    <section id="vtabs-button-white" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Button white</h2>
+        <p class="text-base text-neutral-600">Elevated white active tab inside a neutral-50 vertical container with subtle shadow.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="grid grid-cols-2 gap-10">
+          <!-- sm -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">sm · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 p-1 bg-neutral-50 rounded-lg border border-neutral-200 flex flex-col gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm bg-white shadow-sm text-sm font-semibold text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5">My details</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select vertical button white tab (sm)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- md -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">md · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 p-1.5 bg-neutral-50 rounded-xl border border-neutral-200 flex flex-col gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm bg-white shadow-sm text-base font-semibold text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5">My details</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-sm text-base font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-11 py-2.5 px-3.5 text-base font-medium" aria-label="Select vertical button white tab (md)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working example strip -->
+        <div class="border-t border-neutral-200 pt-4">
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex items-center justify-between gap-6" data-demo-tabs-scope>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 shrink-0">Working example</span>
+            <div role="tablist" aria-orientation="vertical" aria-label="Button white vertical interactive tabs" class="w-52 p-1 bg-neutral-100 rounded-lg border border-neutral-200 flex flex-col gap-1">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" data-demo-tab="My details" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent aria-selected:bg-white aria-selected:text-neutral-900 aria-selected:shadow-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-900 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">My details</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Profile" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent aria-selected:bg-white aria-selected:text-neutral-900 aria-selected:shadow-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-900 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">Profile</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Notifications" class="cursor-pointer w-full h-9 px-3 py-2 rounded-sm border border-transparent aria-selected:bg-white aria-selected:text-neutral-900 aria-selected:shadow-sm text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-900 hover:shadow-xs leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">
+                <span>Notifications</span>
+                <span class="badge badge-pill badge-sm badge-gray">2</span>
+              </button>
+            </div>
+            <span class="text-xs font-medium text-neutral-500 whitespace-nowrap" data-demo-tabs-status>Active: My details</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Button minimal -->
+    <section id="vtabs-button-minimal" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Button minimal</h2>
+        <p class="text-base text-neutral-600">Flush bordered white active tab inside a neutral-50 vertical track with a neutral-300 border.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="grid grid-cols-2 gap-10">
+          <!-- sm -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">sm · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 bg-neutral-50 rounded-md border border-neutral-200 flex flex-col gap-0.5">
+                <button type="button" aria-current="page" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md bg-white border border-neutral-300 shadow-xs text-sm font-semibold text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5">My details</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select vertical button minimal tab (sm)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- md -->
+          <div class="flex flex-col gap-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">md · Desktop &amp; Mobile</span>
+            <div class="flex items-start gap-8">
+              <div class="w-48 bg-neutral-50 rounded-md border border-neutral-200 flex flex-col gap-0.5">
+                <button type="button" aria-current="page" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md bg-white border border-neutral-300 shadow-xs text-base font-semibold text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5">My details</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Profile</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Password</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Team</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Plan</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Billing</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Email</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-pill badge-sm badge-gray">2</span>
+                </button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer w-full h-11 px-3 py-2 rounded-md border border-transparent text-base font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-700 leading-6 whitespace-nowrap inline-flex items-center gap-1.5 transition">API</button>
+              </div>
+              <div class="w-72">
+                <button type="button" class="select-trigger min-h-11 py-2.5 px-3.5 text-base font-medium" aria-label="Select vertical button minimal tab (md)">
+                  <span>My details</span>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working example strip -->
+        <div class="border-t border-neutral-200 pt-4">
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex items-center justify-between gap-6" data-demo-tabs-scope>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 shrink-0">Working example</span>
+            <div role="tablist" aria-orientation="vertical" aria-label="Button minimal vertical interactive tabs" class="w-52 bg-neutral-100 rounded-md border border-neutral-200 flex flex-col gap-0.5">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" data-demo-tab="My details" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent aria-selected:bg-white aria-selected:border-neutral-300 aria-selected:shadow-xs aria-selected:text-neutral-900 text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-900 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">My details</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Profile" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent aria-selected:bg-white aria-selected:border-neutral-300 aria-selected:shadow-xs aria-selected:text-neutral-900 text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-900 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">Profile</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Notifications" class="cursor-pointer w-full h-9 px-3 py-2 rounded-md border border-transparent aria-selected:bg-white aria-selected:border-neutral-300 aria-selected:shadow-xs aria-selected:text-neutral-900 text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:border-neutral-200 hover:text-neutral-900 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:focus-ring transition">
+                <span>Notifications</span>
+                <span class="badge badge-pill badge-sm badge-gray">2</span>
+              </button>
+            </div>
+            <span class="text-xs font-medium text-neutral-500 whitespace-nowrap" data-demo-tabs-status>Active: My details</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Full Interactive Working Example with Tabpanels -->
+    <section id="vtabs-demo" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive vertical settings sidebar with <code>ArrowUp</code>/<code>ArrowDown</code>/<code>Home</code>/<code>End</code> keyboard navigation and synced mobile select.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col gap-5" data-demo-tabs-scope>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Vertical tab style">
+            <button type="button" class="btn-group-item is-active" data-demo-tabs-variant="line">Line</button>
+            <button type="button" class="btn-group-item" data-demo-tabs-variant="button-gray">Button gray</button>
+            <button type="button" class="btn-group-item" data-demo-tabs-variant="button-white">Button white</button>
+            <button type="button" class="btn-group-item" data-demo-tabs-variant="button-minimal">Button minimal</button>
+          </div>
+          <div class="w-56">
+            <select aria-label="Mobile vertical tab switcher" class="select-trigger min-h-9 py-1.5 px-3 text-sm font-medium" data-demo-tabs-select>
+              <option value="My details" selected>My details</option>
+              <option value="Profile">Profile</option>
+              <option value="Password">Password</option>
+              <option value="Team">Team (2)</option>
+              <option value="Notifications">Notifications (2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-xl border border-neutral-200 bg-white flex items-start gap-8">
+          <div role="tablist" aria-orientation="vertical" aria-label="Vertical account settings" class="w-52 shrink-0 flex flex-col gap-2" data-demo-tabs-list data-tabs-variant="line">
+            <button type="button" id="vtab-details" role="tab" aria-selected="true" tabindex="0" data-demo-tab="My details" class="cursor-pointer relative w-full h-8 px-3 py-1 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">My details</button>
+            <button type="button" id="vtab-profile" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Profile" class="cursor-pointer relative w-full h-8 px-3 py-1 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">Profile</button>
+            <button type="button" id="vtab-password" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Password" class="cursor-pointer relative w-full h-8 px-3 py-1 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">Password</button>
+            <button type="button" id="vtab-team" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Team" class="cursor-pointer relative w-full h-8 px-3 py-1 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">
+              <span>Team</span>
+              <span class="badge badge-pill badge-sm badge-gray">2</span>
+            </button>
+            <button type="button" id="vtab-notifications" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="Notifications" class="cursor-pointer relative w-full h-8 px-3 py-1 text-sm font-semibold text-neutral-500 hover:text-brand-700 aria-selected:text-brand-700 leading-5 whitespace-nowrap inline-flex items-center gap-1.5 after:content-[''] after:absolute after:inset-y-0 after:left-0 hover:after:border-l-2 hover:after:border-brand-300 aria-selected:after:border-l-2 aria-selected:after:border-brand-600 focus-visible:outline-none focus-visible:focus-ring transition">
+              <span>Notifications</span>
+              <span class="badge badge-pill badge-sm badge-gray">2</span>
+            </button>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-4">
+            <div role="tabpanel" aria-labelledby="vtab-details" tabindex="0" data-demo-tabpanel="My details">
+              <div class="p-5 rounded-lg bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-sm font-semibold text-neutral-900">My details</h3>
+                  <p class="text-sm text-neutral-600">Update your photo, personal information, and contact email.</p>
+                </div>
+                <span class="badge badge-pill badge-sm badge-brand">Active tab</span>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="vtab-profile" hidden="until-found" data-demo-tabpanel="Profile">
+              <div class="p-5 rounded-lg bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-sm font-semibold text-neutral-900">Profile</h3>
+                  <p class="text-sm text-neutral-600">Customize your public bio, job title, and social links.</p>
+                </div>
+                <span class="badge badge-pill badge-sm badge-gray">Public</span>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="vtab-password" hidden="until-found" data-demo-tabpanel="Password">
+              <div class="p-5 rounded-lg bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-sm font-semibold text-neutral-900">Password</h3>
+                  <p class="text-sm text-neutral-600">Manage your password and two-factor authentication settings.</p>
+                </div>
+                <span class="badge badge-pill badge-sm badge-success">2FA enabled</span>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="vtab-team" hidden="until-found" data-demo-tabpanel="Team">
+              <div class="p-5 rounded-lg bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-sm font-semibold text-neutral-900">Team</h3>
+                  <p class="text-sm text-neutral-600">Review 2 pending member invitations and manage workspace roles.</p>
+                </div>
+                <span class="badge badge-pill badge-sm badge-indigo">2 pending</span>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="vtab-notifications" hidden="until-found" data-demo-tabpanel="Notifications">
+              <div class="p-5 rounded-lg bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-sm font-semibold text-neutral-900">Notifications</h3>
+                  <p class="text-sm text-neutral-600">You have 2 unread digest alerts. Configure email and push preferences.</p>
+                </div>
+                <span class="badge badge-pill badge-sm badge-warning">2 unread</span>
+              </div>
+            </div>
+            <p class="text-xs font-medium text-neutral-500" data-demo-tabs-status>Active: My details · Style: line</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

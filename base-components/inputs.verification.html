@@ -1,0 +1,82 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Inputs</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Verification code input fields</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Verification code input fields should be large and clear for the user. For more than 4-digits, break up the inputs with into separate sections. This helps the user visually group numbers together and remember them.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-8 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Verification code variants</h2>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">4-digit verification code</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Secure code input</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">sm (64px)</span>
+            <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2"><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-sm" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">md (80px)</span>
+            <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2"><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-md" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 py-4">
+            <span class="text-xs font-medium text-neutral-500">lg (96px)</span>
+            <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2"><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-lg" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-4 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Type digits — focus advances automatically</span>
+          </div>
+          <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2" data-demo-otp><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-md" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">6-digit verification code (3–3 grouped)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Secure code input</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">sm (64px)</span>
+            <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2"><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-sm" /><span class="text-display-md font-medium text-neutral-300 px-1">-</span><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 5" class="otp-box otp-sm" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 6" class="otp-box otp-sm" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">md (80px)</span>
+            <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2"><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-md" /><span class="text-display-md font-medium text-neutral-300 px-1">-</span><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 5" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 6" class="otp-box otp-md" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] items-center gap-6 py-4">
+            <span class="text-xs font-medium text-neutral-500">lg (96px)</span>
+            <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2"><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-lg" /><span class="text-display-md font-medium text-neutral-300 px-1">-</span><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 5" class="otp-box otp-lg" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 6" class="otp-box otp-lg" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-4 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Type digits — focus advances automatically</span>
+          </div>
+          <div class="input-field"><span class="input-label">Secure code</span><div class="flex items-center gap-2" data-demo-otp><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 1" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 2" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 3" class="otp-box otp-md" /><span class="text-display-md font-medium text-neutral-300 px-1">-</span><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 4" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 5" class="otp-box otp-md" /><input type="text" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Digit 6" class="otp-box otp-md" /></div><span class="input-hint">This is a hint text to help user.</span></div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>

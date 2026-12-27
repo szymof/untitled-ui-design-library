@@ -1,0 +1,168 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Pagination</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Carousels</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">A carousel optimizes screen space by displaying a single image from a collection of images. Arrows or buttons suggest additional content that is not currently visible, which encourages the user to explore.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#carousels-indicators" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Indicators</a>
+        <a href="#carousels-examples" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Carousel examples</a>
+        <a href="#carousels-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Indicators -->
+    <section id="carousels-indicators" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Carousel indicators</h2>
+        <p class="text-base text-neutral-600">Dot and line indicators in <code>md</code> and <code>lg</code> sizes, both unframed and framed with a translucent backdrop.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[160px_repeat(2,minmax(0,1fr))] gap-6 items-center">
+        <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Style</div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size md</div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size lg</div>
+
+        <span class="text-xs font-medium text-neutral-500">Dot · Unframed</span>
+        <div class="inline-flex items-center gap-3">
+          <span class="size-2 rounded-full bg-brand-700"></span>
+          <span class="size-2 rounded-full bg-neutral-200"></span>
+          <span class="size-2 rounded-full bg-neutral-200"></span>
+        </div>
+        <div class="inline-flex items-center gap-4">
+          <span class="size-2.5 rounded-full bg-brand-700"></span>
+          <span class="size-2.5 rounded-full bg-neutral-200"></span>
+          <span class="size-2.5 rounded-full bg-neutral-200"></span>
+        </div>
+
+        <span class="text-xs font-medium text-neutral-500">Dot · Framed</span>
+        <div>
+          <div class="p-2 bg-neutral-100 rounded-xl inline-flex items-center gap-3">
+            <span class="size-2 rounded-full bg-brand-700"></span>
+            <span class="size-2 rounded-full bg-neutral-300"></span>
+            <span class="size-2 rounded-full bg-neutral-300"></span>
+          </div>
+        </div>
+        <div>
+          <div class="p-3 bg-neutral-100 rounded-2xl inline-flex items-center gap-4">
+            <span class="size-2.5 rounded-full bg-brand-700"></span>
+            <span class="size-2.5 rounded-full bg-neutral-300"></span>
+            <span class="size-2.5 rounded-full bg-neutral-300"></span>
+          </div>
+        </div>
+
+        <span class="text-xs font-medium text-neutral-500">Line · Unframed</span>
+        <div class="w-36 flex items-center gap-2">
+          <span class="flex-1 h-1.5 rounded-full bg-brand-700"></span>
+          <span class="flex-1 h-1.5 rounded-full bg-neutral-200"></span>
+          <span class="flex-1 h-1.5 rounded-full bg-neutral-200"></span>
+        </div>
+        <div class="w-40 flex items-center gap-3">
+          <span class="flex-1 h-2 rounded-full bg-brand-700"></span>
+          <span class="flex-1 h-2 rounded-full bg-neutral-200"></span>
+          <span class="flex-1 h-2 rounded-full bg-neutral-200"></span>
+        </div>
+
+        <span class="text-xs font-medium text-neutral-500">Line · Framed</span>
+        <div>
+          <div class="w-40 p-2 bg-neutral-100 rounded-xl flex items-center gap-2">
+            <span class="flex-1 h-1.5 rounded-full bg-brand-700"></span>
+            <span class="flex-1 h-1.5 rounded-full bg-neutral-300"></span>
+            <span class="flex-1 h-1.5 rounded-full bg-neutral-300"></span>
+          </div>
+        </div>
+        <div>
+          <div class="w-44 p-3 bg-neutral-100 rounded-2xl flex items-center gap-3">
+            <span class="flex-1 h-2 rounded-full bg-brand-700"></span>
+            <span class="flex-1 h-2 rounded-full bg-neutral-300"></span>
+            <span class="flex-1 h-2 rounded-full bg-neutral-300"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Carousel Examples -->
+    <section id="carousels-examples" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Carousel examples</h2>
+        <p class="text-base text-neutral-600">Media carousel cards with translucent chevron controls (<code>md</code> and <code>lg</code>) and framed bottom indicators.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8">
+        <!-- md -->
+        <div class="relative h-80 rounded-xl overflow-hidden border border-neutral-200 bg-neutral-100">
+          <img src="/assets/blog-sections/cover-1.svg" alt="Carousel slide preview md" class="w-full h-full object-cover" />
+          <button type="button" aria-label="Previous slide" class="absolute left-4 top-1/2 -translate-y-1/2 size-9 rounded-full bg-white/90 backdrop-blur-xs shadow-sm inline-flex items-center justify-center text-neutral-700 hover:bg-white">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" aria-label="Next slide" class="absolute right-4 top-1/2 -translate-y-1/2 size-9 rounded-full bg-white/90 backdrop-blur-xs shadow-sm inline-flex items-center justify-center text-neutral-700 hover:bg-white">
+            <span data-icon="arrows/chevron-right" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 p-2 bg-white/90 rounded-xl backdrop-blur-xs inline-flex items-center gap-3">
+            <span class="size-2 rounded-full bg-brand-700"></span>
+            <span class="size-2 rounded-full bg-neutral-300"></span>
+            <span class="size-2 rounded-full bg-neutral-300"></span>
+          </div>
+        </div>
+
+        <!-- lg -->
+        <div class="relative h-80 rounded-xl overflow-hidden border border-neutral-200 bg-neutral-100">
+          <img src="/assets/blog-sections/cover-2.svg" alt="Carousel slide preview lg" class="w-full h-full object-cover" />
+          <button type="button" aria-label="Previous slide" class="absolute left-4 top-1/2 -translate-y-1/2 size-11 rounded-full bg-white/90 backdrop-blur-xs shadow-sm inline-flex items-center justify-center text-neutral-700 hover:bg-white">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" aria-label="Next slide" class="absolute right-4 top-1/2 -translate-y-1/2 size-11 rounded-full bg-white/90 backdrop-blur-xs shadow-sm inline-flex items-center justify-center text-neutral-700 hover:bg-white">
+            <span data-icon="arrows/chevron-right" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 p-3 bg-white/90 rounded-2xl backdrop-blur-xs inline-flex items-center gap-4">
+            <span class="size-2.5 rounded-full bg-brand-700"></span>
+            <span class="size-2.5 rounded-full bg-neutral-300"></span>
+            <span class="size-2.5 rounded-full bg-neutral-300"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="carousels-demo" class="w-full max-w-[1200px] flex flex-col gap-6" data-demo-carousel-scope data-slide="0" data-indicator="dot">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Navigate slides with the chevron buttons, indicator pills, or switch between Dot and Line indicators.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-carousel-style="dot" aria-pressed="true">Dot indicator</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-carousel-style="line" aria-pressed="false">Line indicator</button>
+          </div>
+          <span class="text-xs font-medium text-neutral-600" data-demo-carousel-status aria-live="polite">Slide 1 of 3 · Design Systems</span>
+        </div>
+
+        <div class="relative h-96 rounded-xl overflow-hidden border border-neutral-200 bg-white" tabindex="0" aria-roledescription="carousel" aria-label="Featured showcase slides">
+          <img src="/assets/blog-sections/cover-1.svg" alt="Design Systems slide" class="w-full h-full object-cover" data-demo-carousel-img />
+
+          <button type="button" aria-label="Previous slide" class="absolute left-4 top-1/2 -translate-y-1/2 size-10 rounded-full bg-white/90 backdrop-blur-xs shadow-sm inline-flex items-center justify-center text-neutral-700 hover:bg-white focus-visible:outline-none focus-visible:focus-ring" data-demo-carousel-prev>
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" aria-label="Next slide" class="absolute right-4 top-1/2 -translate-y-1/2 size-10 rounded-full bg-white/90 backdrop-blur-xs shadow-sm inline-flex items-center justify-center text-neutral-700 hover:bg-white focus-visible:outline-none focus-visible:focus-ring" data-demo-carousel-next>
+            <span data-icon="arrows/chevron-right" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 p-2.5 bg-white/90 rounded-2xl backdrop-blur-xs inline-flex items-center gap-3" data-demo-carousel-dots></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

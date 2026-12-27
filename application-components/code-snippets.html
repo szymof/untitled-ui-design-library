@@ -1,0 +1,168 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Code snippets</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Code snippets</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Markdown code snippets are useful for mocking up editors or sharing examples of code.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#code-snippet-example" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Code snippet</a>
+        <a href="#code-snippet-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Primary Code Snippet -->
+    <section id="code-snippet-example" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Code snippet</h2>
+        <p class="text-base text-neutral-600">Syntax-highlighted code block with a numbered gutter, expand toggle, and copy-to-clipboard action.</p>
+      </div>
+
+      <div class="w-full max-w-[720px] bg-white rounded-xl border border-neutral-200 flex items-stretch overflow-hidden transition-all" data-demo-code-card>
+        <div class="shrink-0 px-4 py-5 bg-neutral-50 border-r border-neutral-200 select-none text-right font-mono text-sm font-bold leading-6 text-neutral-500" aria-hidden="true" data-demo-code-gutter>1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9<br />10<br />11<br />12<br />13<br />14<br />15<br />16<br />17<br />18<br />19<br />20<br />21</div>
+
+        <div class="relative flex-1 min-w-0 p-5">
+          <div class="absolute top-3 right-3 flex items-center gap-1" role="toolbar" aria-label="Code snippet actions">
+            <button
+              type="button"
+              class="btn btn-tertiary btn-icon-sm min-w-6 min-h-6 text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring"
+              data-demo-code-expand
+              aria-expanded="false"
+              aria-label="Expand code snippet"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-expand-icon="expand" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+              <svg class="size-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-expand-icon="collapse" aria-hidden="true">
+                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+              </svg>
+            </button>
+
+            <span class="relative inline-flex items-center">
+              <button
+                type="button"
+                class="btn btn-tertiary btn-icon-sm min-w-6 min-h-6 text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring"
+                command="--copy"
+                commandfor="code-snippet-primary"
+                aria-label="Copy Mongoose schema code"
+                data-copy-btn
+              >
+                <span data-icon="general/copy-01" class="size-4 inline-flex items-center justify-center" data-copy-icon="default" aria-hidden="true"></span>
+                <span data-icon="general/check" class="size-4 hidden items-center justify-center text-success-600" data-copy-icon="done" aria-hidden="true"></span>
+              </button>
+              <span role="status" class="pointer-events-none absolute right-0 top-full mt-1.5 whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-150 z-10" data-copy-status></span>
+            </span>
+          </div>
+
+          <pre class="overflow-x-auto pr-16 font-mono text-base font-normal leading-6 text-slate-700" tabindex="0"><code id="code-snippet-primary"><span class="text-green-700">// Imports</span>
+<span class="text-pink-700">import</span> <span class="text-blue-700">mongoose</span>, { <span class="text-blue-700">Schema</span> } <span class="text-pink-700">from</span> 'untitled'
+
+<span class="text-green-700">// Collection name</span>
+<span class="text-pink-700">export const</span> <span class="text-blue-700">collection</span> = 'Design'|
+
+<span class="text-green-700">// Schema</span>
+<span class="text-pink-700">const</span> <span class="text-blue-700">schema</span> = <span class="text-pink-700">new</span> Schema({
+  <span class="text-blue-700">name</span>: {
+    <span class="text-blue-700">type</span>: String,
+    <span class="text-blue-700">required</span>: true
+  },
+
+  <span class="text-blue-700">description</span>: {
+    <span class="text-blue-700">type</span>: String
+  }
+}, {<span class="text-blue-700">timestamps</span>: true})
+
+<span class="text-green-700">// Model</span>
+<span class="text-pink-700">export default</span> untitled.model(<span class="text-blue-700">collection</span>, <span class="text-blue-700">schema</span>, <span class="text-blue-700">collection</span>)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="code-snippet-demo" class="w-full max-w-[1200px] border-t border-neutral-200 pt-8 flex flex-col gap-4" data-demo-code-scope>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-600">Switch between snippets, toggle line numbers, expand width, or copy the active code block.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Code language">
+            <button type="button" class="btn-group-item is-active" data-demo-code-tab="mongoose" aria-pressed="true">Mongoose</button>
+            <button type="button" class="btn-group-item" data-demo-code-tab="tailwind" aria-pressed="false">Tailwind v4</button>
+            <button type="button" class="btn-group-item" data-demo-code-tab="html" aria-pressed="false">HTML</button>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm focus-visible:outline-none focus-visible:focus-ring"
+            data-demo-code-lines
+            aria-pressed="true"
+          >
+            Hide line numbers
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200/80">
+        <div class="w-full max-w-[720px] bg-white rounded-xl border border-neutral-200 flex items-stretch overflow-hidden transition-all" data-demo-code-card>
+          <div class="shrink-0 px-4 py-5 bg-neutral-50 border-r border-neutral-200 select-none text-right font-mono text-sm font-bold leading-6 text-neutral-500" aria-hidden="true" data-demo-code-gutter>1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9<br />10</div>
+
+          <div class="relative flex-1 min-w-0 p-5">
+            <div class="absolute top-3 right-3 flex items-center gap-1" role="toolbar" aria-label="Interactive code actions">
+              <button
+                type="button"
+                class="btn btn-tertiary btn-icon-sm min-w-6 min-h-6 text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring"
+                data-demo-code-expand
+                aria-expanded="false"
+                aria-label="Expand code snippet"
+              >
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-expand-icon="expand" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                <svg class="size-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-expand-icon="collapse" aria-hidden="true">
+                  <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+                </svg>
+              </button>
+
+              <span class="relative inline-flex items-center">
+                <button
+                  type="button"
+                  class="btn btn-tertiary btn-icon-sm min-w-6 min-h-6 text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring"
+                  command="--copy"
+                  commandfor="code-snippet-demo-code"
+                  aria-label="Copy active code snippet"
+                  data-copy-btn
+                >
+                  <span data-icon="general/copy-01" class="size-4 inline-flex items-center justify-center" data-copy-icon="default" aria-hidden="true"></span>
+                  <span data-icon="general/check" class="size-4 hidden items-center justify-center text-success-600" data-copy-icon="done" aria-hidden="true"></span>
+                </button>
+                <span role="status" class="pointer-events-none absolute right-0 top-full mt-1.5 whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-150 z-10" data-copy-status></span>
+              </span>
+            </div>
+
+            <pre class="overflow-x-auto pr-16 font-mono text-base font-normal leading-6 text-slate-700" tabindex="0"><code id="code-snippet-demo-code" data-demo-code-body><span class="text-green-700">// Mongoose schema</span>
+<span class="text-pink-700">import</span> <span class="text-blue-700">mongoose</span>, { <span class="text-blue-700">Schema</span> } <span class="text-pink-700">from</span> 'untitled'
+
+<span class="text-pink-700">export const</span> <span class="text-blue-700">collection</span> = 'Design'
+
+<span class="text-pink-700">const</span> <span class="text-blue-700">schema</span> = <span class="text-pink-700">new</span> Schema({
+  <span class="text-blue-700">name</span>: { <span class="text-blue-700">type</span>: String, <span class="text-blue-700">required</span>: true },
+  <span class="text-blue-700">description</span>: { <span class="text-blue-700">type</span>: String }
+}, { <span class="text-blue-700">timestamps</span>: true })
+
+<span class="text-pink-700">export default</span> untitled.model(<span class="text-blue-700">collection</span>, <span class="text-blue-700">schema</span>, <span class="text-blue-700">collection</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

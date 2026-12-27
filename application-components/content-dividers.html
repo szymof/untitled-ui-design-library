@@ -1,0 +1,219 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Content dividers</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Content dividers</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Content dividers are useful for subtly splitting up sections in information-dense UI.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#divider-variants" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Divider variants</a>
+        <a href="#divider-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Divider Variants Matrix -->
+    <section id="divider-variants" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Divider variants</h2>
+        <p class="text-base text-neutral-600">Six centered divider styles for splitting sections with headings, labels, single actions, or segmented button groups.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col">
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 pb-3 border-b border-neutral-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Preview</div>
+        </div>
+
+        <!-- Title -->
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 py-5 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Title</span>
+          <div class="w-full flex items-center gap-2">
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+            <span class="text-base font-semibold text-neutral-900 leading-6 whitespace-nowrap">Notifications</span>
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Label -->
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 py-5 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Label</span>
+          <div class="w-full flex items-center gap-2">
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+            <span class="text-sm font-medium text-neutral-600 leading-5 whitespace-nowrap">Today</span>
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 py-5 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Button</span>
+          <div class="w-full flex items-center gap-2">
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Add</button>
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Button · Icon only -->
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 py-5 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Button · Icon only</span>
+          <div class="w-full flex items-center gap-2">
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+            <button type="button" class="btn btn-sm btn-secondary btn-icon-sm" aria-label="Add item">
+              <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+            </button>
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Button group · Text -->
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 py-5 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Button group · Text</span>
+          <div class="w-full flex items-center gap-2">
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Filter items" data-demo-btn-group>
+              <button type="button" class="btn-group-item" aria-pressed="true">View all</button>
+              <button type="button" class="btn-group-item" aria-pressed="false">Active</button>
+              <button type="button" class="btn-group-item" aria-pressed="false">Inactive</button>
+            </div>
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Button group · Icon -->
+        <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6 py-5">
+          <span class="text-xs font-medium text-neutral-500">Button group · Icon</span>
+          <div class="w-full flex items-center gap-2">
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+            <div class="btn-group btn-group-sm btn-group-icon-only" role="group" aria-label="Navigate or add">
+              <button type="button" class="btn-group-item" aria-label="Previous">
+                <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-500 rotate-180" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="btn-group-item" aria-label="Add">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="btn-group-item" aria-label="Next">
+                <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="divider-demo" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive notification feed using content dividers to separate sections, filter items by status, add new entries, and navigate pages.</p>
+      </div>
+
+      <div class="w-full max-w-[760px] p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-5" data-demo-divider-app>
+        <!-- Title divider -->
+        <div class="w-full flex items-center gap-2">
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          <h3 class="text-base font-semibold text-neutral-900 leading-6 whitespace-nowrap">Notifications</h3>
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+        </div>
+
+        <!-- Segmented filter divider -->
+        <div class="w-full flex items-center gap-2">
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Filter notifications">
+            <button type="button" class="btn-group-item" aria-pressed="true" data-demo-divider-filter="all">View all</button>
+            <button type="button" class="btn-group-item" aria-pressed="false" data-demo-divider-filter="active">Active</button>
+            <button type="button" class="btn-group-item" aria-pressed="false" data-demo-divider-filter="inactive">Inactive</button>
+          </div>
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+        </div>
+
+        <!-- Date label divider -->
+        <div class="w-full flex items-center gap-2">
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          <span class="text-sm font-medium text-neutral-600 leading-5 whitespace-nowrap" data-demo-divider-period>Today</span>
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+        </div>
+
+        <!-- Notification list -->
+        <ul class="flex flex-col gap-2.5" data-demo-divider-list>
+          <li class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 bg-white" data-status="active" data-page="1">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-semibold text-neutral-900">Design system tokens updated</span>
+              <span class="text-xs text-neutral-500">Published by Phoenix Baker · 12 mins ago</span>
+            </div>
+            <span class="badge badge-pill badge-sm badge-success">Active</span>
+          </li>
+          <li class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 bg-white" data-status="active" data-page="1">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-semibold text-neutral-900">New comment on Marketing Landing</span>
+              <span class="text-xs text-neutral-500">Olivia Rhye mentioned you · 48 mins ago</span>
+            </div>
+            <span class="badge badge-pill badge-sm badge-success">Active</span>
+          </li>
+          <li class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 bg-neutral-50" data-status="inactive" data-page="1">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-semibold text-neutral-700">Weekly analytics digest ready</span>
+              <span class="text-xs text-neutral-500">Archived automatically · 3 hours ago</span>
+            </div>
+            <span class="badge badge-pill badge-sm badge-gray">Inactive</span>
+          </li>
+          <li class="hidden flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 bg-white" data-status="active" data-page="2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-semibold text-neutral-900">Figma library sync completed</span>
+              <span class="text-xs text-neutral-500">14 components updated · Yesterday</span>
+            </div>
+            <span class="badge badge-pill badge-sm badge-success">Active</span>
+          </li>
+          <li class="hidden flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 bg-neutral-50" data-status="inactive" data-page="2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm font-semibold text-neutral-700">Q3 roadmap review archived</span>
+              <span class="text-xs text-neutral-500">Closed by Lana Steiner · Yesterday</span>
+            </div>
+            <span class="badge badge-pill badge-sm badge-gray">Inactive</span>
+          </li>
+        </ul>
+
+        <!-- Action button divider -->
+        <div class="w-full flex items-center gap-2">
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-divider-add>Add</button>
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+        </div>
+
+        <!-- Icon button group divider -->
+        <div class="w-full flex items-center gap-2">
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+          <div class="btn-group btn-group-sm btn-group-icon-only" role="group" aria-label="Pagination and quick add">
+            <button type="button" class="btn-group-item" aria-label="Previous page" data-demo-divider-prev>
+              <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-500 rotate-180" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-group-item" aria-label="Quick add notification" data-demo-divider-add>
+              <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-group-item" aria-label="Next page" data-demo-divider-next>
+              <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="flex-1 h-px bg-neutral-200" aria-hidden="true"></div>
+        </div>
+
+        <!-- Status bar -->
+        <div class="bg-neutral-50 rounded-lg px-4 py-3 border border-neutral-200/80 flex items-center justify-between gap-4">
+          <p class="text-xs font-medium text-neutral-600" role="status" aria-live="polite" data-demo-divider-status>Showing 3 items (Today · Page 1 of 2 · Filter: View all)</p>
+          <button type="button" class="btn btn-sm btn-link-gray whitespace-nowrap" data-demo-divider-reset>Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,489 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Page headers</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Page headers</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Page headers provide content and actions related to the current screen.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#page-headers-simple" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Simple</a>
+        <a href="#page-headers-avatar" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">With avatar</a>
+        <a href="#page-headers-banner" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">With banner</a>
+        <a href="#page-headers-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-14">
+    <!-- 1. Simple -->
+    <section id="page-headers-simple" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Simple</h2>
+        <p class="text-base text-neutral-600">Standard page header with breadcrumbs (or back link on mobile), title, supporting description, action buttons, and optional search input.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <!-- Desktop -->
+        <div class="flex flex-col gap-4 pb-5 border-b border-neutral-200">
+          <nav aria-label="Breadcrumb">
+            <ol class="inline-flex items-center gap-1">
+              <li><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li><a href="#settings" class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700">Settings</a></li>
+              <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li><span class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500">...</span></li>
+              <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li><span aria-current="page" class="px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700">Team</span></li>
+            </ol>
+          </nav>
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="flex-1 min-w-80 flex flex-col gap-0.5">
+              <h3 class="text-xl font-semibold text-neutral-900 leading-8">Team members</h3>
+              <p class="text-base text-neutral-600 leading-6">Manage your team members and their account permissions here.</p>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+              <div class="input-control input-sm px-3 gap-2 w-64">
+                <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <input type="search" class="input-native" placeholder="Search" aria-label="Search team members" />
+                <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">⌘K</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="p-4 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4">
+          <a href="#back" class="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900 w-fit">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </a>
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg font-semibold text-neutral-900 leading-7">Team members</h3>
+            <p class="text-sm text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+          </div>
+          <div class="input-control input-sm px-3 gap-2">
+            <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+            <input type="search" class="input-native" placeholder="Search" aria-label="Search team members mobile" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. With Avatar -->
+    <section id="page-headers-avatar" class="w-full max-w-[1680px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">With avatar</h2>
+        <p class="text-base text-neutral-600">Profile-oriented page header featuring user avatar, full name, email address, and action controls.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <!-- Desktop -->
+        <div class="flex flex-col gap-4 pb-5 border-b border-neutral-200">
+          <nav aria-label="Breadcrumb">
+            <ol class="inline-flex items-center gap-1">
+              <li><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li><a href="#settings" class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700">Settings</a></li>
+              <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li><span class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500">...</span></li>
+              <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li><span aria-current="page" class="px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700">Team</span></li>
+            </ol>
+          </nav>
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div class="flex items-center gap-4">
+              <div class="avatar avatar-xl">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" />
+              </div>
+              <div class="flex flex-col">
+                <h3 class="text-xl font-semibold text-neutral-900 leading-8">Olivia Rhye</h3>
+                <p class="text-base text-neutral-600 leading-6">olivia@untitledui.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+              <div class="input-control input-sm px-3 gap-2 w-64">
+                <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <input type="search" class="input-native" placeholder="Search" aria-label="Search profile" />
+                <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">⌘K</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="p-4 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4">
+          <a href="#back" class="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900 w-fit">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </a>
+          <div class="flex items-center gap-3">
+            <div class="avatar avatar-lg">
+              <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" />
+            </div>
+            <div class="flex flex-col">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">Olivia Rhye</h3>
+              <p class="text-sm text-neutral-600 leading-5">olivia@untitledui.com</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+          </div>
+          <div class="input-control input-sm px-3 gap-2">
+            <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+            <input type="search" class="input-native" placeholder="Search" aria-label="Search profile mobile" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. With Banner -->
+    <section id="page-headers-banner" class="w-full max-w-[1680px] flex flex-col gap-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">With banner</h2>
+        <p class="text-base text-neutral-600">Banner-backed headers in four layouts: simple, overlapping avatar, centered, and centered with overlapping avatar.</p>
+      </div>
+
+      <!-- 3A. Banner Simple -->
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <div class="flex flex-col">
+          <div class="h-44 rounded-xl bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"></div>
+          <div class="px-6 pt-5 pb-5 border-b border-neutral-200 flex flex-col gap-4">
+            <nav aria-label="Breadcrumb">
+              <ol class="inline-flex items-center gap-1">
+                <li><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><a href="#settings" class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700">Settings</a></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><span class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500">...</span></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><span aria-current="page" class="px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700">Team</span></li>
+              </ol>
+            </nav>
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div class="flex-1 min-w-72 flex flex-col gap-0.5">
+                <h3 class="text-xl font-semibold text-neutral-900 leading-8">Team members</h3>
+                <p class="text-base text-neutral-600 leading-6">Manage your team members and their account permissions here.</p>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+                <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+                <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+                <div class="input-control input-sm px-3 gap-2 w-56">
+                  <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <input type="search" class="input-native" placeholder="Search" aria-label="Search banner simple" />
+                  <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">⌘K</kbd>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col">
+          <div class="h-28 bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200"></div>
+          <div class="p-4 flex flex-col gap-4">
+            <a href="#back" class="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900 w-fit">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </a>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">Team members</h3>
+              <p class="text-sm text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+            </div>
+            <div class="input-control input-sm px-3 gap-2">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <input type="search" class="input-native" placeholder="Search" aria-label="Search banner simple mobile" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B. Banner With Overlapping Avatar -->
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <div class="flex flex-col">
+          <div class="h-44 rounded-xl bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"></div>
+          <div class="px-6 pb-5 border-b border-neutral-200 flex items-end gap-5 -mt-12">
+            <div class="relative shrink-0">
+              <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="size-36 rounded-full object-cover border-4 border-white shadow-lg bg-neutral-100" />
+              <span class="absolute right-2 bottom-2 size-7 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white" aria-label="Verified">
+                <span data-icon="general/check" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="flex-1 pt-14 flex flex-col gap-3">
+              <nav aria-label="Breadcrumb">
+                <ol class="inline-flex items-center gap-1">
+                  <li><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+                  <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                  <li><a href="#settings" class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700">Settings</a></li>
+                  <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                  <li><span class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500">...</span></li>
+                  <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                  <li><span aria-current="page" class="px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700">Team</span></li>
+                </ol>
+              </nav>
+              <div class="flex items-center justify-between gap-4 flex-wrap">
+                <div class="flex flex-col">
+                  <h3 class="text-xl font-semibold text-neutral-900 leading-8">Olivia Rhye</h3>
+                  <p class="text-base text-neutral-600 leading-6">olivia@untitledui.com</p>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+                  <div class="input-control input-sm px-3 gap-2 w-56">
+                    <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    <input type="search" class="input-native" placeholder="Search" aria-label="Search banner avatar" />
+                    <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">⌘K</kbd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col">
+          <div class="h-28 bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200"></div>
+          <div class="px-4 pb-4 flex flex-col gap-3">
+            <div class="flex items-end justify-between -mt-10">
+              <div class="relative">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="size-20 rounded-full object-cover border-4 border-white shadow-md bg-neutral-100" />
+                <span class="absolute right-0.5 bottom-0.5 size-5 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white" aria-label="Verified">
+                  <span data-icon="general/check" class="size-3 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </span>
+              </div>
+              <a href="#back" class="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+              </a>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">Olivia Rhye</h3>
+              <p class="text-sm text-neutral-600 leading-5">olivia@untitledui.com</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+            </div>
+            <div class="input-control input-sm px-3 gap-2">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <input type="search" class="input-native" placeholder="Search" aria-label="Search banner avatar mobile" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C. Banner Centered -->
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <div class="flex flex-col">
+          <div class="h-44 rounded-xl bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"></div>
+          <div class="px-6 pt-6 pb-5 border-b border-neutral-200 flex flex-col items-center text-center gap-4">
+            <nav aria-label="Breadcrumb">
+              <ol class="inline-flex items-center gap-1">
+                <li><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><a href="#settings" class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700">Settings</a></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><span class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500">...</span></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><span aria-current="page" class="px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700">Team</span></li>
+              </ol>
+            </nav>
+            <div class="flex flex-col items-center">
+              <h3 class="text-xl font-semibold text-neutral-900 leading-8">Olivia Rhye</h3>
+              <p class="text-base text-neutral-600 leading-6">olivia@untitledui.com</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+            </div>
+            <div class="input-control input-sm px-3 gap-2 w-64">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <input type="search" class="input-native" placeholder="Search" aria-label="Search centered banner" />
+              <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">⌘K</kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col">
+          <div class="h-28 bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200"></div>
+          <div class="p-4 flex flex-col items-center text-center gap-3">
+            <a href="#back" class="self-start inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </a>
+            <div class="flex flex-col">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">Olivia Rhye</h3>
+              <p class="text-sm text-neutral-600 leading-5">olivia@untitledui.com</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+            </div>
+            <div class="input-control input-sm px-3 gap-2 w-full">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <input type="search" class="input-native" placeholder="Search" aria-label="Search centered banner mobile" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D. Banner Centered With Avatar -->
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <div class="flex flex-col">
+          <div class="h-44 rounded-xl bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"></div>
+          <div class="px-6 pb-5 border-b border-neutral-200 flex flex-col items-center text-center gap-4 -mt-16">
+            <div class="relative">
+              <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="size-36 rounded-full object-cover border-4 border-white shadow-lg bg-neutral-100" />
+              <span class="absolute right-2 bottom-2 size-7 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white" aria-label="Verified">
+                <span data-icon="general/check" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <h3 class="text-xl font-semibold text-neutral-900 leading-8">Olivia Rhye</h3>
+              <p class="text-base text-neutral-600 leading-6">olivia@untitledui.com</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+            </div>
+            <div class="input-control input-sm px-3 gap-2 w-64">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <input type="search" class="input-native" placeholder="Search" aria-label="Search centered avatar banner" />
+              <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">⌘K</kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col">
+          <div class="h-28 bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200"></div>
+          <div class="px-4 pb-4 flex flex-col items-center text-center gap-3 -mt-10">
+            <div class="relative">
+              <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="size-20 rounded-full object-cover border-4 border-white shadow-md bg-neutral-100" />
+              <span class="absolute right-0.5 bottom-0.5 size-5 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white" aria-label="Verified">
+                <span data-icon="general/check" class="size-3 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">Olivia Rhye</h3>
+              <p class="text-sm text-neutral-600 leading-5">olivia@untitledui.com</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Secondary</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Primary</button>
+            </div>
+            <div class="input-control input-sm px-3 gap-2 w-full">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <input type="search" class="input-native" placeholder="Search" aria-label="Search centered avatar mobile" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working Example -->
+    <section id="page-headers-demo" class="w-full max-w-[1680px] flex flex-col gap-6" data-demo-page-header-scope data-variant="simple">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Switch layout variants, toggle breadcrumbs or search, and test interactive header actions.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Header layout variant">
+            <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-ph-variant="simple" aria-pressed="true">Simple</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-ph-variant="avatar" aria-pressed="false">With avatar</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-ph-variant="banner" aria-pressed="false">With banner</button>
+            <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-ph-variant="centered" aria-pressed="false">Centered banner</button>
+          </div>
+          <div class="flex items-center gap-4">
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 cursor-pointer">
+              <input type="checkbox" class="size-4 accent-brand-600" checked data-demo-ph-toggle="breadcrumbs" />
+              Breadcrumbs
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 cursor-pointer">
+              <input type="checkbox" class="size-4 accent-brand-600" checked data-demo-ph-toggle="search" />
+              Search bar
+            </label>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4">
+          <div class="hidden h-36 rounded-xl bg-gradient-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5" data-demo-ph-banner></div>
+
+          <div class="flex flex-col gap-4" data-demo-ph-body>
+            <nav aria-label="Interactive breadcrumb" data-demo-ph-breadcrumbs>
+              <ol class="inline-flex items-center gap-1">
+                <li><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><a href="#settings" class="px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700">Settings</a></li>
+                <li aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+                <li><span aria-current="page" class="px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700">Team</span></li>
+              </ol>
+            </nav>
+
+            <div class="flex items-center justify-between gap-4 flex-wrap" data-demo-ph-row>
+              <div class="flex items-center gap-4" data-demo-ph-identity>
+                <div class="hidden relative shrink-0" data-demo-ph-avatar>
+                  <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="size-16 rounded-full object-cover border-2 border-white shadow-sm" />
+                </div>
+                <div class="flex flex-col">
+                  <h3 class="text-xl font-semibold text-neutral-900 leading-8" data-demo-ph-title>Team members</h3>
+                  <p class="text-base text-neutral-600 leading-6" data-demo-ph-subtitle>Manage your team members and their account permissions here.</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 flex-wrap">
+                <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-ph-action="Export CSV">Export</button>
+                <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-ph-action="Invite member modal opened">Invite member</button>
+                <div data-demo-ph-search-wrap>
+                  <div class="input-control input-sm px-3 gap-2 w-64">
+                    <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    <input type="search" class="input-native" placeholder="Search team..." aria-label="Filter team" data-demo-ph-search />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-neutral-600">
+          <span data-demo-ph-status aria-live="polite">Ready · Variant: Simple</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

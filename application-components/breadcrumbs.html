@@ -1,0 +1,189 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Breadcrumbs</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Breadcrumbs</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Breadcrumbs serve as an effective visual aid, indicating the location of the user within the website’s hierarchy, making them a great source of contextual information for landing pages. Also, breadcrumbs allow for easy navigation to higher-level pages.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#breadcrumbs-variants" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Breadcrumb variants</a>
+        <a href="#breadcrumbs-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Breadcrumb Variants Matrix -->
+    <section id="breadcrumbs-variants" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Breadcrumb variants</h2>
+        <p class="text-base text-neutral-600">Two visual styles (<code>Text</code> and <code>Button</code>), two divider styles (<code>Chevron</code> and <code>Slash</code>), and two spacing densities (<code>Default</code> and <code>Compact</code>).</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col">
+        <div class="grid grid-cols-[160px_repeat(2,minmax(0,1fr))] items-center gap-6 pb-3 border-b border-neutral-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Default spacing</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Compact spacing</div>
+        </div>
+
+        <!-- Text + Chevron -->
+        <div class="grid grid-cols-[160px_repeat(2,minmax(0,1fr))] items-center gap-6 py-4 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Text · Chevron</span>
+          <nav aria-label="Breadcrumb text chevron default">
+            <ol class="inline-flex items-center gap-2">
+              <li class="inline-flex items-center"><a href="#home" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center text-sm font-semibold text-brand-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+          <nav aria-label="Breadcrumb text chevron compact">
+            <ol class="inline-flex items-center gap-1.5">
+              <li class="inline-flex items-center"><a href="#home" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center text-sm font-semibold text-brand-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Text + Slash -->
+        <div class="grid grid-cols-[160px_repeat(2,minmax(0,1fr))] items-center gap-6 py-4 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Text · Slash</span>
+          <nav aria-label="Breadcrumb text slash default">
+            <ol class="inline-flex items-center gap-2">
+              <li class="inline-flex items-center"><a href="#home" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none">/</li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none">/</li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none">/</li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center text-sm font-semibold text-brand-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+          <nav aria-label="Breadcrumb text slash compact">
+            <ol class="inline-flex items-center gap-1.5">
+              <li class="inline-flex items-center"><a href="#home" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none">/</li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none">/</li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center text-sm font-semibold text-neutral-500 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none">/</li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center text-sm font-semibold text-brand-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Button + Chevron -->
+        <div class="grid grid-cols-[160px_repeat(2,minmax(0,1fr))] items-center gap-6 py-4 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500">Button · Chevron</span>
+          <nav aria-label="Breadcrumb button chevron default">
+            <ol class="inline-flex items-center gap-1">
+              <li class="inline-flex items-center"><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+          <nav aria-label="Breadcrumb button chevron compact">
+            <ol class="inline-flex items-center gap-0.5">
+              <li class="inline-flex items-center"><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Button + Slash -->
+        <div class="grid grid-cols-[160px_repeat(2,minmax(0,1fr))] items-center gap-6 py-4">
+          <span class="text-xs font-medium text-neutral-500">Button · Slash</span>
+          <nav aria-label="Breadcrumb button slash default">
+            <ol class="inline-flex items-center gap-1">
+              <li class="inline-flex items-center"><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none px-0.5">/</li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none px-0.5">/</li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none px-0.5">/</li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+          <nav aria-label="Breadcrumb button slash compact">
+            <ol class="inline-flex items-center gap-0.5">
+              <li class="inline-flex items-center"><a href="#home" class="p-1 rounded-md text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 inline-flex items-center" aria-label="Home"><span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span></a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none px-0.5">/</li>
+              <li class="inline-flex items-center"><a href="#settings" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5">Settings</a></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none px-0.5">/</li>
+              <li class="inline-flex items-center"><button type="button" class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700 leading-5" aria-label="More pages">...</button></li>
+              <li aria-hidden="true" class="inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none px-0.5">/</li>
+              <li class="inline-flex items-center"><span aria-current="page" class="inline-flex items-center px-2 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-700 leading-5">Team</span></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="breadcrumbs-demo" class="w-full max-w-[1200px] flex flex-col gap-6" data-demo-nav-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Click any breadcrumb segment to switch the active page, or open the ellipsis dropdown for intermediate levels.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50/70 flex items-center justify-between gap-6">
+        <nav aria-label="Interactive breadcrumb">
+          <ol class="inline-flex items-center gap-1">
+            <li class="inline-flex items-center">
+              <button type="button" class="p-1.5 rounded-md text-neutral-500 hover:bg-white hover:text-neutral-700 inline-flex items-center" data-demo-nav-item="Home" aria-label="Home">
+                <span data-icon="general/home-line" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+            <li class="inline-flex items-center">
+              <button type="button" class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-semibold text-neutral-700 hover:bg-white leading-5" data-demo-nav-item="Settings">Settings</button>
+            </li>
+            <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+            <li class="relative inline-flex items-center" data-demo-dropdown>
+              <button type="button" class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-semibold text-neutral-700 hover:bg-white leading-5" data-demo-dropdown-trigger aria-expanded="false" aria-label="Intermediate pages">...</button>
+              <div class="dropdown-menu absolute z-20 left-0 top-full mt-2 w-44 hidden" data-demo-dropdown-panel>
+                <div class="py-1">
+                  <button type="button" class="dropdown-item w-full text-left" data-demo-nav-item="Account">Account</button>
+                  <button type="button" class="dropdown-item w-full text-left" data-demo-nav-item="Billing">Billing</button>
+                  <button type="button" class="dropdown-item w-full text-left" data-demo-nav-item="Permissions">Permissions</button>
+                </div>
+              </div>
+            </li>
+            <li class="inline-flex items-center" aria-hidden="true"><span data-icon="arrows/chevron-right" class="size-4 text-neutral-300 inline-flex items-center justify-center"></span></li>
+            <li class="inline-flex items-center">
+              <button type="button" class="inline-flex items-center px-2.5 py-1 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-900 leading-5" data-demo-nav-item="Team" aria-current="page">Team</button>
+            </li>
+          </ol>
+        </nav>
+
+        <span class="text-xs text-neutral-500">Current page: <strong class="text-neutral-800" data-demo-nav-active-label>Team</strong></span>
+      </div>
+    </section>
+  </main>
+</div>

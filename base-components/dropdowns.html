@@ -1,0 +1,302 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Dropdowns</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Dropdown menus</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Dropdown menus provide a clean way to group related actions inside a compact subview. They help reduce visual clutter, keep interfaces tidy, and are ideal when you have multiple actions with limited space.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-6 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Dropdown trigger variants</h2>
+      <div class="grid grid-cols-3 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Button trigger</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Closed</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Open (focused trigger)</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr] items-start gap-6 py-4">
+            <div><button type="button" class="btn btn-md btn-secondary"><span>Account</span><span data-icon="arrows/arrows-50" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button></div>
+            <div class="flex flex-col items-end gap-2">
+              <button type="button" class="btn btn-md btn-secondary is-focused"><span>Account</span><span data-icon="arrows/arrows-50" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button>
+              <div class="dropdown-menu" role="menu">
+  <div class="dropdown-header">
+    <div class="avatar-label-group">
+      <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-neutral-900 leading-5">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 leading-4">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>View profile</span></span><span class="dropdown-shortcut">⌘K→P</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Settings</span></span><span class="dropdown-shortcut">⌘S</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/zap" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Keyboard shortcuts</span></span><span class="dropdown-shortcut">?</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/home-02" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Company profile</span></span><span class="dropdown-shortcut">⌘K→C</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Team</span></span><span class="dropdown-shortcut">⌘K→T</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/plus" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Invite colleagues</span></span><span class="dropdown-shortcut">⌘I</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="shapes/shapes-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Changelog</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Slack Community</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/help-circle" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Support</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="development/development-10" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>API</span></span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Sign out</span></span><span class="dropdown-shortcut">⌥⇧Q</span></button>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+              <span class="text-xs text-neutral-400">Click trigger to toggle menu</span>
+            </div>
+            <div class="flex flex-col items-end" data-demo-dropdown>
+              <button type="button" data-demo-dropdown-trigger aria-expanded="false" aria-haspopup="menu" class="btn btn-md btn-secondary"><span>Account</span><span data-icon="arrows/arrows-50" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button>
+              <div class="dropdown-menu hidden mt-2 relative z-30" data-demo-dropdown-panel role="menu">
+  <div class="dropdown-header">
+    <div class="avatar-label-group">
+      <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-neutral-900 leading-5">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 leading-4">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>View profile</span></span><span class="dropdown-shortcut">⌘K→P</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Settings</span></span><span class="dropdown-shortcut">⌘S</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/zap" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Keyboard shortcuts</span></span><span class="dropdown-shortcut">?</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/home-02" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Company profile</span></span><span class="dropdown-shortcut">⌘K→C</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Team</span></span><span class="dropdown-shortcut">⌘K→T</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/plus" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Invite colleagues</span></span><span class="dropdown-shortcut">⌘I</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="shapes/shapes-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Changelog</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Slack Community</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/help-circle" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Support</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="development/development-10" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>API</span></span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Sign out</span></span><span class="dropdown-shortcut">⌥⇧Q</span></button>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Icon trigger</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Closed</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Open (focused trigger)</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr] items-start gap-6 py-4">
+            <div><button type="button" aria-label="Account menu" class="btn-utility"><span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button></div>
+            <div class="flex flex-col items-end gap-2">
+              <button type="button" aria-label="Account menu" class="btn-utility is-focused"><span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button>
+              <div class="dropdown-menu" role="menu">
+  <div class="dropdown-header">
+    <div class="avatar-label-group">
+      <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-neutral-900 leading-5">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 leading-4">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>View profile</span></span><span class="dropdown-shortcut">⌘K→P</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Settings</span></span><span class="dropdown-shortcut">⌘S</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/zap" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Keyboard shortcuts</span></span><span class="dropdown-shortcut">?</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/home-02" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Company profile</span></span><span class="dropdown-shortcut">⌘K→C</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Team</span></span><span class="dropdown-shortcut">⌘K→T</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/plus" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Invite colleagues</span></span><span class="dropdown-shortcut">⌘I</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="shapes/shapes-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Changelog</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Slack Community</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/help-circle" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Support</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="development/development-10" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>API</span></span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Sign out</span></span><span class="dropdown-shortcut">⌥⇧Q</span></button>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+              <span class="text-xs text-neutral-400">Click trigger to toggle menu</span>
+            </div>
+            <div class="flex flex-col items-end" data-demo-dropdown>
+              <button type="button" data-demo-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Account menu" class="btn-utility"><span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button>
+              <div class="dropdown-menu hidden mt-2 relative z-30" data-demo-dropdown-panel role="menu">
+  <div class="dropdown-header">
+    <div class="avatar-label-group">
+      <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-neutral-900 leading-5">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 leading-4">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>View profile</span></span><span class="dropdown-shortcut">⌘K→P</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Settings</span></span><span class="dropdown-shortcut">⌘S</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/zap" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Keyboard shortcuts</span></span><span class="dropdown-shortcut">?</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/home-02" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Company profile</span></span><span class="dropdown-shortcut">⌘K→C</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Team</span></span><span class="dropdown-shortcut">⌘K→T</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/plus" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Invite colleagues</span></span><span class="dropdown-shortcut">⌘I</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="shapes/shapes-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Changelog</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Slack Community</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/help-circle" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Support</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="development/development-10" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>API</span></span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Sign out</span></span><span class="dropdown-shortcut">⌥⇧Q</span></button>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Avatar trigger</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Closed</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Open (focused trigger)</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr] items-start gap-6 py-4">
+            <div><button type="button" aria-label="Olivia Rhye account menu" class="avatar avatar-md cursor-pointer focus-visible:outline-none focus-visible:focus-ring"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></button></div>
+            <div class="flex flex-col items-end gap-2">
+              <button type="button" aria-label="Olivia Rhye account menu" class="avatar avatar-md cursor-pointer focus-visible:outline-none focus-visible:focus-ring ring-4 ring-brand-500/30"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></button>
+              <div class="dropdown-menu" role="menu">
+  <div class="dropdown-header">
+    <div class="avatar-label-group">
+      <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-neutral-900 leading-5">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 leading-4">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>View profile</span></span><span class="dropdown-shortcut">⌘K→P</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Settings</span></span><span class="dropdown-shortcut">⌘S</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/zap" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Keyboard shortcuts</span></span><span class="dropdown-shortcut">?</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/home-02" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Company profile</span></span><span class="dropdown-shortcut">⌘K→C</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Team</span></span><span class="dropdown-shortcut">⌘K→T</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/plus" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Invite colleagues</span></span><span class="dropdown-shortcut">⌘I</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="shapes/shapes-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Changelog</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Slack Community</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/help-circle" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Support</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="development/development-10" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>API</span></span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Sign out</span></span><span class="dropdown-shortcut">⌥⇧Q</span></button>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+              <span class="text-xs text-neutral-400">Click trigger to toggle menu</span>
+            </div>
+            <div class="flex flex-col items-end" data-demo-dropdown>
+              <button type="button" data-demo-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Olivia Rhye account menu" class="avatar avatar-md cursor-pointer focus-visible:outline-none focus-visible:focus-ring"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></button>
+              <div class="dropdown-menu hidden mt-2 relative z-30" data-demo-dropdown-panel role="menu">
+  <div class="dropdown-header">
+    <div class="avatar-label-group">
+      <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-neutral-900 leading-5">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 leading-4">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>View profile</span></span><span class="dropdown-shortcut">⌘K→P</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Settings</span></span><span class="dropdown-shortcut">⌘S</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/zap" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Keyboard shortcuts</span></span><span class="dropdown-shortcut">?</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/home-02" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Company profile</span></span><span class="dropdown-shortcut">⌘K→C</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Team</span></span><span class="dropdown-shortcut">⌘K→T</span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/plus" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Invite colleagues</span></span><span class="dropdown-shortcut">⌘I</span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="shapes/shapes-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Changelog</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="users/users-14" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Slack Community</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/help-circle" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Support</span></span></button>
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="development/development-10" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>API</span></span></button>
+  </div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-section">
+    <button type="button" class="dropdown-item" role="menuitem"><span class="inline-flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span>Sign out</span></span><span class="dropdown-shortcut">⌥⇧Q</span></button>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>

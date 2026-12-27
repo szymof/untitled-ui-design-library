@@ -1,0 +1,880 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Calendars</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Calendar</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Calendars act as a larger format of the date picker component, allowing users to view and edit upcoming tasks, organize new tasks and events, and navigate through various views (e.g. days, weeks, months).</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#calendar-month" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Month view</a>
+        <a href="#calendar-week" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Week view</a>
+        <a href="#calendar-day" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Day view</a>
+        <a href="#calendar-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Month View (Full Month: Desktop & Mobile) -->
+    <section id="calendar-month" class="w-full max-w-[1840px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Month view</h2>
+        <p class="text-base text-neutral-600">Full 5-week monthly grid (Dec 28 – Jan 31) with muted previous-month events, active day highlight, and mobile dot indicators.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_375px] gap-10 items-start">
+        <!-- Desktop Full Month View -->
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-14 rounded-lg border border-neutral-200 overflow-hidden flex flex-col text-center shrink-0">
+                <span class="bg-neutral-50 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 border-b border-neutral-200">Jan</span>
+                <span class="py-1 text-base font-bold text-neutral-900 leading-5">8</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7">January 2027</h3>
+                  <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                </div>
+                <p class="text-sm text-neutral-600">Jan 1, 2027 – Jan 31, 2027</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-icon-md btn-tertiary" aria-label="Search events">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-500" aria-hidden="true"></span>
+              </button>
+              <div class="btn-group btn-group-md">
+                <button type="button" class="btn-group-item px-2.5" aria-label="Previous month">
+                  <svg class="size-5 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 15-5-5 5-5"/></svg>
+                </button>
+                <button type="button" class="btn-group-item">Today</button>
+                <button type="button" class="btn-group-item px-2.5" aria-label="Next month">
+                  <svg class="size-5 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 15 5-5-5-5"/></svg>
+                </button>
+              </div>
+              <button type="button" class="btn btn-md btn-secondary">
+                <span>Month view</span>
+                <svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+              <button type="button" class="btn btn-md btn-primary">
+                <span data-icon="general/plus" class="size-5" aria-hidden="true"></span>
+                <span>Add event</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 border-b border-neutral-200 bg-white">
+            <div class="py-2 text-center text-xs font-medium text-neutral-600 border-r border-neutral-200">Mon</div>
+            <div class="py-2 text-center text-xs font-medium text-neutral-600 border-r border-neutral-200">Tue</div>
+            <div class="py-2 text-center text-xs font-medium text-neutral-600 border-r border-neutral-200">Wed</div>
+            <div class="py-2 text-center text-xs font-medium text-neutral-600 border-r border-neutral-200">Thu</div>
+            <div class="py-2 text-center text-xs font-medium text-neutral-600 border-r border-neutral-200">Fri</div>
+            <div class="py-2 text-center text-xs font-medium text-neutral-600 border-r border-neutral-200">Sat</div>
+            <div class="py-2 text-center text-xs font-medium text-neutral-600">Sun</div>
+          </div>
+
+          <div class="grid grid-cols-7">
+            <!-- Row 1: Dec 28 - Jan 3 (Previous month events are opacity-50) -->
+            <div class="min-h-32 p-2 bg-neutral-50 border-r border-b border-neutral-200 flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-neutral-400 px-1">28</span>
+              <div class="opacity-50 px-2 py-1 rounded bg-white border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Monday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-neutral-50 border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-400 px-1">29</span>
+              <div class="opacity-50 px-2 py-1 rounded bg-pink-50 border border-pink-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-pink-700 truncate">One-on-one w...</span><span class="text-pink-600 shrink-0">10:00 AM</span></div>
+              <div class="opacity-50 px-2 py-1 rounded bg-white border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">All-hands meet...</span><span class="text-neutral-500 shrink-0">4:00 PM</span></div>
+              <div class="opacity-50 px-2 py-1 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-emerald-700 truncate">• Dinner with C...</span><span class="text-emerald-600 shrink-0">6:30 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-neutral-50 border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-400 px-1">30</span>
+              <div class="opacity-50 px-2 py-1 rounded bg-white border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">EOY meeting</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="opacity-50 px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">Coffee with Ali...</span><span class="text-brand-600 shrink-0">11:30 AM</span></div>
+              <div class="opacity-50 px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">Marketing site...</span><span class="text-indigo-600 shrink-0">2:30 PM</span></div>
+              <span class="opacity-50 text-xs font-medium text-neutral-500 px-1">2 more...</span>
+            </div>
+            <div class="min-h-32 p-2 bg-neutral-50 border-r border-b border-neutral-200 flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-neutral-400 px-1">31</span>
+              <div class="opacity-50 px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Remote brief</span><span class="text-sky-600 shrink-0">10:30 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-neutral-700 px-1">1</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Friday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-neutral-700 px-1">2</span>
+              <div class="px-2 py-1 rounded bg-orange-50 border border-orange-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-orange-700 truncate">• House inspe...</span><span class="text-orange-600 shrink-0">10:30 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-b border-neutral-200 flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-neutral-700 px-1">3</span>
+            </div>
+
+            <!-- Row 2: Jan 4 - Jan 10 -->
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">4</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Monday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Content planni...</span><span class="text-sky-600 shrink-0">11:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">5</span>
+              <div class="px-2 py-1 rounded bg-pink-50 border border-pink-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-pink-700 truncate">One-on-one w...</span><span class="text-pink-600 shrink-0">10:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">Catch up w/ Alex</span><span class="text-brand-600 shrink-0">2:30 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">6</span>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Deep work</span><span class="text-sky-600 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">Design sync</span><span class="text-indigo-600 shrink-0">10:30 AM</span></div>
+              <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">SEO planning</span><span class="text-indigo-600 shrink-0">1:30 PM</span></div>
+              <span class="text-xs font-medium text-neutral-500 px-1">3 more...</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">7</span>
+              <div class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-emerald-700 truncate">• Lunch with...</span><span class="text-emerald-600 shrink-0">12:00 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="size-6 rounded-full bg-brand-600 text-white text-xs font-semibold inline-flex items-center justify-center">8</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Friday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">Olivia x Riley</span><span class="text-brand-600 shrink-0">10:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">Product demo</span><span class="text-indigo-600 shrink-0">1:30 PM</span></div>
+              <span class="text-xs font-medium text-neutral-500 px-1">2 more...</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">9</span>
+              <div class="px-2 py-1 rounded bg-orange-50 border border-orange-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-orange-700 truncate">• House inspe...</span><span class="text-orange-600 shrink-0">11:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">10</span>
+              <div class="px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">• Ava's engagem...</span><span class="text-brand-600 shrink-0">1:00 PM</span></div>
+            </div>
+
+            <!-- Row 3: Jan 11 - Jan 17 -->
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">11</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Monday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-pink-50 border border-pink-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-pink-700 truncate">Team lunch</span><span class="text-pink-600 shrink-0">12:15 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">12</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">13</span>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Product planning</span><span class="text-sky-600 shrink-0">9:30 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">14</span>
+              <div class="px-2 py-1 rounded bg-pink-50 border border-pink-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-pink-700 truncate">Amélie's first d...</span><span class="text-pink-600 shrink-0">10:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">All-hands meeti...</span><span class="text-neutral-500 shrink-0">4:00 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">15</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Friday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">Coffee w/ Amélie</span><span class="text-brand-600 shrink-0">9:30 AM</span></div>
+              <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">Design feedbac...</span><span class="text-indigo-600 shrink-0">2:30 PM</span></div>
+              <span class="text-xs font-medium text-neutral-500 px-1">1 more...</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">16</span>
+              <div class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-emerald-700 truncate">• Half maratho...</span><span class="text-emerald-600 shrink-0">7:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">17</span>
+            </div>
+
+            <!-- Row 4: Jan 18 - Jan 24 -->
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">18</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Monday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Deep work</span><span class="text-sky-600 shrink-0">9:15 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">19</span>
+              <div class="px-2 py-1 rounded bg-orange-50 border border-orange-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-orange-700 truncate">Quarterly review</span><span class="text-orange-600 shrink-0">11:30 AM</span></div>
+              <div class="px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">Lunch with Zahir</span><span class="text-brand-600 shrink-0">1:00 PM</span></div>
+              <div class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-emerald-700 truncate">• Dinner with C...</span><span class="text-emerald-600 shrink-0">7:00 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">20</span>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Deep work</span><span class="text-sky-600 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">Design sync</span><span class="text-indigo-600 shrink-0">2:30 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">21</span>
+              <div class="px-2 py-1 rounded bg-pink-50 border border-pink-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-pink-700 truncate">Amélie coffee</span><span class="text-pink-600 shrink-0">10:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">22</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Friday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-orange-50 border border-orange-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-orange-700 truncate">Accountant</span><span class="text-orange-600 shrink-0">1:45 PM</span></div>
+              <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-indigo-700 truncate">Marketing site...</span><span class="text-indigo-600 shrink-0">2:30 PM</span></div>
+              <span class="text-xs font-medium text-neutral-500 px-1">3 more...</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">23</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-b border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">24</span>
+            </div>
+
+            <!-- Row 5: Jan 25 - Jan 31 -->
+            <div class="min-h-32 p-2 bg-white border-r border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">25</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Monday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">26</span>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Content planni...</span><span class="text-sky-600 shrink-0">11:00 AM</span></div>
+              <div class="px-2 py-1 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-brand-700 truncate">Lunch with Ali...</span><span class="text-brand-600 shrink-0">12:45 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">27</span>
+              <div class="px-2 py-1 rounded bg-sky-50 border border-sky-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-sky-700 truncate">Product planning</span><span class="text-sky-600 shrink-0">9:30 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">28</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">All-hands meeti...</span><span class="text-neutral-500 shrink-0">4:00 PM</span></div>
+              <div class="px-2 py-1 rounded bg-pink-50 border border-pink-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-pink-700 truncate">Team dinner</span><span class="text-pink-600 shrink-0">5:30 PM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">29</span>
+              <div class="px-2 py-1 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-neutral-700 truncate">Friday standup</span><span class="text-neutral-500 shrink-0">9:00 AM</span></div>
+            </div>
+            <div class="min-h-32 p-2 bg-white border-r border-neutral-200 flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">30</span>
+            </div>
+            <div class="min-h-32 p-2 bg-white flex flex-col gap-1">
+              <span class="text-xs font-medium text-neutral-700 px-1">31</span>
+              <div class="px-2 py-1 rounded bg-orange-50 border border-orange-200 flex items-center justify-between gap-1 text-xs"><span class="font-semibold text-orange-700 truncate">• Drive to Sydney</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Full Month View with Colored Event Dots -->
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-neutral-200 flex flex-col gap-3">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-2"><h3 class="text-base font-semibold text-neutral-900">January 2027</h3><span class="badge badge-pill badge-sm badge-modern">Week 1</span></div>
+              <p class="text-xs text-neutral-600">Jan 1, 2027 – Jan 31, 2027</p>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" class="btn btn-sm btn-secondary flex-1"><span>Month view</span><svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></button>
+              <button type="button" class="btn btn-sm btn-primary flex-1"><span data-icon="general/plus" class="size-4" aria-hidden="true"></span><span>Add event</span></button>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search"><span data-icon="general/search-lg" class="size-4 text-neutral-500" aria-hidden="true"></span></button>
+            </div>
+            <div class="btn-group btn-group-sm w-full">
+              <button type="button" class="btn-group-item flex-1" aria-label="Previous">←</button>
+              <button type="button" class="btn-group-item flex-1">Today</button>
+              <button type="button" class="btn-group-item flex-1" aria-label="Next">→</button>
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col gap-2.5 border-b border-neutral-200">
+            <div class="grid grid-cols-7 text-center text-xs font-medium text-neutral-500"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="grid grid-cols-7 text-center text-xs gap-y-1">
+              <!-- Row 1: 28 - 3 -->
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1 opacity-50"><span class="size-6 inline-flex items-center justify-center text-neutral-500">28</span><span class="size-1.5 rounded-full bg-neutral-400"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1 opacity-50"><span class="size-6 inline-flex items-center justify-center text-neutral-500">29</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-pink-500"></span><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-emerald-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1 opacity-50"><span class="size-6 inline-flex items-center justify-center text-neutral-500">30</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-brand-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span></span><span class="text-[10px] text-neutral-500 leading-3">+2</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1 opacity-50"><span class="size-6 inline-flex items-center justify-center text-neutral-500">31</span><span class="size-1.5 rounded-full bg-sky-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">1</span><span class="size-1.5 rounded-full bg-neutral-400"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">2</span><span class="size-1.5 rounded-full bg-orange-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">3</span></div>
+
+              <!-- Row 2: 4 - 10 -->
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">4</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-sky-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">5</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-pink-500"></span><span class="size-1.5 rounded-full bg-brand-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">6</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-sky-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span></span><span class="text-[10px] text-neutral-500 leading-3">+3</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">7</span><span class="size-1.5 rounded-full bg-emerald-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">8</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-brand-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span></span><span class="text-[10px] text-neutral-500 leading-3">+2</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">9</span><span class="size-1.5 rounded-full bg-orange-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">10</span><span class="size-1.5 rounded-full bg-brand-500"></span></div>
+
+              <!-- Row 3: 11 - 17 -->
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">11</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-pink-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">12</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">13</span><span class="size-1.5 rounded-full bg-sky-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">14</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-pink-500"></span><span class="size-1.5 rounded-full bg-neutral-400"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">15</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-brand-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span></span><span class="text-[10px] text-neutral-500 leading-3">+1</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">16</span><span class="size-1.5 rounded-full bg-emerald-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">17</span></div>
+
+              <!-- Row 4: 18 - 24 -->
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">18</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-sky-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">19</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-orange-500"></span><span class="size-1.5 rounded-full bg-brand-500"></span><span class="size-1.5 rounded-full bg-emerald-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">20</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-sky-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">21</span><span class="size-1.5 rounded-full bg-pink-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">22</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-orange-500"></span><span class="size-1.5 rounded-full bg-indigo-500"></span></span><span class="text-[10px] text-neutral-500 leading-3">+3</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">23</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">24</span></div>
+
+              <!-- Row 5: 25 - 31 -->
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">25</span><span class="size-1.5 rounded-full bg-neutral-400"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">26</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-sky-500"></span><span class="size-1.5 rounded-full bg-brand-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">27</span><span class="size-1.5 rounded-full bg-sky-500"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">28</span><span class="inline-flex gap-0.5"><span class="size-1.5 rounded-full bg-neutral-400"></span><span class="size-1.5 rounded-full bg-pink-500"></span></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">29</span><span class="size-1.5 rounded-full bg-neutral-400"></span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">30</span></div>
+              <div class="min-h-14 py-1 flex flex-col items-center gap-1"><span class="size-6 inline-flex items-center justify-center text-neutral-700 font-medium">31</span><span class="size-1.5 rounded-full bg-orange-500"></span></div>
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col gap-2">
+            <h4 class="text-sm font-semibold text-neutral-900">Friday Jan 8, 2027</h4>
+            <div class="px-2.5 py-1.5 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-between text-xs"><span class="font-semibold text-neutral-700">Friday standup</span><span class="text-neutral-500">9:00 AM</span></div>
+            <div class="px-2.5 py-1.5 rounded bg-brand-50 border border-brand-200 flex items-center justify-between text-xs"><span class="font-semibold text-brand-700">Olivia x Riley</span><span class="text-brand-600">10:00 AM</span></div>
+            <div class="px-2.5 py-1.5 rounded bg-indigo-50 border border-indigo-200 flex items-center justify-between text-xs"><span class="font-semibold text-indigo-700">Product demo</span><span class="text-indigo-600">1:30 PM</span></div>
+            <span class="text-xs font-medium text-neutral-500">2 more...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Week View (Desktop + Mobile, Variable Durations + 2:20 PM Indicator Line) -->
+    <section id="calendar-week" class="w-full max-w-[1840px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Week view</h2>
+        <p class="text-base text-neutral-600">Hourly grid (`9 AM`–`4 PM`) with proportional durations (30-min, 1-hour, and 2-hour blocks), `2:20 PM` current-time indicator line, and Mobile view.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_375px] gap-10 items-start">
+        <!-- Desktop Week View -->
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 rounded-lg border border-neutral-200 overflow-hidden flex flex-col text-center">
+                <span class="bg-neutral-50 py-0.5 text-[10px] font-semibold uppercase text-neutral-500 border-b border-neutral-200">Jan</span>
+                <span class="py-0.5 text-sm font-bold text-neutral-900">8</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2"><h3 class="text-base font-semibold text-neutral-900">January 2027</h3><span class="badge badge-pill badge-sm badge-modern">Week 1</span></div>
+                <p class="text-xs text-neutral-600">Jan 4, 2027 – Jan 10, 2027</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="btn-group btn-group-md">
+                <button type="button" class="btn-group-item px-2.5" aria-label="Previous week"><svg class="size-4 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 15-5-5 5-5"/></svg></button>
+                <button type="button" class="btn-group-item">Today</button>
+                <button type="button" class="btn-group-item px-2.5" aria-label="Next week"><svg class="size-4 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 15 5-5-5-5"/></svg></button>
+              </div>
+              <button type="button" class="btn btn-md btn-secondary">Week view</button>
+              <button type="button" class="btn btn-md btn-primary"><span data-icon="general/plus" class="size-4" aria-hidden="true"></span><span>Add event</span></button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b border-neutral-200 text-xs font-medium text-neutral-600">
+            <div class="py-2.5 border-r border-neutral-200"></div>
+            <div class="py-2.5 text-center border-r border-neutral-200">Mon 4</div>
+            <div class="py-2.5 text-center border-r border-neutral-200">Tue 5</div>
+            <div class="py-2.5 text-center border-r border-neutral-200">Wed 6</div>
+            <div class="py-2.5 text-center border-r border-neutral-200">Thu 7</div>
+            <div class="py-2.5 text-center border-r border-neutral-200 flex items-center justify-center gap-1"><span>Fri</span><span class="size-5 rounded-full bg-brand-600 text-white inline-flex items-center justify-center font-semibold">8</span></div>
+            <div class="py-2.5 text-center border-r border-neutral-200">Sat 9</div>
+            <div class="py-2.5 text-center">Sun 10</div>
+          </div>
+
+          <!-- 8 hours (9 AM - 5 PM) at 64px/hr = 512px -->
+          <div class="relative grid grid-cols-[64px_repeat(7,minmax(0,1fr))] h-[512px]">
+            <!-- Time Axis -->
+            <div class="border-r border-neutral-200 flex flex-col text-right text-xs text-neutral-500">
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">9 AM</div>
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">10 AM</div>
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">11 AM</div>
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">12 PM</div>
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">1 PM</div>
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">2 PM</div>
+              <div class="h-16 pr-2 pt-1 border-b border-neutral-100">3 PM</div>
+              <div class="h-16 pr-2 pt-1">4 PM</div>
+            </div>
+
+            <!-- Mon 4 -->
+            <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-1 h-14 p-2 rounded-md bg-neutral-50 border border-neutral-200 text-xs"><p class="font-semibold text-neutral-700 truncate">Monday standup</p><p class="text-neutral-500">9:00 AM</p></div>
+              <div class="absolute inset-x-1 top-[128px] h-24 p-2 rounded-md bg-sky-50 border border-sky-200 text-xs"><p class="font-semibold text-sky-700 truncate">Content planning</p><p class="text-sky-600">11:00 AM – 12:30 PM</p></div>
+            </div>
+
+            <!-- Tue 5 -->
+            <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-[64px] h-16 p-2 rounded-md bg-pink-50 border border-pink-200 text-xs"><p class="font-semibold text-pink-700 truncate">One-on-one with Eva</p><p class="text-pink-600">10:00 AM</p></div>
+              <div class="absolute inset-x-1 top-[416px] h-9 px-2 py-1 rounded-md bg-brand-50 border border-brand-200 text-xs flex items-center justify-between gap-1"><span class="font-semibold text-brand-700 truncate">Catch up w/ Alex</span><span class="text-brand-600 shrink-0">3:30 PM</span></div>
+            </div>
+
+            <!-- Wed 6 -->
+            <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-1 h-22 p-2 rounded-md bg-sky-50 border border-sky-200 text-xs"><p class="font-semibold text-sky-700 truncate">Deep work</p><p class="text-sky-600">9:00 AM – 10:30 AM</p></div>
+              <div class="absolute inset-x-1 top-[96px] h-10 px-2 py-1 rounded-md bg-indigo-50 border border-indigo-200 text-xs flex items-center justify-between gap-1"><span class="font-semibold text-indigo-700 truncate">Design sync</span><span class="text-indigo-600 shrink-0">10:30 AM</span></div>
+              <div class="absolute inset-x-1 top-[288px] h-10 px-2 py-1 rounded-md bg-indigo-50 border border-indigo-200 text-xs flex items-center justify-between gap-1"><span class="font-semibold text-indigo-700 truncate">SEO planning</span><span class="text-indigo-600 shrink-0">1:30 PM</span></div>
+              <div class="absolute inset-x-1 top-[384px] h-16 p-2 rounded-md bg-orange-50 border border-orange-200 text-xs"><p class="font-semibold text-orange-700 truncate">Meetup event</p><p class="text-orange-600">3:00 PM</p></div>
+            </div>
+
+            <!-- Thu 7 -->
+            <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-[192px] h-20 p-2 rounded-md bg-emerald-50 border border-emerald-200 text-xs"><p class="font-semibold text-emerald-700 truncate">• Lunch with Olivia</p><p class="text-emerald-600">12:00 PM – 1:15 PM</p></div>
+            </div>
+
+            <!-- Fri 8 -->
+            <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-1 h-14 p-2 rounded-md bg-neutral-50 border border-neutral-200 text-xs"><p class="font-semibold text-neutral-700 truncate">Friday standup</p><p class="text-neutral-500">9:00 AM</p></div>
+              <div class="absolute inset-x-1 top-[64px] h-16 p-2 rounded-md bg-brand-50 border border-brand-200 text-xs"><p class="font-semibold text-brand-700 truncate">Olivia x Riley</p><p class="text-brand-600">10:00 AM</p></div>
+              <div class="absolute inset-x-1 top-[288px] h-32 p-2 rounded-md bg-indigo-50 border border-indigo-200 text-xs"><p class="font-semibold text-indigo-700 truncate">Product demo</p><p class="text-indigo-600">1:30 PM – 3:30 PM</p></div>
+            </div>
+
+            <!-- Sat 9 -->
+            <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-[128px] h-14 p-2 rounded-md bg-orange-50 border border-orange-200 text-xs"><p class="font-semibold text-orange-700 truncate">• House inspection</p><p class="text-orange-600">11:00 AM</p></div>
+            </div>
+
+            <!-- Sun 10 -->
+            <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+              <div class="absolute inset-x-1 top-[256px] h-24 p-2 rounded-md bg-brand-50 border border-brand-200 text-xs"><p class="font-semibold text-brand-700 truncate">• Ava's engagement party</p><p class="text-brand-600">1:00 PM – 2:30 PM</p></div>
+            </div>
+
+            <!-- Current Time Indicator Line at 2:20 PM (5.33 * 64 = 341px) -->
+            <div class="pointer-events-none absolute inset-x-0 top-[341px] flex items-center z-10" aria-label="Current time 2:20 PM">
+              <span class="w-16 pr-2 text-right text-[11px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+              <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0"></span>
+              <span class="flex-1 h-0.5 bg-brand-600"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Week View -->
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-neutral-200 flex flex-col gap-3">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-2"><h3 class="text-base font-semibold text-neutral-900">January 2027</h3><span class="badge badge-pill badge-sm badge-modern">Week 1</span></div>
+              <p class="text-xs text-neutral-600">Jan 1, 2027 – Jan 31, 2027</p>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" class="btn btn-sm btn-secondary flex-1"><span>Week view</span><svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></button>
+              <button type="button" class="btn btn-sm btn-primary flex-1"><span data-icon="general/plus" class="size-4" aria-hidden="true"></span><span>Add event</span></button>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search"><span data-icon="general/search-lg" class="size-4 text-neutral-500" aria-hidden="true"></span></button>
+            </div>
+            <div class="btn-group btn-group-sm w-full">
+              <button type="button" class="btn-group-item flex-1" aria-label="Previous">←</button>
+              <button type="button" class="btn-group-item flex-1">Today</button>
+              <button type="button" class="btn-group-item flex-1" aria-label="Next">→</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 py-2 px-2 border-b border-neutral-200 text-center text-xs">
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Mon</span><span class="font-medium text-neutral-700">4</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Tue</span><span class="font-medium text-neutral-700">5</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Wed</span><span class="font-medium text-neutral-700">6</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Thu</span><span class="font-medium text-neutral-700">7</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-brand-700 font-medium">Fri</span><span class="size-5 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">8</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Sat</span><span class="font-medium text-neutral-700">9</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Sun</span><span class="font-medium text-neutral-700">10</span></div>
+          </div>
+
+          <div class="relative grid grid-cols-[52px_1fr] h-[420px]">
+            <div class="border-r border-neutral-200 flex flex-col text-right text-[11px] text-neutral-500">
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">9 AM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">10 AM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">11 AM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">12 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">1 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">2 PM</div>
+              <div class="h-14 pr-2 pt-1">3 PM</div>
+            </div>
+            <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_56px]">
+              <div class="absolute inset-x-2 top-1 h-12 p-2 rounded-md bg-neutral-50 border border-neutral-200 text-xs"><p class="font-semibold text-neutral-700">Monday standup</p><p class="text-neutral-500">9:00 AM</p></div>
+              <div class="absolute inset-x-2 top-[56px] h-14 p-2 rounded-md bg-brand-50 border border-brand-200 text-xs"><p class="font-semibold text-brand-700">Olivia x Riley</p><p class="text-brand-600">10:00 AM</p></div>
+              <div class="absolute inset-x-2 top-[252px] h-28 p-2 rounded-md bg-indigo-50 border border-indigo-200 text-xs"><p class="font-semibold text-indigo-700">Product demo</p><p class="text-indigo-600">1:30 PM – 3:30 PM</p></div>
+            </div>
+            <div class="pointer-events-none absolute inset-x-0 top-[298px] flex items-center z-10">
+              <span class="w-[52px] pr-1.5 text-right text-[10px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+              <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0"></span>
+              <span class="flex-1 h-0.5 bg-brand-600"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Day View with Mini-Month Picker, Event Details & Mobile View -->
+    <section id="calendar-day" class="w-full max-w-[1840px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Day view &amp; event details</h2>
+        <p class="text-base text-neutral-600">Single-day timeline paired with mini-month date picker, event inspector, and Mobile day view.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_375px] gap-10 items-start">
+        <!-- Desktop Day View -->
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 rounded-lg border border-neutral-200 overflow-hidden flex flex-col text-center">
+                <span class="bg-neutral-50 py-0.5 text-[10px] font-semibold uppercase text-neutral-500 border-b border-neutral-200">Jan</span>
+                <span class="py-0.5 text-sm font-bold text-neutral-900">8</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2"><h3 class="text-base font-semibold text-neutral-900">January 8, 2027</h3><span class="badge badge-pill badge-sm badge-modern">Week 1</span></div>
+                <p class="text-xs text-neutral-600">Friday</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="btn-group btn-group-md">
+                <button type="button" class="btn-group-item px-2.5" aria-label="Previous day"><svg class="size-4 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 15-5-5 5-5"/></svg></button>
+                <button type="button" class="btn-group-item">Today</button>
+                <button type="button" class="btn-group-item px-2.5" aria-label="Next day"><svg class="size-4 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 15 5-5-5-5"/></svg></button>
+              </div>
+              <button type="button" class="btn btn-md btn-secondary">Day view</button>
+              <button type="button" class="btn btn-md btn-primary"><span data-icon="general/plus" class="size-4" aria-hidden="true"></span><span>Add event</span></button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[minmax(0,1fr)_340px]">
+            <!-- Day Timeline -->
+            <div class="relative border-r border-neutral-200 grid grid-cols-[64px_1fr] h-[512px]">
+              <div class="border-r border-neutral-200 flex flex-col text-right text-xs text-neutral-500">
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">9 AM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">10 AM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">11 AM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">12 PM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">1 PM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">2 PM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">3 PM</div>
+                <div class="h-16 pr-2 pt-1">4 PM</div>
+              </div>
+              <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-3 top-1 h-14 p-2.5 rounded-md bg-neutral-50 border border-neutral-200 text-xs"><p class="font-semibold text-neutral-700">Monday standup</p><p class="text-neutral-500">9:00 AM</p></div>
+                <div class="absolute inset-x-3 top-[64px] h-16 p-2.5 rounded-md bg-brand-50 border border-brand-200 text-xs"><p class="font-semibold text-brand-700">Olivia x Riley</p><p class="text-brand-600">10:00 AM</p></div>
+                <div class="absolute inset-x-3 top-[288px] h-32 p-2.5 rounded-md bg-indigo-50 border border-indigo-200 text-xs"><p class="font-semibold text-indigo-700">Product demo</p><p class="text-indigo-600">1:30 PM – 3:30 PM</p></div>
+              </div>
+              <div class="pointer-events-none absolute inset-x-0 top-[341px] flex items-center z-10">
+                <span class="w-16 pr-2 text-right text-[11px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0"></span>
+                <span class="flex-1 h-0.5 bg-brand-600"></span>
+              </div>
+            </div>
+
+            <!-- Right Sidebar: Mini-Month Picker + Event Details -->
+            <aside aria-label="Mini calendar and event details" class="p-6 flex flex-col gap-6 bg-white">
+              <div class="flex flex-col gap-3 pb-5 border-b border-neutral-200">
+                <div class="flex items-center justify-between">
+                  <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Previous month"><svg class="size-4 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 15-5-5 5-5"/></svg></button>
+                  <span class="text-sm font-semibold text-neutral-900">January 2027</span>
+                  <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Next month"><svg class="size-4 text-neutral-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 15 5-5-5-5"/></svg></button>
+                </div>
+                <div class="grid grid-cols-7 text-center text-[11px] font-medium text-neutral-500"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                <div class="grid grid-cols-7 text-center text-xs gap-y-1.5 text-neutral-700">
+                  <span class="text-neutral-400">28</span><span class="text-neutral-400">29</span><span class="text-neutral-400">30</span><span class="text-neutral-400">31</span><span>1</span><span>2</span><span>3</span>
+                  <span>4</span><span>5</span><span>6</span><span>7</span><span class="mx-auto size-6 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">8</span><span>9</span><span>10</span>
+                  <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+                  <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+                  <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5 pb-4 border-b border-neutral-200">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-base font-semibold text-neutral-900">Product demo</h4>
+                  <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Edit event"><span data-icon="general/settings-01" class="size-4 text-neutral-500" aria-hidden="true"></span></button>
+                </div>
+                <p class="text-sm text-neutral-600">Friday, Jan 8, 2027</p>
+                <p class="text-sm text-neutral-600">1:30 PM – 3:30 PM · 10 min before</p>
+              </div>
+
+              <div class="flex flex-col gap-2.5 pb-4 border-b border-neutral-200">
+                <div class="avatar-group">
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></div>
+                </div>
+                <p class="text-xs text-neutral-600"><strong class="text-neutral-900">6 guests</strong> · 5 yes · 1 awaiting</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5 text-sm text-neutral-600">
+                <h5 class="font-semibold text-neutral-900">About this event</h5>
+                <p>Sienna is inviting you to a scheduled Zoom meeting.</p>
+                <p>Topic: Product demo for the new dashboard and Q&amp;A session.</p>
+                <a href="#zoom-meeting" class="text-brand-700 font-medium underline break-all">https://us02web.zoom.us/j/86341969512</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Mobile Day View -->
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-neutral-200 flex flex-col gap-3">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-2"><h3 class="text-base font-semibold text-neutral-900">January 8, 2027</h3><span class="badge badge-pill badge-sm badge-modern">Week 1</span></div>
+              <p class="text-xs text-neutral-600">Friday</p>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" class="btn btn-sm btn-secondary flex-1"><span>Day view</span><svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></button>
+              <button type="button" class="btn btn-sm btn-primary flex-1"><span data-icon="general/plus" class="size-4" aria-hidden="true"></span><span>Add event</span></button>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search"><span data-icon="general/search-lg" class="size-4 text-neutral-500" aria-hidden="true"></span></button>
+            </div>
+            <div class="btn-group btn-group-sm w-full">
+              <button type="button" class="btn-group-item flex-1" aria-label="Previous">←</button>
+              <button type="button" class="btn-group-item flex-1">Today</button>
+              <button type="button" class="btn-group-item flex-1" aria-label="Next">→</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 py-2 px-2 border-b border-neutral-200 text-center text-xs">
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Mon</span><span class="font-medium text-neutral-700">4</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Tue</span><span class="font-medium text-neutral-700">5</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Wed</span><span class="font-medium text-neutral-700">6</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Thu</span><span class="font-medium text-neutral-700">7</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-brand-700 font-medium">Fri</span><span class="size-5 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">8</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Sat</span><span class="font-medium text-neutral-700">9</span></div>
+            <div class="flex flex-col items-center gap-0.5"><span class="text-neutral-500">Sun</span><span class="font-medium text-neutral-700">10</span></div>
+          </div>
+
+          <div class="relative grid grid-cols-[52px_1fr] h-[392px]">
+            <div class="border-r border-neutral-200 flex flex-col text-right text-[11px] text-neutral-500">
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">12 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">1 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">2 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">3 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">4 PM</div>
+              <div class="h-14 pr-2 pt-1 border-b border-neutral-100">5 PM</div>
+              <div class="h-14 pr-2 pt-1">6 PM</div>
+            </div>
+            <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_56px]">
+              <div class="absolute inset-x-2 top-[84px] h-28 p-2 rounded-md bg-indigo-50 border border-indigo-200 text-xs"><p class="font-semibold text-indigo-700">Product demo</p><p class="text-indigo-600">1:30 PM – 3:30 PM</p></div>
+            </div>
+            <div class="pointer-events-none absolute inset-x-0 top-[130px] flex items-center z-10">
+              <span class="w-[52px] pr-1.5 text-right text-[10px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+              <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0"></span>
+              <span class="flex-1 h-0.5 bg-brand-600"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working Example (Interactive Month / Week / Day View Switcher + Add Event) -->
+    <section id="calendar-demo" class="w-full max-w-[1440px] flex flex-col gap-6" data-demo-calendar-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Switch between Month, Week, and Day views or add a new event to Friday, Jan 8.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50/70 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="btn-group btn-group-sm">
+            <button type="button" class="btn-group-item is-active" data-demo-calendar-view="month" aria-pressed="true">Month view</button>
+            <button type="button" class="btn-group-item" data-demo-calendar-view="week" aria-pressed="false">Week view</button>
+            <button type="button" class="btn-group-item" data-demo-calendar-view="day" aria-pressed="false">Day view</button>
+          </div>
+          <form class="flex items-center gap-2" data-demo-calendar-form>
+            <input type="text" class="input-control input-sm px-3 text-sm w-60" placeholder="New event on Jan 8..." data-demo-calendar-input required />
+            <button type="submit" class="btn btn-sm btn-primary"><span data-icon="general/plus" class="size-4" aria-hidden="true"></span><span>Add event</span></button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-neutral-200 p-4 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-neutral-900" data-demo-calendar-title>January 2027 — Month view</span>
+            <span class="badge badge-pill badge-sm badge-brand">Fri Jan 8</span>
+          </div>
+
+          <!-- Panel 1: Month View -->
+          <div data-demo-calendar-panel="month" class="grid grid-cols-7 border border-neutral-200 rounded-lg overflow-hidden">
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-r border-b border-neutral-200">Mon</div>
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-r border-b border-neutral-200">Tue</div>
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-r border-b border-neutral-200">Wed</div>
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-r border-b border-neutral-200">Thu</div>
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-r border-b border-neutral-200">Fri</div>
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-r border-b border-neutral-200">Sat</div>
+            <div class="py-1.5 text-center text-xs font-medium text-neutral-500 bg-neutral-50 border-b border-neutral-200">Sun</div>
+            <!-- Row 1: Dec 28 - Jan 3 -->
+            <div class="min-h-24 p-2 bg-neutral-50 border-r border-b border-neutral-200 text-xs text-neutral-400">28<div class="opacity-50 mt-1 px-1.5 py-0.5 rounded bg-white border border-neutral-200 text-neutral-700 truncate">Monday standup</div></div>
+            <div class="min-h-24 p-2 bg-neutral-50 border-r border-b border-neutral-200 text-xs text-neutral-400">29<div class="opacity-50 mt-1 px-1.5 py-0.5 rounded bg-pink-50 border border-pink-200 text-pink-700 truncate">1:1 w/ Eva</div></div>
+            <div class="min-h-24 p-2 bg-neutral-50 border-r border-b border-neutral-200 text-xs text-neutral-400">30<div class="opacity-50 mt-1 px-1.5 py-0.5 rounded bg-brand-50 border border-brand-200 text-brand-700 truncate">Coffee w/ Ali</div></div>
+            <div class="min-h-24 p-2 bg-neutral-50 border-r border-b border-neutral-200 text-xs text-neutral-400">31<div class="opacity-50 mt-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 truncate">Remote brief</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">1<div class="mt-1 px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 truncate">Friday standup</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">2<div class="mt-1 px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-orange-700 truncate">House inspection</div></div>
+            <div class="min-h-24 p-2 border-b border-neutral-200 text-xs text-neutral-700">3</div>
+
+            <!-- Row 2: Jan 4 - Jan 10 -->
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">4<div class="mt-1 px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 truncate">Monday standup</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">5<div class="mt-1 px-1.5 py-0.5 rounded bg-pink-50 border border-pink-200 text-pink-700 truncate">1:1 w/ Eva</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">6<div class="mt-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 truncate">Deep work</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">7<div class="mt-1 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 truncate">Lunch w/ Olivia</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs flex flex-col gap-1" data-demo-calendar-events>
+              <span class="size-5 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">8</span>
+              <div class="px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 font-semibold text-neutral-700 truncate">Friday standup</div>
+              <div class="px-1.5 py-0.5 rounded bg-brand-50 border border-brand-200 font-semibold text-brand-700 truncate">Olivia x Riley</div>
+              <div class="px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 font-semibold text-indigo-700 truncate">Product demo</div>
+            </div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">9<div class="mt-1 px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-orange-700 truncate">House inspection</div></div>
+            <div class="min-h-24 p-2 border-b border-neutral-200 text-xs text-neutral-700">10<div class="mt-1 px-1.5 py-0.5 rounded bg-brand-50 border border-brand-200 text-brand-700 truncate">Ava's party</div></div>
+
+            <!-- Row 3: Jan 11 - Jan 17 -->
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">11<div class="mt-1 px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 truncate">Monday standup</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">12</div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">13<div class="mt-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 truncate">Product planning</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">14<div class="mt-1 px-1.5 py-0.5 rounded bg-pink-50 border border-pink-200 text-pink-700 truncate">Amélie's first day</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">15<div class="mt-1 px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-700 truncate">Design feedback</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">16<div class="mt-1 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 truncate">Half marathon</div></div>
+            <div class="min-h-24 p-2 border-b border-neutral-200 text-xs text-neutral-700">17</div>
+
+            <!-- Row 4: Jan 18 - Jan 24 -->
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">18<div class="mt-1 px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 truncate">Monday standup</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">19<div class="mt-1 px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-orange-700 truncate">Quarterly review</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">20<div class="mt-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 truncate">Deep work</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">21<div class="mt-1 px-1.5 py-0.5 rounded bg-pink-50 border border-pink-200 text-pink-700 truncate">Amélie coffee</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">22<div class="mt-1 px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-700 truncate">Marketing site</div></div>
+            <div class="min-h-24 p-2 border-r border-b border-neutral-200 text-xs text-neutral-700">23</div>
+            <div class="min-h-24 p-2 border-b border-neutral-200 text-xs text-neutral-700">24</div>
+
+            <!-- Row 5: Jan 25 - Jan 31 -->
+            <div class="min-h-24 p-2 border-r border-neutral-200 text-xs text-neutral-700">25<div class="mt-1 px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 truncate">Monday standup</div></div>
+            <div class="min-h-24 p-2 border-r border-neutral-200 text-xs text-neutral-700">26<div class="mt-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 truncate">Content planning</div></div>
+            <div class="min-h-24 p-2 border-r border-neutral-200 text-xs text-neutral-700">27<div class="mt-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 truncate">Product planning</div></div>
+            <div class="min-h-24 p-2 border-r border-neutral-200 text-xs text-neutral-700">28<div class="mt-1 px-1.5 py-0.5 rounded bg-pink-50 border border-pink-200 text-pink-700 truncate">Team dinner</div></div>
+            <div class="min-h-24 p-2 border-r border-neutral-200 text-xs text-neutral-700">29<div class="mt-1 px-1.5 py-0.5 rounded bg-neutral-50 border border-neutral-200 truncate">Friday standup</div></div>
+            <div class="min-h-24 p-2 border-r border-neutral-200 text-xs text-neutral-700">30</div>
+            <div class="min-h-24 p-2 text-xs text-neutral-700">31<div class="mt-1 px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-orange-700 truncate">Drive to Sydney</div></div>
+          </div>
+
+          <!-- Panel 2: Week View (Full 9 AM - 5 PM Grid + 2:20 PM Line) -->
+          <div data-demo-calendar-panel="week" class="hidden flex-col border border-neutral-200 rounded-lg overflow-hidden text-xs">
+            <div class="grid grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b border-neutral-200 bg-neutral-50 font-medium text-neutral-600">
+              <div class="py-2 border-r border-neutral-200"></div>
+              <div class="py-2 text-center border-r border-neutral-200">Mon 4</div>
+              <div class="py-2 text-center border-r border-neutral-200">Tue 5</div>
+              <div class="py-2 text-center border-r border-neutral-200">Wed 6</div>
+              <div class="py-2 text-center border-r border-neutral-200">Thu 7</div>
+              <div class="py-2 text-center border-r border-neutral-200 flex items-center justify-center gap-1"><span>Fri</span><span class="size-5 rounded-full bg-brand-600 text-white inline-flex items-center justify-center font-semibold">8</span></div>
+              <div class="py-2 text-center border-r border-neutral-200">Sat 9</div>
+              <div class="py-2 text-center">Sun 10</div>
+            </div>
+            <div class="relative grid grid-cols-[64px_repeat(7,minmax(0,1fr))] h-[512px]">
+              <div class="border-r border-neutral-200 flex flex-col text-right text-neutral-500">
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">9 AM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">10 AM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">11 AM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">12 PM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">1 PM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">2 PM</div>
+                <div class="h-16 pr-2 pt-1 border-b border-neutral-100">3 PM</div>
+                <div class="h-16 pr-2 pt-1">4 PM</div>
+              </div>
+              <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-1 h-14 p-2 rounded-md bg-neutral-50 border border-neutral-200"><p class="font-semibold text-neutral-700 truncate">Monday standup</p><p class="text-neutral-500">9:00 AM</p></div>
+                <div class="absolute inset-x-1 top-[128px] h-24 p-2 rounded-md bg-sky-50 border border-sky-200"><p class="font-semibold text-sky-700 truncate">Content planning</p><p class="text-sky-600">11:00 AM</p></div>
+              </div>
+              <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-[64px] h-16 p-2 rounded-md bg-pink-50 border border-pink-200"><p class="font-semibold text-pink-700 truncate">One-on-one w/ Eva</p><p class="text-pink-600">10:00 AM</p></div>
+                <div class="absolute inset-x-1 top-[416px] h-9 px-2 py-1 rounded-md bg-brand-50 border border-brand-200 flex items-center justify-between gap-1"><span class="font-semibold text-brand-700 truncate">Catch up w/ Alex</span><span class="text-brand-600 shrink-0">3:30 PM</span></div>
+              </div>
+              <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-1 h-22 p-2 rounded-md bg-sky-50 border border-sky-200"><p class="font-semibold text-sky-700 truncate">Deep work</p><p class="text-sky-600">9:00 AM – 10:30</p></div>
+                <div class="absolute inset-x-1 top-[96px] h-10 px-2 py-1 rounded-md bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1"><span class="font-semibold text-indigo-700 truncate">Design sync</span><span class="text-indigo-600 shrink-0">10:30</span></div>
+                <div class="absolute inset-x-1 top-[288px] h-10 px-2 py-1 rounded-md bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-1"><span class="font-semibold text-indigo-700 truncate">SEO planning</span><span class="text-indigo-600 shrink-0">1:30</span></div>
+              </div>
+              <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-[192px] h-20 p-2 rounded-md bg-emerald-50 border border-emerald-200"><p class="font-semibold text-emerald-700 truncate">• Lunch with Olivia</p><p class="text-emerald-600">12:00 PM</p></div>
+              </div>
+              <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-1 h-14 p-2 rounded-md bg-neutral-50 border border-neutral-200"><p class="font-semibold text-neutral-700 truncate">Friday standup</p><p class="text-neutral-500">9:00 AM</p></div>
+                <div class="absolute inset-x-1 top-[64px] h-16 p-2 rounded-md bg-brand-50 border border-brand-200"><p class="font-semibold text-brand-700 truncate">Olivia x Riley</p><p class="text-brand-600">10:00 AM</p></div>
+                <div class="absolute inset-x-1 top-[288px] h-32 p-2 rounded-md bg-indigo-50 border border-indigo-200"><p class="font-semibold text-indigo-700 truncate">Product demo</p><p class="text-indigo-600">1:30 PM – 3:30 PM</p></div>
+                <div class="absolute inset-x-1 top-[424px] flex flex-col gap-1" data-demo-calendar-events></div>
+              </div>
+              <div class="relative border-r border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-[128px] h-14 p-2 rounded-md bg-orange-50 border border-orange-200"><p class="font-semibold text-orange-700 truncate">• House inspection</p><p class="text-orange-600">11:00 AM</p></div>
+              </div>
+              <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                <div class="absolute inset-x-1 top-[256px] h-24 p-2 rounded-md bg-brand-50 border border-brand-200"><p class="font-semibold text-brand-700 truncate">• Ava's party</p><p class="text-brand-600">1:00 PM</p></div>
+              </div>
+              <div class="pointer-events-none absolute inset-x-0 top-[341px] flex items-center z-10">
+                <span class="w-16 pr-2 text-right text-[11px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0"></span>
+                <span class="flex-1 h-0.5 bg-brand-600"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Day View (Full 9 AM - 5 PM Timeline + 2:20 PM Line + Sidebar) -->
+          <div data-demo-calendar-panel="day" class="hidden flex-col border border-neutral-200 rounded-lg overflow-hidden text-xs">
+            <div class="grid grid-cols-[minmax(0,1fr)_340px]">
+              <div class="relative border-r border-neutral-200 grid grid-cols-[64px_1fr] h-[512px]">
+                <div class="border-r border-neutral-200 flex flex-col text-right text-neutral-500">
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">9 AM</div>
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">10 AM</div>
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">11 AM</div>
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">12 PM</div>
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">1 PM</div>
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">2 PM</div>
+                  <div class="h-16 pr-2 pt-1 border-b border-neutral-100">3 PM</div>
+                  <div class="h-16 pr-2 pt-1">4 PM</div>
+                </div>
+                <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px]">
+                  <button type="button" class="absolute inset-x-3 top-1 h-14 p-2.5 rounded-md bg-neutral-50 border border-neutral-200 text-left hover:border-neutral-300 transition cursor-pointer" data-demo-calendar-event data-event-title="Friday standup" data-event-time="Friday, Jan 8, 2027 · 9:00 AM – 9:30 AM" data-event-guests="4 guests · 4 yes" data-event-notes="Daily engineering and design sync to review priorities for the day.">
+                    <p class="font-semibold text-neutral-700">Friday standup</p><p class="text-neutral-500">9:00 AM</p>
+                  </button>
+                  <button type="button" class="absolute inset-x-3 top-[64px] h-16 p-2.5 rounded-md bg-brand-50 border border-brand-200 text-left hover:border-brand-300 transition cursor-pointer" data-demo-calendar-event data-event-title="Olivia x Riley" data-event-time="Friday, Jan 8, 2027 · 10:00 AM – 11:00 AM" data-event-guests="2 guests · 2 yes" data-event-notes="1:1 design review covering Q1 roadmap and component library handoff.">
+                    <p class="font-semibold text-brand-700">Olivia x Riley</p><p class="text-brand-600">10:00 AM</p>
+                  </button>
+                  <button type="button" class="absolute inset-x-3 top-[288px] h-32 p-2.5 rounded-md bg-indigo-50 border border-indigo-200 ring-2 ring-brand-500 text-left transition cursor-pointer" data-demo-calendar-event data-event-title="Product demo" data-event-time="Friday, Jan 8, 2027 · 1:30 PM – 3:30 PM" data-event-guests="6 guests · 5 yes · 1 awaiting" data-event-notes="Sienna is inviting you to a scheduled Zoom meeting. Topic: Product demo for the new dashboard and Q&A session.">
+                    <p class="font-semibold text-indigo-700">Product demo</p><p class="text-indigo-600">1:30 PM – 3:30 PM</p>
+                  </button>
+                  <div class="absolute inset-x-3 top-[424px] flex flex-col gap-1" data-demo-calendar-events></div>
+                </div>
+                <div class="pointer-events-none absolute inset-x-0 top-[341px] flex items-center z-10">
+                  <span class="w-16 pr-2 text-right text-[11px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                  <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0"></span>
+                  <span class="flex-1 h-0.5 bg-brand-600"></span>
+                </div>
+              </div>
+
+              <aside aria-label="Interactive day view sidebar" class="p-5 flex flex-col gap-5 bg-white">
+                <div class="flex flex-col gap-2.5 pb-4 border-b border-neutral-200">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-neutral-900">January 2027</span>
+                    <span class="text-[11px] text-neutral-500">Week 1</span>
+                  </div>
+                  <div class="grid grid-cols-7 text-center text-[11px] font-medium text-neutral-500"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                  <div class="grid grid-cols-7 text-center text-xs gap-y-1 text-neutral-700">
+                    <span class="text-neutral-400">28</span><span class="text-neutral-400">29</span><span class="text-neutral-400">30</span><span class="text-neutral-400">31</span><span>1</span><span>2</span><span>3</span>
+                    <span>4</span><span>5</span><span>6</span><span>7</span><span class="mx-auto size-5 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">8</span><span>9</span><span>10</span>
+                    <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+                    <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+                    <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1 pb-4 border-b border-neutral-200">
+                  <h4 class="text-sm font-semibold text-neutral-900" data-demo-calendar-detail-title>Product demo</h4>
+                  <p class="text-xs text-neutral-600" data-demo-calendar-detail-time>Friday, Jan 8, 2027 · 1:30 PM – 3:30 PM</p>
+                  <p class="text-xs text-neutral-500">10 min before</p>
+                </div>
+
+                <div class="flex flex-col gap-2 pb-4 border-b border-neutral-200">
+                  <div class="avatar-group">
+                    <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+                    <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+                    <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                    <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                    <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></div>
+                  </div>
+                  <p class="text-xs text-neutral-600" data-demo-calendar-detail-guests><strong class="text-neutral-900">6 guests</strong> · 5 yes · 1 awaiting</p>
+                </div>
+
+                <div class="flex flex-col gap-1 text-xs text-neutral-600">
+                  <h5 class="font-semibold text-neutral-900">About this event</h5>
+                  <p data-demo-calendar-detail-notes>Sienna is inviting you to a scheduled Zoom meeting. Topic: Product demo for the new dashboard and Q&amp;A session.</p>
+                  <a href="#zoom-meeting" class="text-brand-700 font-medium underline break-all">https://us02web.zoom.us/j/86341969512</a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

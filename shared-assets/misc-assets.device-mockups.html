@@ -1,0 +1,91 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Shared assets</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Miscellaneous assets</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Device mockups</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">These device mockups are useful for featuring product or app screenshots on marketing sites. For a perfect fit on the Macbook, without having to crop the image as a fill layer, export your designs with a 8:5 ratio. We use 1440x900px @ 2x resolution, which equates to 2880x1800px.<br>For the iPhone mockup, export your designs as 375x812px @ 2x resolution, which equates to 750x1624px.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#device-macbook" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">MacBook Pro</a>
+        <a href="#device-iphone" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">iPhone</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-10">
+    <!-- 1. MacBook Pro -->
+    <section id="device-macbook" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-display-xs font-semibold text-neutral-900">MacBook Pro (8:5 — 1440×900)</h2>
+        <span class="text-xs font-medium text-neutral-500">Light &amp; Dark dashboard screens</span>
+      </div>
+      <div class="grid grid-cols-2 gap-12">
+        <!-- Light -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-full max-w-(--container-paragraph) flex flex-col items-center">
+            <div class="w-11/12 rounded-t-2xl bg-neutral-900 p-3 pb-4 shadow-xl border border-neutral-700">
+              <div class="w-20 h-1.5 mx-auto mb-2 rounded-full bg-neutral-800" aria-hidden="true"></div>
+              <div class="aspect-[8/5] rounded-lg bg-white overflow-hidden">
+                <img src="/assets/misc-assets/light-desktop.png" alt="MacBook Pro light mode dashboard" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+            <div class="w-full h-3.5 rounded-b-xl bg-linear-to-b from-neutral-300 to-neutral-400 shadow-md flex justify-center">
+              <div class="w-20 h-1.5 rounded-b-md bg-neutral-500/40"></div>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-neutral-500">MacBook · Light</span>
+        </div>
+
+        <!-- Dark -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-full max-w-(--container-paragraph) flex flex-col items-center">
+            <div class="w-11/12 rounded-t-2xl bg-neutral-900 p-3 pb-4 shadow-xl border border-neutral-700">
+              <div class="w-20 h-1.5 mx-auto mb-2 rounded-full bg-neutral-800" aria-hidden="true"></div>
+              <div class="aspect-[8/5] rounded-lg bg-neutral-950 overflow-hidden border border-neutral-800">
+                <img src="/assets/misc-assets/dark-desktop.png" alt="MacBook Pro dark mode dashboard" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+            <div class="w-full h-3.5 rounded-b-xl bg-linear-to-b from-neutral-300 to-neutral-400 shadow-md flex justify-center">
+              <div class="w-20 h-1.5 rounded-b-md bg-neutral-500/40"></div>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-neutral-500">MacBook · Dark</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. iPhone -->
+    <section id="device-iphone" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">iPhone (375×812)</h2>
+      <div class="flex items-center justify-center gap-16 py-4">
+        <!-- Light -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-72 rounded-[2.5rem] bg-neutral-900 p-3 shadow-2xl border-2 border-neutral-700">
+            <div class="relative aspect-[375/812] rounded-[2rem] bg-white overflow-hidden">
+              <img src="/assets/misc-assets/light-mobile.png" alt="iPhone light mode dashboard" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+          <span class="text-xs font-medium text-neutral-500">iPhone · Light</span>
+        </div>
+
+        <!-- Dark -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-72 rounded-[2.5rem] bg-neutral-900 p-3 shadow-2xl border-2 border-neutral-700">
+            <div class="relative aspect-[375/812] rounded-[2rem] bg-neutral-950 overflow-hidden border border-neutral-800">
+              <img src="/assets/misc-assets/dark-mobile.png" alt="iPhone dark mode dashboard" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+          <span class="text-xs font-medium text-neutral-500">iPhone · Dark</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

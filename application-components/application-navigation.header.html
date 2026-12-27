@@ -1,0 +1,415 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application navigation</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Header navigation</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Header navigations are simpler navigation menus that help the user navigate through an application. Generally, these are better for simpler applications with less menu options to choose from. Header navigations should be as helpful as possible, with clear and accessible links to everywhere the user may need to go without being cluttered/overwhelming.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#header-simple" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Simple header</a>
+        <a href="#header-subnav" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">With sub-navigation</a>
+        <a href="#header-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-14">
+    <!-- 1. Simple Header Navigation -->
+    <section id="header-simple" class="w-full max-w-[2080px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Simple header navigation</h2>
+        <p class="text-base text-neutral-600">Single-row top navigation bar with utility icon actions and account dropdown, paired with mobile header and slide-over drawer states.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_280px_360px] gap-8 items-start">
+        <!-- Desktop Header -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="w-full bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-xs">
+            <nav aria-label="Primary header navigation" class="px-8 h-18 border-b border-neutral-200 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-6">
+                <a href="#home" class="inline-flex items-center gap-2.5 shrink-0">
+                  <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                    <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                  </svg>
+                  <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+                </a>
+                <div class="flex items-center gap-1">
+                  <a href="#home" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Home</a>
+                  <a href="#dashboard" aria-current="page" class="px-3 py-2 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-900">Dashboard</a>
+                  <a href="#projects" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Projects</a>
+                  <a href="#tasks" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Tasks</a>
+                  <a href="#reporting" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Reporting</a>
+                  <a href="#users" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Users</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search">
+                  <span data-icon="general/search-lg" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Settings">
+                  <span data-icon="general/settings-01" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Notifications">
+                  <svg class="size-5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary ml-1">
+                  <span>Account</span>
+                  <svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+                </button>
+              </div>
+            </nav>
+            <div class="h-44 bg-neutral-50/40 flex items-center justify-center text-xs text-neutral-400">Page content area</div>
+          </div>
+        </div>
+
+        <!-- Mobile Closed Bar -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Closed)</span>
+          <div class="w-full bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-xs">
+            <div class="px-4 h-16 border-b border-neutral-200 flex items-center justify-between">
+              <a href="#home" class="inline-flex items-center gap-2.5">
+                <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </a>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Open navigation menu">
+                <span data-icon="general/menu-01" class="size-5 inline-flex items-center justify-center text-neutral-700" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="h-44 bg-neutral-50/40"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Open Drawer -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Open drawer)</span>
+          <div class="w-full rounded-xl border border-neutral-200 overflow-hidden shadow-sm bg-neutral-900/70 flex justify-between">
+            <aside aria-label="Mobile navigation drawer" class="w-[304px] bg-white flex flex-col justify-between p-4 gap-6 border-r border-neutral-200">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2.5 px-1">
+                  <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                    <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                  </svg>
+                  <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+                </div>
+                <div class="input-control input-sm px-3 gap-2">
+                  <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+                  <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search navigation" />
+                </div>
+                <nav class="flex flex-col gap-1">
+                  <a href="#home" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</span>
+                  </a>
+                  <a href="#dashboard" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center justify-between text-sm font-semibold text-neutral-900">
+                    <span class="flex items-center gap-3"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</span>
+                  </a>
+                  <a href="#projects" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</span>
+                  </a>
+                  <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span>
+                    <span class="badge badge-pill badge-sm badge-gray">8</span>
+                  </a>
+                  <a href="#reporting" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</span>
+                  </a>
+                  <a href="#users" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Users</span>
+                  </a>
+                </nav>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1">
+                  <a href="#settings" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span data-icon="general/settings-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Settings
+                  </a>
+                  <a href="#support" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/life-buoy-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Support</span>
+                    <span class="badge badge-pill badge-sm badge-modern"><span class="badge-dot bg-success-500" aria-hidden="true"></span>Online</span>
+                  </a>
+                  <a href="#browser" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/zap" class="size-5 text-neutral-500" aria-hidden="true"></span>Open in browser</span>
+                    <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334"/></svg>
+                  </a>
+                </div>
+                <div class="p-3 rounded-xl border border-neutral-200 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="avatar avatar-md shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+                      <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+                    </div>
+                  </div>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 13 3 3 3-3M7 7l3-3 3 3"/></svg>
+                </div>
+              </div>
+            </aside>
+            <div class="p-3">
+              <button type="button" class="btn-close-x btn-close-x-sm text-white/80 hover:text-white" aria-label="Close navigation menu">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Header Navigation with Sub-navigation -->
+    <section id="header-subnav" class="w-full max-w-[2080px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Header navigation with sub-navigation</h2>
+        <p class="text-base text-neutral-600">Two-tier header featuring primary section links, an upgrade CTA, user avatar, secondary sub-navigation tabs, and a ⌘K search bar.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_280px_360px] gap-8 items-start">
+        <!-- Desktop Two-Tier Header -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="w-full bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-xs">
+            <nav aria-label="Primary header navigation" class="px-8 h-18 border-b border-neutral-200 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-6">
+                <a href="#home" class="inline-flex items-center gap-2.5 shrink-0">
+                  <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                    <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                  </svg>
+                  <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+                </a>
+                <div class="flex items-center gap-1">
+                  <a href="#home" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Home</a>
+                  <a href="#dashboard" aria-current="page" class="px-3 py-2 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-900">Dashboard</a>
+                  <a href="#projects" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Projects</a>
+                  <a href="#tasks" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Tasks</a>
+                  <a href="#reporting" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Reporting</a>
+                  <a href="#users" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Users</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="#upgrade" class="btn btn-sm btn-secondary">
+                  <span data-icon="general/zap" class="size-4 text-neutral-500" aria-hidden="true"></span>
+                  <span>Upgrade now</span>
+                </a>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Settings">
+                  <span data-icon="general/settings-01" class="size-5 inline-flex items-center justify-center text-neutral-500" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Notifications">
+                  <svg class="size-5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </button>
+                <div class="avatar avatar-md ml-1">
+                  <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                </div>
+              </div>
+            </nav>
+            <nav aria-label="Secondary sub-navigation" class="px-8 h-14 border-b border-neutral-200 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-1">
+                <a href="#overview" aria-current="page" class="px-3 py-1.5 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-900">Overview</a>
+                <a href="#notifications" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Notifications</a>
+                <a href="#analytics" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Analytics</a>
+                <a href="#saved-reports" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Saved reports</a>
+                <a href="#scheduled-reports" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">Scheduled reports</a>
+                <a href="#user-reports" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition">User reports</a>
+              </div>
+              <div class="input-control input-sm px-3 gap-2 w-72">
+                <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+                <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search sub-navigation" />
+                <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 bg-neutral-50 border border-neutral-200 rounded">⌘K</kbd>
+              </div>
+            </nav>
+            <div class="h-36 bg-neutral-50/40 flex items-center justify-center text-xs text-neutral-400">Page content area</div>
+          </div>
+        </div>
+
+        <!-- Mobile Closed Bar -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Closed)</span>
+          <div class="w-full bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-xs">
+            <div class="px-4 h-16 border-b border-neutral-200 flex items-center justify-between">
+              <a href="#home" class="inline-flex items-center gap-2.5">
+                <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </a>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Open navigation menu">
+                <span data-icon="general/menu-01" class="size-5 inline-flex items-center justify-center text-neutral-700" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="h-44 bg-neutral-50/40"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Open Drawer -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Open drawer)</span>
+          <div class="w-full rounded-xl border border-neutral-200 overflow-hidden shadow-sm bg-neutral-900/70 flex justify-between">
+            <aside aria-label="Mobile navigation drawer" class="w-[304px] bg-white flex flex-col justify-between p-4 gap-6 border-r border-neutral-200">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2.5 px-1">
+                  <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                    <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                  </svg>
+                  <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+                </div>
+                <div class="input-control input-sm px-3 gap-2">
+                  <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+                  <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search navigation" />
+                </div>
+                <nav class="flex flex-col gap-1">
+                  <a href="#home" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</span>
+                  </a>
+                  <a href="#dashboard" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center justify-between text-sm font-semibold text-neutral-900">
+                    <span class="flex items-center gap-3"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</span>
+                  </a>
+                  <a href="#projects" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</span>
+                  </a>
+                  <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span>
+                    <span class="badge badge-pill badge-sm badge-gray">8</span>
+                  </a>
+                  <a href="#reporting" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</span>
+                  </a>
+                  <a href="#users" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Users</span>
+                  </a>
+                </nav>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1">
+                  <a href="#settings" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span data-icon="general/settings-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Settings
+                  </a>
+                  <a href="#support" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/life-buoy-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Support</span>
+                    <span class="badge badge-pill badge-sm badge-modern"><span class="badge-dot bg-success-500" aria-hidden="true"></span>Online</span>
+                  </a>
+                  <a href="#browser" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/zap" class="size-5 text-neutral-500" aria-hidden="true"></span>Open in browser</span>
+                    <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334"/></svg>
+                  </a>
+                </div>
+                <div class="p-3 rounded-xl border border-neutral-200 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="avatar avatar-md shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+                      <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+                    </div>
+                  </div>
+                  <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 13 3 3 3-3M7 7l3-3 3 3"/></svg>
+                </div>
+              </div>
+            </aside>
+            <div class="p-3">
+              <button type="button" class="btn-close-x btn-close-x-sm text-white/80 hover:text-white" aria-label="Close navigation menu">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="header-demo" class="w-full max-w-[1640px] flex flex-col gap-6" data-demo-nav-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Switch primary or sub-navigation tabs and open the Account menu.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50/70 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+          <span class="text-xs text-neutral-500">Active route: <strong class="text-neutral-800" data-demo-nav-active-label>Dashboard / Overview</strong></span>
+        </div>
+
+        <div class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs">
+          <nav aria-label="Interactive header navigation" class="px-6 h-16 border-b border-neutral-200 flex items-center justify-between gap-6">
+            <div class="flex items-center gap-6">
+              <a href="#demo-home" class="inline-flex items-center gap-2.5 shrink-0">
+                <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </a>
+              <div class="flex items-center gap-1">
+                <button type="button" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-nav-item="Home">Home</button>
+                <button type="button" class="px-3 py-2 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-900" data-demo-nav-item="Dashboard" aria-current="page">Dashboard</button>
+                <div class="relative" data-demo-dropdown>
+                  <button type="button" class="px-3 py-2 rounded-md inline-flex items-center gap-1 text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-dropdown-trigger aria-expanded="false">
+                    <span>Projects</span>
+                    <svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+                  </button>
+                  <div class="dropdown-menu absolute z-20 left-0 top-full mt-2 w-52 hidden" data-demo-dropdown-panel>
+                    <div class="py-1">
+                      <button type="button" class="dropdown-item w-full text-left" data-demo-nav-item="Projects / All">All projects</button>
+                      <button type="button" class="dropdown-item w-full text-left" data-demo-nav-item="Projects / Marketing site">Marketing site</button>
+                      <button type="button" class="dropdown-item w-full text-left" data-demo-nav-item="Projects / Design system">Design system</button>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-nav-item="Tasks">Tasks</button>
+                <button type="button" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-nav-item="Reporting">Reporting</button>
+                <button type="button" class="px-3 py-2 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-nav-item="Users">Users</button>
+              </div>
+            </div>
+            <div class="relative" data-demo-dropdown>
+              <button type="button" class="btn btn-sm btn-secondary" data-demo-dropdown-trigger aria-expanded="false">
+                <span>Account</span>
+                <svg class="size-4 text-neutral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+              <div class="dropdown-menu absolute z-20 right-0 top-full mt-2 w-56 hidden" data-demo-dropdown-panel>
+                <div class="px-3.5 py-2.5 border-b border-neutral-100">
+                  <p class="text-sm font-semibold text-neutral-900">Olivia Rhye</p>
+                  <p class="text-xs text-neutral-500">olivia@untitledui.com</p>
+                </div>
+                <div class="py-1">
+                  <button type="button" class="dropdown-item w-full text-left">View profile</button>
+                  <button type="button" class="dropdown-item w-full text-left">Settings</button>
+                  <button type="button" class="dropdown-item w-full text-left">Log out</button>
+                </div>
+              </div>
+            </div>
+          </nav>
+          <nav aria-label="Interactive sub-navigation" class="px-6 h-12 flex items-center gap-1">
+            <button type="button" class="px-3 py-1.5 rounded-md bg-neutral-50 text-sm font-semibold text-neutral-900" data-demo-subnav-item="Overview" aria-current="page">Overview</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-subnav-item="Notifications">Notifications</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-subnav-item="Analytics">Analytics</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-700 hover:bg-neutral-50" data-demo-subnav-item="Saved reports">Saved reports</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

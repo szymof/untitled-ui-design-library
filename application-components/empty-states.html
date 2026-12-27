@@ -1,0 +1,481 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Empty states</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Empty states</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">
+          Empty states are moments in an app where there is no data to display to the user, or if a search query returns zero results. Empty states are often overlooked in UX design, but are easy to get right. They are a simple yet extremely powerful way to keep a user informed, supported, and on a productive path.<br />
+          A good empty state should clearly state why there is no data to be displayed, and provide constructive guidance about next steps and clear actions that the user can take. With just enough guidance, empty states ensure a smoothness of experience, especially when things aren’t working as expected.
+        </p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#empty-modern" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Modern icon</a>
+        <a href="#empty-rings" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Concentric rings</a>
+        <a href="#empty-folder" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Folder illustration</a>
+        <a href="#empty-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Modern icon -->
+    <section id="empty-modern" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Modern icon</h2>
+        <p class="text-base text-neutral-600">Compact empty state with a skeuomorphic featured icon container across <code>sm</code>, <code>md</code>, and <code>lg</code> sizes.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-10 border border-neutral-200 rounded-xl p-10 bg-white">
+        <!-- sm -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size sm</span>
+          <div class="w-full max-w-80 flex flex-col items-center gap-6 py-4">
+            <div class="flex flex-col items-center gap-4">
+              <div class="size-12 rounded-[10px] bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center" aria-hidden="true">
+                <span data-icon="general/search-lg" class="size-6 inline-flex items-center justify-center text-neutral-700"></span>
+              </div>
+              <div class="flex flex-col items-center gap-1 text-center">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <button type="button" class="btn btn-sm btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-sm btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- md -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size md</span>
+          <div class="w-full max-w-80 flex flex-col items-center gap-8 py-4">
+            <div class="flex flex-col items-center gap-5">
+              <div class="size-12 rounded-[10px] bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center" aria-hidden="true">
+                <span data-icon="general/search-lg" class="size-6 inline-flex items-center justify-center text-neutral-700"></span>
+              </div>
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7">No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-md btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- lg -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size lg</span>
+          <div class="w-full max-w-80 flex flex-col items-center gap-8 py-4">
+            <div class="flex flex-col items-center gap-5">
+              <div class="size-14 rounded-xl bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center" aria-hidden="true">
+                <span data-icon="general/search-lg" class="size-7 inline-flex items-center justify-center text-neutral-700"></span>
+              </div>
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-xl font-semibold text-neutral-900 leading-8">No projects found</h3>
+                <p class="text-base font-normal text-neutral-600 leading-6">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <button type="button" class="btn btn-lg btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-lg btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Concentric rings -->
+    <section id="empty-rings" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Concentric rings</h2>
+        <p class="text-base text-neutral-600">Empty state featuring a radial concentric-ring backdrop and a solid brand folder badge across <code>sm</code>, <code>md</code>, and <code>lg</code> sizes.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-10 border border-neutral-200 rounded-xl p-10 bg-white overflow-hidden">
+        <!-- sm -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size sm</span>
+          <div class="relative w-full max-w-80 flex flex-col items-center gap-6 py-8">
+            <svg class="pointer-events-none absolute left-1/2 top-[84px] -translate-x-1/2 -translate-y-1/2 size-[360px]" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="empty-rings-fade-sm" cx="50%" cy="50%" r="50%">
+                  <stop offset="35%" stop-color="#e5e7eb" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#e5e7eb" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="180" cy="180" r="48" stroke="url(#empty-rings-fade-sm)" />
+              <circle cx="180" cy="180" r="76" stroke="url(#empty-rings-fade-sm)" />
+              <circle cx="180" cy="180" r="104" stroke="url(#empty-rings-fade-sm)" />
+              <circle cx="180" cy="180" r="132" stroke="url(#empty-rings-fade-sm)" />
+              <circle cx="180" cy="180" r="160" stroke="url(#empty-rings-fade-sm)" />
+            </svg>
+            <div class="relative z-10 flex flex-col items-center gap-4">
+              <div class="size-24 p-7 bg-gradient-to-b from-neutral-50 to-neutral-200 rounded-full inline-flex items-center justify-center shadow-xs" aria-hidden="true">
+                <svg class="size-10 shrink-0 drop-shadow-xs" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <path d="M8 4H24L32 12V34C32 35.1046 31.1046 36 30 36H8C6.89543 36 6 35.1046 6 34V6C6 4.89543 6.89543 4 8 4Z" fill="#7F56D9" />
+                  <path d="M24 4L32 12H26C24.8954 12 24 11.1046 24 10V4Z" fill="#FFFFFF" fill-opacity="0.3" />
+                  <path d="M25.6667 24.6667C25.6667 25.0203 25.5262 25.3594 25.2761 25.6095C25.0261 25.8595 24.687 26 24.3333 26H13.6667C13.313 26 12.9739 25.8595 12.7239 25.6095C12.4738 25.3594 12.3333 25.0203 12.3333 24.6667V17.3333C12.3333 16.9797 12.4738 16.6406 12.7239 16.3905C12.9739 16.1405 13.313 16 13.6667 16H17L18.3333 18H24.3333C24.687 18 25.0261 18.1405 25.2761 18.3905C25.5262 18.6406 25.6667 18.9797 25.6667 19.3333V24.6667Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="flex flex-col items-center gap-1 text-center">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="relative z-10 inline-flex items-center gap-3">
+              <button type="button" class="btn btn-sm btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-sm btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- md -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size md</span>
+          <div class="relative w-full max-w-80 flex flex-col items-center gap-8 py-8">
+            <svg class="pointer-events-none absolute left-1/2 top-[84px] -translate-x-1/2 -translate-y-1/2 size-[360px]" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="empty-rings-fade-md" cx="50%" cy="50%" r="50%">
+                  <stop offset="35%" stop-color="#e5e7eb" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#e5e7eb" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="180" cy="180" r="48" stroke="url(#empty-rings-fade-md)" />
+              <circle cx="180" cy="180" r="76" stroke="url(#empty-rings-fade-md)" />
+              <circle cx="180" cy="180" r="104" stroke="url(#empty-rings-fade-md)" />
+              <circle cx="180" cy="180" r="132" stroke="url(#empty-rings-fade-md)" />
+              <circle cx="180" cy="180" r="160" stroke="url(#empty-rings-fade-md)" />
+            </svg>
+            <div class="relative z-10 flex flex-col items-center gap-5">
+              <div class="size-24 p-7 bg-gradient-to-b from-neutral-50 to-neutral-200 rounded-full inline-flex items-center justify-center shadow-xs" aria-hidden="true">
+                <svg class="size-10 shrink-0 drop-shadow-xs" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <path d="M8 4H24L32 12V34C32 35.1046 31.1046 36 30 36H8C6.89543 36 6 35.1046 6 34V6C6 4.89543 6.89543 4 8 4Z" fill="#7F56D9" />
+                  <path d="M24 4L32 12H26C24.8954 12 24 11.1046 24 10V4Z" fill="#FFFFFF" fill-opacity="0.3" />
+                  <path d="M25.6667 24.6667C25.6667 25.0203 25.5262 25.3594 25.2761 25.6095C25.0261 25.8595 24.687 26 24.3333 26H13.6667C13.313 26 12.9739 25.8595 12.7239 25.6095C12.4738 25.3594 12.3333 25.0203 12.3333 24.6667V17.3333C12.3333 16.9797 12.4738 16.6406 12.7239 16.3905C12.9739 16.1405 13.313 16 13.6667 16H17L18.3333 18H24.3333C24.687 18 25.0261 18.1405 25.2761 18.3905C25.5262 18.6406 25.6667 18.9797 25.6667 19.3333V24.6667Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7">No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="relative z-10 inline-flex items-center gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-md btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- lg -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size lg</span>
+          <div class="relative w-full max-w-80 flex flex-col items-center gap-8 py-8">
+            <svg class="pointer-events-none absolute left-1/2 top-[84px] -translate-x-1/2 -translate-y-1/2 size-[360px]" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="empty-rings-fade-lg" cx="50%" cy="50%" r="50%">
+                  <stop offset="35%" stop-color="#e5e7eb" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#e5e7eb" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="180" cy="180" r="48" stroke="url(#empty-rings-fade-lg)" />
+              <circle cx="180" cy="180" r="76" stroke="url(#empty-rings-fade-lg)" />
+              <circle cx="180" cy="180" r="104" stroke="url(#empty-rings-fade-lg)" />
+              <circle cx="180" cy="180" r="132" stroke="url(#empty-rings-fade-lg)" />
+              <circle cx="180" cy="180" r="160" stroke="url(#empty-rings-fade-lg)" />
+            </svg>
+            <div class="relative z-10 flex flex-col items-center gap-5">
+              <div class="size-24 p-7 bg-gradient-to-b from-neutral-50 to-neutral-200 rounded-full inline-flex items-center justify-center shadow-xs" aria-hidden="true">
+                <svg class="size-10 shrink-0 drop-shadow-xs" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <path d="M8 4H24L32 12V34C32 35.1046 31.1046 36 30 36H8C6.89543 36 6 35.1046 6 34V6C6 4.89543 6.89543 4 8 4Z" fill="#7F56D9" />
+                  <path d="M24 4L32 12H26C24.8954 12 24 11.1046 24 10V4Z" fill="#FFFFFF" fill-opacity="0.3" />
+                  <path d="M25.6667 24.6667C25.6667 25.0203 25.5262 25.3594 25.2761 25.6095C25.0261 25.8595 24.687 26 24.3333 26H13.6667C13.313 26 12.9739 25.8595 12.7239 25.6095C12.4738 25.3594 12.3333 25.0203 12.3333 24.6667V17.3333C12.3333 16.9797 12.4738 16.6406 12.7239 16.3905C12.9739 16.1405 13.313 16 13.6667 16H17L18.3333 18H24.3333C24.687 18 25.0261 18.1405 25.2761 18.3905C25.5262 18.6406 25.6667 18.9797 25.6667 19.3333V24.6667Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-xl font-semibold text-neutral-900 leading-8">No projects found</h3>
+                <p class="text-base font-normal text-neutral-600 leading-6">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="relative z-10 inline-flex items-center gap-3">
+              <button type="button" class="btn btn-lg btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-lg btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Folder illustration -->
+    <section id="empty-folder" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Folder illustration</h2>
+        <p class="text-base text-neutral-600">Empty state with a translucent folder illustration and <code>0 results</code> status label across <code>sm</code>, <code>md</code>, and <code>lg</code> sizes.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-10 border border-neutral-200 rounded-xl p-10 bg-white">
+        <!-- sm -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size sm</span>
+          <div class="w-full max-w-80 flex flex-col items-center gap-6 py-4">
+            <div class="flex flex-col items-center gap-3">
+              <svg class="size-20 shrink-0" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="empty-folder-back-sm" x1="48" y1="14" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D5D7DA" />
+                    <stop offset="1" stop-color="#A4A7AE" />
+                  </linearGradient>
+                  <linearGradient id="empty-folder-front-sm" x1="48" y1="30" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A4A7AE" stop-opacity="0.82" />
+                    <stop offset="1" stop-color="#717680" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <path d="M8 22C8 17.5817 11.5817 14 16 14H33.3726C35.4943 14 37.5291 14.8429 39.0294 16.3431L43.6863 21H80C84.4183 21 88 24.5817 88 29V74C88 78.4183 84.4183 82 80 82H16C11.5817 82 8 78.4183 8 74V22Z" fill="url(#empty-folder-back-sm)" />
+                <rect x="14" y="24" width="68" height="44" rx="6" fill="#FFFFFF" />
+                <rect x="22" y="34" width="52" height="3" rx="1.5" fill="#181D27" fill-opacity="0.35" />
+                <rect x="22" y="42" width="34" height="2" rx="1" fill="#181D27" fill-opacity="0.3" />
+                <rect x="22" y="48" width="46" height="2" rx="1" fill="#181D27" fill-opacity="0.25" />
+                <rect x="8" y="30" width="80" height="52" rx="8" fill="url(#empty-folder-front-sm)" stroke="#FFFFFF" stroke-opacity="0.35" />
+                <text x="16" y="46" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">0 <tspan fill-opacity="0.72" font-weight="600">results</tspan></text>
+                <circle cx="19" cy="68" r="3" fill="#FFFFFF" />
+                <text x="26" y="71" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">UUI <tspan fill-opacity="0.72" font-weight="600">Projects™</tspan></text>
+              </svg>
+              <div class="flex flex-col items-center gap-1 text-center">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <button type="button" class="btn btn-sm btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-sm btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- md -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size md</span>
+          <div class="w-full max-w-80 flex flex-col items-center gap-8 py-4">
+            <div class="flex flex-col items-center gap-3">
+              <svg class="size-24 shrink-0" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="empty-folder-back-md" x1="48" y1="14" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D5D7DA" />
+                    <stop offset="1" stop-color="#A4A7AE" />
+                  </linearGradient>
+                  <linearGradient id="empty-folder-front-md" x1="48" y1="30" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A4A7AE" stop-opacity="0.82" />
+                    <stop offset="1" stop-color="#717680" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <path d="M8 22C8 17.5817 11.5817 14 16 14H33.3726C35.4943 14 37.5291 14.8429 39.0294 16.3431L43.6863 21H80C84.4183 21 88 24.5817 88 29V74C88 78.4183 84.4183 82 80 82H16C11.5817 82 8 78.4183 8 74V22Z" fill="url(#empty-folder-back-md)" />
+                <rect x="14" y="24" width="68" height="44" rx="6" fill="#FFFFFF" />
+                <rect x="22" y="34" width="52" height="3" rx="1.5" fill="#181D27" fill-opacity="0.35" />
+                <rect x="22" y="42" width="34" height="2" rx="1" fill="#181D27" fill-opacity="0.3" />
+                <rect x="22" y="48" width="46" height="2" rx="1" fill="#181D27" fill-opacity="0.25" />
+                <rect x="8" y="30" width="80" height="52" rx="8" fill="url(#empty-folder-front-md)" stroke="#FFFFFF" stroke-opacity="0.35" />
+                <text x="16" y="46" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">0 <tspan fill-opacity="0.72" font-weight="600">results</tspan></text>
+                <circle cx="19" cy="68" r="3" fill="#FFFFFF" />
+                <text x="26" y="71" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">UUI <tspan fill-opacity="0.72" font-weight="600">Projects™</tspan></text>
+              </svg>
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7">No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-md btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- lg -->
+        <article class="flex flex-col items-center gap-4">
+          <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">Size lg</span>
+          <div class="w-full max-w-80 flex flex-col items-center gap-8 py-4">
+            <div class="flex flex-col items-center gap-3">
+              <svg class="size-28 shrink-0" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="empty-folder-back-lg" x1="48" y1="14" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D5D7DA" />
+                    <stop offset="1" stop-color="#A4A7AE" />
+                  </linearGradient>
+                  <linearGradient id="empty-folder-front-lg" x1="48" y1="30" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A4A7AE" stop-opacity="0.82" />
+                    <stop offset="1" stop-color="#717680" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <path d="M8 22C8 17.5817 11.5817 14 16 14H33.3726C35.4943 14 37.5291 14.8429 39.0294 16.3431L43.6863 21H80C84.4183 21 88 24.5817 88 29V74C88 78.4183 84.4183 82 80 82H16C11.5817 82 8 78.4183 8 74V22Z" fill="url(#empty-folder-back-lg)" />
+                <rect x="14" y="24" width="68" height="44" rx="6" fill="#FFFFFF" />
+                <rect x="22" y="34" width="52" height="3" rx="1.5" fill="#181D27" fill-opacity="0.35" />
+                <rect x="22" y="42" width="34" height="2" rx="1" fill="#181D27" fill-opacity="0.3" />
+                <rect x="22" y="48" width="46" height="2" rx="1" fill="#181D27" fill-opacity="0.25" />
+                <rect x="8" y="30" width="80" height="52" rx="8" fill="url(#empty-folder-front-lg)" stroke="#FFFFFF" stroke-opacity="0.35" />
+                <text x="16" y="46" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">0 <tspan fill-opacity="0.72" font-weight="600">results</tspan></text>
+                <circle cx="19" cy="68" r="3" fill="#FFFFFF" />
+                <text x="26" y="71" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">UUI <tspan fill-opacity="0.72" font-weight="600">Projects™</tspan></text>
+              </svg>
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-xl font-semibold text-neutral-900 leading-8">No projects found</h3>
+                <p class="text-base font-normal text-neutral-600 leading-6">Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <button type="button" class="btn btn-lg btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-lg btn-primary">
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Working Example -->
+    <section id="empty-demo" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Filter projects in real time, switch between empty-state visual styles and sizes, clear the search, or create a new project.</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl border border-neutral-200/80 p-6 flex flex-col gap-5" data-demo-empty-scope data-style="modern" data-size="md">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="input-control input-md px-3.5 gap-2 w-80 bg-white">
+            <span data-icon="general/search-lg" class="size-5 inline-flex items-center justify-center text-neutral-400 shrink-0" aria-hidden="true"></span>
+            <input type="search" value="Landing page design" placeholder="Search projects..." aria-label="Search projects" class="input-native" data-demo-empty-search />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Empty state style">
+              <button type="button" class="btn-group-item is-active" data-demo-empty-style="modern" aria-pressed="true">Modern</button>
+              <button type="button" class="btn-group-item" data-demo-empty-style="rings" aria-pressed="false">Concentric rings</button>
+              <button type="button" class="btn-group-item" data-demo-empty-style="folder" aria-pressed="false">Folder</button>
+            </div>
+
+            <div class="btn-group btn-group-sm" role="group" aria-label="Empty state size">
+              <button type="button" class="btn-group-item" data-demo-empty-size="sm" aria-pressed="false">sm</button>
+              <button type="button" class="btn-group-item is-active" data-demo-empty-size="md" aria-pressed="true">md</button>
+              <button type="button" class="btn-group-item" data-demo-empty-size="lg" aria-pressed="false">lg</button>
+            </div>
+
+            <button type="button" class="btn btn-sm btn-secondary" data-demo-empty-reset>Reset</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-neutral-200 p-8 min-h-[340px] flex flex-col justify-center overflow-hidden">
+          <ul class="divide-y divide-neutral-200 hidden" data-demo-empty-list></ul>
+
+          <div class="relative mx-auto w-full max-w-80 flex flex-col items-center gap-8 py-4" data-demo-empty-panel>
+            <!-- Concentric rings backdrop (shown only when data-style="rings") -->
+            <svg class="pointer-events-none absolute left-1/2 top-[76px] -translate-x-1/2 -translate-y-1/2 size-[360px] hidden" data-demo-empty-rings-bg viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="empty-rings-fade-demo" cx="50%" cy="50%" r="50%">
+                  <stop offset="35%" stop-color="#e5e7eb" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#e5e7eb" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="180" cy="180" r="48" stroke="url(#empty-rings-fade-demo)" />
+              <circle cx="180" cy="180" r="76" stroke="url(#empty-rings-fade-demo)" />
+              <circle cx="180" cy="180" r="104" stroke="url(#empty-rings-fade-demo)" />
+              <circle cx="180" cy="180" r="132" stroke="url(#empty-rings-fade-demo)" />
+              <circle cx="180" cy="180" r="160" stroke="url(#empty-rings-fade-demo)" />
+            </svg>
+
+            <div class="relative z-10 flex flex-col items-center gap-5">
+              <!-- Modern icon -->
+              <div class="size-12 rounded-[10px] bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center" data-demo-empty-visual="modern" aria-hidden="true">
+                <span data-icon="general/search-lg" class="size-6 inline-flex items-center justify-center text-neutral-700"></span>
+              </div>
+
+              <!-- Rings badge -->
+              <div class="size-24 p-7 bg-gradient-to-b from-neutral-50 to-neutral-200 rounded-full inline-flex items-center justify-center shadow-xs hidden" data-demo-empty-visual="rings" aria-hidden="true">
+                <svg class="size-10 shrink-0 drop-shadow-xs" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <path d="M8 4H24L32 12V34C32 35.1046 31.1046 36 30 36H8C6.89543 36 6 35.1046 6 34V6C6 4.89543 6.89543 4 8 4Z" fill="#7F56D9" />
+                  <path d="M24 4L32 12H26C24.8954 12 24 11.1046 24 10V4Z" fill="#FFFFFF" fill-opacity="0.3" />
+                  <path d="M25.6667 24.6667C25.6667 25.0203 25.5262 25.3594 25.2761 25.6095C25.0261 25.8595 24.687 26 24.3333 26H13.6667C13.313 26 12.9739 25.8595 12.7239 25.6095C12.4738 25.3594 12.3333 25.0203 12.3333 24.6667V17.3333C12.3333 16.9797 12.4738 16.6406 12.7239 16.3905C12.9739 16.1405 13.313 16 13.6667 16H17L18.3333 18H24.3333C24.687 18 25.0261 18.1405 25.2761 18.3905C25.5262 18.6406 25.6667 18.9797 25.6667 19.3333V24.6667Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Folder illustration -->
+              <svg class="size-24 shrink-0 hidden" data-demo-empty-visual="folder" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="empty-folder-back-demo" x1="48" y1="14" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D5D7DA" />
+                    <stop offset="1" stop-color="#A4A7AE" />
+                  </linearGradient>
+                  <linearGradient id="empty-folder-front-demo" x1="48" y1="30" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A4A7AE" stop-opacity="0.82" />
+                    <stop offset="1" stop-color="#717680" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <path d="M8 22C8 17.5817 11.5817 14 16 14H33.3726C35.4943 14 37.5291 14.8429 39.0294 16.3431L43.6863 21H80C84.4183 21 88 24.5817 88 29V74C88 78.4183 84.4183 82 80 82H16C11.5817 82 8 78.4183 8 74V22Z" fill="url(#empty-folder-back-demo)" />
+                <rect x="14" y="24" width="68" height="44" rx="6" fill="#FFFFFF" />
+                <rect x="22" y="34" width="52" height="3" rx="1.5" fill="#181D27" fill-opacity="0.35" />
+                <rect x="22" y="42" width="34" height="2" rx="1" fill="#181D27" fill-opacity="0.3" />
+                <rect x="22" y="48" width="46" height="2" rx="1" fill="#181D27" fill-opacity="0.25" />
+                <rect x="8" y="30" width="80" height="52" rx="8" fill="url(#empty-folder-front-demo)" stroke="#FFFFFF" stroke-opacity="0.35" />
+                <text x="16" y="46" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">0 <tspan fill-opacity="0.72" font-weight="600">results</tspan></text>
+                <circle cx="19" cy="68" r="3" fill="#FFFFFF" />
+                <text x="26" y="71" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">UUI <tspan fill-opacity="0.72" font-weight="600">Projects™</tspan></text>
+              </svg>
+
+              <div class="flex flex-col items-center gap-2 text-center">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7" data-demo-empty-title>No projects found</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5" data-demo-empty-desc>Your search “Landing page design” did not match any projects. Please try again.</p>
+              </div>
+            </div>
+
+            <div class="relative z-10 inline-flex items-center gap-3">
+              <button type="button" class="btn btn-md btn-secondary" data-demo-empty-clear>Clear search</button>
+              <button type="button" class="btn btn-md btn-primary" data-demo-empty-create>
+                <span data-icon="general/plus" class="size-5 inline-flex items-center justify-center opacity-80" aria-hidden="true"></span>
+                <span>New project</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-neutral-600" role="status" aria-live="polite" data-demo-empty-status>
+          Showing 0 of 4 projects for query “Landing page design”.
+        </p>
+      </div>
+    </section>
+  </main>
+</div>

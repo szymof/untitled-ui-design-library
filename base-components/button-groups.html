@@ -1,0 +1,270 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Button groups</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Button groups</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Button groups combine sets of buttons into toolbars or split buttons for more complex components. Button groups are also useful for acting as mini “tabs” in UI, for example, switching between date ranges.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-6 w-full max-w-[1440px]">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Variants</h2>
+
+      <!-- Group 1: Text only -->
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Text only</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Default</span>
+            <div>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Text button group sm default">
+                <button type="button" class="btn-group-item">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+              </div>
+            </div>
+            <div>
+              <div class="btn-group btn-group-md" role="group" aria-label="Text button group md default">
+                <button type="button" class="btn-group-item">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 py-3">
+            <span class="text-xs font-medium text-neutral-500">Active</span>
+            <div>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Text button group sm active">
+                <button type="button" class="btn-group-item is-active">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+              </div>
+            </div>
+            <div>
+              <div class="btn-group btn-group-md" role="group" aria-label="Text button group md active">
+                <button type="button" class="btn-group-item is-active">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+                <button type="button" class="btn-group-item">Text</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Click segments to switch active range</span>
+          </div>
+          <div class="btn-group btn-group-md" data-demo-btn-group role="group" aria-label="Date range selector">
+            <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+            <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+            <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 2: Leading icon -->
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Leading icon</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Default</span>
+            <div>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Leading icon button group sm default">
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="btn-group btn-group-md" role="group" aria-label="Leading icon button group md default">
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 py-3">
+            <span class="text-xs font-medium text-neutral-500">Active</span>
+            <div>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Leading icon button group sm active">
+                <button type="button" class="btn-group-item is-active">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="btn-group btn-group-md" role="group" aria-label="Leading icon button group md active">
+                <button type="button" class="btn-group-item is-active">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="btn-group-item">
+                  <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                  <span>Text</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Click segments to switch active view</span>
+          </div>
+          <div class="btn-group btn-group-md" data-demo-btn-group role="group" aria-label="View mode selector">
+            <button type="button" class="btn-group-item" aria-pressed="true">
+              <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              <span>Overview</span>
+            </button>
+            <button type="button" class="btn-group-item" aria-pressed="false">
+              <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              <span>Activity</span>
+            </button>
+            <button type="button" class="btn-group-item" aria-pressed="false">
+              <span data-icon="shapes/shapes-01" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              <span>Settings</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 3: Icon only -->
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Icon only</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Default</span>
+            <div>
+              <div class="btn-group btn-group-sm btn-group-icon-only" role="group" aria-label="Icon only button group sm default">
+                <button type="button" class="btn-group-item" aria-label="Previous">
+                  <span data-icon="arrows/arrows-24" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item" aria-label="Add">
+                  <span data-icon="general/plus" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item" aria-label="Next">
+                  <span data-icon="arrows/arrow-right" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="btn-group btn-group-md btn-group-icon-only" role="group" aria-label="Icon only button group md default">
+                <button type="button" class="btn-group-item" aria-label="Previous">
+                  <span data-icon="arrows/arrows-24" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item" aria-label="Add">
+                  <span data-icon="general/plus" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item" aria-label="Next">
+                  <span data-icon="arrows/arrow-right" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-8 py-3">
+            <span class="text-xs font-medium text-neutral-500">Active</span>
+            <div>
+              <div class="btn-group btn-group-sm btn-group-icon-only" role="group" aria-label="Icon only button group sm active">
+                <button type="button" class="btn-group-item" aria-label="Previous">
+                  <span data-icon="arrows/arrows-24" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item is-active" aria-label="Add">
+                  <span data-icon="general/plus" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item" aria-label="Next">
+                  <span data-icon="arrows/arrow-right" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="btn-group btn-group-md btn-group-icon-only" role="group" aria-label="Icon only button group md active">
+                <button type="button" class="btn-group-item" aria-label="Previous">
+                  <span data-icon="arrows/arrows-24" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item is-active" aria-label="Add">
+                  <span data-icon="general/plus" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-group-item" aria-label="Next">
+                  <span data-icon="arrows/arrow-right" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Hover, Tab to focus, or click toolbar actions</span>
+          </div>
+          <div class="btn-group btn-group-md btn-group-icon-only" data-demo-btn-group role="group" aria-label="Interactive icon toolbar">
+            <button type="button" class="btn-group-item" aria-label="Previous" aria-pressed="false">
+              <span data-icon="arrows/arrows-24" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-group-item" aria-label="Add" aria-pressed="true">
+              <span data-icon="general/plus" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-group-item" aria-label="Next" aria-pressed="false">
+              <span data-icon="arrows/arrow-right" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

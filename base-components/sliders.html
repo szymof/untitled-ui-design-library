@@ -1,0 +1,106 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Sliders</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Sliders</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Sliders allow users to select a range of data points. They’re useful for dynamic filtering of data.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-6 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Range sliders</h2>
+
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Dual-thumb range (0% – 100%)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Range</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No label</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Bottom labels</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">0% – 25%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:25%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:25%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:25%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:25%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:0%">0%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:25%">25%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">0% – 50%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:50%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:50%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:50%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:50%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:0%">0%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:50%">50%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">0% – 75%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:75%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:75%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:75%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:75%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:0%">0%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:75%">75%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">0% – 100%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:100%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:100%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:0%;width:100%"></div><span class="slider-thumb" style="left:0%"></span><span class="slider-thumb" style="left:100%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:0%">0%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:100%">100%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">25% – 50%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:25%;width:25%"></div><span class="slider-thumb" style="left:25%"></span><span class="slider-thumb" style="left:50%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:25%;width:25%"></div><span class="slider-thumb" style="left:25%"></span><span class="slider-thumb" style="left:50%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:25%">25%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:50%">50%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">25% – 75%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:25%;width:50%"></div><span class="slider-thumb" style="left:25%"></span><span class="slider-thumb" style="left:75%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:25%;width:50%"></div><span class="slider-thumb" style="left:25%"></span><span class="slider-thumb" style="left:75%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:25%">25%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:75%">75%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">25% – 100%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:25%;width:75%"></div><span class="slider-thumb" style="left:25%"></span><span class="slider-thumb" style="left:100%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:25%;width:75%"></div><span class="slider-thumb" style="left:25%"></span><span class="slider-thumb" style="left:100%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:25%">25%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:100%">100%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">50% – 75%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:50%;width:25%"></div><span class="slider-thumb" style="left:50%"></span><span class="slider-thumb" style="left:75%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:50%;width:25%"></div><span class="slider-thumb" style="left:50%"></span><span class="slider-thumb" style="left:75%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:50%">50%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:75%">75%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">50% – 100%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:50%;width:50%"></div><span class="slider-thumb" style="left:50%"></span><span class="slider-thumb" style="left:100%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:50%;width:50%"></div><span class="slider-thumb" style="left:50%"></span><span class="slider-thumb" style="left:100%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:50%">50%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:100%">100%</span></div></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr_1fr] items-center gap-12 py-4">
+            <span class="text-xs font-medium text-neutral-500 tabular-nums">75% – 100%</span>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:75%;width:25%"></div><span class="slider-thumb" style="left:75%"></span><span class="slider-thumb" style="left:100%"></span></div></div></div>
+            <div class="px-3"><div class="w-full py-2"><div class="slider-track"><div class="slider-fill" style="left:75%;width:25%"></div><span class="slider-thumb" style="left:75%"></span><span class="slider-thumb" style="left:100%"></span></div><div class="relative h-5 mt-3"><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:75%">75%</span><span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" style="left:100%">100%</span></div></div></div>
+          </div>
+        </div>
+
+        <div class="bg-neutral-50 rounded-lg px-6 py-5 border border-neutral-200/80 flex flex-col gap-4" data-demo-slider>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+              <span class="text-xs text-neutral-400">Drag either handle to adjust the selected range</span>
+            </div>
+            <span class="text-sm font-semibold text-neutral-900 tabular-nums" data-demo-slider-summary>25% – 75%</span>
+          </div>
+          <div class="px-3 py-2">
+            <div class="slider-track">
+              <div class="slider-fill" data-demo-slider-fill style="left:25%;width:50%"></div>
+              <input type="range" min="0" max="100" value="25" aria-label="Minimum range percentage" data-demo-slider-min class="slider-native" />
+              <input type="range" min="0" max="100" value="75" aria-label="Maximum range percentage" data-demo-slider-max class="slider-native" />
+            </div>
+            <div class="relative h-5 mt-3">
+              <span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" data-demo-slider-min-label style="left:25%">25%</span>
+              <span class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums" data-demo-slider-max-label style="left:75%">75%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,546 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Shared assets</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Banners</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Banners</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">A banner displays a brief, important message or announcement within an application or web app, and provides actions for users to respond or dismiss it. Banners can appear at the top or bottom of the interface or website, and only one banner should be shown at a time.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#email-capture-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Email capture</a>
+        <a href="#announcement-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Announcement</a>
+        <a href="#cookie-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Cookie consent</a>
+        <a href="#slim-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Slim announcement</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-10">
+    <!-- 1. Email capture banners -->
+    <section id="email-capture-banners" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Email capture banners</h2>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Default</span>
+          <div class="banner banner-light">
+            <div class="banner-inner">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 5.833 9.075 10.436a1.667 1.667 0 0 0 1.85 0L17.5 5.833M4.167 15.833h11.666A1.667 1.667 0 0 0 17.5 14.167V5.833a1.667 1.667 0 0 0-1.667-1.666H4.167A1.667 1.667 0 0 0 2.5 5.833v8.334a1.667 1.667 0 0 0 1.667 1.666Z"/>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <p class="text-neutral-700 text-sm font-semibold leading-5 truncate">Stay up to date with the latest news and updates</p>
+                  <p class="text-neutral-600 text-sm font-normal leading-5 truncate">Be the first to hear about new components, updates, and design resources.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="w-80 flex items-center gap-3">
+                  <div class="input-control input-sm px-3 flex-1">
+                    <input type="email" class="input-native" placeholder="Enter your email" aria-label="Email address" tabindex="-1" readonly>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Subscribe</button>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm size-9" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-light">
+            <div class="p-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5 flex-1">
+                  <p class="text-neutral-700 text-sm font-semibold leading-5">Stay up to date with the latest news</p>
+                  <p class="text-neutral-600 text-sm font-normal leading-5">Be the first to hear about new components, updates, and design resources.</p>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="input-control input-sm px-3 w-full">
+                  <input type="email" class="input-native" placeholder="Enter your email" aria-label="Email address" tabindex="-1" readonly>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary w-full whitespace-nowrap">Subscribe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Brand</span>
+          <div class="banner banner-brand">
+            <div class="banner-inner">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="banner-icon-brand" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 5.833 9.075 10.436a1.667 1.667 0 0 0 1.85 0L17.5 5.833M4.167 15.833h11.666A1.667 1.667 0 0 0 17.5 14.167V5.833a1.667 1.667 0 0 0-1.667-1.666H4.167A1.667 1.667 0 0 0 2.5 5.833v8.334a1.667 1.667 0 0 0 1.667 1.666Z"/>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <p class="text-white text-sm font-semibold leading-5 truncate">Stay up to date with the latest news and updates</p>
+                  <p class="text-brand-200 text-sm font-normal leading-5 truncate">Be the first to hear about new components, updates, and design resources.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="w-80 flex items-center gap-3">
+                  <div class="input-control input-sm px-3 banner-brand-input flex-1">
+                    <input type="email" class="input-native" placeholder="Enter your email" aria-label="Email address" tabindex="-1" readonly>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary whitespace-nowrap">Subscribe</button>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-brand">
+            <div class="p-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5 flex-1">
+                  <p class="text-white text-sm font-semibold leading-5">Stay up to date with the latest news</p>
+                  <p class="text-brand-200 text-sm font-normal leading-5">Be the first to hear about new components, updates, and design resources.</p>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="input-control input-sm px-3 banner-brand-input w-full">
+                  <input type="email" class="input-native" placeholder="Enter your email" aria-label="Email address" tabindex="-1" readonly>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary w-full whitespace-nowrap">Subscribe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Enter an email and subscribe, or dismiss the banner</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-tertiary hidden whitespace-nowrap" data-demo-banner-reset>Restore banner</button>
+        </div>
+        <div class="banner banner-light rounded-lg border border-neutral-200 overflow-hidden" data-demo-banner>
+          <div class="banner-inner">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 5.833 9.075 10.436a1.667 1.667 0 0 0 1.85 0L17.5 5.833M4.167 15.833h11.666A1.667 1.667 0 0 0 17.5 14.167V5.833a1.667 1.667 0 0 0-1.667-1.666H4.167A1.667 1.667 0 0 0 2.5 5.833v8.334a1.667 1.667 0 0 0 1.667 1.666Z"/>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <p class="text-neutral-700 text-sm font-semibold leading-5 truncate">Stay up to date with the latest news and updates</p>
+                <p class="text-neutral-600 text-sm font-normal leading-5 truncate">Be the first to hear about new components, updates, and design resources.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <form class="w-80 flex items-center gap-3" data-demo-banner-form>
+                <div class="input-control input-sm px-3 flex-1">
+                  <input type="email" required class="input-native" placeholder="Enter your email" aria-label="Email address">
+                </div>
+                <button type="submit" class="btn btn-sm btn-secondary whitespace-nowrap">Subscribe</button>
+              </form>
+              <button type="button" class="btn-close-x btn-close-x-sm size-9" aria-label="Dismiss banner" data-demo-banner-dismiss>
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+
+    <!-- 2. Announcement banners -->
+    <section id="announcement-banners" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Announcement banners</h2>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Default</span>
+          <div class="banner banner-light">
+            <div class="banner-inner">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z"/>
+                    <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z"/>
+                  </svg>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                  <span class="text-neutral-700 text-sm font-semibold leading-5">We’ve just announced our Series A!</span>
+                  <span class="text-neutral-600 text-sm font-normal leading-5">Read about it from our CEO.</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Read update</button>
+                <button type="button" class="btn-close-x btn-close-x-sm size-9" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-light">
+            <div class="p-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z"/>
+                    <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z"/>
+                  </svg>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <p class="text-neutral-700 text-sm font-semibold leading-5">We’ve just announced our Series A!</p>
+                <p class="text-neutral-600 text-sm font-normal leading-5">Read about it from our CEO.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary w-full whitespace-nowrap">Read update</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Brand</span>
+          <div class="banner banner-brand">
+            <div class="banner-inner">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="banner-icon-brand" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z"/>
+                    <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z"/>
+                  </svg>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                  <span class="text-white text-sm font-semibold leading-5">We’ve just announced our Series A!</span>
+                  <span class="text-brand-200 text-sm font-normal leading-5">Read about it from our CEO.</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary whitespace-nowrap">Read update</button>
+                <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-brand">
+            <div class="p-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="banner-icon-brand" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z"/>
+                    <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z"/>
+                  </svg>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <p class="text-white text-sm font-semibold leading-5">We’ve just announced our Series A!</p>
+                <p class="text-brand-100 text-sm font-normal leading-5">Read about it from our CEO.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary w-full whitespace-nowrap">Read update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Click the action button or dismiss the announcement banner</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-tertiary hidden whitespace-nowrap" data-demo-banner-reset>Restore banner</button>
+        </div>
+        <div class="banner banner-brand rounded-lg overflow-hidden" data-demo-banner>
+          <div class="banner-inner">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="banner-icon-brand" aria-hidden="true">
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z"/>
+                  <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z"/>
+                </svg>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                <span class="text-white text-sm font-semibold leading-5">We’ve just announced our Series A!</span>
+                <span class="text-brand-200 text-sm font-normal leading-5">Read about it from our CEO.</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary whitespace-nowrap" data-demo-banner-action="Opening Series A announcement...">Read update</button>
+              <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9" aria-label="Dismiss banner" data-demo-banner-dismiss>
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+
+    <!-- 3. Cookie consent banners -->
+    <section id="cookie-banners" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Cookie consent banners</h2>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Default</span>
+          <div class="banner banner-light">
+            <div class="banner-inner">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span data-icon="general/check-verified-02" class="size-5 inline-flex items-center justify-center text-brand-500 shrink-0" aria-hidden="true"></span>
+                <p class="text-neutral-600 text-sm font-normal leading-5">
+                  <strong class="text-neutral-700 font-semibold">We use third-party cookies in order to personalize your experience</strong>
+                  Read our <a href="#cookie-policy" class="underline hover:text-neutral-900">Cookie Policy</a>.
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap">Decline</button>
+                  <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Allow</button>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm size-9" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-light">
+            <div class="p-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <span data-icon="general/check-verified-02" class="size-5 inline-flex items-center justify-center text-brand-500 shrink-0" aria-hidden="true"></span>
+                <button type="button" class="btn-close-x btn-close-x-sm size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-2">
+                <p class="text-neutral-700 text-sm font-semibold leading-5">We use third-party cookies in order to personalize your experience</p>
+                <p class="text-neutral-600 text-sm font-normal leading-5">Read our <a href="#cookie-policy" class="underline hover:text-neutral-900">Cookie Policy</a>.</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <button type="button" class="btn btn-sm btn-primary w-full whitespace-nowrap">Allow</button>
+                <button type="button" class="btn btn-sm btn-secondary w-full whitespace-nowrap">Decline</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Brand</span>
+          <div class="banner banner-brand">
+            <div class="banner-inner">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span data-icon="general/check-verified-02" class="size-5 inline-flex items-center justify-center text-brand-300 shrink-0" aria-hidden="true"></span>
+                <p class="text-brand-200 text-sm font-normal leading-5">
+                  <strong class="text-white font-semibold">We use third-party cookies in order to personalize your experience</strong>
+                  Read our <a href="#cookie-policy" class="underline hover:text-white">Cookie Policy</a>.
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary whitespace-nowrap">Decline</button>
+                  <button type="button" class="btn btn-sm btn-primary whitespace-nowrap">Allow</button>
+                </div>
+                <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-brand">
+            <div class="p-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <span data-icon="general/check-verified-02" class="size-5 inline-flex items-center justify-center text-brand-300 shrink-0" aria-hidden="true"></span>
+                <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                  <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-2">
+                <p class="text-white text-sm font-semibold leading-5">We use third-party cookies in order to personalize your experience</p>
+                <p class="text-brand-200 text-sm font-normal leading-5">Read our <a href="#cookie-policy" class="underline hover:text-white">Cookie Policy</a>.</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <button type="button" class="btn btn-sm btn-primary w-full whitespace-nowrap">Allow</button>
+                <button type="button" class="btn btn-sm btn-secondary banner-brand-secondary w-full whitespace-nowrap">Decline</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Accept, decline, or dismiss cookie preferences</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-tertiary hidden whitespace-nowrap" data-demo-banner-reset>Restore banner</button>
+        </div>
+        <div class="banner banner-light rounded-lg border border-neutral-200 overflow-hidden" data-demo-banner>
+          <div class="banner-inner">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span data-icon="general/check-verified-02" class="size-5 inline-flex items-center justify-center text-brand-500 shrink-0" aria-hidden="true"></span>
+              <p class="text-neutral-600 text-sm font-normal leading-5">
+                <strong class="text-neutral-700 font-semibold">We use third-party cookies in order to personalize your experience</strong>
+                Read our <a href="#cookie-policy" class="underline hover:text-neutral-900">Cookie Policy</a>.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-banner-action="Preferences saved: Cookies declined." data-demo-banner-close-on-action>Decline</button>
+                <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-banner-action="Preferences saved: Cookies allowed." data-demo-banner-close-on-action>Allow</button>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm size-9" aria-label="Dismiss banner" data-demo-banner-dismiss>
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+
+    <!-- 4. Slim announcement banners -->
+    <section id="slim-banners" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Slim announcement banners</h2>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6 border-b border-neutral-100">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Default</span>
+          <div class="banner banner-light banner-slim">
+            <div class="banner-inner">
+              <div class="w-9 shrink-0" aria-hidden="true"></div>
+              <p class="flex-1 text-center text-neutral-600 text-sm font-normal leading-5">
+                <strong class="text-neutral-700 font-semibold">We’ve just launched a new feature!</strong>
+                Check out the <a href="#new-dashboard" class="underline hover:text-neutral-900">new dashboard</a>.
+              </p>
+              <button type="button" class="btn-close-x btn-close-x-sm size-9 shrink-0" aria-label="Dismiss banner">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-light banner-slim-mobile">
+            <div class="p-4 flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5 flex-1">
+                <p class="text-neutral-700 text-sm font-semibold leading-5">We’ve just launched a new feature!</p>
+                <p class="text-neutral-600 text-sm font-normal leading-5">Check out the <a href="#new-dashboard" class="underline hover:text-neutral-900">new dashboard</a>.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="grid grid-cols-[110px_1fr_384px] items-start gap-8 py-6">
+          <span class="text-xs font-medium text-neutral-500 pt-3">Brand</span>
+          <div class="banner banner-brand banner-slim">
+            <div class="banner-inner">
+              <div class="w-9 shrink-0" aria-hidden="true"></div>
+              <p class="flex-1 text-center text-brand-200 text-sm font-normal leading-5">
+                <strong class="text-white font-semibold">We’ve just launched a new feature!</strong>
+                Check out the <a href="#new-dashboard" class="underline hover:text-white">new dashboard</a>.
+              </p>
+              <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9 shrink-0" aria-label="Dismiss banner">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="banner-mobile banner-brand">
+            <div class="p-4 flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5 flex-1">
+                <p class="text-white text-sm font-semibold leading-5">We’ve just launched a new feature!</p>
+                <p class="text-brand-200 text-sm font-normal leading-5">Check out the <a href="#new-dashboard" class="underline hover:text-white">new dashboard</a>.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9 -mt-2 -mr-2 shrink-0" aria-label="Dismiss banner">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Dismiss and restore the slim announcement banner</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-tertiary hidden whitespace-nowrap" data-demo-banner-reset>Restore banner</button>
+        </div>
+        <div class="banner banner-brand banner-slim rounded-lg overflow-hidden" data-demo-banner>
+          <div class="banner-inner">
+            <div class="w-9 shrink-0" aria-hidden="true"></div>
+            <p class="flex-1 text-center text-brand-200 text-sm font-normal leading-5">
+              <strong class="text-white font-semibold">We’ve just launched a new feature!</strong>
+              Check out the <a href="#new-dashboard" class="underline hover:text-white" data-demo-banner-action="Navigating to the new dashboard...">new dashboard</a>.
+            </p>
+            <button type="button" class="btn-close-x btn-close-x-sm btn-close-x-dark size-9 shrink-0" aria-label="Dismiss banner" data-demo-banner-dismiss>
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <p class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+  </main>
+</div>

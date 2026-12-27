@@ -1,0 +1,182 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Shared assets</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Background overlay</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Background overlay</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">Background overlays (also commonly known as dimmers) are used for hiding content. They’re commonly used to disable disable functionality in conjunction with modals, notifications, or other important content.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#overlay-variants" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Overlay variants</a>
+        <a href="#working-example" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-10">
+    <!-- 1. Overlay variants -->
+    <section id="overlay-variants" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Overlay variants</h2>
+        <span class="text-xs font-medium text-neutral-500">5 variants · Dim &amp; Backdrop blur</span>
+      </div>
+      <div class="grid grid-cols-3 gap-6">
+        <!-- Default (blur) -->
+        <div class="flex flex-col gap-3">
+          <div class="relative h-72 rounded-xl border border-neutral-200 overflow-hidden bg-cover bg-center" style="background-image: url('/assets/effect-styles/blurs/blurs_background.png');">
+            <div class="bg-overlay bg-overlay-default p-6">
+              <div class="w-full max-w-[28rem] rounded-xl bg-white p-6 shadow-xl border border-neutral-200 flex flex-col gap-2">
+                <p class="text-base font-semibold text-neutral-900">Modal content</p>
+                <p class="text-sm text-neutral-600 leading-5">Primary focus remains crisp above the dimmed backdrop.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-medium text-neutral-900">Default (blur)</span>
+            <span class="text-xs font-mono text-neutral-500">neutral-950/70 · blur(8px)</span>
+          </div>
+        </div>
+
+        <!-- Subtle -->
+        <div class="flex flex-col gap-3">
+          <div class="relative h-72 rounded-xl border border-neutral-200 overflow-hidden bg-cover bg-center" style="background-image: url('/assets/effect-styles/blurs/blurs_background.png');">
+            <div class="bg-overlay bg-overlay-subtle p-6">
+              <div class="w-full max-w-[28rem] rounded-xl bg-white p-6 shadow-xl border border-neutral-200 flex flex-col gap-2">
+                <p class="text-base font-semibold text-neutral-900">Subtle dimmer</p>
+                <p class="text-sm text-neutral-600 leading-5">Lighter dimming for slideout menus and drawers.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-medium text-neutral-900">Subtle (50%)</span>
+            <span class="text-xs font-mono text-neutral-500">neutral-950/50 · blur(4px)</span>
+          </div>
+        </div>
+
+        <!-- Heavy -->
+        <div class="flex flex-col gap-3">
+          <div class="relative h-72 rounded-xl border border-neutral-200 overflow-hidden bg-cover bg-center" style="background-image: url('/assets/effect-styles/blurs/blurs_background.png');">
+            <div class="bg-overlay bg-overlay-heavy p-6">
+              <div class="w-full max-w-[28rem] rounded-xl bg-white p-6 shadow-xl border border-neutral-200 flex flex-col gap-2">
+                <p class="text-base font-semibold text-neutral-900">Heavy dimmer</p>
+                <p class="text-sm text-neutral-600 leading-5">High-contrast separation for critical confirmations.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-medium text-neutral-900">Heavy (80%)</span>
+            <span class="text-xs font-mono text-neutral-500">neutral-950/80 · blur(12px)</span>
+          </div>
+        </div>
+
+        <!-- Solid (no blur) -->
+        <div class="flex flex-col gap-3">
+          <div class="relative h-72 rounded-xl border border-neutral-200 overflow-hidden bg-cover bg-center" style="background-image: url('/assets/effect-styles/blurs/blurs_background.png');">
+            <div class="bg-overlay bg-overlay-solid p-6">
+              <div class="w-full max-w-[28rem] rounded-xl bg-white p-6 shadow-xl border border-neutral-200 flex flex-col gap-2">
+                <p class="text-base font-semibold text-neutral-900">Solid dimmer</p>
+                <p class="text-sm text-neutral-600 leading-5">Flat 70% dark overlay without backdrop blur.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-medium text-neutral-900">Solid (no blur)</span>
+            <span class="text-xs font-mono text-neutral-500">neutral-950/70</span>
+          </div>
+        </div>
+
+        <!-- Light (blur) -->
+        <div class="flex flex-col gap-3">
+          <div class="relative h-72 rounded-xl border border-neutral-200 overflow-hidden bg-cover bg-center" style="background-image: url('/assets/effect-styles/blurs/blurs_background.png');">
+            <div class="bg-overlay bg-overlay-light p-6">
+              <div class="w-full max-w-[28rem] rounded-xl bg-white p-6 shadow-xl border border-neutral-200 flex flex-col gap-2">
+                <p class="text-base font-semibold text-neutral-900">Light overlay</p>
+                <p class="text-sm text-neutral-600 leading-5">Frosted light dimmer for bright UI surfaces.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-medium text-neutral-900">Light (blur)</span>
+            <span class="text-xs font-mono text-neutral-500">white/75 · blur(8px)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working example -->
+    <section id="working-example" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6" data-demo-overlay-scope>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-500">Choose an overlay style and click “Open modal” to test dimming and focus isolation.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Overlay style">
+          <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-overlay-variant="bg-overlay-default">Default (blur)</button>
+          <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-overlay-variant="bg-overlay-subtle">Subtle (50%)</button>
+          <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-overlay-variant="bg-overlay-heavy">Heavy (80%)</button>
+          <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-overlay-variant="bg-overlay-solid">Solid</button>
+          <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-overlay-variant="bg-overlay-light">Light (blur)</button>
+        </div>
+      </div>
+
+      <div class="relative rounded-xl border border-neutral-200 bg-neutral-50 overflow-hidden min-h-[380px] p-8 flex flex-col justify-between">
+        <!-- Underlying page content -->
+        <div class="flex items-center justify-between pb-6 border-b border-neutral-200">
+          <div class="flex items-center gap-3">
+            <div class="banner-icon-modern" aria-hidden="true">
+              <span data-icon="general/activity" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-neutral-900">Project settings</p>
+              <p class="text-xs text-neutral-500">Manage workspace access and billing preferences</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-overlay-open>Open modal</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 py-8">
+          <div class="p-4 rounded-lg bg-white border border-neutral-200 flex flex-col gap-1">
+            <span class="text-xs font-medium text-neutral-500">Active members</span>
+            <span class="text-2xl font-semibold text-neutral-900">24</span>
+          </div>
+          <div class="p-4 rounded-lg bg-white border border-neutral-200 flex flex-col gap-1">
+            <span class="text-xs font-medium text-neutral-500">Monthly usage</span>
+            <span class="text-2xl font-semibold text-neutral-900">82%</span>
+          </div>
+          <div class="p-4 rounded-lg bg-white border border-neutral-200 flex flex-col gap-1">
+            <span class="text-xs font-medium text-neutral-500">Plan</span>
+            <span class="text-2xl font-semibold text-neutral-900">Enterprise</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-neutral-500" data-demo-overlay-status>Modal is closed. Underlying controls are interactive.</p>
+
+        <!-- Interactive overlay + modal -->
+        <div class="bg-overlay bg-overlay-default z-20 p-6 hidden" role="dialog" aria-modal="true" aria-labelledby="demo-overlay-title" data-demo-overlay-backdrop>
+          <div class="w-full max-w-(--container-paragraph) rounded-2xl bg-white p-8 shadow-2xl border border-neutral-200 flex flex-col gap-6" data-demo-overlay-dialog>
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h3 id="demo-overlay-title" class="text-xl font-semibold text-neutral-900">Publish changes</h3>
+                <p class="text-base text-neutral-600 leading-6">Background interactions are disabled while this modal is open. Click outside or Cancel to close.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm size-9 shrink-0" aria-label="Close modal" data-demo-overlay-close>
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-sm btn-secondary whitespace-nowrap" data-demo-overlay-close>Cancel</button>
+              <button type="button" class="btn btn-sm btn-primary whitespace-nowrap" data-demo-overlay-confirm>Confirm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

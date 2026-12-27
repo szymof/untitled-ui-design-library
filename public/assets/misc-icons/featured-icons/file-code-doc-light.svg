@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36.0" height="44.0" viewBox="522.0 14.0 36.0 44.0" fill="none"><use xlink:href="#stroke32_4916_411695" fill="white" />
+<path d="M544 16H528C525.791 16 524 17.7909 524 20V52C524 54.2091 525.791 56 528 56H552C554.209 56 556 54.2091 556 52V28C556 27.6799 555.873 27.3728 555.646 27.1464L544.854 16.3536C544.627 16.1272 544.32 16 544 16Z" stroke-width="3" stroke="#D4D4D4" mask="url(#stroke33_4916_411695)" />
+<path d="M544 16.5V24C544 26.2091 545.791 28 548 28H555.5" stroke-width="1.5" stroke="#D4D4D4" />
+<path d="M531.9 35.5H548.1M531.9 39.1H548.1M531.9 42.7H548.1M531.9 46.3H544.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2563EB" />
+<defs><path id="stroke32_4916_411695" d="M524 20C524 17.7909 525.791 16 528 16H544C544.32 16 544.627 16.1272 544.854 16.3536L555.646 27.1464C555.873 27.3728 556 27.6799 556 28V52C556 54.2091 554.209 56 552 56H528C525.791 56 524 54.2091 524 52V20Z" />
+<mask id="stroke33_4916_411695" fill="white">
+<use xlink:href="#stroke32_4916_411695" />
+</mask>
+</defs></svg>

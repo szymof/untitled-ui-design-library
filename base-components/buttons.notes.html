@@ -1,0 +1,191 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Buttons</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Notes and documentation</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Space for notes, documentation, and best practices for using these components.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap gap-2">
+        <a href="#section-buttons-should-look-like-buttons" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Buttons should look like buttons</a>
+        <a href="#section-dont-forget-hierarchy" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Don’t forget hierarchy</a>
+        <a href="#section-destructive-actions" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Destructive actions</a>
+        <a href="#section-optically-balancing-buttons" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Optically balancing buttons</a>
+        <a href="#section-skeuomorphic-style-buttons" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">Skeuomorphic style buttons</a>
+        <a href="#section-how-to-remove-skeuomorphic-effects" class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">How to remove skeuomorphic effects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch p-20 bg-white flex flex-col items-start gap-16">
+    <div class="w-full max-w-(--container-paragraph) flex flex-col items-start">
+      <section id="section-buttons-should-look-like-buttons" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Buttons should look like buttons</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          A button is an interactive element that results in an action described in it. They’re one of the most essential components in modern UI design, so it’s important to get these right in your designs.<br />
+          The most important rule while designing a button is that it should look like a button. It should be obvious.<br />
+          Users are familiar with what buttons look like and how they behave. The more a button “looks like” a button, the easier it is to quickly and subconsciously discover. This is why rectangles or rounded rectangles are always a safe choice:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap.png" alt="Examples of standard rectangular and rounded-rectangle buttons that clearly look clickable" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          As soon as you start changing things too much, buttons lose their actionable qualities and users have to actively search for the action:
+        </p>
+        <div class="self-stretch pt-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-1.png" alt="Examples of overly minimal or unclear button styles that lose their actionable affordance" />
+          </div>
+        </div>
+      </section>
+
+      <div class="self-stretch py-12" role="separator">
+        <div class="h-px bg-neutral-200"></div>
+      </div>
+
+      <section id="section-dont-forget-hierarchy" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Don’t forget hierarchy</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          When there are more than one action on a page, it’s important to arrange them in a clear hierarchy. Each action on a page sits somewhere on a hierarchy of importance.<br />
+          Most components and pages have just one “primary” action. This is the main action the user is likely to take (or that the designer wants them to take). Other actions are “secondary”. There may be more than one secondary actions on a page. As a general rule, it’s good to differentiate these and arrange them in a consistent hierarchy if possible. You may even need a third “tertiary” or even fourth “quaternary” action.<br />
+          The style of the button is primarily used to differentiate more important actions from less important ones—primary actions should be the default option and the most obvious:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-2.png" alt="Clear button hierarchy comparing Tertiary, Secondary, and Primary actions" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          Without a clear hierarchy, both visually and structurally, there is no visual cue and the user is forced to read and more carefully consider what each action does. This creates friction and for a frustrating experience:
+        </p>
+        <div class="self-stretch pt-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-3.png" alt="Button group without clear visual hierarchy where all actions look identical" />
+          </div>
+        </div>
+      </section>
+
+      <div class="self-stretch py-12" role="separator">
+        <div class="h-px bg-neutral-200"></div>
+      </div>
+
+      <section id="section-destructive-actions" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Destructive actions</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          There's a common notion that all “negative” or “destructive” actions need to be a big red button. In most cases, this is not entirely necessary and can make designs look and feel busy:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-4.png" alt="Unsaved changes modal using an unnecessary bright red Discard button next to Save changes" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          In most cases, a secondary button will do the trick:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-5.png" alt="Unsaved changes modal using a cleaner secondary Discard button alongside primary Save changes" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          That being said, if a particular destructive action is the primary action, it is usually a good idea to flag this visually with a “destructive” variant of a button. This makes it clear to the user that they are about to take a highly consequential action:
+        </p>
+        <div class="self-stretch pt-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-6.png" alt="Delete blog post confirmation modal using a destructive primary Delete button" />
+          </div>
+        </div>
+      </section>
+
+      <div class="self-stretch py-12" role="separator">
+        <div class="h-px bg-neutral-200"></div>
+      </div>
+
+      <section id="section-optically-balancing-buttons" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Optically balancing buttons</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          We’ve carefully crafted the button components in Untitled UI so they’re just right and optically balanced, even when they contain icons.<br />
+          In icon design, icon libraries are framed at a consistent size, usually 24px. Content inside this frame is restricted to a live area, with 1-2px padding around the live area. Because icons can come in many different shapes and sizes, this additional padding provides a buffer to ensure icons are optically balanced relative to each other. They should all “look” the same size.
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-7.png" alt="Diagram illustrating 24px icon frame, live area, and 2px optical padding" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          This ~2px padding can cause problems when using icons in components as it adds slightly extra padding. A great example of this are buttons that contain icons—they just don’t look evenly balanced:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-8.png" alt="Comparison showing uneven visual padding in buttons with leading icons" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          This optical imbalance can be hard to pick up on at first, but once you see it you can’t unsee it. Is it the end of the world? No, but these 1% details add up.<br />
+          The culprit here, of course, is the additional padding surrounding the icon. This padding adds to the button padding and creates the illusion that there is too much space on the left side of the button:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-9.png" alt="Zoomed-in view of icon padding adding extra visual space on the left side of a button" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          To counter this, text within button components in Untitled UI are wrapped in an Auto Layout frame which adds an additional 2px left and right padding, while the actual left and right padding of the button is reduced by 2px.<br />
+          This tiny optimization ensures that buttons look <span class="text-brand-700 font-semibold">optically balanced</span> and centered, regardless of whether they contain an icon or not:
+        </p>
+        <div class="self-stretch pt-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-10.png" alt="Comparison between generic buttons and optically balanced Untitled UI buttons" />
+          </div>
+        </div>
+      </section>
+
+      <div class="self-stretch py-12" role="separator">
+        <div class="h-px bg-neutral-200"></div>
+      </div>
+
+      <section id="section-skeuomorphic-style-buttons" class="self-stretch flex flex-col items-start">
+        <h2 class="text-neutral-900 text-3xl font-semibold leading-9 mb-5">Skeuomorphic style buttons</h2>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          Many elements in Untitled UI, including <a href="#/buttons" class="underline hover:text-neutral-900">buttons</a> and <a href="#/misc-icons" class="underline hover:text-neutral-900">featured icons</a>, have recently been updated with a subtle skeuomorphic style.<br />
+          Skeuomorphism incorporates depth, shadows, and textures to simulate the physical world, making components like buttons more “real” looking and visually engaging. Here’s an example with buttons:
+        </p>
+        <div class="self-stretch py-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-11.png" alt="Comparison of flat buttons in Version 4.0 versus skeuomorphic buttons in Version 5.0" />
+          </div>
+        </div>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          Skeuomorphic design was popular in the early days of digital interfaces, especially with the introduction of Apple iOS. Over times, UI and web design has shifted towards minimalism and flat design.<br />
+          Recently, skeuomorphism has made a subtle comeback. Is it a trend? Yes, but so are many visual decisions in UI design. As long as accessibility fundamentals are maintained, we’re all for it.<br />
+          As you can see in the example above the skeuomorphic effects we’ve added are extremely subtle and simple. They are achieved with a couple of shadow effects:
+        </p>
+        <div class="self-stretch pt-8 pb-12 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-12.png" alt="Exploded layer diagram comparing flat button layers with skeuomorphic inner shadow and linear stroke" />
+          </div>
+        </div>
+
+        <h3 id="section-how-to-remove-skeuomorphic-effects" class="text-neutral-900 text-2xl font-semibold leading-8 mb-4">How to remove skeuomorphic effects</h3>
+        <p class="text-neutral-600 text-lg font-normal leading-7">
+          If you prefer a flat style, it’s incredibly easy to remove skeuomorphic effects from your buttons and components.<br />
+          These effects are set up as individual effects styles. Just change the effect style at the master component level to add or remove skeuomorphic effects:
+        </p>
+        <div class="self-stretch pt-8 flex flex-col items-start">
+          <div class="outline outline-1 -outline-offset-1 outline-black/10 overflow-hidden">
+            <img class="w-[720px] h-auto block" src="/assets/buttons-notes/Image%20wrap-13.png" alt="Figma Effect styles panel showing how to switch between shadow-xs and shadow-xs-skeuomorphic" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

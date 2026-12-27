@@ -1,0 +1,161 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Tables</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Table empty state examples</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Empty states are moments in an app where there is no data to display to the user, or if a search query returns zero results. Empty states are often overlooked in UX design, but are easy to get right. They are a simple yet extremely powerful way to keep a user informed, supported, and on a productive path.</p>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">A good empty state should clearly state why there is no data to be displayed, and provide constructive guidance about next steps and clear actions that the user can take. With just enough guidance, empty states ensure a smoothness of experience, especially when things aren’t working as expected.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Search or filter empty states -->
+    <section class="w-full max-w-(--container-desktop) grid grid-cols-12 gap-12 items-start">
+      <article class="col-span-7 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+        <div class="px-6 py-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg font-semibold text-neutral-900">Vendor movements</h3>
+              <span class="badge badge-pill badge-sm badge-modern">240 vendors</span>
+            </div>
+            <p class="text-sm text-neutral-600 mt-1">Keep track of vendor and their security ratings.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-sm btn-secondary">Import</button>
+            <button type="button" class="btn btn-sm btn-primary inline-flex items-center gap-1.5">
+              <span data-icon="general/plus" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span>Add vendor</span>
+            </button>
+          </div>
+        </div>
+        <div class="px-6 py-3 border-b border-neutral-200 flex items-center justify-between gap-4">
+          <div class="btn-group btn-group-sm">
+            <button type="button" class="btn-group-item is-active" aria-pressed="true">View all</button>
+            <button type="button" class="btn-group-item">Monitored</button>
+            <button type="button" class="btn-group-item">Unmonitored</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="input-field w-48">
+              <div class="input-control input-sm px-2.5 gap-2">
+                <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <input type="search" value="Stripe" aria-label="Search vendors" class="input-native text-sm" readonly />
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary inline-flex items-center gap-1.5">
+              <span data-icon="general/filter-lines" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span>Filters</span>
+            </button>
+          </div>
+        </div>
+        <div class="px-6 py-16 flex flex-col items-center text-center gap-4">
+          <div class="size-12 rounded-xl bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700">
+            <span data-icon="general/search-lg" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </div>
+          <div class="max-w-96 flex flex-col gap-1">
+            <h4 class="text-base font-semibold text-neutral-900">No vendors found</h4>
+            <p class="text-sm text-neutral-600">Your search “Stripe” did not match any vendors. Please try again or create add a new vendor.</p>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <button type="button" class="btn btn-md btn-secondary">Clear search</button>
+            <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-1.5">
+              <span data-icon="general/plus" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span>New project</span>
+            </button>
+          </div>
+        </div>
+        <div class="px-6 py-3.5 border-t border-neutral-200 flex items-center justify-between text-sm text-neutral-600">
+          <span>Page 1 of 10</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-sm btn-secondary">Previous</button>
+            <button type="button" class="btn btn-sm btn-secondary">Next</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="col-span-5 flex flex-col gap-4">
+        <h2 class="text-xl font-semibold text-neutral-900">Search or filter empty states</h2>
+        <p class="text-base text-neutral-600 leading-6">A good empty state should clearly state why there is no data to be displayed, and provide constructive guidance about next steps and clear actions that the user can take. With just enough guidance, empty states ensure a smoothness of experience, especially when things aren’t working as expected.</p>
+        <p class="text-base text-neutral-600 leading-6">Search or filter empty states are the most common. They should offer a clear explanation of what has gone wrong, as well as a quick way for the user to clear their search with the “Clear search” button.</p>
+      </div>
+    </section>
+
+    <!-- 2. Data empty states -->
+    <section class="w-full max-w-(--container-desktop) grid grid-cols-12 gap-12 items-start">
+      <article class="col-span-7 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+        <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4">
+          <h3 class="text-lg font-semibold text-neutral-900">Files uploaded</h3>
+          <button type="button" class="btn btn-sm btn-primary inline-flex items-center gap-1.5">
+            <span data-icon="general/upload-cloud-02" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+            <span>Upload</span>
+          </button>
+        </div>
+        <div class="px-6 py-16 flex flex-col items-center text-center gap-4">
+          <div class="size-12 rounded-xl bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700">
+            <span data-icon="general/upload-cloud-02" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </div>
+          <div class="max-w-96 flex flex-col gap-1">
+            <h4 class="text-base font-semibold text-neutral-900">Start by uploading a file</h4>
+            <p class="text-sm text-neutral-600">Any assets used in projects will live here. Start creating by uploading your files.</p>
+          </div>
+          <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-1.5">
+            <span data-icon="general/plus" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+            <span>New project</span>
+          </button>
+        </div>
+      </article>
+
+      <div class="col-span-5 flex flex-col gap-4">
+        <h2 class="text-xl font-semibold text-neutral-900">Data empty states</h2>
+        <p class="text-base text-neutral-600 leading-6">For apps and websites with a lot of user-generated content, it’s common that data empty states are a user’s first interaction. In these cases, these should be as useful and explanatory as possible.</p>
+        <p class="text-base text-neutral-600 leading-6">A good start is to include an icon or illustration to grab attention, explain what will be in the space once it is populated with data, and to provide clear guidance for the next step the user can take to get started.</p>
+        <p class="text-base text-neutral-600 leading-6">If there is an obvious next step, make it as easy as possible for the user to do whatever action needs to be undertaken to complete this next step.</p>
+      </div>
+    </section>
+
+    <!-- 3. Error empty states -->
+    <section class="w-full max-w-(--container-desktop) grid grid-cols-12 gap-12 items-start">
+      <article class="col-span-7 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+        <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-semibold text-neutral-900">Team members</h3>
+            <span class="badge badge-pill badge-sm badge-modern">100 users</span>
+          </div>
+          <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm">
+            <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="px-6 py-16 flex flex-col items-center text-center gap-4">
+          <div class="size-12 rounded-full bg-error-100 border-8 border-error-50 inline-flex items-center justify-center text-error-600">
+            <span data-icon="general/info-circle" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </div>
+          <div class="max-w-96 flex flex-col gap-1">
+            <h4 class="text-base font-semibold text-neutral-900">Something went wrong...</h4>
+            <p class="text-sm text-neutral-600">We had some trouble loading this page. Please refresh the page or get in touch for support.</p>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <button type="button" class="btn btn-md btn-secondary">Clear search</button>
+            <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-1.5">
+              <span data-icon="general/plus" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span>New project</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="col-span-5 flex flex-col gap-4">
+        <h2 class="text-xl font-semibold text-neutral-900">Error empty states</h2>
+        <p class="text-base text-neutral-600 leading-6">Things go wrong. When they do, it can be a frustrating experience for the user. Similar to data empty states, if there is no data as the result of an error, we should make this as clear as possible, while offering as much help as possible.</p>
+        <p class="text-base text-neutral-600 leading-6">In this example, refreshing the page will probably fix the problem, so make it as easy as possible. If not, the next escalation step would be to contact support—this should be as easy as possible.</p>
+      </div>
+    </section>
+  </main>
+</div>

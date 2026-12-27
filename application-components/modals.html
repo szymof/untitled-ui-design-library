@@ -1,0 +1,566 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Modals</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Modals</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">A modal is a secondary window that communicates or provides an action inside the same process. They’re incredibly useful for communicating additional information, collecting information, or directing users without forcing them to leave the page. When modals are used unnecessarily, they can become intrusive and annoying for the user. Nobody likes pop-ups.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#modals-confirmation" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Confirmation &amp; alert</a>
+        <a href="#modals-checkbox" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Horizontal with checkbox</a>
+        <a href="#modals-auth" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Authentication</a>
+        <a href="#modals-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-14">
+    <!-- 1. Confirmation & Alert Modals -->
+    <section id="modals-confirmation" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Confirmation &amp; alert modals</h2>
+        <p class="text-base text-neutral-600">Standard stacked dialogs for confirmations, unsaved changes, and destructive actions across Desktop (<code>400px</code>) and Mobile (<code>343px</code>).</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 items-start">
+        <!-- Success: Blog post published -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full flex items-center justify-between text-xs font-medium text-neutral-300">
+            <span>Success · Desktop &amp; Mobile</span>
+            <span class="badge badge-pill badge-sm badge-success">Success</span>
+          </div>
+
+          <!-- Desktop -->
+          <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 flex flex-col gap-4">
+              <div class="size-12 rounded-full bg-success-100 border-8 border-success-50 inline-flex items-center justify-center text-success-600 shrink-0">
+                <span data-icon="general/check-circle" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Blog post published</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">This blog post has been published. Team members will be able to edit this post and republish changes.</p>
+              </div>
+            </div>
+            <div class="px-6 pt-8 pb-6 grid grid-cols-2 gap-3">
+              <button type="button" class="btn btn-lg btn-secondary w-full">Cancel</button>
+              <button type="button" class="btn btn-lg btn-primary w-full">Confirm</button>
+            </div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="w-[343px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-4 pt-5 flex flex-col gap-3">
+              <div class="size-12 rounded-full bg-success-100 border-8 border-success-50 inline-flex items-center justify-center text-success-600 shrink-0">
+                <span data-icon="general/check-circle" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-3 top-3 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Blog post published</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">This blog post has been published. Team members will be able to edit this post and republish changes.</p>
+              </div>
+            </div>
+            <div class="px-4 pt-6 pb-4 flex flex-col gap-3">
+              <button type="button" class="btn btn-lg btn-primary w-full">Confirm</button>
+              <button type="button" class="btn btn-lg btn-secondary w-full">Cancel</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Warning/Neutral: Unsaved changes -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full flex items-center justify-between text-xs font-medium text-neutral-300">
+            <span>Unsaved changes · Desktop &amp; Mobile</span>
+            <span class="badge badge-pill badge-sm badge-gray">Modern</span>
+          </div>
+
+          <!-- Desktop -->
+          <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 flex flex-col gap-4">
+              <div class="size-12 rounded-xl bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-neutral-700 shrink-0">
+                <span data-icon="general/save-01" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Unsaved changes</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Do you want to save or discard changes?</p>
+              </div>
+            </div>
+            <div class="px-6 pt-8 pb-6 grid grid-cols-2 gap-3">
+              <button type="button" class="btn btn-lg btn-secondary w-full">Discard</button>
+              <button type="button" class="btn btn-lg btn-primary w-full">Save changes</button>
+            </div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="w-[343px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-4 pt-5 flex flex-col gap-3">
+              <div class="size-12 rounded-xl bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-neutral-700 shrink-0">
+                <span data-icon="general/save-01" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-3 top-3 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Unsaved changes</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Do you want to save or discard changes?</p>
+              </div>
+            </div>
+            <div class="px-4 pt-6 pb-4 flex flex-col gap-3">
+              <button type="button" class="btn btn-lg btn-primary w-full">Save changes</button>
+              <button type="button" class="btn btn-lg btn-secondary w-full">Discard</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Destructive: Delete blog post -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full flex items-center justify-between text-xs font-medium text-neutral-300">
+            <span>Destructive · Desktop &amp; Mobile</span>
+            <span class="badge badge-pill badge-sm badge-error">Error</span>
+          </div>
+
+          <!-- Desktop -->
+          <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 flex flex-col gap-4">
+              <div class="size-12 rounded-full bg-error-100 border-8 border-error-50 inline-flex items-center justify-center text-error-600 shrink-0">
+                <span data-icon="general/trash-01" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Delete blog post</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Are you sure you want to delete this post? This action cannot be undone.</p>
+              </div>
+            </div>
+            <div class="px-6 pt-8 pb-6 grid grid-cols-2 gap-3">
+              <button type="button" class="btn btn-lg btn-secondary w-full">Cancel</button>
+              <button type="button" class="btn btn-lg btn-destructive-primary w-full">Delete</button>
+            </div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="w-[343px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-4 pt-5 flex flex-col gap-3">
+              <div class="size-12 rounded-full bg-error-100 border-8 border-error-50 inline-flex items-center justify-center text-error-600 shrink-0">
+                <span data-icon="general/trash-01" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-3 top-3 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Delete blog post</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Are you sure you want to delete this post? This action cannot be undone.</p>
+              </div>
+            </div>
+            <div class="px-4 pt-6 pb-4 flex flex-col gap-3">
+              <button type="button" class="btn btn-lg btn-destructive-primary w-full">Delete</button>
+              <button type="button" class="btn btn-lg btn-secondary w-full">Cancel</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Horizontal Modals with Checkbox -->
+    <section id="modals-checkbox" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Horizontal modals with checkbox</h2>
+        <p class="text-base text-neutral-600">Wide horizontal layout (<code>544px</code>) with a left-aligned modern icon and an inline “Don’t show again” preference checkbox.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 items-start">
+        <!-- Blog post published (Horizontal + Checkbox) -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full flex items-center justify-between text-xs font-medium text-neutral-300">
+            <span>Blog post published · Horizontal</span>
+            <span class="badge badge-pill badge-sm badge-success">Success</span>
+          </div>
+
+          <div class="w-full max-w-[544px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 flex items-start gap-4">
+              <div class="size-10 rounded-lg bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-success-600 shrink-0">
+                <span data-icon="general/check-circle" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <div class="flex-1 min-w-0 pr-8 flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Blog post published</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">This blog post has been published. Team members will be able to edit this post and republish changes.</p>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="pl-20 pr-6 pt-8 pb-6 flex items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="checkbox-input checkbox-sm" />
+                <span class="text-sm font-medium text-neutral-700 leading-5">Don’t show again</span>
+              </label>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-lg btn-secondary">Cancel</button>
+                <button type="button" class="btn btn-lg btn-primary">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unsaved changes (Horizontal + Checkbox) -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full flex items-center justify-between text-xs font-medium text-neutral-300">
+            <span>Unsaved changes · Horizontal</span>
+            <span class="badge badge-pill badge-sm badge-gray">Modern</span>
+          </div>
+
+          <div class="w-full max-w-[544px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 flex items-start gap-4">
+              <div class="size-10 rounded-lg bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-neutral-700 shrink-0">
+                <span data-icon="general/save-01" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <div class="flex-1 min-w-0 pr-8 flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Unsaved changes</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Do you want to save or discard changes?</p>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="pl-20 pr-6 pt-8 pb-6 flex items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="checkbox-input checkbox-sm" />
+                <span class="text-sm font-medium text-neutral-700 leading-5">Don’t show again</span>
+              </label>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-lg btn-secondary">Discard</button>
+                <button type="button" class="btn btn-lg btn-primary">Save changes</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Delete blog post (Horizontal + Checkbox) -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6 col-span-2">
+          <div class="w-full flex items-center justify-between text-xs font-medium text-neutral-300">
+            <span>Delete blog post · Horizontal</span>
+            <span class="badge badge-pill badge-sm badge-error">Error</span>
+          </div>
+
+          <div class="w-full max-w-[544px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 flex items-start gap-4">
+              <div class="size-10 rounded-lg bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-error-600 shrink-0">
+                <span data-icon="general/trash-01" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </div>
+              <div class="flex-1 min-w-0 pr-8 flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Delete blog post</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Are you sure you want to delete this post? This action cannot be undone.</p>
+              </div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="pl-20 pr-6 pt-8 pb-6 flex items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="checkbox-input checkbox-sm" />
+                <span class="text-sm font-medium text-neutral-700 leading-5">Don’t show again</span>
+              </label>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-lg btn-secondary">Cancel</button>
+                <button type="button" class="btn btn-lg btn-destructive-primary">Delete</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Authentication Modals -->
+    <section id="modals-auth" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Authentication modals</h2>
+        <p class="text-base text-neutral-600">Sign-in, sign-up, and social onboarding dialogs using form controls and social buttons.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 items-start">
+        <!-- Log in to your account -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 pb-5 flex flex-col items-center gap-4 text-center">
+              <div class="size-10 rounded-lg bg-brand-600 text-white font-semibold text-lg inline-flex items-center justify-center shadow-xs" aria-hidden="true">U</div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Log in to your account</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Welcome back! Please enter your details.</p>
+              </div>
+            </div>
+
+            <form class="px-6 pb-6 flex flex-col gap-5" onsubmit="return false;">
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-neutral-700 leading-5">Email</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="email" class="input-native" placeholder="Enter your email" />
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-neutral-700 leading-5">Password</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" placeholder="••••••••" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="checkbox-input checkbox-sm" />
+                  <span class="text-sm font-medium text-neutral-700 leading-5">Remember for 30 days</span>
+                </label>
+                <a href="#forgot-password" class="btn btn-link-sm btn-link-color">Forgot password</a>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-1">
+                <button type="submit" class="btn btn-lg btn-primary w-full">Sign in</button>
+                <button type="button" class="btn-social btn-social-white w-full">
+                  <img src="/assets/misc-icons/social-icons/google.svg" alt="" class="size-5 shrink-0" />
+                  <span>Sign in with Google</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <!-- Sign up -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 pb-5 flex flex-col items-start gap-4">
+              <div class="size-10 rounded-lg bg-brand-600 text-white font-semibold text-lg inline-flex items-center justify-center shadow-xs" aria-hidden="true">U</div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Sign up</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Start your 30-day free trial.</p>
+              </div>
+            </div>
+
+            <form class="px-6 pb-6 flex flex-col gap-5" onsubmit="return false;">
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-neutral-700 leading-5">Name</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="text" class="input-native" placeholder="Enter your name" />
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-neutral-700 leading-5">Email</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="email" class="input-native" placeholder="Enter your email" />
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-neutral-700 leading-5">Password</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" placeholder="Create a password" />
+                  </div>
+                  <span class="text-sm text-neutral-600 leading-5">Must be at least 8 characters.</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-1">
+                <button type="submit" class="btn btn-lg btn-primary w-full">Get started</button>
+                <button type="button" class="btn-social btn-social-white w-full">
+                  <img src="/assets/misc-icons/social-icons/google.svg" alt="" class="size-5 shrink-0" />
+                  <span>Sign up with Google</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <!-- Create an account (Social) -->
+        <article class="rounded-xl border border-neutral-200 bg-neutral-900/80 p-8 flex flex-col items-center gap-6">
+          <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="relative px-6 pt-6 pb-5 flex flex-col items-center gap-4 text-center">
+              <div class="size-10 rounded-lg bg-brand-600 text-white font-semibold text-lg inline-flex items-center justify-center shadow-xs" aria-hidden="true">U</div>
+              <button type="button" aria-label="Close modal" class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Create an account</h3>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Start your free 30-day trial. Cancel anytime.</p>
+              </div>
+            </div>
+
+            <form class="px-6 pb-6 flex flex-col gap-4" onsubmit="return false;">
+              <div class="input-control input-md px-3.5">
+                <input type="email" class="input-native" placeholder="Enter your email" aria-label="Email" />
+              </div>
+              <button type="submit" class="btn btn-lg btn-primary w-full">Get started</button>
+
+              <div class="flex items-center gap-2 py-1">
+                <span class="h-px flex-1 bg-neutral-200"></span>
+                <span class="text-xs font-medium text-neutral-600">OR</span>
+                <span class="h-px flex-1 bg-neutral-200"></span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <button type="button" class="btn-social btn-social-white w-full">
+                  <img src="/assets/misc-icons/social-icons/google.svg" alt="" class="size-5 shrink-0" />
+                  <span>Sign up with Google</span>
+                </button>
+                <button type="button" class="btn-social btn-social-white w-full">
+                  <img src="/assets/misc-icons/social-icons/facebook.svg" alt="" class="size-5 shrink-0" />
+                  <span>Sign up with Facebook</span>
+                </button>
+                <button type="button" class="btn-social btn-social-white w-full">
+                  <img src="/assets/misc-icons/social-icons/apple.svg" alt="" class="size-5 shrink-0" />
+                  <span>Sign up with Apple</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Working Example -->
+    <section id="modals-demo" class="w-full max-w-(--container-desktop) flex flex-col gap-6" data-demo-modal-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Launch native top-layer <code>&lt;dialog closedby="any"&gt;</code> modals with backdrop blur, focus trapping, <code>Esc</code> support, and action feedback.</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" class="btn btn-md btn-primary" data-demo-modal-open="demo-modal-published">Open “Blog post published”</button>
+          <button type="button" class="btn btn-md btn-secondary" data-demo-modal-open="demo-modal-unsaved">Open “Unsaved changes”</button>
+          <button type="button" class="btn btn-md btn-destructive-primary" data-demo-modal-open="demo-modal-delete">Open “Delete blog post”</button>
+          <button type="button" class="btn btn-md btn-secondary" data-demo-modal-open="demo-modal-login">Open “Log in”</button>
+        </div>
+        <span class="text-sm font-medium text-neutral-600" role="status" data-demo-modal-status>Ready — click any trigger to open a modal.</span>
+      </div>
+
+      <!-- Native <dialog> 1: Blog post published -->
+      <dialog id="demo-modal-published" closedby="any" class="command-dialog">
+        <div class="w-full max-w-[544px] mx-auto bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+          <div class="relative px-6 pt-6 flex items-start gap-4">
+            <div class="size-10 rounded-lg bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-success-600 shrink-0">
+              <span data-icon="general/check-circle" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </div>
+            <div class="flex-1 min-w-0 pr-8 flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">Blog post published</h3>
+              <p class="text-sm font-normal text-neutral-600 leading-5">This blog post has been published. Team members will be able to edit this post and republish changes.</p>
+            </div>
+            <button type="button" aria-label="Close modal" data-demo-modal-close class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition focus-visible:outline-none focus-visible:focus-ring">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="pl-20 pr-6 pt-8 pb-6 flex items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="checkbox-input checkbox-sm" data-demo-modal-checkbox />
+              <span class="text-sm font-medium text-neutral-700 leading-5">Don’t show again</span>
+            </label>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-lg btn-secondary" data-demo-modal-close data-demo-modal-result="Cancelled publish dialog">Cancel</button>
+              <button type="button" class="btn btn-lg btn-primary" data-demo-modal-close data-demo-modal-result="Confirmed: Blog post published">Confirm</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Native <dialog> 2: Unsaved changes -->
+      <dialog id="demo-modal-unsaved" closedby="any" class="command-dialog">
+        <div class="w-full max-w-[400px] mx-auto bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+          <div class="relative px-6 pt-6 flex flex-col gap-4">
+            <div class="size-12 rounded-xl bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center text-neutral-700 shrink-0">
+              <span data-icon="general/save-01" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </div>
+            <button type="button" aria-label="Close modal" data-demo-modal-close class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition focus-visible:outline-none focus-visible:focus-ring">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">Unsaved changes</h3>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Do you want to save or discard changes?</p>
+            </div>
+          </div>
+          <div class="px-6 pt-8 pb-6 grid grid-cols-2 gap-3">
+            <button type="button" class="btn btn-lg btn-secondary w-full" data-demo-modal-close data-demo-modal-result="Discarded unsaved changes">Discard</button>
+            <button type="button" class="btn btn-lg btn-primary w-full" data-demo-modal-close data-demo-modal-result="Saved changes">Save changes</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Native <dialog> 3: Delete blog post -->
+      <dialog id="demo-modal-delete" closedby="any" class="command-dialog">
+        <div class="w-full max-w-[400px] mx-auto bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+          <div class="relative px-6 pt-6 flex flex-col gap-4">
+            <div class="size-12 rounded-full bg-error-100 border-8 border-error-50 inline-flex items-center justify-center text-error-600 shrink-0">
+              <span data-icon="general/trash-01" class="size-6 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </div>
+            <button type="button" aria-label="Close modal" data-demo-modal-close class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition focus-visible:outline-none focus-visible:focus-ring">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">Delete blog post</h3>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Are you sure you want to delete this post? This action cannot be undone.</p>
+            </div>
+          </div>
+          <div class="px-6 pt-8 pb-6 grid grid-cols-2 gap-3">
+            <button type="button" class="btn btn-lg btn-secondary w-full" data-demo-modal-close data-demo-modal-result="Cancelled deletion">Cancel</button>
+            <button type="button" class="btn btn-lg btn-destructive-primary w-full" data-demo-modal-close data-demo-modal-result="Deleted blog post">Delete</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Native <dialog> 4: Log in -->
+      <dialog id="demo-modal-login" closedby="any" class="command-dialog">
+        <div class="w-full max-w-[400px] mx-auto bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col">
+          <div class="relative px-6 pt-6 pb-5 flex flex-col items-center gap-4 text-center">
+            <div class="size-10 rounded-lg bg-brand-600 text-white font-semibold text-lg inline-flex items-center justify-center shadow-xs" aria-hidden="true">U</div>
+            <button type="button" aria-label="Close modal" data-demo-modal-close class="absolute right-4 top-4 size-9 rounded-lg inline-flex items-center justify-center text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600 transition focus-visible:outline-none focus-visible:focus-ring">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">Log in to your account</h3>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Welcome back! Please enter your details.</p>
+            </div>
+          </div>
+          <form class="px-6 pb-6 flex flex-col gap-5" data-demo-modal-login-form>
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-medium text-neutral-700 leading-5">Email</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" required class="input-native" placeholder="Enter your email" />
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-medium text-neutral-700 leading-5">Password</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="password" required class="input-native" placeholder="••••••••" />
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3">
+              <button type="submit" class="btn btn-lg btn-primary w-full">Sign in</button>
+              <button type="button" class="btn btn-lg btn-secondary w-full" data-demo-modal-close data-demo-modal-result="Closed sign-in modal">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </dialog>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,197 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Avatars</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Avatars</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">All images are sourced from Unsplash and Pexels and can be used freely for commercial and non-commercial purposes. You can read more about Unsplash’s license here and Pexels’ license here.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-8 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Avatar components</h2>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Status &amp; indicators</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-5 items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Offline</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Online</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Company</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Verified</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Count</span>
+          </div>
+          <div class="grid grid-cols-5 items-center gap-6 py-4">
+            <div><span class="size-3.5 rounded-full bg-neutral-300 ring-2 ring-white inline-block" aria-label="Offline status"></span></div>
+            <div><span class="size-3.5 rounded-full bg-success-500 ring-2 ring-white inline-block" aria-label="Online status"></span></div>
+            <div><span class="size-5 rounded-full bg-brand-600 ring-2 ring-white inline-flex items-center justify-center text-white text-[10px] font-bold" aria-label="Company badge">U</span></div>
+            <div><span class="inline-flex items-center justify-center"><svg class="size-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div><span class="size-5 rounded-full bg-error-600 ring-2 ring-white inline-flex items-center justify-center text-white text-[11px] font-semibold">8</span></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Avatars with live status &amp; verification badges</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span></div>
+            <div class="avatar avatar-md"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-offline" aria-label="Offline"></span></div>
+            <div class="avatar avatar-md"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /><span class="avatar-verified"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Avatar label groups</h3>
+        <div class="grid grid-cols-3 items-center gap-8">
+          <div class="flex flex-col items-start gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <div class="avatar-label-group">
+              <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-sm avatar-status-online"></span></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <span class="text-xs text-neutral-600">olivia@untitledui.com</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col items-start gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+            <div class="avatar-label-group">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <span class="text-sm text-neutral-600">olivia@untitledui.com</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col items-start gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">lg</span>
+            <div class="avatar-label-group">
+              <div class="avatar avatar-lg"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-lg avatar-status-online"></span></div>
+              <div class="flex flex-col">
+                <span class="text-md font-semibold text-neutral-900">Olivia Rhye</span>
+                <span class="text-sm text-neutral-600">olivia@untitledui.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">User profile row with status indicator</span>
+          </div>
+          <div class="avatar-label-group">
+            <div class="avatar avatar-md"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div>
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold text-neutral-900">Candice Wu</span>
+              <span class="text-sm text-neutral-600">candice@untitledui.com</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Avatars (xs – 2xl)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_repeat(6,minmax(0,1fr))] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Type</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">xs</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">lg</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">xl</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">2xl</span>
+          </div>
+          <div class="grid grid-cols-[120px_repeat(6,minmax(0,1fr))] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Image</span>
+            <div><div class="avatar avatar-xs"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye (xs)" class="avatar-img" /><span class="avatar-status avatar-status-xs avatar-status-online"></span></div></div><div><div class="avatar avatar-sm"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye (sm)" class="avatar-img" /><span class="avatar-status avatar-status-sm avatar-status-online"></span></div></div><div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye (md)" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online"></span></div></div><div><div class="avatar avatar-lg"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye (lg)" class="avatar-img" /><span class="avatar-status avatar-status-lg avatar-status-online"></span></div></div><div><div class="avatar avatar-xl"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye (xl)" class="avatar-img" /><span class="avatar-status avatar-status-xl avatar-status-online"></span></div></div><div><div class="avatar avatar-2xl"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye (2xl)" class="avatar-img" /><span class="avatar-status avatar-status-2xl avatar-status-online"></span></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_repeat(6,minmax(0,1fr))] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Placeholder</span>
+            <div><div class="avatar avatar-xs"><span data-icon="users/users-08" class="size-3.5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-xs avatar-status-online"></span></div></div><div><div class="avatar avatar-sm"><span data-icon="users/users-08" class="size-4 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-sm avatar-status-online"></span></div></div><div><div class="avatar avatar-md"><span data-icon="users/users-08" class="size-5 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-md avatar-status-online"></span></div></div><div><div class="avatar avatar-lg"><span data-icon="users/users-08" class="size-6 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-lg avatar-status-online"></span></div></div><div><div class="avatar avatar-xl"><span data-icon="users/users-08" class="size-7 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-xl avatar-status-online"></span></div></div><div><div class="avatar avatar-2xl"><span data-icon="users/users-08" class="size-8 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-2xl avatar-status-online"></span></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_repeat(6,minmax(0,1fr))] items-center gap-6 py-3">
+            <span class="text-xs font-medium text-neutral-500">Initials</span>
+            <div><div class="avatar avatar-xs"><span>OR</span><span class="avatar-status avatar-status-xs avatar-status-online"></span></div></div><div><div class="avatar avatar-sm"><span>OR</span><span class="avatar-status avatar-status-sm avatar-status-online"></span></div></div><div><div class="avatar avatar-md"><span>OR</span><span class="avatar-status avatar-status-md avatar-status-online"></span></div></div><div><div class="avatar avatar-lg"><span>OR</span><span class="avatar-status avatar-status-lg avatar-status-online"></span></div></div><div><div class="avatar avatar-xl"><span>OR</span><span class="avatar-status avatar-status-xl avatar-status-online"></span></div></div><div><div class="avatar avatar-2xl"><span>OR</span><span class="avatar-status avatar-status-2xl avatar-status-online"></span></div></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Image, placeholder &amp; initials fallback</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="avatar avatar-lg"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /><span class="avatar-status avatar-status-lg avatar-status-online"></span></div>
+            <div class="avatar avatar-lg"><span data-icon="users/users-08" class="size-6 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-status avatar-status-lg avatar-status-offline"></span></div>
+            <div class="avatar avatar-lg"><span>DW</span><span class="avatar-status avatar-status-lg avatar-status-online"></span></div>
+          </div>
+        </div>
+      </section>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Avatar groups (stacked)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Stacked avatars + counter + add action</span>
+          </div>
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">xs</span>
+            <div><div class="avatar-group avatar-group-xs"><div class="avatar avatar-xs"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div><div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div><div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div><div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></div><div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></div><div class="avatar avatar-xs bg-neutral-100 text-neutral-600 text-xs font-semibold">+5</div><button type="button" aria-label="Add user to xs group" class="avatar-add-btn avatar-xs ml-2"><span data-icon="general/plus" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">sm</span>
+            <div><div class="avatar-group avatar-group-sm"><div class="avatar avatar-sm"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div><div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div><div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div><div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></div><div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></div><div class="avatar avatar-sm bg-neutral-100 text-neutral-600 text-xs font-semibold">+5</div><button type="button" aria-label="Add user to sm group" class="avatar-add-btn avatar-sm ml-2"><span data-icon="general/plus" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_1fr] items-center gap-6 py-3">
+            <span class="text-xs font-medium text-neutral-500">md</span>
+            <div><div class="avatar-group avatar-group-md"><div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></div><div class="avatar avatar-md bg-neutral-100 text-neutral-600 text-xs font-semibold">+5</div><button type="button" aria-label="Add user to md group" class="avatar-add-btn avatar-md ml-2"><span data-icon="general/plus" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button></div></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Hover or Tab to focus the add button</span>
+          </div>
+          <div class="avatar-group avatar-group-md"><div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div><div class="avatar avatar-md"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></div><div class="avatar avatar-md bg-neutral-100 text-neutral-600 text-xs font-semibold">+5</div><button type="button" aria-label="Add user to md demo group" class="avatar-add-btn avatar-md ml-2"><span data-icon="general/plus" class="size-4 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span></button></div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Profile avatars (verified)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[120px_repeat(3,minmax(0,1fr))] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Type</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">xl</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">2xl</span><span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">3xl</span>
+          </div>
+          <div class="grid grid-cols-[120px_repeat(3,minmax(0,1fr))] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Image</span>
+            <div><div class="avatar avatar-xl"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye verified (xl)" class="avatar-img" /><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div><div class="avatar avatar-2xl"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye verified (2xl)" class="avatar-img" /><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div><div class="avatar avatar-3xl"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye verified (3xl)" class="avatar-img" /><span class="avatar-verified"><svg class="size-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_repeat(3,minmax(0,1fr))] items-center gap-6 py-4 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Placeholder</span>
+            <div><div class="avatar avatar-xl"><span data-icon="users/users-08" class="size-7 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div><div class="avatar avatar-2xl"><span data-icon="users/users-08" class="size-8 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div><div class="avatar avatar-3xl"><span data-icon="users/users-08" class="size-11 text-neutral-500 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span><span class="avatar-verified"><svg class="size-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+          </div>
+          <div class="grid grid-cols-[120px_repeat(3,minmax(0,1fr))] items-center gap-6 py-4">
+            <span class="text-xs font-medium text-neutral-500">Initials</span>
+            <div><div class="avatar avatar-xl"><span>OR</span><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div><div class="avatar avatar-2xl"><span>OR</span><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div><div class="avatar avatar-3xl"><span>OR</span><span class="avatar-verified"><svg class="size-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Verified profile avatars</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="avatar avatar-xl"><img src="/assets/avatars-users/Image-5.jpg" alt="Natali Craig" class="avatar-img" /><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="avatar avatar-xl"><span>NC</span><span class="avatar-verified"><svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF"/><path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>

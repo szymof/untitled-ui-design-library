@@ -1,0 +1,83 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Shared assets</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Miscellaneous assets</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Screen mockup</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">These simple screen mockups are useful for featuring product screenshots on marketing sites. For a perfect fit without having to crop the image as a fill layer, export your designs with a 3:2 ratio. We use 1440x960px @ 2x resolution, which equates to 2880x1920px.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#screen-sizes" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Light &amp; Dark sizes</a>
+        <a href="#screen-responsive" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Desktop + Mobile pair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-10">
+    <!-- 1. Light & Dark sizes -->
+    <section id="screen-sizes" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-display-xs font-semibold text-neutral-900">3:2 Screen mockups (Light &amp; Dark)</h2>
+        <span class="text-xs font-medium text-neutral-500">1440×960 / 2880×1920 @2x</span>
+      </div>
+      <div class="grid grid-cols-3 gap-8 items-start">
+        <!-- Light md -->
+        <div class="flex flex-col gap-2">
+          <div class="aspect-[3/2] rounded-xl border-4 border-neutral-900 bg-white shadow-2xl overflow-hidden">
+            <img src="/assets/misc-assets/light-desktop.png" alt="Dashboard screen mockup light mode" class="w-full h-full object-cover object-top">
+          </div>
+          <span class="text-xs font-medium text-neutral-500">Light · 3:2 (1440×960)</span>
+        </div>
+
+        <!-- Dark md -->
+        <div class="flex flex-col gap-2">
+          <div class="aspect-[3/2] rounded-xl border-4 border-neutral-800 bg-neutral-950 shadow-2xl overflow-hidden">
+            <img src="/assets/misc-assets/dark-desktop.png" alt="Dashboard screen mockup dark mode" class="w-full h-full object-cover object-top">
+          </div>
+          <span class="text-xs font-medium text-neutral-500">Dark · 3:2 (1440×960)</span>
+        </div>
+
+        <!-- Borderless Light -->
+        <div class="flex flex-col gap-2">
+          <div class="aspect-[3/2] rounded-xl border border-neutral-200 bg-white shadow-xl overflow-hidden">
+            <img src="/assets/misc-assets/light-desktop.png" alt="Dashboard screen mockup borderless light mode" class="w-full h-full object-cover object-top">
+          </div>
+          <span class="text-xs font-medium text-neutral-500">Minimal · 3:2 (2880×1920 @2x)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Desktop + Mobile pair -->
+    <section id="screen-responsive" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Desktop + Mobile composite</h2>
+      <div class="grid grid-cols-2 gap-10">
+        <!-- Light composite -->
+        <div class="p-8 rounded-xl bg-neutral-50 border border-neutral-200 flex items-end gap-6">
+          <div class="flex-1 aspect-[3/2] rounded-xl border-4 border-neutral-900 bg-white shadow-2xl overflow-hidden">
+            <img src="/assets/misc-assets/light-desktop.png" alt="Desktop dashboard mockup light mode" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="w-44 aspect-[359/777] rounded-2xl border-4 border-neutral-900 bg-white shadow-2xl overflow-hidden shrink-0">
+            <img src="/assets/misc-assets/light-mobile.png" alt="Mobile dashboard mockup light mode" class="w-full h-full object-cover object-top">
+          </div>
+        </div>
+
+        <!-- Dark composite -->
+        <div class="p-8 rounded-xl bg-neutral-900 border border-neutral-800 flex items-end gap-6">
+          <div class="flex-1 aspect-[3/2] rounded-xl border-4 border-neutral-700 bg-neutral-950 shadow-2xl overflow-hidden">
+            <img src="/assets/misc-assets/dark-desktop.png" alt="Desktop dashboard mockup dark mode" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="w-44 aspect-[359/777] rounded-2xl border-4 border-neutral-700 bg-neutral-950 shadow-2xl overflow-hidden shrink-0">
+            <img src="/assets/misc-assets/dark-mobile.png" alt="Mobile dashboard mockup dark mode" class="w-full h-full object-cover object-top">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

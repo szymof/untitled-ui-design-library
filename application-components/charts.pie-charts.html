@@ -1,0 +1,156 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Charts</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Pie charts</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Pie charts are a type of graph in which a circle is divided into sectors that each represent a proportion of the whole. These are commonly used in dashboard UI design.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#pie-sizes" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Sizes &amp; legends</a>
+        <a href="#pie-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <section id="pie-sizes" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Sizes &amp; legend variants</h2>
+        <p class="text-base text-neutral-600">Six-segment donut charts (<code>50%</code> inner hole) across five sizes (<code>xxs</code>–<code>lg</code>) with and without a vertical legend.</p>
+      </div>
+
+      <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col">
+        <div class="grid grid-cols-[100px_1fr_1fr] gap-10 pb-3 border-b border-neutral-200 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          <span>Size</span>
+          <span>No legend</span>
+          <span>Right legend</span>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-10 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">xxs</span>
+            <span class="text-xs text-neutral-500">112px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:112px;height:112px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div></div>
+          <div class="flex items-start justify-start gap-5"><div class="relative shrink-0" style="width:112px;height:112px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div><div class="inline-flex flex-col items-start gap-1"><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-600 border border-black/10"></span>Series 1</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-300 border border-black/10"></span>Series 4</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-200 border border-black/10"></span>Series 5</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-neutral-200 border border-black/10"></span>Series 6</span></div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-10 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">xs</span>
+            <span class="text-xs text-neutral-500">160px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:160px;height:160px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div></div>
+          <div class="flex items-start justify-start gap-5"><div class="relative shrink-0" style="width:160px;height:160px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div><div class="inline-flex flex-col items-start gap-1"><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-600 border border-black/10"></span>Series 1</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-300 border border-black/10"></span>Series 4</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-200 border border-black/10"></span>Series 5</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-neutral-200 border border-black/10"></span>Series 6</span></div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-10 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">sm</span>
+            <span class="text-xs text-neutral-500">192px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:192px;height:192px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div></div>
+          <div class="flex items-start justify-start gap-5"><div class="relative shrink-0" style="width:192px;height:192px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div><div class="inline-flex flex-col items-start gap-1"><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-600 border border-black/10"></span>Series 1</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-300 border border-black/10"></span>Series 4</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-200 border border-black/10"></span>Series 5</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-neutral-200 border border-black/10"></span>Series 6</span></div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-10 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">md</span>
+            <span class="text-xs text-neutral-500">240px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div></div>
+          <div class="flex items-start justify-start gap-5"><div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div><div class="inline-flex flex-col items-start gap-1"><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-600 border border-black/10"></span>Series 1</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-300 border border-black/10"></span>Series 4</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-200 border border-black/10"></span>Series 5</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-neutral-200 border border-black/10"></span>Series 6</span></div></div>
+        </div>
+        <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-10 py-8 border-b border-neutral-100 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold text-neutral-900">lg</span>
+            <span class="text-xs text-neutral-500">288px</span>
+          </div>
+          <div class="flex items-center justify-start"><div class="relative shrink-0" style="width:288px;height:288px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div></div>
+          <div class="flex items-start justify-start gap-5"><div class="relative shrink-0" style="width:288px;height:288px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" class="stroke-brand-600" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" class="stroke-brand-500" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" class="stroke-brand-400" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" class="stroke-brand-300" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" class="stroke-brand-200" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" class="stroke-neutral-200" />
+  </svg>
+  
+</div><div class="inline-flex flex-col items-start gap-1"><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-600 border border-black/10"></span>Series 1</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-300 border border-black/10"></span>Series 4</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-brand-200 border border-black/10"></span>Series 5</span><span class="inline-flex items-center gap-2 text-sm text-neutral-600"><span class="size-2 rounded-full bg-neutral-200 border border-black/10"></span>Series 6</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pie-demo" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Click any legend item or donut segment to isolate a series and inspect its proportion.</p>
+      </div>
+
+      <div class="p-8 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-wrap items-center gap-12" data-demo-pie-scope>
+        <div class="relative shrink-0" style="width:240px;height:240px;">
+  <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+    <circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="20 100" stroke-dashoffset="0" transform="rotate(-90 50 50)" tabindex="0" role="button" aria-label="Series 1: 20%" data-demo-pie-slice="0" class="stroke-brand-600 transition-opacity duration-150 cursor-pointer focus:outline-none" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-20" transform="rotate(-90 50 50)" tabindex="0" role="button" aria-label="Series 2: 25%" data-demo-pie-slice="1" class="stroke-brand-500 transition-opacity duration-150 cursor-pointer focus:outline-none" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-45" transform="rotate(-90 50 50)" tabindex="0" role="button" aria-label="Series 3: 15%" data-demo-pie-slice="2" class="stroke-brand-400 transition-opacity duration-150 cursor-pointer focus:outline-none" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="12 100" stroke-dashoffset="-60" transform="rotate(-90 50 50)" tabindex="0" role="button" aria-label="Series 4: 12%" data-demo-pie-slice="3" class="stroke-brand-300 transition-opacity duration-150 cursor-pointer focus:outline-none" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-72" transform="rotate(-90 50 50)" tabindex="0" role="button" aria-label="Series 5: 18%" data-demo-pie-slice="4" class="stroke-brand-200 transition-opacity duration-150 cursor-pointer focus:outline-none" /><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-90" transform="rotate(-90 50 50)" tabindex="0" role="button" aria-label="Series 6: 10%" data-demo-pie-slice="5" class="stroke-neutral-200 transition-opacity duration-150 cursor-pointer focus:outline-none" />
+  </svg>
+  <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none"><span class="text-xs font-medium text-neutral-500" data-demo-pie-name>Total</span><span class="text-xl font-semibold text-neutral-900" data-demo-pie-pct>100%</span></div>
+</div>
+        <div class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-2.5 min-w-[300px]">
+            <button type="button" class="inline-flex items-center justify-between gap-4 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover:bg-neutral-100 transition cursor-pointer focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-btn="0" data-label="Series 1" data-pct="20%"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-brand-600 border border-black/10"></span>Series 1</span><span class="font-semibold text-neutral-900">20%</span></button>
+            <button type="button" class="inline-flex items-center justify-between gap-4 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover:bg-neutral-100 transition cursor-pointer focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-btn="1" data-label="Series 2" data-pct="25%"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-brand-500 border border-black/10"></span>Series 2</span><span class="font-semibold text-neutral-900">25%</span></button>
+            <button type="button" class="inline-flex items-center justify-between gap-4 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover:bg-neutral-100 transition cursor-pointer focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-btn="2" data-label="Series 3" data-pct="15%"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-brand-400 border border-black/10"></span>Series 3</span><span class="font-semibold text-neutral-900">15%</span></button>
+            <button type="button" class="inline-flex items-center justify-between gap-4 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover:bg-neutral-100 transition cursor-pointer focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-btn="3" data-label="Series 4" data-pct="12%"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-brand-300 border border-black/10"></span>Series 4</span><span class="font-semibold text-neutral-900">12%</span></button>
+            <button type="button" class="inline-flex items-center justify-between gap-4 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover:bg-neutral-100 transition cursor-pointer focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-btn="4" data-label="Series 5" data-pct="18%"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-brand-200 border border-black/10"></span>Series 5</span><span class="font-semibold text-neutral-900">18%</span></button>
+            <button type="button" class="inline-flex items-center justify-between gap-4 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover:bg-neutral-100 transition cursor-pointer focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-btn="5" data-label="Series 6" data-pct="10%"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-neutral-200 border border-black/10"></span>Series 6</span><span class="font-semibold text-neutral-900">10%</span></button>
+          </div>
+          <button type="button" class="btn btn-xs btn-secondary self-start hidden focus-visible:outline-none focus-visible:focus-ring" data-demo-pie-clear>Clear selection</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

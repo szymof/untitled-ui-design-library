@@ -1,0 +1,340 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Marketing website components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Blog sections</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Blog page headers</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">Blog page headers are useful for blog “home” pages, allowing users to quickly find articles they’re interested in reading. It’s helpful to add search functionality and/or filtering to these pages.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#headers-featured" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Featured &amp; filter bars</a>
+        <a href="#headers-newsletter" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Newsletter &amp; search headers</a>
+        <a href="#headers-split" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Sidebar &amp; split layouts</a>
+        <a href="#headers-mobile" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Mobile previews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Featured Banner + Filter Tabs -->
+    <section id="headers-featured" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-12">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Featured banner &amp; filter bar headers</h2>
+        <p class="text-base text-neutral-600">Full-width featured post hero cards paired with category tabs, sort selects, and paginated 3-column grids.</p>
+      </div>
+
+      <!-- Variant 1: Full-width Featured Card + Underline Filter Tabs -->
+      <div class="w-full max-w-(--container-desktop) mx-auto p-10 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-(--container-paragraph)">
+          <span class="text-base font-semibold text-brand-700">Our blog</span>
+          <h3 class="text-display-lg font-semibold text-neutral-900">Resources and insights</h3>
+          <p class="text-xl text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+        </div>
+
+        <!-- Featured Hero Card -->
+        <article class="relative h-[460px] rounded-2xl overflow-hidden border border-black/10 flex items-end">
+          <img src="/assets/blog-sections/cover-6.svg" alt="Improve your design skills" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/35 to-transparent"></div>
+          <div class="relative z-10 w-full p-8 flex items-end justify-between gap-8 text-white">
+            <div class="flex flex-col gap-3 max-w-(--container-paragraph)">
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-200">Featured</span>
+              <h4 class="text-display-sm font-semibold">Improve your design skills: Develop an “eye” for design</h4>
+              <p class="text-base text-white/85">Tools and trends change, but good design is timeless. Learn how to quickly develop an “eye” for design.</p>
+              <div class="inline-flex items-center gap-3 pt-2">
+                <img src="/assets/avatars-users/Image-3.jpg" alt="Amélie Laurent" class="size-10 rounded-full object-cover border border-white/30" />
+                <div class="text-sm">
+                  <p class="font-semibold">Amélie Laurent</p>
+                  <time datetime="2027-04-10" class="text-white/80">10 April 2027</time>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-3 py-1 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm text-xs font-medium">Design</span>
+              <span class="px-3 py-1 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm text-xs font-medium">Research</span>
+              <span class="px-3 py-1 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm text-xs font-medium">Presentation</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Filter Bar -->
+        <div class="flex items-center justify-between gap-6 border-b border-neutral-200 pb-4">
+          <div role="tablist" aria-label="Blog categories" class="flex items-center gap-4">
+            <button type="button" role="tab" aria-selected="true" class="px-3 py-2 text-sm font-semibold text-brand-700 border-b-2 border-brand-600 -mb-[17px]">View all</button>
+            <button type="button" role="tab" aria-selected="false" class="px-3 py-2 text-sm font-semibold text-neutral-500 hover:text-neutral-900">Design</button>
+            <button type="button" role="tab" aria-selected="false" class="px-3 py-2 text-sm font-semibold text-neutral-500 hover:text-neutral-900">Product</button>
+            <button type="button" role="tab" aria-selected="false" class="px-3 py-2 text-sm font-semibold text-neutral-500 hover:text-neutral-900">Software Engineering</button>
+            <button type="button" role="tab" aria-selected="false" class="px-3 py-2 text-sm font-semibold text-neutral-500 hover:text-neutral-900">Customer Success</button>
+          </div>
+          <div class="relative">
+            <label for="sort-featured" class="sr-only">Sort posts</label>
+            <select id="sort-featured" class="appearance-none pl-3.5 pr-9 py-2 bg-white rounded-lg border border-neutral-300 shadow-xs text-sm font-medium text-neutral-900 focus:outline-none focus:border-brand-500">
+              <option>Most recent</option>
+              <option>Most popular</option>
+              <option>Oldest first</option>
+            </select>
+            <span data-icon="arrows/chevron-down" class="size-4 text-neutral-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- 3-Column Grid -->
+        <div class="grid grid-cols-3 gap-8">
+          <article class="flex flex-col gap-4">
+            <img src="/assets/blog-sections/cover-1.svg" alt="UX review presentations" class="w-full h-56 rounded-2xl object-cover border border-black/10" />
+            <span class="text-sm font-semibold text-brand-700">Design</span>
+            <h4 class="text-lg font-semibold text-neutral-900">UX review presentations</h4>
+            <p class="text-sm text-neutral-600 line-clamp-2">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+            <div class="inline-flex items-center gap-2.5 pt-1">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+              <div class="text-sm"><p class="font-semibold text-neutral-900">Olivia Rhye</p><p class="text-neutral-600">20 Jan 2027</p></div>
+            </div>
+          </article>
+          <article class="flex flex-col gap-4">
+            <img src="/assets/blog-sections/cover-2.svg" alt="Migrating to Linear 101" class="w-full h-56 rounded-2xl object-cover border border-black/10" />
+            <span class="text-sm font-semibold text-brand-700">Product</span>
+            <h4 class="text-lg font-semibold text-neutral-900">Migrating to Linear 101</h4>
+            <p class="text-sm text-neutral-600 line-clamp-2">Linear helps streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.</p>
+            <div class="inline-flex items-center gap-2.5 pt-1">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+              <div class="text-sm"><p class="font-semibold text-neutral-900">Phoenix Baker</p><p class="text-neutral-600">19 Jan 2027</p></div>
+            </div>
+          </article>
+          <article class="flex flex-col gap-4">
+            <img src="/assets/blog-sections/cover-3.svg" alt="Building your API stack" class="w-full h-56 rounded-2xl object-cover border border-black/10" />
+            <span class="text-sm font-semibold text-brand-700">Software Engineering</span>
+            <h4 class="text-lg font-semibold text-neutral-900">Building your API stack</h4>
+            <p class="text-sm text-neutral-600 line-clamp-2">The rise of RESTful APIs has been met by a rise in tools for creating, testing, and managing them.</p>
+            <div class="inline-flex items-center gap-2.5 pt-1">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+              <div class="text-sm"><p class="font-semibold text-neutral-900">Lana Steiner</p><p class="text-neutral-600">18 Jan 2027</p></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Pagination" class="pt-5 border-t border-neutral-200 flex items-center justify-between">
+          <button type="button" class="btn btn-sm btn-secondary">
+            <span data-icon="arrows/arrow-left" class="size-4" aria-hidden="true"></span>
+            <span>Previous</span>
+          </button>
+          <div class="flex items-center gap-1 text-sm font-medium">
+            <button type="button" aria-current="page" class="size-9 rounded-lg bg-brand-50 text-brand-700 font-semibold">1</button>
+            <button type="button" class="size-9 rounded-lg text-neutral-600 hover:bg-neutral-50">2</button>
+            <button type="button" class="size-9 rounded-lg text-neutral-600 hover:bg-neutral-50">3</button>
+            <span class="px-2 text-neutral-500">...</span>
+            <button type="button" class="size-9 rounded-lg text-neutral-600 hover:bg-neutral-50">8</button>
+            <button type="button" class="size-9 rounded-lg text-neutral-600 hover:bg-neutral-50">9</button>
+            <button type="button" class="size-9 rounded-lg text-neutral-600 hover:bg-neutral-50">10</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary">
+            <span>Next</span>
+            <span data-icon="arrows/arrow-right" class="size-4" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. Newsletter & Search Headers -->
+    <section id="headers-newsletter" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-12">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Newsletter &amp; search headers</h2>
+        <p class="text-base text-neutral-600">Centered and left-aligned blog headers with email capture or search bars, plus inline newsletter cards.</p>
+      </div>
+
+      <!-- Variant 2A: Centered Newsletter Header -->
+      <div class="w-full max-w-(--container-desktop) mx-auto p-10 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-12">
+        <div class="flex flex-col items-center text-center gap-6 max-w-(--container-paragraph) mx-auto">
+          <span class="text-base font-semibold text-brand-700">Our blog</span>
+          <h3 class="text-display-lg font-semibold text-neutral-900">Resources and insights</h3>
+          <p class="text-xl text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+          <form onsubmit="event.preventDefault()" class="flex items-start gap-3 w-full max-w-md pt-2">
+            <div class="flex-1 flex flex-col items-start gap-1.5">
+              <label for="header-nl-1" class="sr-only">Email address</label>
+              <div class="input-control input-md px-3.5 gap-2"><input id="header-nl-1" type="email" placeholder="Enter your email" class="input-native" /></div>
+              <p class="text-xs text-neutral-600">We care about your data in our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+            </div>
+            <button type="submit" class="btn btn-lg btn-primary shrink-0">Get started</button>
+          </form>
+        </div>
+
+        <!-- Featured Split Card -->
+        <article class="grid grid-cols-[1.2fr_1fr] gap-8 items-center p-6 rounded-2xl border border-neutral-200 bg-neutral-50/50">
+          <img src="/assets/blog-sections/cover-4.svg" alt="UX review presentations" class="w-full h-72 rounded-xl object-cover border border-black/10" />
+          <div class="flex flex-col gap-4">
+            <p class="text-sm font-semibold text-brand-700">Olivia Rhye • 20 Jan 2027</p>
+            <h4 class="text-2xl font-semibold text-neutral-900">UX review presentations</h4>
+            <p class="text-base text-neutral-600">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="badge badge-pill badge-sm badge-brand">Design</span>
+              <span class="badge badge-pill badge-sm badge-indigo">Research</span>
+              <span class="badge badge-pill badge-sm badge-pink">Presentation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Variant 2B: Centered Search Header + Minimal Button Filter Bar + Inline Newsletter -->
+      <div class="w-full max-w-(--container-desktop) mx-auto p-10 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-12">
+        <div class="flex flex-col items-center text-center gap-6 max-w-(--container-paragraph) mx-auto">
+          <span class="text-base font-semibold text-brand-700">Our blog</span>
+          <h3 class="text-display-lg font-semibold text-neutral-900">The latest writings from our team</h3>
+          <p class="text-xl text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+          <div class="input-control input-md px-3.5 gap-2 w-full max-w-xs"><span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0" aria-hidden="true"></span><input id="header-search-1" type="search" placeholder="Search" class="input-native" /></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-6">
+          <div class="p-1 bg-neutral-50 rounded-lg border border-neutral-200 inline-flex items-center gap-1">
+            <button type="button" class="px-3 py-1.5 rounded-md bg-white border border-neutral-200 shadow-xs text-sm font-semibold text-neutral-900">View all</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500 hover:text-neutral-900">Design</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500 hover:text-neutral-900">Product</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500 hover:text-neutral-900">Software Engineering</button>
+            <button type="button" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500 hover:text-neutral-900">Customer Success</button>
+          </div>
+          <div class="relative">
+            <select aria-label="Sort posts" class="appearance-none pl-3.5 pr-9 py-2 bg-white rounded-lg border border-neutral-300 shadow-xs text-sm font-medium text-neutral-900">
+              <option>Most recent</option>
+              <option>Most popular</option>
+            </select>
+            <span data-icon="arrows/chevron-down" class="size-4 text-neutral-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8 items-stretch">
+          <article class="flex flex-col gap-4">
+            <img src="/assets/blog-sections/cover-7.svg" alt="UX review presentations" class="w-full h-56 rounded-2xl object-cover border border-black/10" />
+            <span class="text-sm font-semibold text-brand-700">Design</span>
+            <h4 class="text-lg font-semibold text-neutral-900">UX review presentations</h4>
+            <p class="text-sm text-neutral-600">How do you create compelling presentations that wow your colleagues?</p>
+          </article>
+
+          <form onsubmit="event.preventDefault()" class="p-6 bg-neutral-50 rounded-2xl border border-neutral-200 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="size-11 rounded-xl bg-white border border-neutral-200 shadow-xs flex items-center justify-center">
+                <span data-icon="communication/send-01" class="size-5 text-neutral-700" aria-hidden="true"></span>
+              </div>
+              <h4 class="text-xl font-semibold text-neutral-900">Weekly newsletter</h4>
+              <p class="text-sm text-neutral-600">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="input-control input-md px-3.5 gap-2"><input type="email" placeholder="Enter your email" class="input-native" /></div>
+              <button type="submit" class="btn btn-md btn-primary w-full">Subscribe</button>
+            </div>
+          </form>
+
+          <article class="flex flex-col gap-4">
+            <img src="/assets/blog-sections/cover-9.svg" alt="Building your API stack" class="w-full h-56 rounded-2xl object-cover border border-black/10" />
+            <span class="text-sm font-semibold text-brand-700">Software Engineering</span>
+            <h4 class="text-lg font-semibold text-neutral-900">Building your API stack</h4>
+            <p class="text-sm text-neutral-600">The rise of RESTful APIs has been met by a rise in tools for creating and managing them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sidebar & Split Layouts -->
+    <section id="headers-split" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-10">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Sidebar &amp; split header layouts</h2>
+        <p class="text-base text-neutral-600">Left-sidebar search + category navigation paired with a 2-column post grid.</p>
+      </div>
+
+      <div class="w-full max-w-(--container-desktop) mx-auto p-10 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-(--container-paragraph)">
+          <span class="text-base font-semibold text-brand-700">Resources</span>
+          <h3 class="text-display-lg font-semibold text-neutral-900">Untitled blog</h3>
+          <p class="text-xl text-neutral-600">Tool and strategies modern teams need to help their companies grow.</p>
+          <form onsubmit="event.preventDefault()" class="flex items-center gap-3 max-w-md pt-2">
+            <div class="input-control input-md px-3.5 gap-2"><input type="email" placeholder="Enter your email" class="input-native" /></div>
+            <button type="submit" class="btn btn-lg btn-primary shrink-0">Get started</button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-[260px_1fr] gap-12 items-start">
+          <aside class="flex flex-col gap-6">
+            <div class="input-control input-md px-3.5 gap-2"><span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0" aria-hidden="true"></span><input type="search" placeholder="Search" class="input-native" /></div>
+            <div class="flex flex-col gap-2">
+              <span class="text-sm font-semibold text-brand-700">Blog categories</span>
+              <nav aria-label="Blog categories" class="flex flex-col gap-1">
+                <a href="#cat-all" class="px-3 py-2 rounded-lg bg-neutral-50 text-sm font-semibold text-neutral-900">View all</a>
+                <a href="#cat-design" class="px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-50">Design</a>
+                <a href="#cat-product" class="px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-50">Product</a>
+                <a href="#cat-eng" class="px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-50">Software Engineering</a>
+                <a href="#cat-cs" class="px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-50">Customer Success</a>
+                <a href="#cat-lead" class="px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-50">Leadership</a>
+                <a href="#cat-mgmt" class="px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-50">Management</a>
+              </nav>
+            </div>
+          </aside>
+
+          <div class="grid grid-cols-2 gap-8">
+            <article class="flex flex-col gap-4">
+              <div class="relative overflow-hidden rounded-2xl border border-black/10">
+                <img src="/assets/blog-sections/cover-1.svg" alt="UX review presentations" class="w-full h-56 object-cover" />
+                <div class="absolute inset-x-0 bottom-0 p-4 bg-black/30 backdrop-blur-md border-t border-white/30 flex justify-between text-white text-xs">
+                  <span>Olivia Rhye • 20 Jan 2027</span><span>Design</span>
+                </div>
+              </div>
+              <h4 class="text-lg font-semibold text-neutral-900">UX review presentations</h4>
+              <p class="text-sm text-neutral-600">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              <a href="#read-1" class="btn btn-link-color btn-md self-start" >Read post <span data-icon="arrows/arrow-up-right" class="size-4" aria-hidden="true"></span></a>
+            </article>
+
+            <article class="flex flex-col gap-4">
+              <div class="relative overflow-hidden rounded-2xl border border-black/10">
+                <img src="/assets/blog-sections/cover-5.svg" alt="Migrating to Linear 101" class="w-full h-56 object-cover" />
+                <div class="absolute inset-x-0 bottom-0 p-4 bg-black/30 backdrop-blur-md border-t border-white/30 flex justify-between text-white text-xs">
+                  <span>Phoenix Baker • 19 Jan 2027</span><span>Product</span>
+                </div>
+              </div>
+              <h4 class="text-lg font-semibold text-neutral-900">Migrating to Linear 101</h4>
+              <p class="text-sm text-neutral-600">Linear helps streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.</p>
+              <a href="#read-2" class="btn btn-link-color btn-md self-start" >Read post <span data-icon="arrows/arrow-up-right" class="size-4" aria-hidden="true"></span></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mobile Previews -->
+    <section id="headers-mobile" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Mobile blog page header previews</h2>
+        <p class="text-base text-neutral-600">Compact `375px` mobile header stacks with search, category dropdowns, and newsletter inputs.</p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-8 items-start">
+        <div class="w-[375px] p-6 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="text-sm font-semibold text-brand-700">Our blog</span>
+            <h3 class="text-2xl font-semibold text-neutral-900">Resources and insights</h3>
+            <p class="text-base text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+          </div>
+          <div class="input-control input-md px-3.5 gap-2"><span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0" aria-hidden="true"></span><input type="search" placeholder="Search" class="input-native" /></div>
+          <select aria-label="Category filter" class="w-full px-3 py-2 bg-white rounded-lg border border-neutral-300 text-sm font-medium">
+            <option>Most recent</option>
+            <option>Design</option>
+            <option>Product</option>
+          </select>
+        </div>
+
+        <div class="w-[375px] p-6 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="text-sm font-semibold text-brand-700">Our blog</span>
+            <h3 class="text-2xl font-semibold text-neutral-900">Resource library</h3>
+            <p class="text-base text-neutral-600">Subscribe to learn about new product features, the latest in technology, and updates.</p>
+          </div>
+          <form onsubmit="event.preventDefault()" class="flex flex-col gap-3">
+            <div class="input-control input-md px-3.5 gap-2"><input type="email" placeholder="Enter your email" class="input-native" /></div>
+            <button type="submit" class="btn btn-md btn-primary w-full">Get started</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

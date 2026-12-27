@@ -1,0 +1,352 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Marketing website components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Blog sections</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Blog cards</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">An effective blog card clearly communicates to the user what the post is about and when it was written.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#cards-clean" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Clean cards</a>
+        <a href="#cards-bordered" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Bordered cards</a>
+        <a href="#cards-newsletter" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Newsletter cards</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Clean Blog Cards (Vertical & Horizontal) -->
+    <section id="cards-clean" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-10">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Clean blog cards</h2>
+        <p class="text-base text-neutral-600">Borderless vertical and horizontal card layouts with badge, category, tag-pill, and image-overlay metadata styles.</p>
+      </div>
+
+      <!-- Vertical Clean Row -->
+      <div class="grid grid-cols-4 gap-8 items-start">
+        <!-- Variant 1: Leading pill badge -->
+        <article class="flex flex-col gap-4">
+          <a href="#post-1" class="block overflow-hidden rounded-2xl border border-black/10">
+            <img src="/assets/blog-sections/cover-1.svg" alt="UX review presentations cover" class="w-full h-64 object-cover transition duration-300 hover:scale-[1.02]" />
+          </a>
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-3">
+              <div class="badge-group badge-group-md badge-group-brand self-start">
+                <span class="badge badge-pill badge-sm badge-modern">Design</span>
+                <span>8 min read</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <a href="#post-1" class="group flex items-start justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7 group-hover:text-brand-700 transition">UX review presentations</h3>
+                  <span data-icon="arrows/arrow-up-right" class="size-5 shrink-0 mt-1 text-neutral-400 group-hover:text-brand-700 transition" aria-hidden="true"></span>
+                </a>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-3">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <time datetime="2027-01-20" class="text-sm text-neutral-600">20 Jan 2027</time>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 2: Simple category label -->
+        <article class="flex flex-col gap-4">
+          <a href="#post-2" class="block overflow-hidden rounded-2xl border border-black/10">
+            <img src="/assets/blog-sections/cover-2.svg" alt="UX review presentations cover" class="w-full h-64 object-cover transition duration-300 hover:scale-[1.02]" />
+          </a>
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <span class="text-sm font-semibold text-brand-700">Design</span>
+              <div class="flex flex-col gap-1">
+                <a href="#post-2" class="group flex items-start justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7 group-hover:text-brand-700 transition">UX review presentations</h3>
+                  <span data-icon="arrows/arrow-up-right" class="size-5 shrink-0 mt-1 text-neutral-400 group-hover:text-brand-700 transition" aria-hidden="true"></span>
+                </a>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-3">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <time datetime="2027-01-20" class="text-sm text-neutral-600">20 Jan 2027</time>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 3: Author meta top + tag pills bottom -->
+        <article class="flex flex-col gap-4">
+          <a href="#post-3" class="block overflow-hidden rounded-2xl border border-black/10">
+            <img src="/assets/blog-sections/cover-4.svg" alt="UX review presentations cover" class="w-full h-64 object-cover transition duration-300 hover:scale-[1.02]" />
+          </a>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+              <p class="text-sm font-semibold text-brand-700">Olivia Rhye • <time datetime="2027-01-20">20 Jan 2027</time></p>
+              <div class="flex flex-col gap-1">
+                <a href="#post-3" class="group flex items-start justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7 group-hover:text-brand-700 transition">UX review presentations</h3>
+                  <span data-icon="arrows/arrow-up-right" class="size-5 shrink-0 mt-1 text-neutral-400 group-hover:text-brand-700 transition" aria-hidden="true"></span>
+                </a>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-3">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge-pill badge-sm badge-brand">Design</span>
+              <span class="badge badge-pill badge-sm badge-indigo">Research</span>
+              <span class="badge badge-pill badge-sm badge-pink">Presentation</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 4: Glassmorphic image overlay + Read post link -->
+        <article class="flex flex-col gap-5">
+          <a href="#post-4" class="relative block overflow-hidden rounded-2xl border border-black/10 group">
+            <img src="/assets/blog-sections/cover-6.svg" alt="UX review presentations cover" class="w-full h-64 object-cover transition duration-300 group-hover:scale-[1.02]" />
+            <div class="absolute inset-x-0 bottom-0 p-5 bg-black/30 backdrop-blur-md border-t border-white/30 flex items-start justify-between text-white">
+              <div class="flex flex-col text-sm leading-5">
+                <span class="font-semibold">Olivia Rhye</span>
+                <time datetime="2027-01-20" class="font-normal text-white/90">20 Jan 2027</time>
+              </div>
+              <span class="text-sm font-semibold">Design</span>
+            </div>
+          </a>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">UX review presentations</h3>
+              <p class="text-base text-neutral-600 leading-6 line-clamp-2">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+            </div>
+            <a href="#post-4" class="btn btn-link-color btn-md self-start" >
+              <span>Read post</span>
+              <span data-icon="arrows/arrow-up-right" class="size-4" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Horizontal Clean Row -->
+      <div class="grid grid-cols-2 gap-8 items-start pt-4 border-t border-neutral-100">
+        <!-- Horizontal 1 -->
+        <article class="grid grid-cols-[260px_1fr] gap-5 items-start">
+          <a href="#post-h1" class="block overflow-hidden rounded-2xl border border-black/10">
+            <img src="/assets/blog-sections/cover-1.svg" alt="UX review presentations cover" class="w-full h-48 object-cover" />
+          </a>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2.5">
+              <div class="badge-group badge-group-md badge-group-brand self-start">
+                <span class="badge badge-pill badge-sm badge-modern">Design</span>
+                <span>8 min read</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7">UX review presentations</h3>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-2">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2.5">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <time datetime="2027-01-20" class="text-sm text-neutral-600">20 Jan 2027</time>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Horizontal 2 -->
+        <article class="grid grid-cols-[260px_1fr] gap-5 items-start">
+          <a href="#post-h2" class="relative block overflow-hidden rounded-2xl border border-black/10">
+            <img src="/assets/blog-sections/cover-8.svg" alt="UX review presentations cover" class="w-full h-48 object-cover" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-black/30 backdrop-blur-md border-t border-white/30 flex items-start justify-between text-white text-xs">
+              <div>
+                <p class="font-semibold">Olivia Rhye</p>
+                <time datetime="2027-01-20" class="text-white/90">20 Jan 2027</time>
+              </div>
+              <span class="font-semibold">Design</span>
+            </div>
+          </a>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+              <p class="text-sm font-semibold text-brand-700">Olivia Rhye • <time datetime="2027-01-20">20 Jan 2027</time></p>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7">UX review presentations</h3>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-2">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="badge badge-pill badge-sm badge-brand">Design</span>
+              <span class="badge badge-pill badge-sm badge-indigo">Research</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Bordered Blog Cards -->
+    <section id="cards-bordered" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-10">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Bordered blog cards</h2>
+        <p class="text-base text-neutral-600">Elevated card containers with `rounded-2xl`, subtle border, and padded content area.</p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-8 items-stretch">
+        <!-- Bordered 1 -->
+        <article class="bg-white rounded-2xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <img src="/assets/blog-sections/cover-1.svg" alt="UX review presentations cover" class="w-full h-56 object-cover border-b border-neutral-200" />
+          <div class="p-6 flex-1 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="badge-group badge-group-md badge-group-brand self-start">
+                <span class="badge badge-pill badge-sm badge-modern">Design</span>
+                <span>8 min read</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <a href="#bordered-1" class="group flex items-start justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7 group-hover:text-brand-700 transition">UX review presentations</h3>
+                  <span data-icon="arrows/arrow-up-right" class="size-5 shrink-0 mt-1 text-neutral-400 group-hover:text-brand-700 transition" aria-hidden="true"></span>
+                </a>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-3">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <time datetime="2027-01-20" class="text-sm text-neutral-600">20 Jan 2027</time>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bordered 2 -->
+        <article class="bg-white rounded-2xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <img src="/assets/blog-sections/cover-3.svg" alt="UX review presentations cover" class="w-full h-56 object-cover border-b border-neutral-200" />
+          <div class="p-6 flex-1 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="text-sm font-semibold text-brand-700">Design</span>
+              <div class="flex flex-col gap-1">
+                <a href="#bordered-2" class="group flex items-start justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7 group-hover:text-brand-700 transition">UX review presentations</h3>
+                  <span data-icon="arrows/arrow-up-right" class="size-5 shrink-0 mt-1 text-neutral-400 group-hover:text-brand-700 transition" aria-hidden="true"></span>
+                </a>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-3">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-3">
+              <div class="avatar avatar-md"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span>
+                <time datetime="2027-01-20" class="text-sm text-neutral-600">20 Jan 2027</time>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bordered 3 -->
+        <article class="bg-white rounded-2xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <img src="/assets/blog-sections/cover-9.svg" alt="UX review presentations cover" class="w-full h-56 object-cover border-b border-neutral-200" />
+          <div class="p-6 flex-1 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <p class="text-sm font-semibold text-brand-700">Olivia Rhye • <time datetime="2027-01-20">20 Jan 2027</time></p>
+              <div class="flex flex-col gap-1">
+                <a href="#bordered-3" class="group flex items-start justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7 group-hover:text-brand-700 transition">UX review presentations</h3>
+                  <span data-icon="arrows/arrow-up-right" class="size-5 shrink-0 mt-1 text-neutral-400 group-hover:text-brand-700 transition" aria-hidden="true"></span>
+                </a>
+                <p class="text-base text-neutral-600 leading-6 line-clamp-3">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge-pill badge-sm badge-brand">Design</span>
+              <span class="badge badge-pill badge-sm badge-indigo">Research</span>
+              <span class="badge badge-pill badge-sm badge-pink">Presentation</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bordered 4 -->
+        <article class="bg-white rounded-2xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="relative">
+            <img src="/assets/blog-sections/cover-6.svg" alt="UX review presentations cover" class="w-full h-56 object-cover" />
+            <div class="absolute inset-x-0 bottom-0 p-5 bg-black/30 backdrop-blur-md border-t border-white/30 flex items-start justify-between text-white text-sm">
+              <div>
+                <p class="font-semibold">Olivia Rhye</p>
+                <time datetime="2027-01-20" class="text-white/90">20 Jan 2027</time>
+              </div>
+              <span class="font-semibold">Design</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">UX review presentations</h3>
+              <p class="text-base text-neutral-600 leading-6 line-clamp-2">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+            </div>
+            <a href="#bordered-4" class="btn btn-link-color btn-md self-start" >
+              <span>Read post</span>
+              <span data-icon="arrows/arrow-up-right" class="size-4" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Newsletter Subscribe Cards -->
+    <section id="cards-newsletter" class="w-full p-8 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Newsletter cards</h2>
+        <p class="text-base text-neutral-600">Inline subscription cards designed to sit inside 3-column blog grids or sidebars.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 items-start">
+        <form onsubmit="event.preventDefault()" class="p-8 bg-neutral-50 rounded-2xl border border-neutral-200 flex flex-col justify-between gap-8">
+          <div class="flex flex-col gap-6">
+            <div class="size-12 rounded-xl bg-white border border-neutral-200 shadow-xs flex items-center justify-center">
+              <span data-icon="communication/send-01" class="size-6 text-neutral-700" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-semibold text-neutral-900 leading-8">Weekly newsletter</h3>
+              <p class="text-base text-neutral-600 leading-6">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews in your inbox every week.</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="nl-email-1" class="sr-only">Email address</label>
+              <div class="input-control input-md px-3.5 gap-2"><input id="nl-email-1" type="email" placeholder="Enter your email" class="input-native" /></div>
+              <p class="text-sm text-neutral-600">Read about our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+            </div>
+            <button type="submit" class="btn btn-lg btn-primary w-full">Subscribe</button>
+          </div>
+        </form>
+
+        <form onsubmit="event.preventDefault()" class="p-6 bg-neutral-50 rounded-2xl border border-neutral-200 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-5">
+            <div class="size-12 rounded-xl bg-white border border-neutral-200 shadow-xs flex items-center justify-center">
+              <span data-icon="communication/send-01" class="size-6 text-neutral-700" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-xl font-semibold text-neutral-900 leading-7">Weekly newsletter</h3>
+              <p class="text-sm text-neutral-600 leading-5">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews in your inbox every week.</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="nl-email-2" class="sr-only">Email address</label>
+              <div class="input-control input-md px-3.5 gap-2"><input id="nl-email-2" type="email" placeholder="Enter your email" class="input-native" /></div>
+              <p class="text-xs text-neutral-600">Read about our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+            </div>
+            <button type="submit" class="btn btn-md btn-primary w-full">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

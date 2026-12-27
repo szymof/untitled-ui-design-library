@@ -1,0 +1,586 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application navigation</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Sidebar navigation</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Sidebar navigations help the user navigate through an application. Vertically stacking navigation items is useful for fitting large menus. Sidebar navigations should be as helpful as possible, with clear and accessible links to everywhere the user may need to go without being cluttered/overwhelming.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#sidebar-usage-bar" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Usage bar &amp; switcher</a>
+        <a href="#sidebar-dual-panel" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Dual-panel &amp; ring</a>
+        <a href="#sidebar-slim-rail" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Slim icon rail</a>
+        <a href="#sidebar-folders" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Collapsible folders</a>
+        <a href="#sidebar-teams" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Grouped &amp; teams</a>
+        <a href="#sidebar-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Sidebar with Usage Progress Bar & Account Switcher -->
+    <section id="sidebar-usage-bar" class="w-full max-w-[1800px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Sidebar with usage bar &amp; account switcher</h2>
+        <p class="text-base text-neutral-600">Standard 296px sidebar with ⌘K search, expandable items, storage usage progress bar, account switcher popover, and mobile drawer.</p>
+      </div>
+
+      <div class="grid grid-cols-[296px_260px_280px_360px] gap-8 items-start">
+        <!-- Desktop Sidebar -->
+        <aside aria-label="Sidebar with usage bar" class="bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6 min-h-[760px]">
+          <div class="flex flex-col gap-4">
+            <a href="#home" class="inline-flex items-center gap-2.5 px-2">
+              <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+              </svg>
+              <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+            </a>
+            <div class="input-control input-sm px-3 gap-2">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+              <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search sidebar" />
+              <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 bg-neutral-50 border border-neutral-200 rounded">⌘K</kbd>
+            </div>
+            <nav class="flex flex-col gap-1">
+              <a href="#home" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</span>
+                <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </a>
+              <a href="#dashboard" aria-current="page" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center justify-between text-sm font-semibold text-neutral-900">
+                <span class="flex items-center gap-3"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</span>
+                <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </a>
+              <a href="#projects" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</span>
+                <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </a>
+              <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span>
+                <span class="flex items-center gap-2"><span class="badge badge-pill badge-sm badge-gray">8</span><svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></span>
+              </a>
+              <a href="#reporting" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</span>
+                <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </a>
+              <a href="#users" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Users</span>
+                <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </a>
+            </nav>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <a href="#settings" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span data-icon="general/settings-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Settings
+              </a>
+              <a href="#support" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="general/life-buoy-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Support</span>
+                <span class="badge badge-pill badge-sm badge-modern"><span class="badge-dot bg-success-500" aria-hidden="true"></span>Online</span>
+              </a>
+              <a href="#browser" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-3"><span data-icon="general/zap" class="size-5 text-neutral-500" aria-hidden="true"></span>Open in browser</span>
+                <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334"/></svg>
+              </a>
+            </div>
+
+            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-sm font-semibold text-neutral-900">Used space</p>
+                <button type="button" class="btn-close-x btn-close-x-sm -mt-1 -mr-1" aria-label="Dismiss used space notice">
+                  <span data-icon="general/x-close" class="size-4" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="text-sm text-neutral-600 leading-5">Your team has used 80% of your available space. Need more?</p>
+              <div class="progress-track h-2" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Used space">
+                <div class="progress-fill w-[80%]"></div>
+              </div>
+              <div class="flex items-center gap-3 pt-1">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#upgrade" class="btn btn-link-sm btn-link-color">Upgrade plan</a>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl border border-neutral-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="avatar avatar-md shrink-0">
+                  <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                  <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+                  <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+                </div>
+              </div>
+              <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 13 3 3 3-3M7 7l3-3 3 3"/></svg>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Account Switcher Popover -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Account switcher popover</span>
+          <div class="dropdown-menu w-full">
+            <div class="py-1.5 border-b border-neutral-100">
+              <a href="#profile" class="dropdown-item flex items-center justify-between">
+                <span class="flex items-center gap-2"><span data-icon="users/users-01" class="size-4 text-neutral-500" aria-hidden="true"></span>View profile</span>
+                <kbd class="text-xs text-neutral-400">⌘K→P</kbd>
+              </a>
+              <a href="#account-settings" class="dropdown-item flex items-center justify-between">
+                <span class="flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500" aria-hidden="true"></span>Account settings</span>
+                <kbd class="text-xs text-neutral-400">⌘S</kbd>
+              </a>
+              <a href="#docs" class="dropdown-item flex items-center justify-between">
+                <span class="flex items-center gap-2"><span data-icon="files/files-01" class="size-4 text-neutral-500" aria-hidden="true"></span>Documentation</span>
+              </a>
+            </div>
+            <div class="px-3.5 pt-2.5 pb-1">
+              <span class="text-xs font-semibold text-neutral-500">Switch account</span>
+            </div>
+            <div class="px-2 pb-2 flex flex-col gap-1">
+              <div class="px-2 py-2 rounded-lg bg-neutral-50 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="avatar avatar-sm shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+                    <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+                  </div>
+                </div>
+                <span class="size-4 rounded-full bg-brand-600 inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="size-1.5 rounded-full bg-white"></span>
+                </span>
+              </div>
+              <div class="px-2 py-2 rounded-lg hover:bg-neutral-50 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="avatar avatar-sm shrink-0">
+                    <img src="/assets/avatars-users/Image-1.jpg" alt="Sienna Hewitt" class="avatar-img" />
+                    <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-neutral-900 truncate">Sienna Hewitt</span>
+                    <span class="text-xs text-neutral-500 truncate">sienna@untitledui.com</span>
+                  </div>
+                </div>
+                <span class="size-4 rounded-full border border-neutral-300 shrink-0" aria-hidden="true"></span>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary w-full mt-1">
+                <span data-icon="general/plus" class="size-4" aria-hidden="true"></span>
+                <span>Add account</span>
+              </button>
+            </div>
+            <div class="py-1.5 border-t border-neutral-100">
+              <button type="button" class="dropdown-item w-full flex items-center justify-between">
+                <span class="flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500" aria-hidden="true"></span>Sign out</span>
+                <kbd class="text-xs text-neutral-400">⌥⇧Q</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Closed -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Closed)</span>
+          <div class="bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-xs">
+            <div class="px-4 h-16 border-b border-neutral-200 flex items-center justify-between">
+              <a href="#home" class="inline-flex items-center gap-2.5">
+                <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </a>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Open navigation menu">
+                <span data-icon="general/menu-01" class="size-5 text-neutral-700" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="h-44 bg-neutral-50/40"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Open Drawer -->
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Open drawer)</span>
+          <div class="rounded-xl border border-neutral-200 overflow-hidden shadow-sm bg-neutral-900/70 flex justify-between">
+            <aside aria-label="Mobile drawer" class="w-[304px] bg-white p-4 flex flex-col justify-between gap-6 border-r border-neutral-200">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2.5 px-1">
+                  <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                    <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                  </svg>
+                  <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+                </div>
+                <div class="input-control input-sm px-3 gap-2">
+                  <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+                  <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search mobile drawer" />
+                </div>
+                <nav class="flex flex-col gap-1">
+                  <a href="#home" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</a>
+                  <a href="#dashboard" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</a>
+                  <a href="#projects" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</a>
+                  <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                    <span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span>
+                    <span class="badge badge-pill badge-sm badge-gray">8</span>
+                  </a>
+                  <a href="#reporting" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</a>
+                  <a href="#users" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Users</a>
+                </nav>
+              </div>
+              <div class="p-3 rounded-xl border border-neutral-200 flex items-center gap-2.5">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span></div>
+                <div class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span><span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span></div>
+              </div>
+            </aside>
+            <div class="p-3"><button type="button" class="btn-close-x btn-close-x-sm text-white/80 hover:text-white" aria-label="Close drawer"><span data-icon="general/x-close" class="size-5" aria-hidden="true"></span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dual-Panel Sidebar with Circular Progress Ring -->
+    <section id="sidebar-dual-panel" class="w-full max-w-[1800px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Dual-panel sidebar with circular progress</h2>
+        <p class="text-base text-neutral-600">Primary sidebar paired with a secondary sub-navigation panel and an 80% circular progress ring card.</p>
+      </div>
+
+      <div class="flex items-start gap-8">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs flex overflow-hidden min-h-[680px]">
+          <aside aria-label="Primary dual sidebar" class="w-[296px] p-4 border-r border-neutral-200 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <a href="#home" class="inline-flex items-center gap-2.5 px-2">
+                <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </a>
+              <div class="input-control input-sm px-3 gap-2">
+                <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+                <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search dual sidebar" />
+              </div>
+              <nav class="flex flex-col gap-1">
+                <a href="#home" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</a>
+                <a href="#dashboard" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</a>
+                <a href="#projects" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</a>
+                <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span><span class="badge badge-pill badge-sm badge-gray">8</span></a>
+                <a href="#reporting" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</a>
+                <a href="#users" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Users</a>
+              </nav>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col gap-3">
+                <div class="flex items-start justify-between">
+                  <div class="relative size-16 inline-flex items-center justify-center">
+                    <svg class="size-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle cx="32" cy="32" r="26" fill="none" stroke="#E9EAEB" stroke-width="6"/>
+                      <circle cx="32" cy="32" r="26" fill="none" stroke="#7F56D9" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="32.67"/>
+                    </svg>
+                    <span class="text-sm font-semibold text-neutral-900">80%</span>
+                  </div>
+                  <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss circular usage card"><span data-icon="general/x-close" class="size-4" aria-hidden="true"></span></button>
+                </div>
+                <p class="text-sm font-semibold text-neutral-900">Used space</p>
+                <p class="text-sm text-neutral-600 leading-5">Your team has used 80% of your available space. Need more?</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                  <a href="#upgrade" class="btn btn-link-sm btn-link-color">Upgrade plan</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 px-2">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+                <div class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span><span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span></div>
+              </div>
+            </div>
+          </aside>
+          <aside aria-label="Secondary sub-navigation panel" class="w-64 p-4 bg-white flex flex-col gap-1">
+            <a href="#overview" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Overview</a>
+            <a href="#notifications" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Notifications</span><span class="badge badge-pill badge-sm badge-gray">10</span></a>
+            <a href="#analytics" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Analytics</a>
+            <a href="#saved" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="general/bookmark" class="size-5 text-neutral-500" aria-hidden="true"></span>Saved reports</a>
+            <a href="#scheduled" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Scheduled reports</a>
+            <a href="#user-reports" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>User reports</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Slim Icon Rail + Expandable Panel -->
+    <section id="sidebar-slim-rail" class="w-full max-w-[1800px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Slim icon rail &amp; expandable sub-navigation</h2>
+        <p class="text-base text-neutral-600">Compact 64px icon-only rail paired with a contextual 256px sub-navigation drawer.</p>
+      </div>
+
+      <div class="flex items-start gap-8">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-xs flex overflow-hidden min-h-[560px]">
+          <nav aria-label="Slim icon rail" class="w-16 py-4 px-2 border-r border-neutral-200 flex flex-col items-center justify-between">
+            <div class="flex flex-col items-center gap-2">
+              <a href="#home" class="mb-2" aria-label="Untitled UI Home">
+                <svg class="size-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+              </a>
+              <a href="#home" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Home"><span data-icon="general/home-line" class="size-5" aria-hidden="true"></span></a>
+              <a href="#dashboard" aria-current="page" class="p-2.5 rounded-md bg-neutral-100 text-neutral-900" aria-label="Dashboard"><span data-icon="charts/charts-01" class="size-5" aria-hidden="true"></span></a>
+              <a href="#projects" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Projects"><span data-icon="files/files-01" class="size-5" aria-hidden="true"></span></a>
+              <a href="#tasks" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Tasks"><span data-icon="general/check-square" class="size-5" aria-hidden="true"></span></a>
+              <a href="#reporting" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Reporting"><span data-icon="charts/charts-03" class="size-5" aria-hidden="true"></span></a>
+              <a href="#users" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Users"><span data-icon="users/users-01" class="size-5" aria-hidden="true"></span></a>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <a href="#support" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Support"><span data-icon="general/life-buoy-01" class="size-5" aria-hidden="true"></span></a>
+              <a href="#settings" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50" aria-label="Settings"><span data-icon="general/settings-01" class="size-5" aria-hidden="true"></span></a>
+              <div class="avatar avatar-md mt-2"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span></div>
+            </div>
+          </nav>
+          <aside aria-label="Dashboard sub-navigation" class="w-64 p-4 flex flex-col justify-between">
+            <div class="flex flex-col gap-3">
+              <h3 class="px-3 text-base font-semibold text-neutral-900">Dashboard</h3>
+              <nav class="flex flex-col gap-1">
+                <a href="#overview" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Overview</a>
+                <a href="#notifications" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Notifications</span><span class="badge badge-pill badge-sm badge-gray">10</span></a>
+                <a href="#analytics" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Analytics</a>
+                <a href="#saved" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="general/bookmark" class="size-5 text-neutral-500" aria-hidden="true"></span>Saved reports</a>
+                <a href="#scheduled" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Scheduled reports</a>
+                <a href="#user-reports" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>User reports</a>
+              </nav>
+            </div>
+            <div class="pt-3 border-t border-neutral-200 flex items-center justify-between">
+              <div class="flex flex-col"><span class="text-sm font-semibold text-neutral-900">Olivia Rhye</span><span class="text-xs text-neutral-500">olivia@untitledui.com</span></div>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Account options"><span data-icon="general/settings-01" class="size-4 text-neutral-500" aria-hidden="true"></span></button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sidebar with Collapsible Folders & 5. Grouped Sidebar with Teams -->
+    <div class="grid grid-cols-2 gap-12 w-full max-w-[1440px] items-start">
+      <section id="sidebar-folders" class="flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Collapsible folder tree</h2>
+          <p class="text-base text-neutral-600">Nested folder sub-items with item counters.</p>
+        </div>
+        <aside aria-label="Folder tree sidebar" class="w-[296px] bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6 min-h-[600px]">
+          <div class="flex flex-col gap-4">
+            <a href="#home" class="inline-flex items-center gap-2.5 px-2">
+              <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+              </svg>
+              <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+            </a>
+            <div class="input-control input-sm px-3 gap-2">
+              <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0" aria-hidden="true"></span>
+              <input type="search" class="input-native text-sm" placeholder="Search" aria-label="Search folders" />
+            </div>
+            <nav class="flex flex-col gap-1">
+              <a href="#home" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</a>
+              <a href="#dashboard" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Dashboard</a>
+              <a href="#projects" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</a>
+              <div class="flex flex-col gap-1">
+                <div class="px-3 py-2 rounded-md bg-neutral-50 flex items-center justify-between text-sm font-semibold text-neutral-900">
+                  <span class="flex items-center gap-3"><span data-icon="files/files-02" class="size-5 text-neutral-700" aria-hidden="true"></span>Folders</span>
+                  <svg class="size-4 text-neutral-500 rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+                </div>
+                <div class="pl-11 pr-3 flex flex-col gap-1">
+                  <a href="#view-all" class="py-1.5 flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-neutral-900"><span>View all</span><span class="badge badge-pill badge-sm badge-gray">18</span></a>
+                  <a href="#recent" class="py-1.5 flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-neutral-900"><span>Recent</span><span class="badge badge-pill badge-sm badge-gray">8</span></a>
+                  <a href="#favorites" class="py-1.5 flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-neutral-900"><span>Favorites</span><span class="badge badge-pill badge-sm badge-gray">6</span></a>
+                  <a href="#shared" class="py-1.5 flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-neutral-900"><span>Shared</span><span class="badge badge-pill badge-sm badge-gray">4</span></a>
+                </div>
+              </div>
+              <a href="#reporting" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</a>
+            </nav>
+          </div>
+          <div class="pt-3 border-t border-neutral-200 flex items-center gap-2.5 px-2">
+            <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span></div>
+            <div class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span><span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="sidebar-teams" class="flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Grouped navigation &amp; team shortcuts</h2>
+          <p class="text-base text-neutral-600">Sectioned groups (`GENERAL`, `UNTITLED UI`, `YOUR TEAMS`) with ⌘1–⌘4 team shortcuts.</p>
+        </div>
+        <aside aria-label="Grouped teams sidebar" class="w-[296px] bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6 min-h-[600px]">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between px-2">
+              <a href="#home" class="inline-flex items-center gap-2.5">
+                <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#7F56D9"/>
+                  <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9"/>
+                  <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22"/>
+                </svg>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </a>
+              <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search"><span data-icon="general/search-lg" class="size-4 text-neutral-500" aria-hidden="true"></span></button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">General</span>
+              <a href="#dashboard" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</a>
+              <a href="#projects" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</a>
+              <a href="#documents" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="files/files-02" class="size-5 text-neutral-500" aria-hidden="true"></span>Documents</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Untitled UI</span>
+              <a href="#reporting" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="charts/charts-03" class="size-5 text-neutral-500" aria-hidden="true"></span>Reporting</a>
+              <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span><span class="badge badge-pill badge-sm badge-gray">8</span></a>
+              <a href="#users" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"><span data-icon="users/users-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Users</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Your teams</span>
+              <a href="#catalog" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-2.5"><span class="size-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold inline-flex items-center justify-center">C</span>Catalog</span>
+                <kbd class="text-xs text-neutral-400">⌘1</kbd>
+              </a>
+              <a href="#warpspeed" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-2.5"><span class="size-5 rounded-full bg-neutral-900 text-white text-[10px] font-bold inline-flex items-center justify-center">W</span>Warpspeed</span>
+                <kbd class="text-xs text-neutral-400">⌘2</kbd>
+              </a>
+              <a href="#boltshift" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-2.5"><span class="size-5 rounded-full bg-blue-600 text-white text-[10px] font-bold inline-flex items-center justify-center">B</span>Boltshift</span>
+                <kbd class="text-xs text-neutral-400">⌘3</kbd>
+              </a>
+              <a href="#sisyphus" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                <span class="flex items-center gap-2.5"><span class="size-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold inline-flex items-center justify-center">S</span>Sisyphus</span>
+                <kbd class="text-xs text-neutral-400">⌘4</kbd>
+              </a>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-neutral-200 flex items-center gap-2.5 px-2">
+            <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span></div>
+            <div class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span><span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <!-- 6. Working Example -->
+    <section id="sidebar-demo" class="w-full max-w-[1440px] flex flex-col gap-6" data-demo-nav-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Select navigation items, dismiss/restore the usage card, or open the account dropdown.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50/70 flex items-start gap-8">
+        <aside aria-label="Interactive sidebar" class="w-[296px] bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <nav class="flex flex-col gap-1">
+              <button type="button" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Home"><span data-icon="general/home-line" class="size-5 text-neutral-500" aria-hidden="true"></span>Home</button>
+              <button type="button" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900 text-left" data-demo-nav-item="Dashboard" aria-current="page"><span data-icon="charts/charts-01" class="size-5 text-neutral-700" aria-hidden="true"></span>Dashboard</button>
+              <button type="button" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Projects"><span data-icon="files/files-01" class="size-5 text-neutral-500" aria-hidden="true"></span>Projects</button>
+              <div class="flex flex-col gap-1" data-demo-accordion>
+                <button type="button" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 text-left" data-demo-accordion-trigger aria-expanded="true">
+                  <span class="flex items-center gap-3"><span data-icon="files/files-02" class="size-5 text-neutral-500" aria-hidden="true"></span>Folders</span>
+                  <svg class="size-4 text-neutral-500 rotate-180 transition-transform" data-demo-accordion-chevron viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+                </button>
+                <div class="pl-8 pr-1 flex flex-col gap-0.5" data-demo-accordion-panel>
+                  <button type="button" class="px-3 py-1.5 rounded-md flex items-center justify-between text-sm font-medium text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Folders / View all"><span>View all</span><span class="badge badge-pill badge-sm badge-gray">18</span></button>
+                  <button type="button" class="px-3 py-1.5 rounded-md flex items-center justify-between text-sm font-medium text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Folders / Recent"><span>Recent</span><span class="badge badge-pill badge-sm badge-gray">8</span></button>
+                  <button type="button" class="px-3 py-1.5 rounded-md flex items-center justify-between text-sm font-medium text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Folders / Favorites"><span>Favorites</span><span class="badge badge-pill badge-sm badge-gray">6</span></button>
+                  <button type="button" class="px-3 py-1.5 rounded-md flex items-center justify-between text-sm font-medium text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Folders / Shared"><span>Shared</span><span class="badge badge-pill badge-sm badge-gray">4</span></button>
+                </div>
+              </div>
+              <button type="button" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 text-left" data-demo-nav-item="Tasks"><span class="flex items-center gap-3"><span data-icon="general/check-square" class="size-5 text-neutral-500" aria-hidden="true"></span>Tasks</span><span class="badge badge-pill badge-sm badge-gray">8</span></button>
+            </nav>
+          </div>
+          <div class="flex flex-col gap-4" data-demo-banner-scope>
+            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col gap-3" data-demo-banner>
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-sm font-semibold text-neutral-900">Used space</p>
+                <button type="button" class="btn-close-x btn-close-x-sm -mt-1 -mr-1" aria-label="Dismiss used space notice" data-demo-banner-close>
+                  <span data-icon="general/x-close" class="size-4" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="text-sm text-neutral-600 leading-5">Your team has used 80% of your available space. Need more?</p>
+              <div class="progress-track h-2" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Used space">
+                <div class="progress-fill w-[80%]"></div>
+              </div>
+              <div class="flex items-center gap-3 pt-1">
+                <button type="button" class="btn btn-link-sm btn-link-gray" data-demo-banner-action="Usage notice dismissed" data-demo-banner-close-on-action>Dismiss</button>
+                <a href="#upgrade" class="btn btn-link-sm btn-link-color">Upgrade plan</a>
+              </div>
+            </div>
+            <button type="button" class="hidden btn btn-sm btn-secondary w-full" data-demo-banner-reset>Restore usage notice</button>
+
+            <div class="relative" data-demo-dropdown>
+              <button type="button" class="w-full p-3 rounded-xl border border-neutral-200 flex items-center justify-between gap-2 hover:bg-neutral-50 text-left" data-demo-dropdown-trigger aria-expanded="false">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span></span>
+                  <span class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span><span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span></span>
+                </span>
+                <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 13 3 3 3-3M7 7l3-3 3 3"/></svg>
+              </button>
+              <div class="dropdown-menu absolute z-20 left-0 bottom-full mb-2 w-full hidden" data-demo-dropdown-panel>
+              <div class="py-1.5 border-b border-neutral-100">
+                <button type="button" class="dropdown-item w-full flex items-center justify-between text-left">
+                  <span class="flex items-center gap-2"><span data-icon="users/users-01" class="size-4 text-neutral-500" aria-hidden="true"></span>View profile</span>
+                  <kbd class="text-xs text-neutral-400">⌘K→P</kbd>
+                </button>
+                <button type="button" class="dropdown-item w-full flex items-center justify-between text-left">
+                  <span class="flex items-center gap-2"><span data-icon="general/settings-01" class="size-4 text-neutral-500" aria-hidden="true"></span>Account settings</span>
+                  <kbd class="text-xs text-neutral-400">⌘S</kbd>
+                </button>
+                <button type="button" class="dropdown-item w-full flex items-center justify-between text-left">
+                  <span class="flex items-center gap-2"><span data-icon="files/files-01" class="size-4 text-neutral-500" aria-hidden="true"></span>Documentation</span>
+                </button>
+              </div>
+              <div class="px-3.5 pt-2.5 pb-1">
+                <span class="text-xs font-semibold text-neutral-500">Switch account</span>
+              </div>
+              <div class="px-2 pb-2 flex flex-col gap-1">
+                <button type="button" class="dropdown-item w-full px-2 py-2 rounded-lg bg-neutral-50 flex items-center justify-between gap-2 text-left">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /><span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span></span>
+                    <span class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span><span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span></span>
+                  </span>
+                  <span class="size-4 rounded-full bg-brand-600 inline-flex items-center justify-center shrink-0" aria-hidden="true"><span class="size-1.5 rounded-full bg-white"></span></span>
+                </button>
+                <button type="button" class="dropdown-item w-full px-2 py-2 rounded-lg flex items-center justify-between gap-2 text-left">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Sienna Hewitt" class="avatar-img" /><span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span></span>
+                    <span class="flex flex-col min-w-0"><span class="text-sm font-semibold text-neutral-900 truncate">Sienna Hewitt</span><span class="text-xs text-neutral-500 truncate">sienna@untitledui.com</span></span>
+                  </span>
+                  <span class="size-4 rounded-full border border-neutral-300 shrink-0" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="py-1.5 border-t border-neutral-100">
+                <button type="button" class="dropdown-item w-full flex items-center justify-between text-left">
+                  <span class="flex items-center gap-2"><span data-icon="general/log-out-01" class="size-4 text-neutral-500" aria-hidden="true"></span>Sign out</span>
+                  <kbd class="text-xs text-neutral-400">⌥⇧Q</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </aside>
+        <div class="flex-1 bg-white rounded-xl border border-neutral-200 p-6 flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Active route</span>
+          <p class="text-lg font-semibold text-neutral-900" data-demo-nav-active-label>Dashboard</p>
+          <p class="text-sm text-neutral-600">Click any sidebar item or open the account switcher menu at the bottom of the sidebar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

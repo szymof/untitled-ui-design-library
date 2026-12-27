@@ -1,0 +1,628 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Tables</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Tables</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Data tables display information in a grid-like format of rows and columns. They organize information in a way that’s easy to scan so that users can look for patterns and develop insights from data.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#tables-team" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Team members</a>
+        <a href="#tables-customers" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Customers</a>
+        <a href="#tables-invoices" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Invoices</a>
+        <a href="#tables-files" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Files uploaded</a>
+        <a href="#tables-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Team Members Table -->
+    <section id="tables-team" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Team members</h2>
+        <p class="text-base text-neutral-600">User directory table with bulk selection, avatars, status dot badges, multi-tag groups, row actions, and pagination.</p>
+      </div>
+
+      <article class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-semibold text-neutral-900">Team members</h3>
+            <span class="badge badge-pill badge-sm badge-brand">100 users</span>
+          </div>
+          <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm">
+            <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+              <tr>
+                <th scope="col" class="py-3 pl-6 pr-3 w-10"><input type="checkbox" aria-label="Select all team members" class="checkbox-input checkbox-sm" /></th>
+                <th scope="col" class="py-3 px-4">Name</th>
+                <th scope="col" class="py-3 px-4">Status</th>
+                <th scope="col" class="py-3 px-4">Role</th>
+                <th scope="col" class="py-3 px-4">Email address</th>
+                <th scope="col" class="py-3 px-4">Teams</th>
+                <th scope="col" class="py-3 pr-6 pl-4 text-right"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600">
+              <tr class="hover:bg-neutral-50/70">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Olivia Rhye" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Olivia Rhye</p>
+                      <p class="text-neutral-500">@olivia</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-4 px-4">Product Designer</td>
+                <td class="py-4 px-4">olivia@untitledui.com</td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-1">
+                    <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                    <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                    <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    <span class="badge badge-pill badge-sm badge-gray">+4</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Olivia Rhye" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Olivia Rhye" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/70">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Phoenix Baker" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Phoenix Baker</p>
+                      <p class="text-neutral-500">@phoenix</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-4 px-4">Product Manager</td>
+                <td class="py-4 px-4">phoenix@untitledui.com</td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-1">
+                    <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                    <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                    <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    <span class="badge badge-pill badge-sm badge-gray">+4</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Phoenix Baker" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Phoenix Baker" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/70">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Lana Steiner" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Lana Steiner</p>
+                      <p class="text-neutral-500">@lana</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-4 px-4">Frontend Developer</td>
+                <td class="py-4 px-4">lana@untitledui.com</td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-1">
+                    <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                    <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                    <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    <span class="badge badge-pill badge-sm badge-gray">+4</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Lana Steiner" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Lana Steiner" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/70">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Demi Wilkinson" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Demi Wilkinson</p>
+                      <p class="text-neutral-500">@demi</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-4 px-4">Backend Developer</td>
+                <td class="py-4 px-4">demi@untitledui.com</td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-1">
+                    <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                    <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                    <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    <span class="badge badge-pill badge-sm badge-gray">+4</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Demi Wilkinson" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Demi Wilkinson" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-6 py-4 border-t border-neutral-200 flex items-center justify-between">
+          <button type="button" class="btn btn-sm btn-secondary">Previous</button>
+          <div class="flex items-center gap-1 text-sm font-medium text-neutral-600">
+            <button type="button" class="size-9 rounded-lg bg-neutral-100 text-neutral-900">1</button>
+            <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">2</button>
+            <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">3</button>
+            <span class="px-2">...</span>
+            <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">8</button>
+            <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">9</button>
+            <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">10</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary">Next</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. Customers Table (Alternating Fills + Progress + Avatar Group) -->
+    <section id="tables-customers" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Customers</h2>
+        <p class="text-base text-neutral-600">Alternating-fill customer table with company avatars, status badges, multi-line descriptions, stacked user avatars, and license usage progress bars.</p>
+      </div>
+
+      <article class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg font-semibold text-neutral-900">Customers</h3>
+            <p class="text-sm text-neutral-600">These companies have purchased in the last 12 months.</p>
+          </div>
+          <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm">
+            <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-white border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+              <tr>
+                <th scope="col" class="py-3 pl-6 pr-3 w-10"><input type="checkbox" aria-label="Select all customers" class="checkbox-input checkbox-sm" /></th>
+                <th scope="col" class="py-3 px-4">Company</th>
+                <th scope="col" class="py-3 px-4">Status</th>
+                <th scope="col" class="py-3 px-4">About</th>
+                <th scope="col" class="py-3 px-4">Users</th>
+                <th scope="col" class="py-3 px-4">License use</th>
+                <th scope="col" class="py-3 pr-6 pl-4 text-right"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-neutral-600">
+              <tr class="bg-neutral-50">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Ephemeral" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="size-10 rounded-full bg-indigo-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">EP</div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Ephemeral</p>
+                      <p class="text-neutral-500">ephemeral.io</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Customer</span></td>
+                <td class="py-4 px-4">
+                  <p class="font-medium text-neutral-900">Content curating app</p>
+                  <p class="text-neutral-500">Brings all your news into one place</p>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="avatar-group avatar-group-xs">
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image.jpg" alt="User 1" class="avatar-img" /></div>
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-1.jpg" alt="User 2" class="avatar-img" /></div>
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-2.jpg" alt="User 3" class="avatar-img" /></div>
+                    <span class="avatar avatar-xs bg-neutral-100 text-[10px] font-semibold text-neutral-600">+5</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3 w-36">
+                    <div class="flex-1 h-2 rounded-full bg-neutral-200 overflow-hidden"><div class="h-full w-[70%] rounded-full bg-brand-600"></div></div>
+                    <span class="text-xs font-medium text-neutral-700">70%</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Ephemeral" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Ephemeral" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Stack3d Lab" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="size-10 rounded-full bg-brand-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">S3</div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Stack3d Lab</p>
+                      <p class="text-neutral-500">stack3dlab.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-gray"><span class="badge-dot"></span>Churned</span></td>
+                <td class="py-4 px-4">
+                  <p class="font-medium text-neutral-900">Design software</p>
+                  <p class="text-neutral-500">Super lightweight design app</p>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="avatar-group avatar-group-xs">
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-3.jpg" alt="User 1" class="avatar-img" /></div>
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-4.jpg" alt="User 2" class="avatar-img" /></div>
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-5.jpg" alt="User 3" class="avatar-img" /></div>
+                    <span class="avatar avatar-xs bg-neutral-100 text-[10px] font-semibold text-neutral-600">+5</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3 w-36">
+                    <div class="flex-1 h-2 rounded-full bg-neutral-200 overflow-hidden"><div class="h-full w-[60%] rounded-full bg-brand-600"></div></div>
+                    <span class="text-xs font-medium text-neutral-700">60%</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Stack3d Lab" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Stack3d Lab" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-neutral-50">
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Warpspeed" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="size-10 rounded-full bg-sky-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">WS</div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Warpspeed</p>
+                      <p class="text-neutral-500">getwarpspeed.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Customer</span></td>
+                <td class="py-4 px-4">
+                  <p class="font-medium text-neutral-900">Data prediction</p>
+                  <p class="text-neutral-500">AI and machine learning data</p>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="avatar-group avatar-group-xs">
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-6.jpg" alt="User 1" class="avatar-img" /></div>
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-7.jpg" alt="User 2" class="avatar-img" /></div>
+                    <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-8.jpg" alt="User 3" class="avatar-img" /></div>
+                    <span class="avatar avatar-xs bg-neutral-100 text-[10px] font-semibold text-neutral-600">+5</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3 w-36">
+                    <div class="flex-1 h-2 rounded-full bg-neutral-200 overflow-hidden"><div class="h-full w-[30%] rounded-full bg-brand-600"></div></div>
+                    <span class="text-xs font-medium text-neutral-700">30%</span>
+                  </div>
+                </td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Delete Warpspeed" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/trash-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                    <button type="button" aria-label="Edit Warpspeed" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/edit-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Invoices Table & 4. Files Uploaded Table -->
+    <section id="tables-invoices" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Invoices</h2>
+        <p class="text-base text-neutral-600">Compact billing history table with invoice IDs, status pills (<code>Paid</code>, <code>Refunded</code>, <code>Cancelled</code>), customer avatars, and text action links.</p>
+      </div>
+
+      <article class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+              <tr>
+                <th scope="col" class="py-3 pl-6 pr-3 w-10"><input type="checkbox" aria-label="Select all invoices" class="checkbox-input checkbox-sm" /></th>
+                <th scope="col" class="py-3 px-4">Invoice</th>
+                <th scope="col" class="py-3 px-4">Date</th>
+                <th scope="col" class="py-3 px-4">Status</th>
+                <th scope="col" class="py-3 px-4">Customer</th>
+                <th scope="col" class="py-3 px-4">Purchase</th>
+                <th scope="col" class="py-3 pr-6 pl-4 text-right"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600">
+              <tr>
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select #3066" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4 font-medium text-neutral-900">#3066</td>
+                <td class="py-4 px-4">Jan 6, 2027</td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-success">Paid</span></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Olivia Rhye</p>
+                      <p class="text-xs text-neutral-500">olivia@untitledui.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4">Monthly subscription</td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" class="btn btn-link-gray btn-link-sm">Delete</button>
+                    <button type="button" class="btn btn-link-color btn-link-sm">Edit</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select #3062" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4 font-medium text-neutral-900">#3062</td>
+                <td class="py-4 px-4">Jan 5, 2027</td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-gray">Refunded</span></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-6.jpg" alt="Candice Wu" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Candice Wu</p>
+                      <p class="text-xs text-neutral-500">candice@untitledui.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4">Monthly subscription</td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" class="btn btn-link-gray btn-link-sm">Delete</button>
+                    <button type="button" class="btn btn-link-color btn-link-sm">Edit</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select #3060" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4 font-medium text-neutral-900">#3060</td>
+                <td class="py-4 px-4">Jan 4, 2027</td>
+                <td class="py-4 px-4"><span class="badge badge-pill badge-sm badge-error">Cancelled</span></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-2.jpg" alt="Drew Cano" class="avatar-img" /></div>
+                    <div>
+                      <p class="font-medium text-neutral-900">Drew Cano</p>
+                      <p class="text-xs text-neutral-500">drew@untitledui.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4">Monthly subscription</td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" class="btn btn-link-gray btn-link-sm">Delete</button>
+                    <button type="button" class="btn btn-link-color btn-link-sm">Edit</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="tables-files" class="w-full max-w-(--container-desktop) flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Files uploaded</h2>
+        <p class="text-base text-neutral-600">File management table with header action buttons (<code>Download all</code> / <code>Upload</code>), file-type badges, metadata columns, and row kebab menus.</p>
+      </div>
+
+      <article class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4">
+          <h3 class="text-lg font-semibold text-neutral-900">Files uploaded</h3>
+          <div class="flex items-center gap-3">
+            <button type="button" class="btn btn-md btn-secondary">Download all</button>
+            <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-2">
+              <span data-icon="general/upload-cloud-02" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span>Upload</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+              <tr>
+                <th scope="col" class="py-3 pl-6 pr-3 w-10"><input type="checkbox" aria-label="Select all files" class="checkbox-input checkbox-sm" /></th>
+                <th scope="col" class="py-3 px-4">File name</th>
+                <th scope="col" class="py-3 px-4">File size</th>
+                <th scope="col" class="py-3 px-4">Date uploaded</th>
+                <th scope="col" class="py-3 px-4">Last updated</th>
+                <th scope="col" class="py-3 px-4">Uploaded by</th>
+                <th scope="col" class="py-3 pr-6 pl-4 text-right"><span class="sr-only">Menu</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600">
+              <tr>
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Tech requirements.pdf" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <span class="px-1.5 py-1 rounded bg-error-600 text-white text-[10px] font-bold">PDF</span>
+                    <div>
+                      <p class="font-medium text-neutral-900">Tech requirements.pdf</p>
+                      <p class="text-xs text-neutral-500">200 KB</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4">200 KB</td>
+                <td class="py-4 px-4">Jan 4, 2027</td>
+                <td class="py-4 px-4">Jan 4, 2027</td>
+                <td class="py-4 px-4">olivia@untitledui.com</td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <button type="button" aria-label="File options" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/dots-vertical" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Dashboard screenshot.jpg" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <span class="px-1.5 py-1 rounded bg-brand-600 text-white text-[10px] font-bold">JPG</span>
+                    <div>
+                      <p class="font-medium text-neutral-900">Dashboard screenshot.jpg</p>
+                      <p class="text-xs text-neutral-500">720 KB</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4">720 KB</td>
+                <td class="py-4 px-4">Jan 4, 2027</td>
+                <td class="py-4 px-4">Jan 4, 2027</td>
+                <td class="py-4 px-4">phoenix@untitledui.com</td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <button type="button" aria-label="File options" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/dots-vertical" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-4 pl-6 pr-3"><input type="checkbox" aria-label="Select Dashboard prototype.mp4" class="checkbox-input checkbox-sm" /></td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-3">
+                    <span class="px-1.5 py-1 rounded bg-indigo-600 text-white text-[10px] font-bold">MP4</span>
+                    <div>
+                      <p class="font-medium text-neutral-900">Dashboard prototype recording.mp4</p>
+                      <p class="text-xs text-neutral-500">16 MB</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4 px-4">16 MB</td>
+                <td class="py-4 px-4">Jan 2, 2027</td>
+                <td class="py-4 px-4">Jan 2, 2027</td>
+                <td class="py-4 px-4">lana@untitledui.com</td>
+                <td class="py-4 pr-6 pl-4 text-right">
+                  <button type="button" aria-label="File options" class="btn btn-sm btn-tertiary btn-icon-sm"><span data-icon="general/dots-vertical" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. Working Example -->
+    <section id="tables-demo" class="w-full max-w-(--container-desktop) flex flex-col gap-6" data-demo-table-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive data table with live search, status filter, column sorting, select-all checkboxes, bulk delete, and reset.</p>
+      </div>
+
+      <article class="w-full bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <h3 class="text-lg font-semibold text-neutral-900">Team members</h3>
+            <span class="badge badge-pill badge-sm badge-brand" data-demo-table-count>6 users</span>
+            <span class="text-xs font-medium text-neutral-500" role="status" aria-live="polite" data-demo-table-status>0 selected</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn-group-item is-active" aria-pressed="true" data-demo-table-filter="all">All</button>
+              <button type="button" class="btn-group-item" aria-pressed="false" data-demo-table-filter="Active">Active</button>
+              <button type="button" class="btn-group-item" aria-pressed="false" data-demo-table-filter="Offline">Offline</button>
+            </div>
+            <div class="input-field w-60">
+              <div class="input-control input-sm px-3 gap-2">
+                <span data-icon="general/search-lg" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <input type="search" placeholder="Search name or role..." aria-label="Search table" class="input-native text-sm" data-demo-table-search />
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-destructive-secondary" data-demo-table-delete-selected disabled>Delete selected</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-demo-table-reset>Reset</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+              <tr>
+                <th scope="col" class="py-3 pl-6 pr-3 w-10"><input type="checkbox" aria-label="Select all visible rows" class="checkbox-input checkbox-sm" data-demo-table-select-all /></th>
+                <th scope="col" class="py-3 px-4">
+                  <button type="button" class="inline-flex items-center gap-1 hover:text-neutral-900" data-demo-table-sort="name">Name <span aria-hidden="true">↕</span></button>
+                </th>
+                <th scope="col" class="py-3 px-4">Status</th>
+                <th scope="col" class="py-3 px-4">
+                  <button type="button" class="inline-flex items-center gap-1 hover:text-neutral-900" data-demo-table-sort="role">Role <span aria-hidden="true">↕</span></button>
+                </th>
+                <th scope="col" class="py-3 px-4">Email address</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600" data-demo-table-body>
+              <tr data-name="Olivia Rhye" data-role="Product Designer" data-status="Active">
+                <td class="py-3.5 pl-6 pr-3"><input type="checkbox" aria-label="Select Olivia Rhye" class="checkbox-input checkbox-sm" data-demo-table-row-check /></td>
+                <td class="py-3.5 px-4 font-medium text-neutral-900">Olivia Rhye</td>
+                <td class="py-3.5 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-3.5 px-4">Product Designer</td>
+                <td class="py-3.5 px-4">olivia@untitledui.com</td>
+              </tr>
+              <tr data-name="Phoenix Baker" data-role="Product Manager" data-status="Active">
+                <td class="py-3.5 pl-6 pr-3"><input type="checkbox" aria-label="Select Phoenix Baker" class="checkbox-input checkbox-sm" data-demo-table-row-check /></td>
+                <td class="py-3.5 px-4 font-medium text-neutral-900">Phoenix Baker</td>
+                <td class="py-3.5 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-3.5 px-4">Product Manager</td>
+                <td class="py-3.5 px-4">phoenix@untitledui.com</td>
+              </tr>
+              <tr data-name="Lana Steiner" data-role="Frontend Developer" data-status="Active">
+                <td class="py-3.5 pl-6 pr-3"><input type="checkbox" aria-label="Select Lana Steiner" class="checkbox-input checkbox-sm" data-demo-table-row-check /></td>
+                <td class="py-3.5 px-4 font-medium text-neutral-900">Lana Steiner</td>
+                <td class="py-3.5 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-3.5 px-4">Frontend Developer</td>
+                <td class="py-3.5 px-4">lana@untitledui.com</td>
+              </tr>
+              <tr data-name="Demi Wilkinson" data-role="Backend Developer" data-status="Offline">
+                <td class="py-3.5 pl-6 pr-3"><input type="checkbox" aria-label="Select Demi Wilkinson" class="checkbox-input checkbox-sm" data-demo-table-row-check /></td>
+                <td class="py-3.5 px-4 font-medium text-neutral-900">Demi Wilkinson</td>
+                <td class="py-3.5 px-4"><span class="badge badge-pill badge-sm badge-gray"><span class="badge-dot"></span>Offline</span></td>
+                <td class="py-3.5 px-4">Backend Developer</td>
+                <td class="py-3.5 px-4">demi@untitledui.com</td>
+              </tr>
+              <tr data-name="Candice Wu" data-role="Fullstack Developer" data-status="Active">
+                <td class="py-3.5 pl-6 pr-3"><input type="checkbox" aria-label="Select Candice Wu" class="checkbox-input checkbox-sm" data-demo-table-row-check /></td>
+                <td class="py-3.5 px-4 font-medium text-neutral-900">Candice Wu</td>
+                <td class="py-3.5 px-4"><span class="badge badge-pill badge-sm badge-success"><span class="badge-dot"></span>Active</span></td>
+                <td class="py-3.5 px-4">Fullstack Developer</td>
+                <td class="py-3.5 px-4">candice@untitledui.com</td>
+              </tr>
+              <tr data-name="Natali Craig" data-role="UX Designer" data-status="Offline">
+                <td class="py-3.5 pl-6 pr-3"><input type="checkbox" aria-label="Select Natali Craig" class="checkbox-input checkbox-sm" data-demo-table-row-check /></td>
+                <td class="py-3.5 px-4 font-medium text-neutral-900">Natali Craig</td>
+                <td class="py-3.5 px-4"><span class="badge badge-pill badge-sm badge-gray"><span class="badge-dot"></span>Offline</span></td>
+                <td class="py-3.5 px-4">UX Designer</td>
+                <td class="py-3.5 px-4">natali@untitledui.com</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>

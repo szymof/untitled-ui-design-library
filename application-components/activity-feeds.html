@@ -1,0 +1,601 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Activity feeds</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Activity feeds</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Activity feeds are useful for conveying linear data feeds and updating users with recent activity.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#activity-feed-items" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Feed item variants</a>
+        <a href="#activity-feed-timeline" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Connected timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-12">
+    <!-- 1. Feed item variants (sm & md, Connected & Standalone) -->
+    <section id="activity-feed-items" class="w-full max-w-[1440px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Feed item variants</h2>
+        <p class="text-base text-neutral-600">Two avatar sizes (<code>sm</code> 32px and <code>md</code> 40px) across four activity types, shown both with a timeline connector and as standalone items.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 items-start">
+        <!-- Size sm -->
+        <article class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-8">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
+            <h3 class="text-lg font-semibold text-neutral-900">Size sm (32px avatar)</h3>
+            <span class="badge badge-pill badge-sm badge-gray">sm</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-8 items-start">
+            <!-- sm Connected -->
+            <div class="flex flex-col gap-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Connector: True</span>
+              <ol class="flex flex-col">
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-sm shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-8 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Invited <a href="#user-lana" class="font-medium text-brand-700 hover:underline">Lana Steiner</a> to the team</p>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-sm shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-8 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added a file to <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20"/>
+                        <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                      </svg>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Tech requirements.pdf</span>
+                        <span class="text-sm font-normal text-neutral-600 leading-5">720 KB</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-sm shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-8 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added 3 labels to the project <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                      <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                      <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-sm shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-2 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Commented in <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="px-3 py-2.5 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 text-sm font-normal text-neutral-700 leading-5">
+                      “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tincidunt nunc ipsum tempor purus vitae id.”
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- sm Standalone -->
+            <div class="flex flex-col gap-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Connector: False</span>
+              <div class="flex flex-col gap-6">
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-sm shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Invited <a href="#user-lana" class="font-medium text-brand-700 hover:underline">Lana Steiner</a> to the team</p>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-sm shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added a file to <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20"/>
+                        <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                      </svg>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Tech requirements.pdf</span>
+                        <span class="text-sm font-normal text-neutral-600 leading-5">720 KB</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-sm shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added 3 labels to the project <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                      <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                      <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-sm shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-sm avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Commented in <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="p-3 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 text-sm font-normal text-neutral-700 leading-5">
+                      “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tincidunt nunc ipsum tempor purus vitae id.”
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Size md -->
+        <article class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-8">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
+            <h3 class="text-lg font-semibold text-neutral-900">Size md (40px avatar)</h3>
+            <span class="badge badge-pill badge-sm badge-brand">md</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-8 items-start">
+            <!-- md Connected -->
+            <div class="flex flex-col gap-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Connector: True</span>
+              <ol class="flex flex-col">
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-md shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-8 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Invited <a href="#user-lana" class="font-medium text-brand-700 hover:underline">Lana Steiner</a> to the team</p>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-md shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-8 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added a file to <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20"/>
+                        <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                      </svg>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Tech requirements.pdf</span>
+                        <span class="text-sm font-normal text-neutral-600 leading-5">720 KB</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-md shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-8 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added 3 labels to the project <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                      <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                      <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+
+                <li class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                    <div class="avatar avatar-md shrink-0">
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                  </div>
+                  <div class="flex-1 pb-2 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Commented in <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="px-3 py-2.5 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 text-sm font-normal text-neutral-700 leading-5">
+                      “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tincidunt nunc ipsum tempor purus vitae id.”
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- md Standalone -->
+            <div class="flex flex-col gap-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Connector: False</span>
+              <div class="flex flex-col gap-6">
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Invited <a href="#user-lana" class="font-medium text-brand-700 hover:underline">Lana Steiner</a> to the team</p>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added a file to <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5"/>
+                        <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20"/>
+                        <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                      </svg>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Tech requirements.pdf</span>
+                        <span class="text-sm font-normal text-neutral-600 leading-5">720 KB</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Added 3 labels to the project <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                      <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                      <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3">
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                        <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                      </div>
+                      <p class="text-sm font-normal text-neutral-600 leading-5">Commented in <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                    </div>
+                    <div class="p-3 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 text-sm font-normal text-neutral-700 leading-5">
+                      “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tincidunt nunc ipsum tempor purus vitae id.”
+                    </div>
+                  </div>
+                  <span class="size-2 rounded-full bg-success-500 shrink-0 mt-1.5" aria-label="Unread"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Connected Timeline (Working example) -->
+    <section id="activity-feed-timeline" class="w-full max-w-[1440px] flex flex-col gap-6" data-demo-activity-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Connected timeline</h2>
+        <p class="text-base text-neutral-600">Interactive activity stream combining multiple team members, attachments, labels, and comments.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50/70 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="badge badge-pill badge-sm badge-success" data-demo-activity-counter>3 unread</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-sm btn-secondary" data-demo-activity-mark-all>Mark all as read</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-[minmax(0,1fr)_380px] gap-8 items-start">
+          <div class="bg-white rounded-xl border border-neutral-200 p-6">
+            <ol class="flex flex-col" data-demo-activity-list>
+              <li class="flex items-stretch gap-3" data-demo-activity-item data-unread="true">
+                <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-8 flex flex-col gap-3">
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-medium text-neutral-700 leading-5">Olivia Rhye</span>
+                      <time class="text-xs font-normal text-neutral-600 leading-4">2 mins ago</time>
+                    </div>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Invited <a href="#user-lana" class="font-medium text-brand-700 hover:underline">Lana Steiner</a> to the team</p>
+                  </div>
+                </div>
+                <button type="button" class="size-5 inline-flex items-center justify-center rounded-full hover:bg-neutral-100 shrink-0 mt-0.5" data-demo-activity-toggle aria-label="Toggle unread status">
+                  <span class="size-2 rounded-full bg-success-500" data-demo-activity-dot></span>
+                </button>
+              </li>
+
+              <li class="flex items-stretch gap-3" data-demo-activity-item data-unread="true">
+                <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image-1.jpg" alt="Phoenix Baker" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-8 flex flex-col gap-3">
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-medium text-neutral-700 leading-5">Phoenix Baker</span>
+                      <time class="text-xs font-normal text-neutral-600 leading-4">12 mins ago</time>
+                    </div>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Added a file to <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                      <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5"/>
+                      <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5"/>
+                      <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20"/>
+                      <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                    </svg>
+                    <div class="flex flex-col">
+                      <span class="text-sm font-medium text-neutral-700 leading-5">Tech requirements.pdf</span>
+                      <span class="text-sm font-normal text-neutral-600 leading-5">720 KB</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="size-5 inline-flex items-center justify-center rounded-full hover:bg-neutral-100 shrink-0 mt-0.5" data-demo-activity-toggle aria-label="Toggle unread status">
+                  <span class="size-2 rounded-full bg-success-500" data-demo-activity-dot></span>
+                </button>
+              </li>
+
+              <li class="flex items-stretch gap-3" data-demo-activity-item data-unread="true">
+                <div class="flex flex-col items-center gap-1.5 pb-1.5">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-online" aria-label="Online"></span>
+                  </div>
+                  <div class="w-0.5 flex-1 bg-neutral-200 rounded-full" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-8 flex flex-col gap-3">
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-medium text-neutral-700 leading-5">Lana Steiner</span>
+                      <time class="text-xs font-normal text-neutral-600 leading-4">1 hour ago</time>
+                    </div>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Added 3 labels to the project <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="badge badge-pill badge-sm badge-brand">Design</span>
+                    <span class="badge badge-pill badge-sm badge-blue">Product</span>
+                    <span class="badge badge-pill badge-sm badge-indigo">Marketing</span>
+                  </div>
+                </div>
+                <button type="button" class="size-5 inline-flex items-center justify-center rounded-full hover:bg-neutral-100 shrink-0 mt-0.5" data-demo-activity-toggle aria-label="Toggle unread status">
+                  <span class="size-2 rounded-full bg-success-500" data-demo-activity-dot></span>
+                </button>
+              </li>
+
+              <li class="flex items-stretch gap-3" data-demo-activity-item data-unread="false">
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="avatar avatar-md shrink-0">
+                    <img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" />
+                    <span class="avatar-status avatar-status-md avatar-status-offline" aria-label="Offline"></span>
+                  </div>
+                </div>
+                <div class="flex-1 flex flex-col gap-3">
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-medium text-neutral-700 leading-5">Demi Wilkinson</span>
+                      <time class="text-xs font-normal text-neutral-600 leading-4">3 hours ago</time>
+                    </div>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Commented in <a href="#project-redesign" class="font-medium text-brand-700 hover:underline">Marketing site redesign</a></p>
+                  </div>
+                  <div class="p-3 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 text-sm font-normal text-neutral-700 leading-5">
+                    “Updated the hero spacing and typography tokens so the mobile and desktop breakpoints align cleanly.”
+                  </div>
+                </div>
+                <button type="button" class="size-5 inline-flex items-center justify-center rounded-full hover:bg-neutral-100 shrink-0 mt-0.5" data-demo-activity-toggle aria-label="Toggle unread status">
+                  <span class="size-2 rounded-full bg-neutral-200" data-demo-activity-dot></span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <form class="bg-white rounded-xl border border-neutral-200 p-6 flex flex-col gap-4" data-demo-activity-form>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-base font-semibold text-neutral-900">Post a comment</h3>
+              <p class="text-sm text-neutral-600">Add a live comment to the timeline above or click any green dot to toggle its read state.</p>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-sm font-medium text-neutral-700">Comment</span>
+              <textarea rows="3" class="textarea-control p-3 text-sm text-neutral-900" placeholder="Write an update for Marketing site redesign..." data-demo-activity-input required></textarea>
+            </label>
+            <div class="flex items-center justify-end gap-2">
+              <button type="submit" class="btn btn-md btn-primary">Post update</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

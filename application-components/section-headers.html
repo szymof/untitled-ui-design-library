@@ -1,0 +1,537 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Section headers</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Section headers</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Section headers provide content and actions related to the current section on a screen.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#section-headers-standard" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Standard headers</a>
+        <a href="#section-headers-tabs" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">With tabs</a>
+        <a href="#section-headers-labels" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Section labels</a>
+        <a href="#section-headers-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Standard Section Headers -->
+    <section id="section-headers-standard" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Standard section headers</h2>
+        <p class="text-base text-neutral-600">Section header variants with action buttons, search input, or segmented button group in Desktop (<code>1216px</code>) and Mobile (<code>320px</code>) layouts.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-10">
+        <!-- Variant 1: Actions -->
+        <div class="grid grid-cols-[minmax(0,1fr)_320px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Actions · Desktop</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <div class="flex items-center gap-3">
+                    <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                    <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Actions · Mobile (320px)</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition shrink-0" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 2: Search -->
+        <div class="grid grid-cols-[minmax(0,1fr)_320px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Search · Desktop</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="w-72 shrink-0">
+                  <div class="input-control input-sm px-3 gap-2">
+                    <span data-icon="general/search-sm" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    <input type="search" class="input-native" placeholder="Search" aria-label="Search team members" />
+                    <kbd class="px-1 py-px rounded-sm border border-neutral-200 text-xs font-medium text-neutral-500 leading-4">⌘K</kbd>
+                  </div>
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Search · Mobile (320px)</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="input-control input-md px-3 gap-2">
+                  <span data-icon="general/search-sm" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <input type="search" class="input-native" placeholder="Search" aria-label="Search team members" />
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 3: Button group -->
+        <div class="grid grid-cols-[minmax(0,1fr)_320px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Button group · Desktop</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Button group · Mobile (320px)</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition shrink-0" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="btn-group btn-group-sm self-start" role="group" aria-label="Timeframe">
+                  <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Section Headers with Tabs -->
+    <section id="section-headers-tabs" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Section headers with tabs</h2>
+        <p class="text-base text-neutral-600">Section headers paired with a horizontal button-border tab bar on Desktop and a compact select dropdown on Mobile (<code>320px</code>).</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-10">
+        <!-- Variant 1: Actions + Tabs -->
+        <div class="grid grid-cols-[minmax(0,1fr)_320px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Actions + Tabs · Desktop</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <div class="flex items-center gap-3">
+                    <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                    <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <nav aria-label="Section tabs" class="p-1 bg-neutral-50 rounded-[10px] border border-neutral-200 flex flex-wrap items-center gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer h-9 px-3 py-2 bg-white rounded-md shadow-xs text-sm font-semibold text-neutral-700 leading-5">My details</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Profile</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Password</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Team</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Plan</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Billing</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Email</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-square badge-sm badge-modern">2</span>
+                </button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">API</button>
+              </nav>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Actions + Select · Mobile (320px)</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition shrink-0" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+              </div>
+              <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select section tab">
+                <span>My details</span>
+                <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 2: Search + Tabs -->
+        <div class="grid grid-cols-[minmax(0,1fr)_320px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Search + Tabs · Desktop</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="w-72 shrink-0">
+                  <div class="input-control input-sm px-3 gap-2">
+                    <span data-icon="general/search-sm" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    <input type="search" class="input-native" placeholder="Search" aria-label="Search team members" />
+                    <kbd class="px-1 py-px rounded-sm border border-neutral-200 text-xs font-medium text-neutral-500 leading-4">⌘K</kbd>
+                  </div>
+                </div>
+              </div>
+              <nav aria-label="Section tabs" class="p-1 bg-neutral-50 rounded-[10px] border border-neutral-200 flex flex-wrap items-center gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer h-9 px-3 py-2 bg-white rounded-md shadow-xs text-sm font-semibold text-neutral-700 leading-5">My details</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Profile</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Password</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Team</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Plan</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Billing</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Email</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-square badge-sm badge-modern">2</span>
+                </button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">API</button>
+              </nav>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Search + Select · Mobile (320px)</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="input-control input-md px-3 gap-2">
+                  <span data-icon="general/search-sm" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <input type="search" class="input-native" placeholder="Search" aria-label="Search team members" />
+                </div>
+              </div>
+              <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select section tab">
+                <span>My details</span>
+                <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 3: Button group + Tabs -->
+        <div class="grid grid-cols-[minmax(0,1fr)_320px] gap-12 items-start">
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Button group + Tabs · Desktop</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+                    <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <nav aria-label="Section tabs" class="p-1 bg-neutral-50 rounded-[10px] border border-neutral-200 flex flex-wrap items-center gap-1">
+                <button type="button" aria-current="page" class="cursor-pointer h-9 px-3 py-2 bg-white rounded-md shadow-xs text-sm font-semibold text-neutral-700 leading-5">My details</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Profile</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Password</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Team</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Plan</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Billing</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Email</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 inline-flex items-center gap-1.5 transition">
+                  <span>Notifications</span>
+                  <span class="badge badge-square badge-sm badge-modern">2</span>
+                </button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Integrations</button>
+                <button type="button" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">API</button>
+              </nav>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Button group + Select · Mobile (320px)</span>
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                  </div>
+                  <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition shrink-0" aria-label="More options">
+                    <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="btn-group btn-group-sm self-start" role="group" aria-label="Timeframe">
+                  <button type="button" class="btn-group-item" aria-pressed="true">12 months</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">30 days</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">7 days</button>
+                </div>
+              </div>
+              <button type="button" class="select-trigger min-h-9 py-2 px-3 text-sm font-medium" aria-label="Select section tab">
+                <span>My details</span>
+                <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="h-px bg-neutral-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section Labels -->
+    <section id="section-headers-labels" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Section labels</h2>
+        <p class="text-base text-neutral-600">Compact form and settings section labels with required indicator, help tooltip icon, and optional link actions in <code>sm</code> and <code>md</code> sizes.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white inline-grid grid-cols-2 gap-x-10 gap-y-6 self-start">
+        <!-- sm default -->
+        <div class="w-72 flex flex-col gap-1">
+          <div class="inline-flex items-center gap-1">
+            <h3 class="text-sm font-semibold text-neutral-700 leading-5">Team members</h3>
+            <span class="text-sm font-semibold text-brand-500 leading-5" aria-hidden="true">*</span>
+            <button type="button" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center justify-center" aria-label="More information about Team members">
+              <span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members here.</p>
+        </div>
+
+        <!-- md default -->
+        <div class="w-72 flex flex-col gap-1">
+          <div class="inline-flex items-center gap-1">
+            <h3 class="text-base font-semibold text-neutral-700 leading-6">Team members</h3>
+            <span class="text-base font-semibold text-brand-500 leading-6" aria-hidden="true">*</span>
+            <button type="button" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center justify-center" aria-label="More information about Team members">
+              <span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="text-base font-normal text-neutral-600 leading-6">Manage your team members here.</p>
+        </div>
+
+        <!-- sm with actions -->
+        <div class="w-72 flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-1">
+              <h3 class="text-sm font-semibold text-neutral-700 leading-5">Team members</h3>
+              <span class="text-sm font-semibold text-brand-500 leading-5" aria-hidden="true">*</span>
+              <button type="button" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center justify-center" aria-label="More information about Team members">
+                <span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members here.</p>
+          </div>
+          <div class="inline-flex items-center gap-3">
+            <button type="button" class="btn btn-link-sm btn-link-gray">Secondary</button>
+            <button type="button" class="btn btn-link-sm btn-link-color">Primary</button>
+          </div>
+        </div>
+
+        <!-- md with actions -->
+        <div class="w-72 flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-1">
+              <h3 class="text-base font-semibold text-neutral-700 leading-6">Team members</h3>
+              <span class="text-base font-semibold text-brand-500 leading-6" aria-hidden="true">*</span>
+              <button type="button" class="text-neutral-400 hover:text-neutral-600 inline-flex items-center justify-center" aria-label="More information about Team members">
+                <span data-icon="general/help-circle" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="text-base font-normal text-neutral-600 leading-6">Manage your team members here.</p>
+          </div>
+          <div class="inline-flex items-center gap-3">
+            <button type="button" class="btn btn-link-md btn-link-gray">Secondary</button>
+            <button type="button" class="btn btn-link-md btn-link-color">Primary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working Example -->
+    <section id="section-headers-demo" class="w-full max-w-[1640px] flex flex-col gap-6" data-demo-section-header-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive section header—switch right-side control mode, toggle tabs, filter via search, or switch active tab and timeframe.</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl border border-neutral-200 p-6 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Right control:</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Section header mode">
+              <button type="button" class="btn-group-item" data-demo-sh-mode="actions" aria-pressed="true">Actions</button>
+              <button type="button" class="btn-group-item" data-demo-sh-mode="search" aria-pressed="false">Search</button>
+              <button type="button" class="btn-group-item" data-demo-sh-mode="group" aria-pressed="false">Button group</button>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 cursor-pointer select-none">
+            <input type="checkbox" class="checkbox-input checkbox-sm" data-demo-sh-tabs-toggle checked />
+            <span>Show tabs</span>
+          </label>
+        </div>
+
+        <div class="bg-white rounded-xl border border-neutral-200 p-6 flex flex-col gap-5 shadow-xs">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+            </div>
+
+            <!-- Actions slot -->
+            <div class="flex items-center gap-4 shrink-0" data-demo-sh-slot="actions">
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary" data-demo-sh-action="Export CSV">Export CSV</button>
+                <button type="button" class="btn btn-sm btn-primary" data-demo-sh-action="Invite member">Invite member</button>
+              </div>
+              <div class="relative" data-demo-dropdown>
+                <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" data-demo-dropdown-trigger aria-expanded="false" aria-label="More options">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+                <div class="dropdown-menu hidden absolute right-0 top-full mt-1.5 w-48 z-20" data-demo-dropdown-panel role="menu">
+                  <button type="button" class="dropdown-item" data-demo-nav-item data-demo-sh-action="Edit permissions" role="menuitem">Edit permissions</button>
+                  <button type="button" class="dropdown-item" data-demo-nav-item data-demo-sh-action="Download audit log" role="menuitem">Download audit log</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search slot -->
+            <div class="w-72 shrink-0 hidden" data-demo-sh-slot="search">
+              <div class="input-control input-sm px-3 gap-2">
+                <span data-icon="general/search-sm" class="size-4 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <input type="search" class="input-native" placeholder="Search team members..." data-demo-sh-search aria-label="Search team members" />
+                <kbd class="px-1 py-px rounded-sm border border-neutral-200 text-xs font-medium text-neutral-500 leading-4">⌘K</kbd>
+              </div>
+            </div>
+
+            <!-- Button group slot -->
+            <div class="flex items-center gap-4 shrink-0 hidden" data-demo-sh-slot="group">
+              <div class="btn-group btn-group-sm" data-demo-btn-group role="group" aria-label="Timeframe">
+                <button type="button" class="btn-group-item" data-demo-sh-period="12 months" aria-pressed="true">12 months</button>
+                <button type="button" class="btn-group-item" data-demo-sh-period="30 days" aria-pressed="false">30 days</button>
+                <button type="button" class="btn-group-item" data-demo-sh-period="7 days" aria-pressed="false">7 days</button>
+              </div>
+            </div>
+          </div>
+
+          <nav aria-label="Interactive section tabs" class="p-1 bg-neutral-50 rounded-[10px] border border-neutral-200 flex flex-wrap items-center gap-1" data-demo-sh-tabs>
+            <button type="button" data-demo-sh-tab="My details" aria-current="page" class="cursor-pointer h-9 px-3 py-2 bg-white rounded-md shadow-xs text-sm font-semibold text-neutral-700 leading-5">My details</button>
+            <button type="button" data-demo-sh-tab="Profile" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Profile</button>
+            <button type="button" data-demo-sh-tab="Password" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Password</button>
+            <button type="button" data-demo-sh-tab="Team" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Team</button>
+            <button type="button" data-demo-sh-tab="Plan" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Plan</button>
+            <button type="button" data-demo-sh-tab="Billing" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">Billing</button>
+            <button type="button" data-demo-sh-tab="Notifications" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 inline-flex items-center gap-1.5 transition">
+              <span>Notifications</span>
+              <span class="badge badge-square badge-sm badge-modern">2</span>
+            </button>
+            <button type="button" data-demo-sh-tab="API" class="cursor-pointer h-9 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs leading-5 transition">API</button>
+          </nav>
+
+          <div class="h-px bg-neutral-200"></div>
+          <p class="text-xs font-medium text-neutral-500" data-demo-sh-status>Active tab: My details · Mode: Actions</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

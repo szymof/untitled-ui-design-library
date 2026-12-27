@@ -1,0 +1,346 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Shared assets</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Log in and sign up pages</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Sign up pages</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8">Sign up page designs should be easy to understand and require no thought from the user. It’s often a good idea to include social proof, such as testimonials, on these pages to help encourage users to take the next step.<br>All images are sourced from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-900">Unsplash</a> and can be used freely for commercial and non-commercial purposes. You can read more about Unsplash’s license <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-900">here</a>.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#signup-simple" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Simple</a>
+        <a href="#signup-split" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Split screen</a>
+        <a href="#signup-working" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-10">
+    <!-- 1. Simple -->
+    <section id="signup-simple" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Simple sign up</h2>
+      <div class="grid grid-cols-[1fr_1fr_400px] gap-8 items-start">
+        <!-- Variant A: Full form + password rules -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center">
+          <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+            <div class="flex flex-col items-center text-center gap-6">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Create an account</h3>
+                <p class="text-md text-neutral-600">Start your 30-day free trial.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="input-field">
+                <label class="input-label">Name*</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="text" class="input-native" placeholder="Enter your name" tabindex="-1" readonly>
+                </div>
+              </div>
+              <div class="input-field">
+                <label class="input-label">Email*</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                </div>
+              </div>
+              <div class="input-field">
+                <label class="input-label">Password*</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="password" class="input-native" placeholder="Create a password" tabindex="-1" readonly>
+                </div>
+                <div class="flex flex-col gap-2 pt-1">
+                  <div class="flex items-center gap-2 text-sm text-neutral-600">
+                    <span data-icon="general/check-circle" class="size-5 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                    <span>Must be at least 8 characters</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm text-neutral-600">
+                    <span data-icon="general/check-circle" class="size-5 text-neutral-400 inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+                    <span>Must contain one special character</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <button type="button" class="btn btn-md btn-primary w-full">Get started</button>
+                <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                  <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                  <span>Sign up with Google</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-center text-sm text-neutral-600">Already have an account? <a href="#login" class="font-semibold text-brand-700 hover:underline">Log in</a></p>
+          </div>
+        </div>
+
+        <!-- Variant B: Social & passwordless -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center">
+          <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+            <div class="flex flex-col items-center text-center gap-6">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Create an account</h3>
+                <p class="text-md text-neutral-600">Start your 30-day free trial.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="input-field">
+                <label class="input-label">Email</label>
+                <div class="input-control input-md px-3.5">
+                  <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                </div>
+              </div>
+              <button type="button" class="btn btn-md btn-primary w-full">Get started</button>
+              <div class="flex items-center gap-3 py-1">
+                <div class="h-px flex-1 bg-neutral-200"></div>
+                <span class="text-xs font-medium text-neutral-500">OR</span>
+                <div class="h-px flex-1 bg-neutral-200"></div>
+              </div>
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <span>Sign up with Google</span>
+              </button>
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <span>Sign up with Facebook</span>
+              </button>
+              <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                <span>Sign up with Apple</span>
+              </button>
+            </div>
+            <p class="text-center text-sm text-neutral-600">Already have an account? <a href="#login" class="font-semibold text-brand-700 hover:underline">Log in</a></p>
+          </div>
+        </div>
+
+        <!-- Mobile preview -->
+        <div class="rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-6">
+          <div class="flex flex-col items-center text-center gap-4">
+            <div class="size-10 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+              <div class="size-4 rounded-full bg-white/90"></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-display-xs font-semibold text-neutral-900">Create an account</h3>
+              <p class="text-sm text-neutral-600">Start your 30-day free trial.</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="input-field">
+              <label class="input-label">Name*</label>
+              <div class="input-control input-md px-3.5">
+                <input type="text" class="input-native" placeholder="Enter your name" tabindex="-1" readonly>
+              </div>
+            </div>
+            <div class="input-field">
+              <label class="input-label">Email*</label>
+              <div class="input-control input-md px-3.5">
+                <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+              </div>
+            </div>
+            <div class="input-field">
+              <label class="input-label">Password*</label>
+              <div class="input-control input-md px-3.5">
+                <input type="password" class="input-native" placeholder="Create a password" tabindex="-1" readonly>
+              </div>
+            </div>
+            <button type="button" class="btn btn-md btn-primary w-full">Get started</button>
+            <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+              <span>Sign up with Google</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Split screen -->
+    <section id="signup-split" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Split screen sign up</h2>
+      <div class="grid grid-cols-2 gap-8 items-stretch">
+        <!-- Split Testimonial Photo -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-2 min-h-[680px]">
+          <div class="p-10 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-3.5 rounded-full bg-white/90"></div>
+              </div>
+              <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+            </div>
+            <div class="w-full max-w-[22.5rem] mx-auto flex flex-col gap-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="text-display-sm font-semibold text-neutral-900">Sign up</h3>
+                <p class="text-md text-neutral-600">Start your 30-day free trial.</p>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="input-field">
+                  <label class="input-label">Name*</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="text" class="input-native" placeholder="Enter your name" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label class="input-label">Email*</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="email" class="input-native" placeholder="Enter your email" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label class="input-label">Password*</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" placeholder="Create a password" tabindex="-1" readonly>
+                  </div>
+                  <span class="input-hint">Must be at least 8 characters.</span>
+                </div>
+                <button type="button" class="btn btn-md btn-primary w-full">Get started</button>
+                <button type="button" class="btn-social w-full border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50">
+                  <span>Sign up with Google</span>
+                </button>
+              </div>
+              <p class="text-center text-sm text-neutral-600">Already have an account? <a href="#login" class="font-semibold text-brand-700 hover:underline">Log in</a></p>
+            </div>
+            <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+          </div>
+          <div class="relative overflow-hidden">
+            <img src="/assets/avatars-users/Image-6.jpg" alt="Caitlyn King testimonial" class="w-full h-full object-cover">
+            <div class="absolute inset-x-6 bottom-6 p-6 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white flex flex-col gap-3">
+              <p class="text-lg font-medium leading-6">“We’ve been using Untitled to kick start every new project and can’t imagine working without it. It’s incredible.”</p>
+              <div>
+                <p class="text-sm font-semibold">Caitlyn King</p>
+                <p class="text-xs text-white/80">Founder, Catalog</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Onboarding Stepper -->
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-[260px_1fr] min-h-[680px]">
+          <aside class="bg-neutral-50 border-r border-neutral-200 p-8 flex flex-col justify-between">
+            <div class="flex flex-col gap-8">
+              <div class="flex items-center gap-2.5">
+                <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-3.5 rounded-full bg-white/90"></div>
+                </div>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </div>
+              <ol class="flex flex-col gap-5 text-sm">
+                <li class="flex items-start gap-3">
+                  <span data-icon="general/check-circle" class="size-5 text-brand-600 shrink-0 mt-0.5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-semibold text-neutral-900">Your details</p>
+                    <p class="text-xs text-neutral-500">Please provide your name and email</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="size-5 rounded-full border-2 border-brand-600 bg-brand-50 shrink-0 mt-0.5 inline-flex items-center justify-center"><span class="size-2 rounded-full bg-brand-600"></span></span>
+                  <div>
+                    <p class="font-semibold text-brand-700">Choose a password</p>
+                    <p class="text-xs text-neutral-600">Choose a secure password</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 opacity-60">
+                  <span class="size-5 rounded-full border border-neutral-300 bg-white shrink-0 mt-0.5"></span>
+                  <div>
+                    <p class="font-semibold text-neutral-700">Invite your team</p>
+                    <p class="text-xs text-neutral-500">Start collaborating with your team</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 opacity-60">
+                  <span class="size-5 rounded-full border border-neutral-300 bg-white shrink-0 mt-0.5"></span>
+                  <div>
+                    <p class="font-semibold text-neutral-700">Add your socials</p>
+                    <p class="text-xs text-neutral-500">Share posts to your social accounts</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+          </aside>
+          <div class="p-10 flex flex-col items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-6">
+              <div class="flex flex-col items-center text-center gap-4">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01"/></svg>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="text-display-xs font-semibold text-neutral-900">Choose a password</h3>
+                  <p class="text-sm text-neutral-600">Must be at least 8 characters.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="input-field">
+                  <label class="input-label">Password*</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" placeholder="Choose a password" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label class="input-label">Confirm password*</label>
+                  <div class="input-control input-md px-3.5">
+                    <input type="password" class="input-native" placeholder="Confirm password" tabindex="-1" readonly>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-md btn-primary w-full">Continue</button>
+              </div>
+              <div class="flex items-center justify-center gap-2 pt-2" aria-hidden="true">
+                <span class="size-2 rounded-full bg-neutral-200"></span>
+                <span class="size-2 rounded-full bg-brand-600"></span>
+                <span class="size-2 rounded-full bg-neutral-200"></span>
+                <span class="size-2 rounded-full bg-neutral-200"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working example -->
+    <section id="signup-working" class="w-full p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-sm text-neutral-500">Type a password to see live validation checks update in real time.</p>
+      </div>
+      <div class="bg-neutral-50 rounded-xl p-12 border border-neutral-200/80 flex items-center justify-center" data-demo-auth-scope>
+        <form class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-8 shadow-sm flex flex-col gap-6" data-demo-auth-form="Account created">
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+              <div class="size-5 rounded-full bg-white/90"></div>
+            </div>
+            <h3 class="text-display-xs font-semibold text-neutral-900">Create an account</h3>
+            <p class="text-sm text-neutral-600">Start your 30-day free trial.</p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="input-field">
+              <label for="demo-signup-name" class="input-label">Name*</label>
+              <div class="input-control input-md px-3.5">
+                <input id="demo-signup-name" type="text" required class="input-native" placeholder="Olivia Rhye">
+              </div>
+            </div>
+            <div class="input-field">
+              <label for="demo-signup-email" class="input-label">Email*</label>
+              <div class="input-control input-md px-3.5">
+                <input id="demo-signup-email" type="email" required class="input-native" placeholder="olivia@untitledui.com">
+              </div>
+            </div>
+            <div class="input-field">
+              <label for="demo-signup-pw" class="input-label">Password*</label>
+              <div class="input-control input-md px-3.5 gap-2">
+                <input id="demo-signup-pw" type="password" required minlength="8" class="input-native" placeholder="Create a password" data-demo-pw-input>
+                <button type="button" class="text-xs font-medium text-neutral-500 hover:text-neutral-900 shrink-0" data-demo-password-toggle="#demo-signup-pw">Show</button>
+              </div>
+              <div class="flex flex-col gap-1.5 pt-1">
+                <p class="text-xs text-neutral-500 transition" data-demo-pw-rule="length">• Must be at least 8 characters</p>
+                <p class="text-xs text-neutral-500 transition" data-demo-pw-rule="special">• Must contain one special character</p>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-md btn-primary w-full">Get started</button>
+          </div>
+          <p class="text-sm text-brand-700 font-medium text-center hidden" data-demo-auth-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

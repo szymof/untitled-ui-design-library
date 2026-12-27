@@ -1,0 +1,565 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Alerts &amp; notifications</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Alerts</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Alerts are an important method of communicating with important users and providing feedback. Alerts can serve as informational messages, where they provide additional information to users that may not be tied to their current action or task. They can also be used to provide direct feedback to users and actions.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#alerts-floating" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Floating card alerts</a>
+        <a href="#alerts-fullwidth" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Full-width alerts</a>
+        <a href="#alerts-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-14">
+    <!-- 1. Floating Card Alerts (Desktop & Mobile) -->
+    <section id="alerts-floating" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Floating card alerts</h2>
+        <p class="text-base text-neutral-600">Elevated card alerts with modern or concentric-ring status icons, inline action links, and dismiss controls across Desktop and Mobile widths.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <!-- Desktop Floating Alerts -->
+        <div class="flex flex-col gap-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+
+          <!-- Default (Modern) -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4">
+            <span class="size-10 rounded-lg border border-neutral-300 bg-white shadow-xs-skeuomorphic inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-neutral-700"></span>
+            </span>
+            <div class="flex-1 flex flex-col gap-3 pr-8">
+              <div class="flex flex-col gap-1">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+              </div>
+            </div>
+            <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Brand -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4">
+            <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-0.5 ml-1" aria-hidden="true">
+              <span class="absolute -inset-1 rounded-full border-2 border-brand-500/30"></span>
+              <span class="absolute -inset-2 rounded-full border-2 border-brand-500/10"></span>
+              <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-brand-600"></span>
+            </span>
+            <div class="flex-1 flex flex-col gap-3 pr-8">
+              <div class="flex flex-col gap-1">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+              </div>
+            </div>
+            <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Gray -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4">
+            <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-0.5 ml-1" aria-hidden="true">
+              <span class="absolute -inset-1 rounded-full border-2 border-neutral-600/30"></span>
+              <span class="absolute -inset-2 rounded-full border-2 border-neutral-600/10"></span>
+              <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-neutral-600"></span>
+            </span>
+            <div class="flex-1 flex flex-col gap-3 pr-8">
+              <div class="flex flex-col gap-1">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+              </div>
+            </div>
+            <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Error -->
+          <div role="alert" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4">
+            <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-0.5 ml-1" aria-hidden="true">
+              <span class="absolute -inset-1 rounded-full border-2 border-error-600/30"></span>
+              <span class="absolute -inset-2 rounded-full border-2 border-error-600/10"></span>
+              <span data-icon="alerts-feedback/alerts-feedback-01" class="size-5 inline-flex items-center justify-center text-error-600"></span>
+            </span>
+            <div class="flex-1 flex flex-col gap-3 pr-8">
+              <div class="flex flex-col gap-1">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">There was a problem with that action</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+              </div>
+            </div>
+            <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Warning -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4">
+            <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-0.5 ml-1" aria-hidden="true">
+              <span class="absolute -inset-1 rounded-full border-2 border-warning-600/30"></span>
+              <span class="absolute -inset-2 rounded-full border-2 border-warning-600/10"></span>
+              <span data-icon="alerts-feedback/alerts-feedback-01" class="size-5 inline-flex items-center justify-center text-warning-600"></span>
+            </span>
+            <div class="flex-1 flex flex-col gap-3 pr-8">
+              <div class="flex flex-col gap-1">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">Just to let you know this might be a problem</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+              </div>
+            </div>
+            <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Success -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4">
+            <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-0.5 ml-1" aria-hidden="true">
+              <span class="absolute -inset-1 rounded-full border-2 border-success-600/30"></span>
+              <span class="absolute -inset-2 rounded-full border-2 border-success-600/10"></span>
+              <span data-icon="general/check-circle" class="size-5 inline-flex items-center justify-center text-success-600"></span>
+            </span>
+            <div class="flex-1 flex flex-col gap-3 pr-8">
+              <div class="flex flex-col gap-1">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">Successfully updated profile</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+                <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+              </div>
+            </div>
+            <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+              <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Floating Alerts -->
+        <div class="flex flex-col gap-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (360px)</span>
+
+          <!-- Mobile Default -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="size-10 rounded-lg border border-neutral-300 bg-white shadow-xs-skeuomorphic inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-neutral-700"></span>
+              </span>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+            </div>
+          </div>
+
+          <!-- Mobile Brand -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-1 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-brand-500/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-brand-500/10"></span>
+                <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-brand-600"></span>
+              </span>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+            </div>
+          </div>
+
+          <!-- Mobile Gray -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-1 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-neutral-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-neutral-600/10"></span>
+                <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-neutral-600"></span>
+              </span>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+            </div>
+          </div>
+
+          <!-- Mobile Error -->
+          <div role="alert" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-1 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-error-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-error-600/10"></span>
+                <span data-icon="alerts-feedback/alerts-feedback-01" class="size-5 inline-flex items-center justify-center text-error-600"></span>
+              </span>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">There was a problem with that action</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+            </div>
+          </div>
+
+          <!-- Mobile Warning -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-1 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-warning-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-warning-600/10"></span>
+                <span data-icon="alerts-feedback/alerts-feedback-01" class="size-5 inline-flex items-center justify-center text-warning-600"></span>
+              </span>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">Just to let you know this might be a problem</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+            </div>
+          </div>
+
+          <!-- Mobile Success -->
+          <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-1 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-success-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-success-600/10"></span>
+                <span data-icon="general/check-circle" class="size-5 inline-flex items-center justify-center text-success-600"></span>
+              </span>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">Successfully updated profile</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#view-changes" class="btn btn-link-sm btn-link-color">View changes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Full-width Alerts (Desktop & Mobile) -->
+    <section id="alerts-fullwidth" class="w-full max-w-[1640px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Full-width alerts</h2>
+        <p class="text-base text-neutral-600">Edge-to-edge notification bars with inline copy, primary/secondary CTA buttons or text links, and mobile stacked layouts.</p>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+        <!-- Desktop Full-width Alerts -->
+        <div class="flex flex-col gap-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+
+          <!-- Default (Modern) -->
+          <div role="status" class="w-full px-6 py-3 bg-white border-y border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="size-10 rounded-lg border border-neutral-300 bg-white shadow-xs-skeuomorphic inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-neutral-700"></span>
+              </span>
+              <p class="text-sm text-neutral-600 leading-5">
+                <span class="font-semibold text-neutral-700">We’ve just released a new feature</span>
+                Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="btn btn-sm btn-secondary">Dismiss</button>
+              <a href="#view-changes" class="btn btn-sm btn-primary">View changes</a>
+              <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Brand -->
+          <div role="status" class="w-full px-6 py-3 bg-white border-y border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-brand-500/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-brand-500/10"></span>
+                <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-brand-600"></span>
+              </span>
+              <p class="text-sm text-neutral-600 leading-5">
+                <span class="font-semibold text-neutral-700">We’ve just released a new feature</span>
+                Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="btn btn-sm btn-secondary">Dismiss</button>
+              <a href="#view-changes" class="btn btn-sm btn-primary">View changes</a>
+              <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Gray -->
+          <div role="status" class="w-full px-6 py-3 bg-white border-y border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-neutral-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-neutral-600/10"></span>
+                <span data-icon="general/info-circle" class="size-5 inline-flex items-center justify-center text-neutral-600"></span>
+              </span>
+              <p class="text-sm text-neutral-600 leading-5">
+                <span class="font-semibold text-neutral-700">We’ve just released a new feature</span>
+                Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="btn btn-sm btn-secondary">Dismiss</button>
+              <a href="#view-changes" class="btn btn-sm btn-primary">View changes</a>
+              <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Error -->
+          <div role="alert" class="w-full px-6 py-3.5 bg-white border-y border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-error-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-error-600/10"></span>
+                <span data-icon="alerts-feedback/alerts-feedback-01" class="size-5 inline-flex items-center justify-center text-error-600"></span>
+              </span>
+              <p class="text-sm text-neutral-600 leading-5">
+                <span class="font-semibold text-neutral-700">There was a problem with that action</span>
+                Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+              </p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#learn-more" class="btn btn-link-sm btn-link-color">Learn more</a>
+              <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Warning -->
+          <div role="status" class="w-full px-6 py-3.5 bg-white border-y border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-warning-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-warning-600/10"></span>
+                <span data-icon="alerts-feedback/alerts-feedback-01" class="size-5 inline-flex items-center justify-center text-warning-600"></span>
+              </span>
+              <p class="text-sm text-neutral-600 leading-5">
+                <span class="font-semibold text-neutral-700">Just to let you know this might be a problem</span>
+                Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+              </p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#learn-more" class="btn btn-link-sm btn-link-color">Learn more</a>
+              <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div role="status" class="w-full px-6 py-3.5 bg-white border-y border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative inline-flex size-5 items-center justify-center shrink-0 ml-1" aria-hidden="true">
+                <span class="absolute -inset-1 rounded-full border-2 border-success-600/30"></span>
+                <span class="absolute -inset-2 rounded-full border-2 border-success-600/10"></span>
+                <span data-icon="general/check-circle" class="size-5 inline-flex items-center justify-center text-success-600"></span>
+              </span>
+              <p class="text-sm text-neutral-600 leading-5">
+                <span class="font-semibold text-neutral-700">Successfully updated profile</span>
+                Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+              </p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#learn-more" class="btn btn-link-sm btn-link-color">Learn more</a>
+              <button type="button" class="btn-close-x btn-close-x-sm" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Full-width Alerts -->
+        <div class="flex flex-col gap-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (360px)</span>
+
+          <!-- Mobile Full-width Default -->
+          <div role="status" class="w-full p-4 bg-white border-y border-neutral-200 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">We’ve just released a new feature</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-2">
+              <a href="#view-changes" class="btn btn-sm btn-primary w-full">View changes</a>
+              <button type="button" class="btn btn-sm btn-secondary w-full">Dismiss</button>
+            </div>
+          </div>
+
+          <!-- Mobile Full-width Error -->
+          <div role="alert" class="w-full p-4 bg-white border-y border-neutral-200 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">There was a problem with that action</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#learn-more" class="btn btn-link-sm btn-link-color">Learn more</a>
+            </div>
+          </div>
+
+          <!-- Mobile Full-width Warning -->
+          <div role="status" class="w-full p-4 bg-white border-y border-neutral-200 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">Just to let you know this might be a problem</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#learn-more" class="btn btn-link-sm btn-link-color">Learn more</a>
+            </div>
+          </div>
+
+          <!-- Mobile Full-width Success -->
+          <div role="status" class="w-full p-4 bg-white border-y border-neutral-200 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <p class="text-sm font-semibold text-neutral-700 leading-5">Successfully updated profile</p>
+                <p class="text-sm font-normal text-neutral-600 leading-5">Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.</p>
+              </div>
+              <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert">
+                <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray">Dismiss</button>
+              <a href="#learn-more" class="btn btn-link-sm btn-link-color">Learn more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="alerts-demo" class="w-full max-w-[1640px] flex flex-col gap-6" data-demo-banner-scope>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Dismiss the alert using the close button or action links, then restore it.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50/70 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Interactive dismiss &amp; restore</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="hidden text-xs font-medium text-brand-700" data-demo-banner-status></span>
+            <button type="button" class="hidden btn btn-sm btn-secondary" data-demo-banner-reset>Restore alert</button>
+          </div>
+        </div>
+
+        <div role="status" class="relative p-4 bg-white rounded-xl border border-neutral-300 shadow-xs flex items-start gap-4" data-demo-banner>
+          <span class="relative inline-flex size-5 items-center justify-center shrink-0 mt-0.5 ml-1" aria-hidden="true">
+            <span class="absolute -inset-1 rounded-full border-2 border-success-600/30"></span>
+            <span class="absolute -inset-2 rounded-full border-2 border-success-600/10"></span>
+            <span data-icon="general/check-circle" class="size-5 inline-flex items-center justify-center text-success-600"></span>
+          </span>
+          <div class="flex-1 flex flex-col gap-3 pr-8">
+            <div class="flex flex-col gap-1">
+              <p class="text-sm font-semibold text-neutral-700 leading-5">Successfully updated profile</p>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Your changes have been saved and published to the workspace.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-sm btn-link-gray" data-demo-banner-action="Alert dismissed" data-demo-banner-close-on-action>Dismiss</button>
+              <button type="button" class="btn btn-link-sm btn-link-color" data-demo-banner-action="Opened profile changes">View changes</button>
+            </div>
+          </div>
+          <button type="button" class="btn-close-x btn-close-x-sm shrink-0" aria-label="Dismiss alert" data-demo-banner-close>
+            <span data-icon="general/x-close" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,185 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Checkboxes</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Checkboxes</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Checkboxes allow users to select one or more items from a set, while radio buttons allow users to select just one option from a set. Both can also be used to turn an option on or off.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-8 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Checkbox &amp; Radio variants</h2>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Checkbox (base)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm (16px)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md (20px)</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Default</span>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox sm Default unchecked" class="checkbox-input checkbox-sm" /><input type="checkbox" aria-label="Checkbox sm Default checked" class="checkbox-input checkbox-sm is-checked" /><input type="checkbox" aria-label="Checkbox sm Default indeterminate" class="checkbox-input checkbox-sm is-indeterminate" /></div>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox md Default unchecked" class="checkbox-input checkbox-md" /><input type="checkbox" aria-label="Checkbox md Default checked" class="checkbox-input checkbox-md is-checked" /><input type="checkbox" aria-label="Checkbox md Default indeterminate" class="checkbox-input checkbox-md is-indeterminate" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Hover</span>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox sm Hover unchecked" class="checkbox-input checkbox-sm is-hover" /><input type="checkbox" aria-label="Checkbox sm Hover checked" class="checkbox-input checkbox-sm is-checked is-hover" /><input type="checkbox" aria-label="Checkbox sm Hover indeterminate" class="checkbox-input checkbox-sm is-indeterminate is-hover" /></div>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox md Hover unchecked" class="checkbox-input checkbox-md is-hover" /><input type="checkbox" aria-label="Checkbox md Hover checked" class="checkbox-input checkbox-md is-checked is-hover" /><input type="checkbox" aria-label="Checkbox md Hover indeterminate" class="checkbox-input checkbox-md is-indeterminate is-hover" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Focused</span>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox sm Focused unchecked" class="checkbox-input checkbox-sm is-focused" /><input type="checkbox" aria-label="Checkbox sm Focused checked" class="checkbox-input checkbox-sm is-checked is-focused" /><input type="checkbox" aria-label="Checkbox sm Focused indeterminate" class="checkbox-input checkbox-sm is-indeterminate is-focused" /></div>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox md Focused unchecked" class="checkbox-input checkbox-md is-focused" /><input type="checkbox" aria-label="Checkbox md Focused checked" class="checkbox-input checkbox-md is-checked is-focused" /><input type="checkbox" aria-label="Checkbox md Focused indeterminate" class="checkbox-input checkbox-md is-indeterminate is-focused" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3">
+            <span class="text-xs font-medium text-neutral-500">Disabled</span>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox sm Disabled unchecked" disabled class="checkbox-input checkbox-sm" /><input type="checkbox" aria-label="Checkbox sm Disabled checked" disabled class="checkbox-input checkbox-sm is-checked" /><input type="checkbox" aria-label="Checkbox sm Disabled indeterminate" disabled class="checkbox-input checkbox-sm is-indeterminate" /></div>
+            <div class="flex items-center gap-4"><input type="checkbox" aria-label="Checkbox md Disabled unchecked" disabled class="checkbox-input checkbox-md" /><input type="checkbox" aria-label="Checkbox md Disabled checked" disabled class="checkbox-input checkbox-md is-checked" /><input type="checkbox" aria-label="Checkbox md Disabled indeterminate" disabled class="checkbox-input checkbox-md is-indeterminate" /></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Click or Tab to test states</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <input type="checkbox" aria-label="Demo unchecked checkbox" class="checkbox-input checkbox-md" />
+            <input type="checkbox" aria-label="Demo checked checkbox" checked class="checkbox-input checkbox-md" />
+            <input type="checkbox" aria-label="Demo indeterminate checkbox" data-indeterminate class="checkbox-input checkbox-md" />
+            <input type="checkbox" aria-label="Demo disabled checkbox" disabled class="checkbox-input checkbox-md" />
+          </div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Radio (base)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm (16px)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md (20px)</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Default</span>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio sm Default False" class="radio-input radio-sm" /><input type="radio" aria-label="Radio sm Default True" class="radio-input radio-sm is-checked" /></div>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio md Default False" class="radio-input radio-md" /><input type="radio" aria-label="Radio md Default True" class="radio-input radio-md is-checked" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Hover</span>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio sm Hover False" class="radio-input radio-sm is-hover" /><input type="radio" aria-label="Radio sm Hover True" class="radio-input radio-sm is-checked is-hover" /></div>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio md Hover False" class="radio-input radio-md is-hover" /><input type="radio" aria-label="Radio md Hover True" class="radio-input radio-md is-checked is-hover" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Focused</span>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio sm Focused False" class="radio-input radio-sm is-focused" /><input type="radio" aria-label="Radio sm Focused True" class="radio-input radio-sm is-checked is-focused" /></div>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio md Focused False" class="radio-input radio-md is-focused" /><input type="radio" aria-label="Radio md Focused True" class="radio-input radio-md is-checked is-focused" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3">
+            <span class="text-xs font-medium text-neutral-500">Disabled</span>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio sm Disabled False" disabled class="radio-input radio-sm" /><input type="radio" aria-label="Radio sm Disabled True" disabled class="radio-input radio-sm is-checked" /></div>
+            <div class="flex items-center gap-4"><input type="radio" aria-label="Radio md Disabled False" disabled class="radio-input radio-md" /><input type="radio" aria-label="Radio md Disabled True" disabled class="radio-input radio-md is-checked" /></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Select an option or Tab to focus</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <input type="radio" name="demo-radio-base" aria-label="Demo radio option 1" checked class="radio-input radio-md" />
+            <input type="radio" name="demo-radio-base" aria-label="Demo radio option 2" class="radio-input radio-md" />
+            <input type="radio" aria-label="Demo disabled radio" disabled class="radio-input radio-md" />
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Checkbox with text</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Default</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-sm mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-sm is-checked mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-md is-checked mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Hover</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-sm is-hover mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-sm is-checked is-hover mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-md is-hover mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-md is-checked is-hover mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Focused</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-sm is-focused mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-sm is-checked is-focused mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-md is-focused mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" class="checkbox-input checkbox-md is-checked is-focused mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Disabled</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" disabled class="checkbox-input checkbox-sm mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" disabled class="checkbox-input checkbox-sm is-checked mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" disabled class="checkbox-input checkbox-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" disabled class="checkbox-input checkbox-md is-checked mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Interactive checkbox with label &amp; supporting text</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-6"><label class="check-label-group"><input type="checkbox" checked class="checkbox-input checkbox-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" disabled class="checkbox-input checkbox-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-400 leading-6">Disabled option</span><span class="text-md text-neutral-400 leading-6">Cannot be changed.</span></span></label></div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Radio with text</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Default</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" class="radio-input radio-sm mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" class="radio-input radio-sm is-checked mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" class="radio-input radio-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" class="radio-input radio-md is-checked mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Hover</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" class="radio-input radio-sm is-hover mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" class="radio-input radio-sm is-checked is-hover mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" class="radio-input radio-md is-hover mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" class="radio-input radio-md is-checked is-hover mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Focused</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" class="radio-input radio-sm is-focused mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" class="radio-input radio-sm is-checked is-focused mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" class="radio-input radio-md is-focused mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" class="radio-input radio-md is-checked is-focused mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Disabled</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" disabled class="radio-input radio-sm mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" disabled class="radio-input radio-sm is-checked mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="radio" disabled class="radio-input radio-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" disabled class="radio-input radio-md is-checked mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Interactive radio with label &amp; supporting text</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-6"><label class="check-label-group"><input type="radio" name="demo-radio-text" checked class="radio-input radio-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="radio" name="demo-radio-text" class="radio-input radio-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Ask every time</span><span class="text-md text-neutral-500 leading-6">Require login on each session.</span></span></label></div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>

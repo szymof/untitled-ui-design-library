@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44.69" height="43.6" viewBox="14.0 1494.4 44.69 43.6" fill="none"><rect x="24.6863" y="1496.4" width="32" height="32" rx="6" transform="rotate(15 24.6863 1496.4)" fill="#6941C6" />
+<g data-figma-bg-blur-radius="16">
+<rect x="16" y="1504" width="32" height="32" rx="6" fill="white" fill-opacity="0.6" />
+<rect x="16.375" y="1504.38" width="31.25" height="31.25" rx="5.625" stroke="white" stroke-opacity="0.6" stroke-width="0.75" />
+<g clip-path="url(#clip33_1102_5338)">
+<path d="M29 1520L31 1522L35 1518M38.6667 1520C38.6667 1523.68 35.6819 1526.67 32 1526.67C28.3181 1526.67 25.3333 1523.68 25.3333 1520C25.3333 1516.32 28.3181 1513.33 32 1513.33C35.6819 1513.33 38.6667 1516.32 38.6667 1520Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white" />
+</g>
+</g>
+<defs><clipPath id="clip33_1102_5338">
+<rect width="16" height="16" fill="white" transform="translate(24 1512)" />
+</clipPath>
+</defs></svg>

@@ -1,0 +1,1504 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Charts</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Line &amp; bar charts</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">A chart is a graphical representation of series of data. Line and bar charts are useful line visualizations to show trends over time and compare several data sets. These are commonly used in dashboard UI design.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#charts-tooltips" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Chart tooltips</a>
+        <a href="#charts-line-desktop" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Line charts (Desktop)</a>
+        <a href="#charts-bar-desktop" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Bar charts (Desktop)</a>
+        <a href="#charts-mobile" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Mobile charts</a>
+        <a href="#charts-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Chart Tooltips -->
+    <section id="charts-tooltips" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Chart tooltips &amp; active indicators</h2>
+        <p class="text-base text-neutral-600">Hover crosshair indicators with supporting date text, hollow/solid active point rings, and compact value-only tooltips.</p>
+      </div>
+      <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white flex flex-wrap items-end gap-16">
+        <div class="flex flex-col items-center gap-0">
+          <div class="px-3 py-2 bg-neutral-900 rounded-lg shadow-lg flex flex-col gap-0.5 mb-2">
+            <span class="text-white text-xs font-semibold leading-4">1,218</span>
+            <span class="text-neutral-300 text-xs font-medium leading-4">Jan 8, 2027</span>
+          </div>
+          <div class="size-3 rounded-full bg-white border-2 border-brand-500"></div>
+          <div class="w-0.5 h-32 bg-brand-500"></div>
+        </div>
+        <div class="flex flex-col items-center gap-0">
+          <div class="px-3 py-2 bg-neutral-900 rounded-lg shadow-lg flex flex-col gap-0.5 mb-2">
+            <span class="text-white text-xs font-semibold leading-4">1,218</span>
+            <span class="text-neutral-300 text-xs font-medium leading-4">Jan 8, 2027</span>
+          </div>
+          <div class="size-2 rounded-full bg-brand-500"></div>
+          <div class="w-0.5 h-32 bg-brand-500"></div>
+        </div>
+        <div class="flex flex-col items-center gap-0">
+          <div class="px-3 py-2 bg-neutral-900 rounded-lg shadow-lg mb-2">
+            <span class="text-white text-xs font-semibold leading-4">1,218</span>
+          </div>
+          <div class="w-0.5 h-36 bg-brand-500"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Line Charts Desktop -->
+    <section id="charts-line-desktop" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Line charts (Desktop)</h2>
+        <p class="text-base text-neutral-600">Three-series gradual line charts across three legend placements (<code>None</code>, <code>Top</code>, <code>Right</code>) with optional Y-axis and axis titles.</p>
+      </div>
+      <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white grid grid-cols-3 gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No legend</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_1)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_1)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_1)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Top legend</span>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_2)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_2)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_2)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Right legend</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_3)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_3)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_3)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  <div class="flex flex-col items-start gap-1 shrink-0 pt-1">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div>
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No legend + Axis labels</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_4)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_4)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_4)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Top legend + Axis labels</span>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_5)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_5)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_5)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Right legend + Axis labels</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_6)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_6)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_6)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  <div class="flex flex-col items-start gap-1 shrink-0 pt-1">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div>
+</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bar Charts Desktop -->
+    <section id="charts-bar-desktop" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Bar charts (Desktop)</h2>
+        <p class="text-base text-neutral-600">Stacked 12-month bar charts across three legend placements with optional Y-axis ticks and axis titles.</p>
+      </div>
+      <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white grid grid-cols-3 gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No legend</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Top legend</span>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Right legend</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  <div class="flex flex-col items-start gap-1 shrink-0 pt-1">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div>
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No legend + Axis labels</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Top legend + Axis labels</span>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-4 border-t border-neutral-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Right legend + Axis labels</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-6 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Feb</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">Apr</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jun</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Aug</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Oct</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  <div class="flex flex-col items-start gap-1 shrink-0 pt-1">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div>
+</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mobile Charts -->
+    <section id="charts-mobile" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Mobile charts (375px)</h2>
+        <p class="text-base text-neutral-600">Compact bi-monthly X-axis (<code>Jan</code>–<code>Dec</code>) variants for narrow mobile viewports.</p>
+      </div>
+      <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white flex flex-wrap items-start gap-10">
+        <div class="w-[343px] flex flex-col gap-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Line (No legend)</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_7)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_7)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_7)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2.5" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_8)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_8)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_8)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2.5" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="w-[343px] flex flex-col gap-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Line (Top legend)</span>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_9)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_9)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_9)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2.5" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0"><svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_10)" class="" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_10)" class="" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_10)" class="" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700" stroke-width="2.5" stroke-linecap="round" />
+</svg></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="w-[343px] flex flex-col gap-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Bar (No legend)</span>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+          <div class="flex flex-col w-full"><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+        <div class="w-[343px] flex flex-col gap-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Bar (Top legend)</span>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      
+    </div>
+  </div>
+  
+</div></div>
+          <div class="flex flex-col w-full"><div class="flex items-center justify-end gap-3 mb-2">
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-700"></span>Series 1</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-500"></span>Series 2</span>
+  <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600"><span class="size-2 rounded-full bg-brand-400"></span>Series 3</span>
+</div><div class="flex items-stretch gap-4 w-full">
+  <div class="flex-1 min-w-0 flex">
+    <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+  <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+  <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+    <span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span>
+  </div>
+</div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="relative h-44 flex flex-col justify-between">
+        <div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-100"></div>
+<div class="w-full border-t border-neutral-200"></div>
+        <div class="absolute inset-0 px-3 flex items-end justify-between"><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:30%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:22%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:24%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:22%"></div>
+  <div class="w-full bg-brand-700" style="height:24%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:20%"></div>
+  <div class="w-full bg-brand-500" style="height:32%"></div>
+  <div class="w-full bg-brand-700" style="height:34%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:16%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:26%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:30%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:28%"></div>
+  <div class="w-full bg-brand-700" style="height:36%"></div>
+</div><div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+  <div class="w-full bg-neutral-100 rounded-t-sm" style="height:18%"></div>
+  <div class="w-full bg-brand-500" style="height:26%"></div>
+  <div class="w-full bg-brand-700" style="height:28%"></div>
+</div></div>
+      </div>
+      <div class="flex items-center justify-between px-3 pt-2"><span class="text-xs text-neutral-600">Jan</span><span class="text-xs text-neutral-600">Mar</span><span class="text-xs text-neutral-600">May</span><span class="text-xs text-neutral-600">Jul</span><span class="text-xs text-neutral-600">Sep</span><span class="text-xs text-neutral-600">Nov</span><span class="text-xs text-neutral-600">Dec</span></div>
+      <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+    </div>
+  </div>
+  
+</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Working Example -->
+    <section id="charts-demo" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Switch between Bar and Line views, toggle individual series (recalculating totals), and hover or Tab across months to inspect the crosshair tooltip.</p>
+      </div>
+
+      <div class="p-6 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col gap-6" data-demo-chart-scope>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="btn-group btn-group-md" role="group" aria-label="Chart type">
+            <button type="button" class="btn-group-item bg-neutral-50 text-neutral-900 focus-visible:outline-none focus-visible:focus-ring" aria-pressed="true" data-demo-chart-mode="bar">Bar chart</button>
+            <button type="button" class="btn-group-item focus-visible:outline-none focus-visible:focus-ring" aria-pressed="false" data-demo-chart-mode="line">Line chart</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" class="px-3.5 py-2 rounded-lg border border-neutral-200 bg-white text-sm font-medium text-neutral-700 inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:focus-ring" aria-pressed="true" data-demo-chart-series="1">
+              <span class="size-2.5 rounded-full bg-brand-700"></span>Series 1
+            </button>
+            <button type="button" class="px-3.5 py-2 rounded-lg border border-neutral-200 bg-white text-sm font-medium text-neutral-700 inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:focus-ring" aria-pressed="true" data-demo-chart-series="2">
+              <span class="size-2.5 rounded-full bg-brand-500"></span>Series 2
+            </button>
+            <button type="button" class="px-3.5 py-2 rounded-lg border border-neutral-200 bg-white text-sm font-medium text-neutral-700 inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:focus-ring" aria-pressed="true" data-demo-chart-series="3">
+              <span class="size-2.5 rounded-full bg-brand-400"></span>Series 3
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-xl bg-white border border-neutral-200 flex flex-col gap-2 relative">
+          <div class="flex items-center justify-between mb-20">
+            <span class="text-sm font-semibold text-neutral-900">Active users</span>
+          </div>
+
+          <div class="relative h-56 flex flex-col justify-between">
+            <div class="w-full border-t border-neutral-100"></div>
+            <div class="w-full border-t border-neutral-100"></div>
+            <div class="w-full border-t border-neutral-100"></div>
+            <div class="w-full border-t border-neutral-100"></div>
+            <div class="w-full border-t border-neutral-100"></div>
+            <div class="w-full border-t border-neutral-200"></div>
+
+            <!-- Floating per-series crosshair tooltip -->
+            <div class="absolute -top-24 -translate-x-1/2 px-3 py-2 rounded-lg bg-neutral-900 text-white text-xs flex flex-col gap-1 shadow-lg pointer-events-none transition-all duration-150 z-20 min-w-[144px]" style="left:92%" data-demo-chart-tooltip>
+              <span class="text-neutral-300 font-medium border-b border-neutral-700 pb-1" data-demo-chart-tip-date>Dec 2027</span>
+              <div class="flex items-center gap-2" data-demo-chart-tip-row="1">
+                <span class="size-2 rounded-full bg-brand-700 shrink-0"></span>
+                <span class="text-neutral-300">Series 1</span>
+                <span class="font-semibold text-white ml-auto" data-demo-chart-tip-s1>378</span>
+              </div>
+              <div class="flex items-center gap-2" data-demo-chart-tip-row="2">
+                <span class="size-2 rounded-full bg-brand-500 shrink-0"></span>
+                <span class="text-neutral-300">Series 2</span>
+                <span class="font-semibold text-white ml-auto" data-demo-chart-tip-s2>430</span>
+              </div>
+              <div class="flex items-center gap-2" data-demo-chart-tip-row="3">
+                <span class="size-2 rounded-full bg-brand-400 shrink-0"></span>
+                <span class="text-neutral-300">Series 3</span>
+                <span class="font-semibold text-white ml-auto" data-demo-chart-tip-s3>410</span>
+              </div>
+            </div>
+
+            <!-- Bar view -->
+            <div class="absolute inset-0 px-4 flex items-end justify-between gap-2 pointer-events-none" data-demo-chart-view="bar">
+              <div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:15%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:25%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:24%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:17%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:28%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:28%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:12%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:21%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:20%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:16%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:26%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:26%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:14%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:23%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:22%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:20%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:33%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:33%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:18%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:30%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:29%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:19%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:31%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:31%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:18%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:29%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:29%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:20%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:33%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:33%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:24%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:39%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:40%"></div>
+  </div>
+</div><div class="flex-1 h-full flex flex-col justify-end items-center">
+  <div class="w-7 h-full flex flex-col justify-end items-stretch rounded-t-sm">
+    <div class="w-full bg-brand-400/50 rounded-t-sm transition-all" data-demo-series-el="3" style="height:28%"></div>
+    <div class="w-full bg-brand-500 transition-all" data-demo-series-el="2" style="height:46%"></div>
+    <div class="w-full bg-brand-700 transition-all" data-demo-series-el="1" style="height:46%"></div>
+  </div>
+</div>
+            </div>
+
+            <!-- Line view -->
+            <div class="absolute inset-0 hidden pointer-events-none" data-demo-chart-view="line">
+              <svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+  <defs>
+    <linearGradient id="lineGrad1_11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E77ED" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9E77ED" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad2_11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B692F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B692F6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad3_11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6941C6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6941C6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z" fill="url(#lineGrad1_11)" class=" transition-opacity" data-demo-series-el="3" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z" fill="url(#lineGrad2_11)" class=" transition-opacity" data-demo-series-el="2" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z" fill="url(#lineGrad3_11)" class=" transition-opacity" data-demo-series-el="1" />
+  <path d="M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18" fill="none" class="stroke-brand-500 transition-opacity" stroke-width="2.5" stroke-linecap="round" data-demo-series-el="3" />
+  <path d="M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66" fill="none" class="stroke-brand-400 transition-opacity" stroke-width="2.5" stroke-linecap="round" data-demo-series-el="2" />
+  <path d="M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96" fill="none" class="stroke-brand-700 transition-opacity" stroke-width="2.5" stroke-linecap="round" data-demo-series-el="1" />
+</svg>
+            </div>
+
+            <!-- Shared interactive month columns (works for both Bar and Line) -->
+            <div class="absolute inset-0 px-4 flex items-stretch justify-between gap-2 z-10">
+              <button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="0" data-month="Jan 2027" data-s1="180" data-s2="240" data-s3="220" aria-current="false" aria-label="Jan 2027: 640">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="1" data-month="Feb 2027" data-s1="210" data-s2="260" data-s3="240" aria-current="false" aria-label="Feb 2027: 710">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="2" data-month="Mar 2027" data-s1="170" data-s2="210" data-s3="200" aria-current="false" aria-label="Mar 2027: 580">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="3" data-month="Apr 2027" data-s1="200" data-s2="250" data-s3="240" aria-current="false" aria-label="Apr 2027: 690">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="4" data-month="May 2027" data-s1="180" data-s2="220" data-s3="210" aria-current="false" aria-label="May 2027: 610">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="5" data-month="Jun 2027" data-s1="250" data-s2="290" data-s3="280" aria-current="false" aria-label="Jun 2027: 820">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="6" data-month="Jul 2027" data-s1="220" data-s2="270" data-s3="250" aria-current="false" aria-label="Jul 2027: 740">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="7" data-month="Aug 2027" data-s1="230" data-s2="270" data-s3="260" aria-current="false" aria-label="Aug 2027: 760">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="8" data-month="Sep 2027" data-s1="210" data-s2="260" data-s3="250" aria-current="false" aria-label="Sep 2027: 720">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="9" data-month="Oct 2027" data-s1="240" data-s2="290" data-s3="280" aria-current="false" aria-label="Oct 2027: 810">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="10" data-month="Nov 2027" data-s1="290" data-s2="330" data-s3="320" aria-current="false" aria-label="Nov 2027: 940">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button><button type="button" class="group flex-1 h-full flex flex-col justify-end items-center relative cursor-pointer focus-visible:outline-none focus-visible:focus-ring rounded-md" data-demo-chart-point data-index="11" data-month="Dec 2027" data-s1="378" data-s2="430" data-s3="410" aria-current="true" aria-label="Dec 2027: 1,218">
+  <span class="w-0.5 h-full bg-brand-500/70 transition-opacity pointer-events-none opacity-100" data-demo-chart-crosshair aria-hidden="true"></span>
+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-4 pt-2">
+            <span class="text-xs text-neutral-600 flex-1 text-center">Jan</span><span class="text-xs text-neutral-600 flex-1 text-center">Feb</span><span class="text-xs text-neutral-600 flex-1 text-center">Mar</span><span class="text-xs text-neutral-600 flex-1 text-center">Apr</span><span class="text-xs text-neutral-600 flex-1 text-center">May</span><span class="text-xs text-neutral-600 flex-1 text-center">Jun</span><span class="text-xs text-neutral-600 flex-1 text-center">Jul</span><span class="text-xs text-neutral-600 flex-1 text-center">Aug</span><span class="text-xs text-neutral-600 flex-1 text-center">Sep</span><span class="text-xs text-neutral-600 flex-1 text-center">Oct</span><span class="text-xs text-neutral-600 flex-1 text-center">Nov</span><span class="text-xs text-neutral-600 flex-1 text-center">Dec</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

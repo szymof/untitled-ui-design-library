@@ -1,0 +1,758 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Command menus</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Command menus</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Command menus (also known as command bars, quick action menus or a command+k menus) are quickly growing in popularity. Command menus are especially helpful when users are onboarding to a new product as they have an incredible effect on exploration and feature discoverability. Check out some great examples of command menus in Figma (command+/), Linear (command+K), and on Macbooks (command+space).</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#command-compact" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Compact menus</a>
+        <a href="#command-stacked" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Stacked menus</a>
+        <a href="#command-split" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Split preview menus</a>
+        <a href="#command-states" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Search &amp; empty states</a>
+        <a href="#command-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Compact Command Menus -->
+    <section id="command-compact" class="w-full max-w-[1440px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Compact command menus</h2>
+        <p class="text-base text-neutral-600">Single-line command items for rapid keyboard navigation across recent people, projects, and keyboard-shortcut actions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+        <!-- 1a. Users list (compact) -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Users list (compact)</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center">
+            <div class="command-menu w-full max-w-[640px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+
+              <div class="py-2 border-b border-neutral-200 flex flex-col gap-0.5">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Phoenix Baker" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Phoenix Baker</span>
+                    <span class="text-sm text-neutral-500 truncate">@phoenix</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                    <span class="text-sm text-neutral-500 truncate">@olivia</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="py-2 flex flex-col gap-0.5 max-h-60 overflow-y-auto">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Team members</div>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Phoenix Baker" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Phoenix Baker</span>
+                    <span class="text-sm text-neutral-500 truncate">@phoenix</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item is-active">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                    <span class="text-sm text-neutral-500 truncate">@olivia</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Lana Steiner</span>
+                    <span class="text-sm text-neutral-500 truncate">@lana</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Demi Wilkinson</span>
+                    <span class="text-sm text-neutral-500 truncate">@demi</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Candice Wu</span>
+                    <span class="text-sm text-neutral-500 truncate">@candice</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Natali Craig" class="avatar-img" /></span>
+                  <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Natali Craig</span>
+                    <span class="text-sm text-neutral-500 truncate">@natali</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="command-footer">
+                <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-500">
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↑</kbd><kbd class="command-kbd">↓</kbd> to navigate</span>
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↵</kbd> to select</span>
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">esc</kbd> to close</span>
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">←</kbd> return to parent</span>
+                </div>
+                <button type="button" class="p-1.5 rounded-md text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition" aria-label="Command menu settings">
+                  <span data-icon="general/settings-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1b. Actions & shortcuts (compact) -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Actions &amp; shortcuts (compact)</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center">
+            <div class="command-menu w-full max-w-[640px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+
+              <div class="py-2 border-b border-neutral-200 flex flex-col gap-0.5">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                <button type="button" class="command-item">
+                  <span data-icon="files/files-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Marketing site redesign</span>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="files/files-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Create new document</span>
+                  <kbd class="command-kbd">⌘N</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="users/users-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Invite colleagues</span>
+                  <kbd class="command-kbd">⌘I</kbd>
+                </button>
+              </div>
+
+              <div class="py-2 flex flex-col gap-0.5 max-h-60 overflow-y-auto">
+                <button type="button" class="command-item">
+                  <span data-icon="users/users-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">My profile</span>
+                  <span class="inline-flex items-center gap-1"><kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">P</kbd></span>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="general/users-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Team profile</span>
+                  <span class="inline-flex items-center gap-1"><kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">T</kbd></span>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="files/files-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Create new project</span>
+                  <kbd class="command-kbd">⌘N</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="general/life-buoy-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Support</span>
+                  <kbd class="command-kbd">⌘H</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="general/help-circle" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 text-sm font-medium text-neutral-900">Keyboard shortcuts</span>
+                  <kbd class="command-kbd">⌘?</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Stacked Command Menus -->
+    <section id="command-stacked" class="w-full max-w-[1440px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Stacked command menus</h2>
+        <p class="text-base text-neutral-600">Two-line command rows with supporting handles, project breadcrumbs, or action descriptions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+        <!-- 2a. Users list (stacked) -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Users list (stacked)</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center">
+            <div class="command-menu w-full max-w-[640px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+
+              <div class="py-2 border-b border-neutral-200 flex flex-col gap-0.5">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Phoenix Baker" class="avatar-img" /></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Phoenix Baker</span>
+                    <span class="text-xs text-neutral-500 truncate">@phoenix</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                    <span class="text-xs text-neutral-500 truncate">@olivia</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="py-2 flex flex-col gap-0.5 max-h-56 overflow-y-auto">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Team members</div>
+                <button type="button" class="command-item is-active">
+                  <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                    <span class="text-xs text-neutral-500 truncate">@olivia</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Lana Steiner</span>
+                    <span class="text-xs text-neutral-500 truncate">@lana</span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Demi Wilkinson</span>
+                    <span class="text-xs text-neutral-500 truncate">@demi</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="command-footer">
+                <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-500">
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↑</kbd><kbd class="command-kbd">↓</kbd> to navigate</span>
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↵</kbd> to select</span>
+                  <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">esc</kbd> to close</span>
+                </div>
+                <button type="button" class="p-1.5 rounded-md text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition" aria-label="Command menu settings">
+                  <span data-icon="general/settings-01" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2b. Actions & descriptions (stacked) -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Actions &amp; descriptions (stacked)</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center">
+            <div class="command-menu w-full max-w-[640px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+
+              <div class="py-2 border-b border-neutral-200 flex flex-col gap-0.5">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                <button type="button" class="command-item">
+                  <span data-icon="files/files-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Marketing site redesign</span>
+                    <span class="text-xs text-neutral-500 flex items-center gap-1.5">
+                      <span>Project by Olivia Rhye in</span>
+                      <span class="badge badge-pill badge-sm badge-gray">Notion migration</span>
+                    </span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="files/files-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">New document</span>
+                    <span class="text-xs text-neutral-500 truncate">Create a new blank document</span>
+                  </span>
+                  <kbd class="command-kbd">⌘N</kbd>
+                </button>
+              </div>
+
+              <div class="py-2 flex flex-col gap-0.5 max-h-56 overflow-y-auto">
+                <button type="button" class="command-item">
+                  <span data-icon="users/users-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Invite colleagues</span>
+                    <span class="text-xs text-neutral-500 truncate">Collaborate with your team on projects</span>
+                  </span>
+                  <kbd class="command-kbd">⌘I</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="users/users-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">My profile</span>
+                    <span class="text-xs text-neutral-500 truncate">View and edit your personal profile</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1"><kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">P</kbd></span>
+                </button>
+                <button type="button" class="command-item">
+                  <span data-icon="general/users-01" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                  <span class="flex-1 flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-neutral-900 truncate">Team profile</span>
+                    <span class="text-xs text-neutral-500 truncate">View and edit your team profile</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1"><kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">T</kbd></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Split Preview Command Menus -->
+    <section id="command-split" class="w-full max-w-[1440px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Split preview command menus</h2>
+        <p class="text-base text-neutral-600">Two-pane command palettes with a live detail preview card for team profiles and connected integrations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+        <!-- 3a. Split preview — Users -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Split preview — Users</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center">
+            <div class="command-menu w-full max-w-[680px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-[260px_1fr] min-h-[340px]">
+                <div class="py-2 border-b sm:border-b-0 sm:border-r border-neutral-200 flex flex-col gap-0.5">
+                  <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                  <button type="button" class="command-item">
+                    <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Phoenix Baker" class="avatar-img" /></span>
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Phoenix Baker</span>
+                      <span class="text-xs text-neutral-500 truncate">@phoenix</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item is-active">
+                    <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                      <span class="text-xs text-neutral-500 truncate">@olivia</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-2.jpg" alt="Lana Steiner" class="avatar-img" /></span>
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Lana Steiner</span>
+                      <span class="text-xs text-neutral-500 truncate">@lana</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" class="avatar-img" /></span>
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Demi Wilkinson</span>
+                      <span class="text-xs text-neutral-500 truncate">@demi</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Candice Wu" class="avatar-img" /></span>
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Candice Wu</span>
+                      <span class="text-xs text-neutral-500 truncate">@candice</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Natali Craig" class="avatar-img" /></span>
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Natali Craig</span>
+                      <span class="text-xs text-neutral-500 truncate">@natali</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="p-4 flex flex-col items-center text-center justify-between gap-4">
+                  <div class="w-full flex flex-col items-center">
+                    <div class="w-full h-20 rounded-xl bg-linear-to-r from-brand-200 via-pink-200 to-indigo-200"></div>
+                    <div class="-mt-8 avatar avatar-xl ring-4 ring-white shadow-sm">
+                      <img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    </div>
+                    <div class="mt-3 flex flex-col items-center gap-1">
+                      <div class="text-base font-semibold text-neutral-900">Olivia Rhye</div>
+                      <p class="text-xs text-neutral-600 max-w-[260px]">I'm a Product Designer and Webflow Developer based in Melbourne, Australia.</p>
+                    </div>
+                    <div class="mt-3 flex items-center gap-3">
+                      <a href="#x" class="p-1.5 rounded-md hover:bg-neutral-100 transition" aria-label="Olivia Rhye on X">
+                        <img src="/assets/misc-icons/social-icons/x.svg" alt="" class="size-4" />
+                      </a>
+                      <a href="#linkedin" class="p-1.5 rounded-md hover:bg-neutral-100 transition" aria-label="Olivia Rhye on LinkedIn">
+                        <img src="/assets/misc-icons/social-icons/linkedin.svg" alt="" class="size-4" />
+                      </a>
+                      <a href="#dribbble" class="p-1.5 rounded-md hover:bg-neutral-100 transition" aria-label="Olivia Rhye on Dribbble">
+                        <img src="/assets/misc-icons/social-icons/dribbble.svg" alt="" class="size-4" />
+                      </a>
+                    </div>
+                  </div>
+                  <div class="w-full flex items-center justify-center gap-2 pt-2">
+                    <button type="button" class="btn btn-sm btn-secondary">View portfolio</button>
+                    <button type="button" class="btn btn-sm btn-primary">
+                      <span data-icon="general/plus" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+                      Follow
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3b. Split preview — Integrations -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Split preview — Integrations</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center">
+            <div class="command-menu w-full max-w-[680px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <span class="sr-only">Show connected integrations only</span>
+                  <input type="checkbox" role="switch" checked class="toggle-input toggle-sm" aria-label="Toggle connected integrations" />
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-[260px_1fr] min-h-[340px]">
+                <div class="py-2 border-b sm:border-b-0 sm:border-r border-neutral-200 flex flex-col gap-0.5">
+                  <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                  <button type="button" class="command-item">
+                    <img src="/assets/misc-icons/app-icons/github.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">GitHub</span>
+                      <span class="text-xs text-neutral-500 truncate">github.com</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item is-active">
+                    <img src="/assets/misc-icons/app-icons/linear.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Linear</span>
+                      <span class="text-xs text-neutral-500 truncate">linear.app</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <img src="/assets/misc-icons/app-icons/figma.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Figma</span>
+                      <span class="text-xs text-neutral-500 truncate">figma.com</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <img src="/assets/misc-icons/app-icons/zapier.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Zapier</span>
+                      <span class="text-xs text-neutral-500 truncate">zapier.com</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <img src="/assets/misc-icons/app-icons/notion.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Notion</span>
+                      <span class="text-xs text-neutral-500 truncate">notion.so</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <img src="/assets/misc-icons/app-icons/slack.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Slack</span>
+                      <span class="text-xs text-neutral-500 truncate">slack.com</span>
+                    </span>
+                  </button>
+                  <button type="button" class="command-item">
+                    <img src="/assets/misc-icons/app-icons/dropbox.svg" alt="" class="size-5 shrink-0" />
+                    <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-sm font-medium text-neutral-900 truncate">Dropbox</span>
+                      <span class="text-xs text-neutral-500 truncate">dropbox.com</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="p-6 flex flex-col items-center text-center justify-center gap-4">
+                  <div class="size-12 rounded-xl border border-neutral-200 bg-white shadow-xs flex items-center justify-center">
+                    <img src="/assets/misc-icons/app-icons/linear.svg" alt="Linear logo" class="size-8" />
+                  </div>
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="text-base font-semibold text-neutral-900">Linear</div>
+                    <p class="text-xs text-neutral-600 max-w-[260px]">Linear helps streamline software projects, sprints, tasks, and bug tracking.</p>
+                  </div>
+                  <div class="w-full max-w-[220px] flex flex-col gap-2 pt-1">
+                    <button type="button" class="btn btn-sm btn-primary w-full justify-center">View integration</button>
+                    <button type="button" class="btn btn-sm btn-secondary w-full justify-center">Learn more</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Search & Empty States -->
+    <section id="command-states" class="w-full max-w-[1440px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Search &amp; empty states</h2>
+        <p class="text-base text-neutral-600">Collapsed initial search bar and zero-results fallback with quick recovery actions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+        <!-- 4a. Collapsed search bar -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Collapsed search bar</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center min-h-[280px]">
+            <div class="command-menu w-full max-w-[640px]">
+              <div class="command-search border-b-0">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4b. Empty state -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Empty state (no results)</h3>
+          <div class="p-8 rounded-2xl bg-neutral-900/75 flex items-center justify-center min-h-[280px]">
+            <div class="command-menu w-full max-w-[640px]">
+              <div class="command-search">
+                <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-base text-neutral-900">Landing page design</span>
+                <kbd class="command-kbd">⌘/</kbd>
+              </div>
+              <div class="px-6 py-10 flex flex-col items-center text-center gap-4">
+                <div class="banner-icon-modern">
+                  <span data-icon="general/search-lg" class="size-5 text-neutral-700 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </div>
+                <div class="flex flex-col gap-1 max-w-[320px]">
+                  <div class="text-base font-semibold text-neutral-900">No projects found</div>
+                  <p class="text-sm text-neutral-600">Your search “Landing page design” did not match any projects. Please try again.</p>
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                  <button type="button" class="btn btn-sm btn-secondary">Clear search</button>
+                  <button type="button" class="btn btn-sm btn-primary">
+                    <span data-icon="general/plus" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+                    New project
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Working Example -->
+    <section id="command-demo" class="w-full max-w-[1440px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive command palette with live search filtering, keyboard arrow navigation, split detail preview, and a native <code>&lt;dialog&gt;</code> modal launcher.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col gap-6" data-demo-cmd-root>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="btn btn-md btn-primary" command="show-modal" commandfor="demo-command-dialog" data-demo-cmd-open>
+              <span data-icon="general/search-lg" class="size-4 inline-flex items-center justify-center" aria-hidden="true"></span>
+              Open command menu (⌘K)
+            </button>
+            <div class="btn-group btn-group-md" role="group" aria-label="Filter command palette category">
+              <button type="button" class="btn-group-item is-active" data-demo-cmd-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="btn-group-item" data-demo-cmd-filter="users" aria-pressed="false">Users</button>
+              <button type="button" class="btn-group-item" data-demo-cmd-filter="actions" aria-pressed="false">Actions</button>
+              <button type="button" class="btn-group-item" data-demo-cmd-filter="integrations" aria-pressed="false">Integrations</button>
+            </div>
+          </div>
+          <div class="text-sm text-neutral-600" role="status" aria-live="polite" data-demo-cmd-status>
+            Selected: <span class="font-medium text-neutral-900">Olivia Rhye (@olivia)</span>
+          </div>
+        </div>
+
+        <!-- Inline interactive command menu -->
+        <div class="command-menu w-full max-w-[760px]" data-demo-cmd-widget>
+          <div class="command-search">
+            <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+            <input
+              type="search"
+              class="flex-1 bg-transparent text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+              placeholder="Search people, commands, or integrations..."
+              aria-label="Search commands"
+              data-demo-cmd-input
+            />
+            <kbd class="command-kbd">⌘K</kbd>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_280px] min-h-[320px]">
+            <div class="py-2 border-b md:border-b-0 md:border-r border-neutral-200 flex flex-col gap-0.5 max-h-[340px] overflow-y-auto" role="listbox" aria-label="Command results" data-demo-cmd-list>
+              <button type="button" class="command-item is-active" role="option" aria-selected="true" data-demo-cmd-item data-cmd-cat="users" data-cmd-title="Olivia Rhye" data-cmd-sub="@olivia · Product Designer" data-cmd-desc="I'm a Product Designer and Webflow Developer based in Melbourne, Australia." data-cmd-img="/assets/avatars-users/Image-1.jpg" data-cmd-cta="View portfolio">
+                <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+                <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                  <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                  <span class="text-xs text-neutral-500 truncate">@olivia</span>
+                </span>
+                <span class="badge badge-pill badge-sm badge-brand">User</span>
+              </button>
+              <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-cat="users" data-cmd-title="Phoenix Baker" data-cmd-sub="@phoenix · Engineering Lead" data-cmd-desc="Leading core platform architecture and developer tooling in San Francisco." data-cmd-img="/assets/avatars-users/Image.jpg" data-cmd-cta="View profile">
+                <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Phoenix Baker" class="avatar-img" /></span>
+                <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                  <span class="text-sm font-medium text-neutral-900 truncate">Phoenix Baker</span>
+                  <span class="text-xs text-neutral-500 truncate">@phoenix</span>
+                </span>
+                <span class="badge badge-pill badge-sm badge-brand">User</span>
+              </button>
+              <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-cat="actions" data-cmd-title="Create new document" data-cmd-sub="⌘N · Quick action" data-cmd-desc="Start a blank collaborative document in your active workspace." data-cmd-cta="Run command">
+                <span data-icon="files/files-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-sm font-medium text-neutral-900 truncate">Create new document</span>
+                <kbd class="command-kbd">⌘N</kbd>
+              </button>
+              <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-cat="actions" data-cmd-title="Invite colleagues" data-cmd-sub="⌘I · Team action" data-cmd-desc="Send workspace invitations by email or shareable invite link." data-cmd-cta="Invite team">
+                <span data-icon="users/users-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+                <span class="flex-1 text-sm font-medium text-neutral-900 truncate">Invite colleagues</span>
+                <kbd class="command-kbd">⌘I</kbd>
+              </button>
+              <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-cat="integrations" data-cmd-title="Linear" data-cmd-sub="linear.app · Issue tracking" data-cmd-desc="Linear helps streamline software projects, sprints, tasks, and bug tracking." data-cmd-img="/assets/misc-icons/app-icons/linear.svg" data-cmd-cta="View integration">
+                <img src="/assets/misc-icons/app-icons/linear.svg" alt="" class="size-5 shrink-0" />
+                <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                  <span class="text-sm font-medium text-neutral-900 truncate">Linear</span>
+                  <span class="text-xs text-neutral-500 truncate">linear.app</span>
+                </span>
+                <span class="badge badge-pill badge-sm badge-gray">App</span>
+              </button>
+              <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-cat="integrations" data-cmd-title="Figma" data-cmd-sub="figma.com · Design" data-cmd-desc="Sync design tokens, components, and live frame previews with your team." data-cmd-img="/assets/misc-icons/app-icons/figma.svg" data-cmd-cta="View integration">
+                <img src="/assets/misc-icons/app-icons/figma.svg" alt="" class="size-5 shrink-0" />
+                <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                  <span class="text-sm font-medium text-neutral-900 truncate">Figma</span>
+                  <span class="text-xs text-neutral-500 truncate">figma.com</span>
+                </span>
+                <span class="badge badge-pill badge-sm badge-gray">App</span>
+              </button>
+              <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-cat="integrations" data-cmd-title="GitHub" data-cmd-sub="github.com · Code" data-cmd-desc="Link pull requests, commits, and automated deployment previews." data-cmd-img="/assets/misc-icons/app-icons/github.svg" data-cmd-cta="View integration">
+                <img src="/assets/misc-icons/app-icons/github.svg" alt="" class="size-5 shrink-0" />
+                <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                  <span class="text-sm font-medium text-neutral-900 truncate">GitHub</span>
+                  <span class="text-xs text-neutral-500 truncate">github.com</span>
+                </span>
+                <span class="badge badge-pill badge-sm badge-gray">App</span>
+              </button>
+
+              <!-- Empty state when search has no matches -->
+              <div class="hidden px-4 py-8 flex-col items-center text-center gap-3" data-demo-cmd-empty>
+                <div class="banner-icon-modern">
+                  <span data-icon="general/search-lg" class="size-5 text-neutral-700 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <div class="text-sm font-semibold text-neutral-900">No results found</div>
+                  <p class="text-xs text-neutral-600">Try a different keyword or clear your search.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-demo-cmd-clear>Clear search</button>
+              </div>
+            </div>
+
+            <!-- Live detail preview pane -->
+            <div class="p-5 flex flex-col items-center text-center justify-between gap-4 bg-neutral-50/50" data-demo-cmd-preview>
+              <div class="flex flex-col items-center gap-3 pt-2">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="" class="size-14 rounded-full object-cover border border-neutral-200 shadow-xs" data-demo-cmd-preview-img />
+                <div class="flex flex-col gap-1">
+                  <div class="text-base font-semibold text-neutral-900" data-demo-cmd-preview-title>Olivia Rhye</div>
+                  <div class="text-xs font-medium text-brand-700" data-demo-cmd-preview-sub>@olivia · Product Designer</div>
+                  <p class="text-xs text-neutral-600 mt-1" data-demo-cmd-preview-desc>I'm a Product Designer and Webflow Developer based in Melbourne, Australia.</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary w-full justify-center" data-demo-cmd-execute>View portfolio</button>
+            </div>
+          </div>
+
+          <div class="command-footer">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-500">
+              <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↑</kbd><kbd class="command-kbd">↓</kbd> to navigate</span>
+              <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↵</kbd> to select</span>
+            </div>
+            <button type="button" class="text-xs font-medium text-neutral-500 hover:text-neutral-900 transition" data-demo-cmd-clear>Reset filter</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Native modal <dialog> for ⌘K / button trigger -->
+      <dialog id="demo-command-dialog" class="command-dialog" closedby="any" aria-labelledby="demo-command-dialog-title">
+        <h2 id="demo-command-dialog-title" class="sr-only">Quick command menu</h2>
+        <div class="command-menu w-full" data-demo-cmd-widget>
+          <div class="command-search">
+            <span data-icon="general/search-lg" class="size-5 text-neutral-400 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+            <input
+              type="search"
+              autofocus
+              class="flex-1 bg-transparent text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+              placeholder="Type a command or search..."
+              aria-label="Search modal commands"
+              data-demo-cmd-input
+            />
+            <button type="button" class="command-kbd hover:bg-neutral-100 transition" command="close" commandfor="demo-command-dialog" aria-label="Close command menu">esc</button>
+          </div>
+          <div class="py-2 flex flex-col gap-0.5 max-h-72 overflow-y-auto" role="listbox" aria-label="Modal command results" data-demo-cmd-list>
+            <button type="button" class="command-item is-active" role="option" aria-selected="true" data-demo-cmd-item data-cmd-title="Create new document" data-cmd-sub="⌘N">
+              <span data-icon="files/files-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span class="flex-1 text-sm font-medium text-neutral-900">Create new document</span>
+              <kbd class="command-kbd">⌘N</kbd>
+            </button>
+            <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-title="Invite colleagues" data-cmd-sub="⌘I">
+              <span data-icon="users/users-02" class="size-5 text-neutral-500 shrink-0 inline-flex items-center justify-center" aria-hidden="true"></span>
+              <span class="flex-1 text-sm font-medium text-neutral-900">Invite colleagues</span>
+              <kbd class="command-kbd">⌘I</kbd>
+            </button>
+            <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-title="Olivia Rhye" data-cmd-sub="@olivia">
+              <span class="avatar avatar-xs shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" class="avatar-img" /></span>
+              <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                <span class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</span>
+                <span class="text-xs text-neutral-500 truncate">@olivia</span>
+              </span>
+            </button>
+            <button type="button" class="command-item" role="option" aria-selected="false" data-demo-cmd-item data-cmd-title="Linear" data-cmd-sub="linear.app">
+              <img src="/assets/misc-icons/app-icons/linear.svg" alt="" class="size-5 shrink-0" />
+              <span class="flex-1 flex items-baseline gap-1.5 min-w-0">
+                <span class="text-sm font-medium text-neutral-900 truncate">Linear</span>
+                <span class="text-xs text-neutral-500 truncate">linear.app</span>
+              </span>
+            </button>
+            <div class="hidden px-4 py-8 flex-col items-center text-center gap-3" data-demo-cmd-empty>
+              <div class="text-sm font-semibold text-neutral-900">No commands found</div>
+              <button type="button" class="btn btn-sm btn-secondary" data-demo-cmd-clear>Clear search</button>
+            </div>
+          </div>
+          <div class="command-footer">
+            <div class="flex items-center gap-4 text-xs font-medium text-neutral-500">
+              <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↑</kbd><kbd class="command-kbd">↓</kbd> to navigate</span>
+              <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">↵</kbd> to select</span>
+              <span class="inline-flex items-center gap-1.5"><kbd class="command-kbd">esc</kbd> to close</span>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,112 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Base components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Toggles</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Toggles</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Toggles (also known as “switches”) is a UI control that has two mutually-exclusive states, such as ON and OFF. The design and functionality of this component is based on a physical switch that allows users to turn things ON or OFF. Toggles are a great visual cue for settings, especially on mobile, because they take less screen estate (in comparison with two radio buttons).</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-8">
+    <div class="flex flex-col gap-8 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Toggle variants</h2>
+      <div class="grid grid-cols-2 gap-8 items-start">
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Toggle (base)</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm (36×20px)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md (44×24px)</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Default</span>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle sm Default off" class="toggle-input toggle-sm" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle sm Default on" class="toggle-input toggle-sm is-checked" /></div>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle md Default off" class="toggle-input toggle-md" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle md Default on" class="toggle-input toggle-md is-checked" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Hover</span>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle sm Hover off" class="toggle-input toggle-sm is-hover" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle sm Hover on" class="toggle-input toggle-sm is-checked is-hover" /></div>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle md Hover off" class="toggle-input toggle-md is-hover" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle md Hover on" class="toggle-input toggle-md is-checked is-hover" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500">Focused</span>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle sm Focused off" class="toggle-input toggle-sm is-focused" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle sm Focused on" class="toggle-input toggle-sm is-checked is-focused" /></div>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle md Focused off" class="toggle-input toggle-md is-focused" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle md Focused on" class="toggle-input toggle-md is-checked is-focused" /></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 py-3.5">
+            <span class="text-xs font-medium text-neutral-500">Disabled</span>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle sm Disabled off" disabled class="toggle-input toggle-sm" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle sm Disabled on" disabled class="toggle-input toggle-sm is-checked" /></div>
+            <div class="flex items-center gap-5"><input type="checkbox" role="switch" aria-checked="false" aria-label="Toggle md Disabled off" disabled class="toggle-input toggle-md" /><input type="checkbox" role="switch" aria-checked="true" aria-label="Toggle md Disabled on" disabled class="toggle-input toggle-md is-checked" /></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Click or Tab to switch states</span>
+          </div>
+          <div class="flex items-center gap-5">
+            <input type="checkbox" role="switch" aria-label="Demo toggle off" class="toggle-input toggle-md" />
+            <input type="checkbox" role="switch" aria-label="Demo toggle on" checked class="toggle-input toggle-md" />
+            <input type="checkbox" role="switch" aria-label="Demo toggle disabled" disabled class="toggle-input toggle-md" />
+          </div>
+        </div>
+      </section>
+      <section class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Toggle with text</h3>
+        <div class="flex flex-col">
+          <div class="grid grid-cols-[100px_1fr_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Default</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" class="toggle-input toggle-sm mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" class="toggle-input toggle-sm is-checked mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" class="toggle-input toggle-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" class="toggle-input toggle-md is-checked mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Hover</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" class="toggle-input toggle-sm is-hover mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" class="toggle-input toggle-sm is-checked is-hover mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" class="toggle-input toggle-md is-hover mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" class="toggle-input toggle-md is-checked is-hover mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5 border-b border-neutral-100">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Focused</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" class="toggle-input toggle-sm is-focused mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" class="toggle-input toggle-sm is-checked is-focused mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" class="toggle-input toggle-md is-focused mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" class="toggle-input toggle-md is-checked is-focused mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+          <div class="grid grid-cols-[100px_1fr_1fr] items-start gap-6 py-3.5">
+            <span class="text-xs font-medium text-neutral-500 pt-1">Disabled</span>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" disabled class="toggle-input toggle-sm mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" disabled class="toggle-input toggle-sm is-checked mt-0.5" /><span class="flex flex-col"><span class="text-sm font-medium text-neutral-700 leading-5">Remember me</span><span class="text-sm text-neutral-500 leading-5">Save my login details for next time.</span></span></label></div>
+            <div class="flex flex-col gap-3"><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="false" disabled class="toggle-input toggle-md mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label><label class="check-label-group"><input type="checkbox" role="switch" aria-checked="true" disabled class="toggle-input toggle-md is-checked mt-0.5" /><span class="flex flex-col"><span class="text-md font-medium text-neutral-700 leading-6">Remember me</span><span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span></span></label></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Interactive switch with label &amp; supporting text</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-6">
+            <label class="check-label-group">
+              <input type="checkbox" role="switch" checked class="toggle-input toggle-md mt-0.5" />
+              <span class="flex flex-col">
+                <span class="text-md font-medium text-neutral-700 leading-6">Remember me</span>
+                <span class="text-md text-neutral-500 leading-6">Save my login details for next time.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>

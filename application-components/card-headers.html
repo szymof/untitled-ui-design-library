@@ -1,0 +1,230 @@
+<div class="w-[2400px] bg-white flex flex-col">
+  <header class="self-stretch p-8 bg-white flex flex-col">
+    <div class="self-stretch px-12 pt-12 pb-16 bg-neutral-50 rounded-3xl flex flex-col gap-12">
+      <div class="self-stretch flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Application components</span>
+          <span data-icon="arrows/arrow-right" class="size-5 inline-flex items-center justify-center text-neutral-900" aria-hidden="true"></span>
+          <span class="text-xl font-semibold text-neutral-900 leading-8">Card headers</span>
+        </div>
+        <a href="https://www.untitledui.com/" target="_blank" rel="noopener noreferrer" class="text-neutral-600 text-xl font-normal underline leading-8 hover:text-neutral-900">www.untitledui.com</a>
+      </div>
+      <div class="flex flex-col gap-5 max-w-(--container-header)">
+        <h1 class="text-neutral-900 text-display-xl font-semibold">Card headers</h1>
+        <p class="text-neutral-600 text-xl font-normal leading-8 max-w-(--container-header)">Card headers provide content and actions related to the current card or table.</p>
+      </div>
+      <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-2">
+        <a href="#card-headers-text" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Text &amp; badge</a>
+        <a href="#card-headers-avatar" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Avatar &amp; badge</a>
+        <a href="#card-headers-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="self-stretch px-20 py-16 bg-white flex flex-col items-start gap-16">
+    <!-- 1. Text & Badge Card Header -->
+    <section id="card-headers-text" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Text &amp; badge card header</h2>
+        <p class="text-base text-neutral-600">Standard card or table header with title, modern count badge, supporting description, action buttons, and overflow menu in Desktop and Mobile (<code>384px</code>) layouts.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-wrap items-start gap-8">
+        <!-- Desktop -->
+        <div class="flex-1 min-w-[640px] max-w-[1216px] flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+            <div class="px-6 pt-5 pb-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                  <span class="badge badge-square badge-sm badge-modern">10/20 seats</span>
+                </div>
+                <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">Manage your team members and their account permissions here.</p>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+                <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" aria-label="More options">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="w-96 shrink-0 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (384px)</span>
+          <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+            <div class="px-4 pt-5 pb-5 border-b border-neutral-200 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                    <span class="badge badge-square badge-sm badge-modern">10/20 seats</span>
+                  </div>
+                  <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+                </div>
+                <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition shrink-0" aria-label="More options">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                <button type="button" class="btn btn-sm btn-primary">Primary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Avatar & Badge Card Header -->
+    <section id="card-headers-avatar" class="w-full max-w-[1655px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Avatar &amp; badge card header</h2>
+        <p class="text-base text-neutral-600">User profile card header featuring a large circular avatar, user name, status badge, email address, and action controls in Desktop and Mobile (<code>384px</code>) layouts.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-wrap items-start gap-8">
+        <!-- Desktop -->
+        <div class="flex-1 min-w-[640px] max-w-[1216px] flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+            <div class="px-6 pt-5 pb-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+              <div class="flex-1 min-w-0 flex items-start gap-3">
+                <div class="avatar avatar-lg">
+                  <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 class="text-base font-semibold text-neutral-900 leading-6">Olivia Rhye</h3>
+                    <span class="badge badge-square badge-sm badge-modern">New user</span>
+                  </div>
+                  <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">olivia@untitledui.com</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <div class="flex items-center gap-3">
+                  <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-sm btn-primary">Primary</button>
+                </div>
+                <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition" aria-label="More options">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="w-96 shrink-0 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (384px)</span>
+          <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+            <div class="px-4 pt-5 pb-5 border-b border-neutral-200 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex-1 min-w-0 flex items-start gap-3">
+                  <div class="avatar avatar-lg">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="text-base font-semibold text-neutral-900 leading-6">Olivia Rhye</h3>
+                      <span class="badge badge-square badge-sm badge-modern">New user</span>
+                    </div>
+                    <p class="text-sm font-normal text-neutral-600 leading-5">olivia@untitledui.com</p>
+                  </div>
+                </div>
+                <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 transition shrink-0" aria-label="More options">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+                <button type="button" class="btn btn-sm btn-primary">Primary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="card-headers-demo" class="w-full max-w-[1216px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">Interactive card headers with real focus rings, simulated primary action loading (<code>data-demo-loading</code>), and working overflow menus (<code>data-demo-dropdown</code>).</p>
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200/80 flex flex-col gap-6">
+        <!-- Interactive Card 1: Team members -->
+        <article class="bg-white rounded-xl border border-neutral-200 shadow-xs">
+          <div class="px-6 pt-5 pb-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Team members</h3>
+                <span class="badge badge-square badge-sm badge-modern">10/20 seats</span>
+              </div>
+              <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members and their account permissions here.</p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary">Export CSV</button>
+                <button type="button" class="btn btn-sm btn-primary" data-demo-loading data-loading-label="Inviting...">Invite member</button>
+              </div>
+              <div class="relative" data-demo-dropdown>
+                <button type="button" class="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring transition" data-demo-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Team actions">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+                <div class="hidden absolute right-0 top-full mt-2 z-20 dropdown-menu py-1" role="menu" data-demo-dropdown-panel>
+                  <button type="button" class="dropdown-item w-full text-left" role="menuitem">Manage roles</button>
+                  <button type="button" class="dropdown-item w-full text-left" role="menuitem">Seat billing</button>
+                  <button type="button" class="dropdown-item w-full text-left text-error-600" role="menuitem">Archive team</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 text-sm text-neutral-500">Card body content (e.g., team member table rows).</div>
+        </article>
+
+        <!-- Interactive Card 2: User profile -->
+        <article class="bg-white rounded-xl border border-neutral-200 shadow-xs">
+          <div class="px-6 pt-5 pb-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+            <div class="flex-1 min-w-0 flex items-start gap-3">
+              <div class="avatar avatar-lg">
+                <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="text-base font-semibold text-neutral-900 leading-6">Olivia Rhye</h3>
+                  <span class="badge badge-square badge-sm badge-modern">New user</span>
+                </div>
+                <p class="text-sm font-normal text-neutral-600 leading-5">olivia@untitledui.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-sm btn-secondary">Message</button>
+                <button type="button" class="btn btn-sm btn-primary" data-demo-loading data-loading-label="Saving...">Approve user</button>
+              </div>
+              <div class="relative" data-demo-dropdown>
+                <button type="button" class="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring transition" data-demo-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="User actions">
+                  <span data-icon="general/dots-vertical" class="size-5 inline-flex items-center justify-center" aria-hidden="true"></span>
+                </button>
+                <div class="hidden absolute right-0 top-full mt-2 z-20 dropdown-menu py-1" role="menu" data-demo-dropdown-panel>
+                  <button type="button" class="dropdown-item w-full text-left" role="menuitem">View profile</button>
+                  <button type="button" class="dropdown-item w-full text-left" role="menuitem">Reset password</button>
+                  <button type="button" class="dropdown-item w-full text-left text-error-600" role="menuitem">Suspend user</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 text-sm text-neutral-500">Card body content (e.g., user permissions or activity summary).</div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
