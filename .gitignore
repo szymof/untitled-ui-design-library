@@ -9,6 +9,9 @@ dist-ssr/
 # Vite
 .vite/
 
+# Astro
+.astro/
+
 # Environment variables
 .env
 .env.*
