@@ -1,0 +1,23 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import VideoPlayer from "@/components/base/VideoPlayer.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "video-players")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Interaktywny odtwarzacz wideo (VideoPlayer.vue) z osią czasu, wyciszeniem i zmianą prędkości."
+>
+  <ComponentPreview title="Video Player (Interactive)">
+    <div class="w-full max-w-2xl">
+      <VideoPlayer client:load title="Untitled UI — Design System Overview" size="md" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

@@ -1,0 +1,23 @@
+---
+export interface Props {
+  variant?: "default" | "subtle" | "heavy" | "solid" | "light";
+  class?: string;
+}
+
+const {
+  variant = "default",
+  class: className = "",
+} = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  default: "bg-overlay bg-overlay-default",
+  subtle: "bg-overlay bg-overlay-subtle",
+  heavy: "bg-overlay bg-overlay-heavy",
+  solid: "bg-overlay bg-overlay-solid",
+  light: "bg-overlay bg-overlay-light",
+};
+---
+
+<div class:list={[variantClasses[variant] ?? "bg-overlay", className]}>
+  <slot />
+</div>

@@ -1,0 +1,113 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Badge from "@/components/base/Badge.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const stats = [
+  { label: "Foundations", count: "7 grup", desc: "Kolory, typografia, spacing, cienie, ikony (1 173), logotypy (191), misc icons (827)" },
+  { label: "Base Components", count: "15 stron", desc: "Przyciski, odznaki, awatary, pola formularzy, select, suwaki, przełączniki" },
+  { label: "Shared Assets", count: "5 stron", desc: "Banery, wzory tła, karty płatnicze, mockupy urządzeń, strony auth i 404" },
+  { label: "Application & Marketing", count: "28 stron", desc: "Tabele, wykresy, kalendarz, modale, szuflady, nawigacja oraz sekcje blogowe" },
+];
+---
+
+<DocsLayout title="Przegląd Design Systemu" shellOnly>
+  <PageTemplate
+    title="Przegląd Design Systemu"
+    description="Uporządkowany system komponentów oparty o tokeny z theme.css, klasy @layer components oraz komponenty Astro i Vue 3."
+    breadcrumbs={[{ label: "Design System", current: true }]}
+  >
+    <div slot="banner" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="body-sm font-semibold text-neutral-900">{stat.label}</span>
+            <Badge variant="pill" color="gray" size="sm">{stat.count}</Badge>
+          </div>
+          <p class="mt-1.5 body-xs text-neutral-600">{stat.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="space-y-4">
+      <div class="flex flex-col gap-3 border-b border-neutral-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-(--container-paragraph)">
+          <h2 class="text-lg font-semibold text-neutral-900">Katalog komponentów i fundamentów</h2>
+          <p class="mt-1 body-sm text-neutral-600">
+            Filtruj wszystkie 55 podstron systemu według nazwy grupy, komponentu lub zakładki.
+          </p>
+        </div>
+
+        <div class="w-full sm:w-64">
+          <label for="catalog-search" class="sr-only">Szukaj w katalogu</label>
+          <div class="input-control gap-2 bg-white">
+            <Icon name="general/search-lg" size="sm" class="shrink-0 text-neutral-500" />
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Filtruj katalog..."
+              class="input-native min-w-0 flex-1"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="divide-y divide-neutral-200">
+        {NAV_GROUPS.map((group) => (
+          <ComponentPreview
+            title={group.label}
+            badge={`${group.items.length}`}
+            class="catalog-group-block"
+          >
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((item) => {
+                const tabText = item.tabs ? item.tabs.map((t) => t.label).join(" • ") : "";
+                return (
+                  <a
+                    href={item.href}
+                    data-catalog-item={`${group.label} ${item.label} ${tabText}`.toLowerCase()}
+                    class="group flex items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs transition-colors hover:border-brand-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <div class="min-w-0">
+                      <span class="block truncate body-sm font-semibold text-neutral-900 group-hover:text-brand-700">
+                        {item.label}
+                      </span>
+                      {tabText && (
+                        <span class="block truncate body-xs text-neutral-500">
+                          {tabText}
+                        </span>
+                      )}
+                    </div>
+                    <Icon name="arrows/arrow-right" size="sm" class="shrink-0 text-neutral-400 group-hover:text-brand-600" />
+                  </a>
+                );
+              })}
+            </div>
+          </ComponentPreview>
+        ))}
+      </div>
+    </div>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  const catalogInput = document.getElementById("catalog-search") as HTMLInputElement | null;
+  if (catalogInput) {
+    catalogInput.addEventListener("input", () => {
+      const q = catalogInput.value.trim().toLowerCase();
+      document.querySelectorAll<HTMLElement>(".catalog-group-block").forEach((block) => {
+        let visible = 0;
+        block.querySelectorAll<HTMLElement>("[data-catalog-item]").forEach((card) => {
+          const hay = card.dataset.catalogItem || "";
+          const match = !q || hay.includes(q);
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+        block.hidden = visible === 0;
+      });
+    });
+  }
+</script>

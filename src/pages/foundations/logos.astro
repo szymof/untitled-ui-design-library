@@ -1,0 +1,75 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Logo from "@/components/foundations/Logo.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+import { getPublicAssetList } from "@/utils/assets";
+
+const item = NAV_GROUPS.find((g) => g.id === "foundations")!.items.find((i) => i.id === "logos")!;
+const defaultLogos = getPublicAssetList("assets/logos/default");
+const badgeLogos = getPublicAssetList("assets/logos/badge");
+const pressLogos = getPublicAssetList("assets/logos-press");
+const total = defaultLogos.length + badgeLogos.length + pressLogos.length;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Foundations"
+    description={`Katalog ${total} logotypów SVG (Default, Badge, Press) obsługiwanych przez <Logo />.`}
+    tabs={item.tabs}
+    tabCounts={{ logos: total }}
+  >
+    <div id="panel-logos" role="tabpanel" aria-labelledby="tab-logos">
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview title="Company Logos — Default" badge={`${defaultLogos.length}`}>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-6">
+            {defaultLogos.map((file) => {
+              const name = file.replace(/\.svg$/i, "");
+              return (
+                <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
+                  <Logo name={name} variant="default" class="h-9 w-auto max-w-full" />
+                  <span class="body-xs text-neutral-600">{name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview title="Company Logos — Badge" badge={`${badgeLogos.length}`}>
+          <div class="grid grid-cols-3 gap-4 sm:grid-cols-6 md:grid-cols-9">
+            {badgeLogos.map((file) => {
+              const name = file.replace(/\.svg$/i, "");
+              return (
+                <div class="flex flex-col items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white p-3">
+                  <Logo name={name} variant="badge" class="size-10" />
+                  <span class="w-full truncate text-center body-xs text-neutral-600">{name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview title="Press Logos" badge={`${pressLogos.length}`}>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-6">
+            {pressLogos.map((file) => {
+              const name = file.replace(/\.svg$/i, "");
+              return (
+                <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
+                  <Logo name={name} variant="press" class="h-8 w-auto max-w-full" />
+                  <span class="body-xs text-neutral-600">{name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="foundations/logos.notes.html" />
+    </div>
+  </PageTemplate>
+</DocsLayout>

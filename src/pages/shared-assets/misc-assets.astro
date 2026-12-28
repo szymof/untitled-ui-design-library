@@ -1,0 +1,237 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import CreditCard from "@/components/shared/CreditCard.astro";
+import ScreenMockup from "@/components/shared/ScreenMockup.astro";
+import DeviceMockup from "@/components/shared/DeviceMockup.astro";
+import SectionDivider from "@/components/shared/SectionDivider.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "misc-assets")!;
+
+const cardVariants = [
+  { type: "gray", label: "Gray light", network: "mastercard" },
+  { type: "glass", label: "Glass / Holographic", network: "mastercard" },
+  { type: "brand", label: "Brand gradient", network: "visa" },
+  { type: "brand-soft", label: "Brand soft", network: "mastercard" },
+  { type: "dark", label: "Gray dark", network: "mastercard" },
+  { type: "dark-brand", label: "Dark brand glow", network: "visa" },
+  { type: "sunset", label: "Sunset mesh", network: "mastercard" },
+  { type: "ocean", label: "Ocean mesh", network: "visa" },
+] as const;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Shared Assets"
+    description="Karty płatnicze (8 stylów + podgląd na żywo), makiety ekranów 3:2, makiety urządzeń (MacBook Pro & iPhone) oraz separatory sekcji."
+    tabs={item.tabs}
+  >
+    <!-- Tab 1: Credit Cards -->
+    <div id="panel-credit-cards" role="tabpanel" aria-labelledby="tab-credit-cards">
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Credit card styles"
+          description="Light, Glass, Brand, Dark & Gradient variants."
+          badge="8 stylów"
+        >
+          <div class="rounded-xl border border-neutral-200 bg-white p-6">
+            <div class="flex flex-wrap gap-6">
+              {cardVariants.map((c) => (
+                <div class="flex flex-col gap-2">
+                  <CreditCard type={c.type} network={c.network} cardNumber="1234 1234 1234 1234" />
+                  <span class="body-xs font-medium text-neutral-500">{c.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Working example"
+          description="Customize the cardholder details and switch card themes live."
+          badge="Interactive"
+        >
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 space-y-6" data-misc-card-demo>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Card theme">
+              <button type="button" class="btn btn-sm btn-primary" data-card-theme="credit-card-brand">Brand</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-dark">Dark</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-glass">Glass</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-sunset">Sunset</button>
+            </div>
+
+            <div class="grid items-center gap-8 rounded-xl border border-neutral-200/80 bg-neutral-50 p-6 lg:grid-cols-[1fr_auto]">
+              <div class="grid gap-4 sm:grid-cols-3">
+                <div class="input-field">
+                  <label for="misc-card-holder" class="input-label">Cardholder</label>
+                  <div class="input-control input-md px-3.5">
+                    <input id="misc-card-holder" type="text" class="input-native" value="OLIVIA RHYE" data-card-in="holder" />
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label for="misc-card-number" class="input-label">Card number</label>
+                  <div class="input-control input-md px-3.5">
+                    <input id="misc-card-number" type="text" maxlength="19" class="input-native" value="1234 1234 1234 1234" data-card-in="number" />
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label for="misc-card-exp" class="input-label">Expiry</label>
+                  <div class="input-control input-md px-3.5">
+                    <input id="misc-card-exp" type="text" maxlength="5" class="input-native" value="06/28" data-card-in="exp" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="credit-card credit-card-brand mx-auto shrink-0" data-card-preview>
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-bold tracking-tight">Untitled.</span>
+                  <svg class="size-5 opacity-80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <path d="M5 13.5a6.5 6.5 0 0 1 0-7M8.5 15a9 9 0 0 1 0-10M12 16.5a11.5 11.5 0 0 1 0-13" />
+                  </svg>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-wider opacity-80">
+                      <span data-card-out="holder">OLIVIA RHYE</span>
+                      <span data-card-out="exp">06/28</span>
+                    </div>
+                    <p class="font-mono text-sm font-medium tracking-wider" data-card-out="number">1234 1234 1234 1234</p>
+                  </div>
+                  <svg class="h-6 w-9 shrink-0" viewBox="0 0 36 24" aria-hidden="true">
+                    <circle cx="13" cy="12" r="8" fill="#EB001B" fill-opacity="0.88" />
+                    <circle cx="23" cy="12" r="8" fill="#F79E1B" fill-opacity="0.88" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 2: Screen Mockup -->
+    <div id="panel-screen-mockup" role="tabpanel" aria-labelledby="tab-screen-mockup" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="3:2 Screen mockups (Light, Dark & Minimal)"
+          description="1440×960 / 2880×1920 @2x."
+        >
+          <div class="grid gap-6 rounded-xl border border-neutral-200 bg-white p-6 md:grid-cols-3">
+            <div class="flex flex-col gap-2">
+              <ScreenMockup theme="light" device="desktop" alt="Dashboard screen mockup light mode" />
+              <span class="body-xs font-medium text-neutral-500">Light · 3:2 (1440×960)</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <ScreenMockup theme="dark" device="desktop" alt="Dashboard screen mockup dark mode" />
+              <span class="body-xs font-medium text-neutral-500">Dark · 3:2 (1440×960)</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <ScreenMockup theme="light" device="desktop" variant="minimal" alt="Dashboard screen mockup borderless light mode" />
+              <span class="body-xs font-medium text-neutral-500">Minimal · 3:2 (2880×1920 @2x)</span>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview title="Desktop + Mobile composite">
+          <div class="grid gap-8 rounded-xl border border-neutral-200 bg-white p-6 lg:grid-cols-2">
+            <div class="flex items-end gap-5 rounded-xl border border-neutral-200 bg-neutral-50 p-6">
+              <ScreenMockup theme="light" device="desktop" class="flex-1" alt="Desktop dashboard mockup light mode" />
+              <ScreenMockup theme="light" device="mobile" class="w-32 shrink-0 sm:w-40" alt="Mobile dashboard mockup light mode" />
+            </div>
+            <div class="flex items-end gap-5 rounded-xl border border-neutral-800 bg-neutral-900 p-6">
+              <ScreenMockup theme="dark" device="desktop" class="flex-1 !border-neutral-700" alt="Desktop dashboard mockup dark mode" />
+              <ScreenMockup theme="dark" device="mobile" class="w-32 shrink-0 sm:w-40 !border-neutral-700" alt="Mobile dashboard mockup dark mode" />
+            </div>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 3: Device Mockups -->
+    <div id="panel-device-mockups" role="tabpanel" aria-labelledby="tab-device-mockups" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="MacBook Pro (8:5 — 1440×900)"
+          description="Light & Dark dashboard screens."
+        >
+          <div class="grid gap-10 rounded-xl border border-neutral-200 bg-white p-6 lg:grid-cols-2">
+            <div class="flex flex-col items-center gap-3">
+              <DeviceMockup device="macbook" theme="light" />
+              <span class="body-xs font-medium text-neutral-500">MacBook · Light</span>
+            </div>
+            <div class="flex flex-col items-center gap-3">
+              <DeviceMockup device="macbook" theme="dark" />
+              <span class="body-xs font-medium text-neutral-500">MacBook · Dark</span>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview title="iPhone (375×812)">
+          <div class="flex flex-wrap items-center justify-center gap-12 rounded-xl border border-neutral-200 bg-white p-8">
+            <div class="flex flex-col items-center gap-3">
+              <DeviceMockup device="iphone" theme="light" />
+              <span class="body-xs font-medium text-neutral-500">iPhone · Light</span>
+            </div>
+            <div class="flex flex-col items-center gap-3">
+              <DeviceMockup device="iphone" theme="dark" />
+              <span class="body-xs font-medium text-neutral-500">iPhone · Dark</span>
+            </div>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 4: Section Divider -->
+    <div id="panel-section-divider" role="tabpanel" aria-labelledby="tab-section-divider" hidden>
+      <div class="rounded-xl border border-neutral-200 bg-white p-8">
+        <div class="mx-auto flex max-w-(--container-desktop) flex-col gap-8 py-4">
+          <div class="space-y-1">
+            <p class="body-sm font-semibold text-neutral-900">Section above</p>
+            <p class="body-sm text-neutral-600">
+              Marketing section content separated by a full-width container divider (<code class="code-sm text-xs">max-w-(--container-desktop)</code>).
+            </p>
+          </div>
+          <SectionDivider />
+          <div class="space-y-1">
+            <p class="body-sm font-semibold text-neutral-900">Section below</p>
+            <p class="body-sm text-neutral-600">
+              Consistent <code class="code-sm text-xs">1px</code> (<code class="code-sm text-xs">border-neutral-200</code>) horizontal divider between landing page blocks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-misc-card-demo]").forEach((scope) => {
+    const preview = scope.querySelector<HTMLElement>("[data-card-preview]");
+    const themeBtns = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-card-theme]"));
+    const allThemes = ["credit-card-brand", "credit-card-dark", "credit-card-glass", "credit-card-sunset"];
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextTheme = btn.dataset.cardTheme;
+        if (!preview || !nextTheme) return;
+        preview.classList.remove(...allThemes);
+        preview.classList.add(nextTheme);
+        themeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("btn-primary", active);
+          b.classList.toggle("btn-secondary", !active);
+        });
+      });
+    });
+
+    scope.querySelectorAll<HTMLInputElement>("[data-card-in]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const key = input.dataset.cardIn;
+        const out = scope.querySelector<HTMLElement>(`[data-card-out="${key}"]`);
+        if (out) out.textContent = input.value || "—";
+      });
+    });
+  });
+</script>

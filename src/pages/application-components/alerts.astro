@@ -1,0 +1,32 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Alert from "@/components/application/Alert.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "alerts")!;
+const variants = ["default", "brand", "gray", "error", "warning", "success"] as const;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Alerty i powiadomienia z semantyką role='status' i role='alert'.">
+  <ComponentPreview title="Alert Variants">
+    <div class="space-y-4">
+      {variants.map((v) => (
+        <Alert
+          variant={v}
+          title={`Alert (${v})`}
+          description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum similique veniam."
+        />
+      ))}
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-alert-root]").forEach((el) => {
+    el.querySelector("[data-alert-close]")?.addEventListener("click", () => el.remove());
+  });
+</script>

@@ -1,0 +1,63 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+  icon?: string;
+  current?: boolean;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+  variant?: "text" | "button";
+  separator?: "chevron" | "slash";
+  density?: "default" | "compact";
+  class?: string;
+}
+
+const {
+  items,
+  variant = "text",
+  separator = "chevron",
+  density = "default",
+  class: className = "",
+} = Astro.props;
+---
+
+<nav aria-label="Ścieżka okruszków" class={className}>
+  <ol class:list={["flex flex-wrap items-center", density === "compact" ? "gap-1.5" : "gap-2"]}>
+    {items.map((item, idx) => (
+      <li class:list={["inline-flex items-center", density === "compact" ? "gap-1.5" : "gap-2"]}>
+        {idx > 0 && (
+          separator === "slash" ? (
+            <span class="px-1 body-sm text-neutral-300" aria-hidden="true">/</span>
+          ) : (
+            <Icon name="arrows/chevron-right" size="sm" class="text-neutral-300" />
+          )
+        )}
+        {item.current || !item.href ? (
+          <span
+            aria-current={item.current ? "page" : undefined}
+            class:list={[
+              "breadcrumb-current",
+              variant === "button" && "breadcrumb-current-button",
+            ]}
+          >
+            {item.icon && <Icon name={item.icon} size="md" />}
+            <span>{item.label}</span>
+          </span>
+        ) : (
+          <a
+            href={item.href}
+            aria-label={!item.label && item.icon ? "Home" : undefined}
+            class:list={["breadcrumb-link", variant === "text" && "breadcrumb-link-text"]}
+          >
+            {item.icon && <Icon name={item.icon} size="md" />}
+            {item.label && <span>{item.label}</span>}
+          </a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

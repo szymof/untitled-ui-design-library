@@ -1,0 +1,26 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Breadcrumbs from "@/components/application/Breadcrumbs.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "breadcrumbs")!;
+const trail = [
+  { label: "Home", href: "/", icon: "general/home-line" },
+  { label: "Settings", href: "#" },
+  { label: "Team", href: "#" },
+  { label: "Members", current: true },
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Ścieżki okruszków w stylach Text i Button z separatorami Chevron i Slash.">
+  <ComponentPreview title="Breadcrumb Variants">
+    <div class="space-y-6">
+      <Breadcrumbs items={trail} variant="text" separator="chevron" />
+      <Breadcrumbs items={trail} variant="button" separator="slash" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

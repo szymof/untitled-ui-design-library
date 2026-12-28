@@ -1,0 +1,167 @@
+@layer components {
+  /* ==========================================================================
+   * 21. Video Players
+   * ========================================================================== */
+  .video-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background-color: #171717;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .video-player-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .video-overlay-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
+  }
+
+  .video-overlay-play:hover {
+    background-color: rgba(255, 255, 255, 0.42);
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .video-overlay-play:focus-visible {
+    outline: none;
+    box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500);
+  }
+
+  .video-controls {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem 0.75rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  .video-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  .video-ctrl-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .video-ctrl-btn:focus-visible {
+    outline: none;
+    box-shadow: 0px 0px 0px 2px var(--color-brand-500);
+  }
+
+  .video-scrubber {
+    position: relative;
+    flex: 1;
+    height: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .video-scrubber-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background-color: #ffffff;
+  }
+
+  .video-preview-thumb {
+    position: absolute;
+    bottom: 3rem;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    pointer-events: none;
+  }
+
+
+  /* Credit Cards (Misc Assets) */
+  .credit-card {
+    position: relative;
+    width: 19.75rem;
+    height: 11.875rem;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .credit-card-gray {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e5e5e5 100%);
+    color: #171717;
+    border: 1px solid #d4d4d4;
+  }
+
+  .credit-card-glass {
+    background: radial-gradient(circle at 20% 20%, rgba(233, 215, 254, 0.75), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(186, 230, 253, 0.75), transparent 55%),
+                linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+    color: #171717;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .credit-card-brand {
+    background: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-800) 100%);
+    color: #ffffff;
+  }
+
+  .credit-card-brand-soft {
+    background: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-brand-200) 100%);
+    color: var(--color-brand-950);
+    border: 1px solid var(--color-brand-200);
+  }
+
+  .credit-card-dark {
+    background: linear-gradient(135deg, #262626 0%, #0a0a0a 100%);
+    color: #ffffff;
+  }
+
+  .credit-card-dark-brand {
+    background: radial-gradient(circle at 85% 20%, rgba(127, 86, 217, 0.45), transparent 55%),
+                linear-gradient(135deg, #171717 0%, #0a0a0a 100%);
+    color: #ffffff;
+  }
+
+  .credit-card-sunset {
+    background: linear-gradient(135deg, #fda4af 0%, #c084fc 50%, #818cf8 100%);
+    color: #ffffff;
+  }
+
+  .credit-card-ocean {
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    color: #ffffff;
+  }
+
+}

@@ -1,0 +1,26 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import ProgressSteps from "@/components/application/ProgressSteps.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "progress-steps")!;
+const steps = [
+  { title: "Your details", description: "Please provide your name and email", status: "complete" as const },
+  { title: "Company details", description: "A few details about your company", status: "current" as const },
+  { title: "Invite your team", description: "Start collaborating with your team", status: "upcoming" as const },
+  { title: "Add your socials", description: "Share posts to your social accounts", status: "upcoming" as const },
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Kroki postępu w układzie poziomym i pionowym z aria-current='step'.">
+  <ComponentPreview title="Horizontal & Vertical Progress Steps">
+    <div class="space-y-10">
+      <ProgressSteps steps={steps} orientation="horizontal" />
+      <ProgressSteps steps={steps} orientation="vertical" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

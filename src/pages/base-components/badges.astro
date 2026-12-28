@@ -1,0 +1,57 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Badge from "@/components/base/Badge.astro";
+import BadgeGroup from "@/components/base/BadgeGroup.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "badges")!;
+const colors = ["gray", "brand", "error", "warning", "success", "gray-blue", "blue-light", "blue", "indigo", "purple", "pink", "orange"] as const;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Odznaki Pill, Badge, Modern oraz grupy odznak (komponujące Icon, Avatar i CloseButton)."
+>
+  <ComponentPreview title="Pill Color Badges" description="Wszystkie kolory i rozmiary sm, md, lg.">
+    <div class="flex flex-wrap items-center gap-2.5">
+      {colors.map((c) => (
+        <Badge variant="pill" color={c} size="md" dot>{c}</Badge>
+      ))}
+    </div>
+  </ComponentPreview>
+
+  <ComponentPreview title="Badge Modern & Accessories" description="Warianty z ikoną, awatarem oraz zamykane.">
+    <div class="flex flex-wrap items-center gap-3">
+      <Badge variant="modern" color="gray" size="sm" dot>Badge modern sm</Badge>
+      <Badge variant="modern" color="brand" size="md" leadingIcon="general/zap">Featured</Badge>
+      <Badge variant="badge" color="success" size="md" trailingIcon="arrows/arrows-32">+12.5%</Badge>
+      <Badge variant="pill" color="brand" size="lg" avatarSrc="/assets/avatars-users/Image-1.jpg" dismissible>
+        Olivia Rhye
+      </Badge>
+    </div>
+  </ComponentPreview>
+
+  <ComponentPreview title="Badge Groups" description="Połączenie Badge i tekstu z ikoną strzałki.">
+    <div class="flex flex-col items-start gap-3">
+      <BadgeGroup addonText="New feature" color="brand" theme="light" align="leading" href="#">
+        We’ve just released a new update
+      </BadgeGroup>
+      <BadgeGroup addonText="v4.1" color="gray" theme="modern" align="trailing" href="#">
+        Check out the team dashboard
+      </BadgeGroup>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-badge-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btn.closest("[data-badge-root]")?.remove();
+    });
+  });
+</script>

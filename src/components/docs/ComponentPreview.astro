@@ -1,0 +1,36 @@
+---
+import Badge from "@/components/base/Badge.astro";
+
+export interface Props {
+  title: string;
+  description?: string;
+  badge?: string;
+  class?: string;
+}
+
+const { title, description, badge, class: className = "" } = Astro.props;
+---
+
+<section class:list={["py-8 first:pt-0 last:pb-0", className]}>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div class="min-w-0 max-w-(--container-paragraph)">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h2 class="text-md font-semibold text-neutral-900">{title}</h2>
+        {badge && (
+          <Badge variant="pill" color="gray" size="sm">
+            {badge}
+          </Badge>
+        )}
+      </div>
+      {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
+    </div>
+
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+      <slot name="actions" />
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <slot />
+  </div>
+</section>

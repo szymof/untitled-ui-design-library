@@ -1,0 +1,32 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Select from "@/components/base/Select.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "select")!;
+
+const teamOptions = [
+  { value: "olivia", label: "Olivia Rhye", subtitle: "@olivia", avatarSrc: "/assets/avatars-users/Image-1.jpg", dotColor: "#22C55E" },
+  { value: "phoenix", label: "Phoenix Baker", subtitle: "@phoenix", avatarSrc: "/assets/avatars-users/Image-2.jpg", dotColor: "#7F56D9" },
+  { value: "lana", label: "Lana Steiner", subtitle: "@lana", avatarSrc: "/assets/avatars-users/Image-3.jpg", dotColor: "#EAB308" },
+  { value: "demi", label: "Demi Wilkinson", subtitle: "@demi", avatarSrc: "/assets/avatars-users/Image-4.jpg", dotColor: "#3B82F6" },
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Interaktywny Select.vue z wyszukiwaniem, awatarami, kropkami statusu oraz multi-select tags."
+>
+  <ComponentPreview title="Select Variants">
+    <div class="grid min-h-72 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Select client:load label="Team member" placeholder="Select team member" options={teamOptions} />
+      <Select client:load label="Searchable" placeholder="Search team..." searchable options={teamOptions} modelValue="olivia" />
+      <Select client:load label="Multi-select tags" placeholder="Select members..." multiple searchable options={teamOptions} modelValue={["olivia", "phoenix"]} />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

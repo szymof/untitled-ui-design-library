@@ -1,0 +1,43 @@
+---
+import Avatar, { type Props as AvatarProps } from "./Avatar.astro";
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  items: Omit<AvatarProps, "size">[];
+  size?: "xs" | "sm" | "md";
+  max?: number;
+  overflowCount?: number;
+  showAddButton?: boolean;
+  class?: string;
+}
+
+const {
+  items,
+  size = "sm",
+  max = 5,
+  overflowCount,
+  showAddButton = false,
+  class: className = "",
+} = Astro.props;
+
+const visibleItems = items.slice(0, max);
+const extra = overflowCount ?? Math.max(0, items.length - max);
+---
+
+<div class:list={["avatar-group", `avatar-group-${size}`, className]}>
+  {visibleItems.map((item) => (
+    <Avatar {...item} size={size} />
+  ))}
+  {extra > 0 && (
+    <span class:list={["avatar", `avatar-${size}`, "bg-neutral-100 text-neutral-600 text-xs font-semibold"]}>+{extra}</span>
+  )}
+  {showAddButton && (
+    <button
+      type="button"
+      aria-label="Dodaj użytkownika"
+      class:list={["avatar-add-btn", `avatar-${size}`, "ml-2"]}
+    >
+      <Icon name="general/plus" size="sm" />
+    </button>
+  )}
+</div>

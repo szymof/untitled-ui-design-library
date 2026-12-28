@@ -1,0 +1,385 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "foundations")!.items.find((i) => i.id === "spacing-radius-grids")!;
+
+const primitiveSpacings = [
+  { name: "0", rem: "0rem", px: "0px", pxNum: 0 },
+  { name: "0.5", rem: "0.125rem", px: "2px", pxNum: 2 },
+  { name: "1", rem: "0.25rem", px: "4px", pxNum: 4 },
+  { name: "2", rem: "0.5rem", px: "8px", pxNum: 8 },
+  { name: "3", rem: "0.75rem", px: "12px", pxNum: 12 },
+  { name: "4", rem: "1rem", px: "16px", pxNum: 16 },
+  { name: "5", rem: "1.25rem", px: "20px", pxNum: 20 },
+  { name: "6", rem: "1.5rem", px: "24px", pxNum: 24 },
+  { name: "8", rem: "2rem", px: "32px", pxNum: 32 },
+  { name: "10", rem: "2.5rem", px: "40px", pxNum: 40 },
+  { name: "12", rem: "3rem", px: "48px", pxNum: 48 },
+  { name: "16", rem: "4rem", px: "64px", pxNum: 64 },
+  { name: "20", rem: "5rem", px: "80px", pxNum: 80 },
+  { name: "24", rem: "6rem", px: "96px", pxNum: 96 },
+  { name: "32", rem: "8rem", px: "128px", pxNum: 128 },
+  { name: "40", rem: "10rem", px: "160px", pxNum: 160 },
+  { name: "48", rem: "12rem", px: "192px", pxNum: 192 },
+  { name: "56", rem: "14rem", px: "224px", pxNum: 224 },
+  { name: "64", rem: "16rem", px: "256px", pxNum: 256 },
+  { name: "80", rem: "20rem", px: "320px", pxNum: 320 },
+  { name: "96", rem: "24rem", px: "384px", pxNum: 384 },
+  { name: "120", rem: "30rem", px: "480px", pxNum: 480 },
+  { name: "140", rem: "35rem", px: "560px", pxNum: 560 },
+  { name: "160", rem: "40rem", px: "640px", pxNum: 640 },
+  { name: "180", rem: "45rem", px: "720px", pxNum: 720 },
+  { name: "192", rem: "48rem", px: "768px", pxNum: 768 },
+  { name: "256", rem: "64rem", px: "1,024px", pxNum: 1024 },
+  { name: "320", rem: "80rem", px: "1,280px", pxNum: 1280 },
+  { name: "360", rem: "90rem", px: "1,440px", pxNum: 1440 },
+  { name: "400", rem: "100rem", px: "1,600px", pxNum: 1600 },
+  { name: "480", rem: "120rem", px: "1,920px", pxNum: 1920 },
+];
+
+const semanticSpacings = [
+  { token: "spacing-none", rem: "0rem", px: "0px", w: "0px" },
+  { token: "spacing-xxs", rem: "0.125rem", px: "2px", w: "2px" },
+  { token: "spacing-xs", rem: "0.25rem", px: "4px", w: "4px" },
+  { token: "spacing-sm", rem: "0.375rem", px: "6px", w: "6px" },
+  { token: "spacing-md", rem: "0.5rem", px: "8px", w: "8px" },
+  { token: "spacing-lg", rem: "0.75rem", px: "12px", w: "12px" },
+  { token: "spacing-xl", rem: "1rem", px: "16px", w: "16px" },
+  { token: "spacing-2xl", rem: "1.25rem", px: "20px", w: "20px" },
+  { token: "spacing-3xl", rem: "1.5rem", px: "24px", w: "24px" },
+  { token: "spacing-4xl", rem: "2rem", px: "32px", w: "32px" },
+  { token: "spacing-5xl", rem: "2.5rem", px: "40px", w: "40px" },
+  { token: "spacing-6xl", rem: "3rem", px: "48px", w: "48px" },
+  { token: "spacing-7xl", rem: "4rem", px: "64px", w: "64px" },
+  { token: "spacing-8xl", rem: "5rem", px: "80px", w: "80px" },
+  { token: "spacing-9xl", rem: "6rem", px: "96px", w: "96px" },
+  { token: "spacing-10xl", rem: "8rem", px: "128px", w: "128px" },
+  { token: "spacing-11xl", rem: "10rem", px: "160px", w: "160px" },
+];
+
+const widths = [
+  { name: "width-xxs", rem: "20rem", px: "320px", pct: "16.67%" },
+  { name: "width-xs", rem: "24rem", px: "384px", pct: "20%" },
+  { name: "width-sm", rem: "30rem", px: "480px", pct: "25%" },
+  { name: "width-md", rem: "35rem", px: "560px", pct: "29.17%" },
+  { name: "width-lg", rem: "40rem", px: "640px", pct: "33.33%" },
+  { name: "width-xl", rem: "48rem", px: "768px", pct: "40%" },
+  { name: "width-2xl", rem: "64rem", px: "1,024px", pct: "53.33%" },
+  { name: "width-3xl", rem: "80rem", px: "1,280px", pct: "66.67%" },
+  { name: "width-4xl", rem: "90rem", px: "1,440px", pct: "75%" },
+  { name: "width-5xl", rem: "100rem", px: "1,600px", pct: "83.33%" },
+  { name: "width-6xl", rem: "120rem", px: "1,920px", pct: "100%" },
+];
+
+const containers = [
+  { name: "container-padding-mobile", token: "--spacing-container-padding-mobile", rem: "1rem", px: "16px", pct: "1.25%" },
+  { name: "container-padding-desktop", token: "--spacing-container-padding-desktop", rem: "2rem", px: "32px", pct: "2.5%" },
+  { name: "container-max-width-desktop", token: "--container-desktop", rem: "80rem", px: "1,280px", pct: "100%" },
+];
+
+const paragraphWidths = [
+  { name: "paragraph-max-width", token: "--container-paragraph", rem: "45rem", px: "720px", pct: "56.25%" },
+];
+
+const radii = [
+  { name: "radius-none", rem: "0rem", px: "0px", cls: "rounded-none" },
+  { name: "radius-xxs", rem: "0.125rem", px: "2px", cls: "rounded-xxs" },
+  { name: "radius-xs", rem: "0.25rem", px: "4px", cls: "rounded-xs" },
+  { name: "radius-sm", rem: "0.375rem", px: "6px", cls: "rounded-sm" },
+  { name: "radius-md", rem: "0.5rem", px: "8px", cls: "rounded-md" },
+  { name: "radius-lg", rem: "0.625rem", px: "10px", cls: "rounded-lg" },
+  { name: "radius-xl", rem: "0.75rem", px: "12px", cls: "rounded-xl" },
+  { name: "radius-2xl", rem: "1rem", px: "16px", cls: "rounded-2xl" },
+  { name: "radius-3xl", rem: "1.25rem", px: "20px", cls: "rounded-3xl" },
+  { name: "radius-4xl", rem: "1.5rem", px: "24px", cls: "rounded-4xl" },
+  { name: "radius-full", rem: "—", px: "9999px", cls: "rounded-full" },
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Foundations"
+    description="System odstępów oparty o jednostkę bazową 4px (0.25rem), skala zaokrągleń, szerokości kontenerów oraz siatki responsywne."
+    tabs={item.tabs}
+  >
+    <!-- Tab 1: Spacing Primitives -->
+    <div id="panel-spacing" role="tabpanel" aria-labelledby="tab-spacing" class="space-y-4">
+      <p class="max-w-(--container-paragraph) body-sm text-neutral-600">
+        Domyślna skala prymitywów liczbowych, w której 1 jednostka odpowiada <code class="code-sm text-brand-700">0.25rem</code> (<code class="code-sm text-brand-700">4px</code>).
+      </p>
+      <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-neutral-200 bg-neutral-50">
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Name</th>
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-36">Size (16px base)</th>
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Pixels</th>
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Spacing</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200">
+            {primitiveSpacings.map((sp) => (
+              <tr>
+                <td class="px-4 py-2.5">
+                  <code class="code-sm rounded bg-brand-50 px-2 py-0.5 font-medium text-brand-700">{sp.name}</code>
+                </td>
+                <td class="px-4 py-2.5 body-sm text-neutral-600">{sp.rem}</td>
+                <td class="px-4 py-2.5 body-sm text-neutral-600">{sp.px}</td>
+                <td class="px-4 py-2.5">
+                  <div class="w-full overflow-hidden">
+                    <div
+                      class="h-4 rounded-xxs bg-brand-500/85"
+                      style={`width: min(100%, ${sp.pxNum}px);`}
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Radius -->
+    <div id="panel-radius" role="tabpanel" aria-labelledby="tab-radius" hidden class="space-y-8">
+      <div class="grid gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {radii.map((r) => (
+          <div class="flex flex-col items-center gap-2.5 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+            <div class:list={["size-16 border-2 border-brand-600 bg-brand-50", r.cls]}></div>
+            <div class="body-sm font-semibold text-neutral-900">{r.name}</div>
+            <div class="code-sm text-xs text-neutral-500">{r.px}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-neutral-200 bg-neutral-50">
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Name</th>
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Size (16px base)</th>
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Pixels</th>
+              <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Radius</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200">
+            {radii.map((r) => (
+              <tr>
+                <td class="px-4 py-3">
+                  <code class="code-sm text-brand-700">--{r.name}</code>
+                </td>
+                <td class="px-4 py-3 body-sm text-neutral-600">{r.rem}</td>
+                <td class="px-4 py-3 body-sm text-neutral-600">{r.px}</td>
+                <td class="px-4 py-3">
+                  <div class:list={["size-10 border-2 border-brand-600 bg-brand-50", r.cls]}></div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Containers & Widths -->
+    <div id="panel-containers" role="tabpanel" aria-labelledby="tab-containers" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Spacing tokens"
+          description="Semantyczne tokeny odstępów (--spacing-none do --spacing-11xl) wyprowadzone ze skali bazowej."
+        >
+          <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-neutral-200 bg-neutral-50">
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-44">Name</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-36">Size (16px base)</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Pixels</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Spacing</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                {semanticSpacings.map((sp) => (
+                  <tr>
+                    <td class="px-4 py-2.5"><code class="code-sm text-brand-700">--{sp.token}</code></td>
+                    <td class="px-4 py-2.5 body-sm text-neutral-600">{sp.rem}</td>
+                    <td class="px-4 py-2.5 body-sm text-neutral-600">{sp.px}</td>
+                    <td class="px-4 py-2.5">
+                      <div class="h-4 rounded-xxs bg-brand-600" style={`width:${sp.w};`}></div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Widths"
+          description="Predefiniowane maksymalne szerokości sekcji i bloków treści (width-xxs do width-6xl)."
+        >
+          <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-neutral-200 bg-neutral-50">
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-44">Name</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-36">Size (16px base)</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Pixels</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Scale</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                {widths.map((w) => (
+                  <tr>
+                    <td class="px-4 py-2.5"><code class="code-sm text-brand-700">{w.name}</code></td>
+                    <td class="px-4 py-2.5 body-sm text-neutral-600">{w.rem}</td>
+                    <td class="px-4 py-2.5 body-sm text-neutral-600">{w.px}</td>
+                    <td class="px-4 py-2.5">
+                      <div class="h-4 rounded-xxs bg-brand-600" style={`width:${w.pct};`}></div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Containers"
+          description="Domyślne marginesy boczne oraz maksymalna szerokość głównego kontenera Desktop (1280px)."
+        >
+          <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-neutral-200 bg-neutral-50">
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-64">Name</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-36">Size (16px base)</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Pixels</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Scale</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                {containers.map((c) => (
+                  <tr>
+                    <td class="px-4 py-3">
+                      <div class="body-sm font-semibold text-neutral-900">{c.name}</div>
+                      <code class="code-sm text-xs text-brand-700">{c.token}</code>
+                    </td>
+                    <td class="px-4 py-3 body-sm text-neutral-600">{c.rem}</td>
+                    <td class="px-4 py-3 body-sm text-neutral-600">{c.px}</td>
+                    <td class="px-4 py-3">
+                      <div class="h-4 rounded-xxs bg-brand-600" style={`width:${c.pct};`}></div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Paragraph max-widths"
+          description="Optymalna szerokość łamu tekstu dla czytelności dłuższych akapitów."
+        >
+          <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-neutral-200 bg-neutral-50">
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-64">Name</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-36">Size (16px base)</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Pixels</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Scale</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                {paragraphWidths.map((p) => (
+                  <tr>
+                    <td class="px-4 py-3">
+                      <div class="body-sm font-semibold text-neutral-900">{p.name}</div>
+                      <code class="code-sm text-xs text-brand-700">{p.token}</code>
+                    </td>
+                    <td class="px-4 py-3 body-sm text-neutral-600">{p.rem}</td>
+                    <td class="px-4 py-3 body-sm text-neutral-600">{p.px}</td>
+                    <td class="px-4 py-3">
+                      <div class="h-4 rounded-xxs bg-brand-600" style={`width:${p.pct};`}></div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 4: Grid Layouts -->
+    <div id="panel-grid-layouts" role="tabpanel" aria-labelledby="tab-grid-layouts" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Grid layouts"
+          description="Desktop 1280px (12 kolumn, gutter 32px), Tablet 768px (6 kolumn, gutter 32px) oraz Mobile 375px (4 kolumny, gutter 16px)."
+        >
+          <div class="space-y-8">
+            <div class="grid grid-cols-4 gap-3 rounded-xl border border-neutral-200 bg-white p-4 sm:grid-cols-6 lg:grid-cols-12">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div class="flex h-16 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 body-xs font-semibold text-brand-700">
+                  {i + 1}
+                </div>
+              ))}
+            </div>
+
+            <div class="flex flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-6">
+              <img
+                src="/assets/spacing-radius-grids/grid-layouts/Desktop.png"
+                alt="Desktop 1,280px 12-column grid layout with 32px gutters and 1,216px container width"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto max-w-full rounded-lg"
+              />
+              <div class="flex flex-wrap items-start gap-6">
+                <img
+                  src="/assets/spacing-radius-grids/grid-layouts/Tablet.png"
+                  alt="Tablet 768px 6-column grid layout with 32px gutters and 704px container width"
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto max-w-full rounded-lg"
+                />
+                <img
+                  src="/assets/spacing-radius-grids/grid-layouts/Mobile.png"
+                  alt="iPhone 375px 4-column grid layout with 16px gutters and 343px container width"
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto max-w-full rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Container grid layouts"
+          description="Konfiguracje kontenerów wielokolumnowych (12, 6, 5, 3 oraz 2 kolumny)."
+        >
+          <div class="rounded-xl border border-neutral-200 bg-white p-6">
+            <img
+              src="/assets/spacing-radius-grids/grid-layouts/Container%20grid%20layouts.png"
+              alt="Container grid layouts showing 12, 6, 5, 3, and 2 column auto configurations"
+              loading="lazy"
+              decoding="async"
+              class="block h-auto max-w-full rounded-lg"
+            />
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 5: Notes -->
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="foundations/spacing-radius-grids.notes.html" />
+    </div>
+  </PageTemplate>
+</DocsLayout>

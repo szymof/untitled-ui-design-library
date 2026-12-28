@@ -1,0 +1,17 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import DatePicker from "@/components/application/DatePicker.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "date-pickers")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Interaktywny selektor zakresu dat z nawigacją po miesiącach.">
+  <ComponentPreview title="Date Picker (Interactive)">
+    <DatePicker client:load />
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

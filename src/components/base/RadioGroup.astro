@@ -1,0 +1,67 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+import Avatar from "./Avatar.astro";
+import Badge from "./Badge.astro";
+
+export interface RadioCardOption {
+  value: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  price?: string;
+  badge?: string;
+  icon?: string;
+  avatarSrc?: string;
+  checked?: boolean;
+  disabled?: boolean;
+}
+
+export interface Props {
+  name: string;
+  options: RadioCardOption[];
+  legend?: string;
+  type?: "radio" | "checkbox";
+  class?: string;
+}
+
+const {
+  name,
+  options,
+  legend,
+  type = "radio",
+  class: className = "",
+} = Astro.props;
+---
+
+<fieldset class:list={["space-y-3", className]}>
+  {legend && <legend class="mb-2 body-sm font-semibold text-neutral-900">{legend}</legend>}
+  {options.map((opt) => (
+    <label class:list={["radio-card items-start justify-between gap-3", opt.disabled && "opacity-60 cursor-not-allowed"]}>
+      <div class="flex min-w-0 flex-1 items-start gap-3">
+        {opt.icon && (
+          <span class="featured-icon featured-icon-brand shrink-0">
+            <Icon name={opt.icon} size="sm" />
+          </span>
+        )}
+        {opt.avatarSrc && <Avatar src={opt.avatarSrc} alt={opt.title} size="md" />}
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="body-sm font-semibold text-neutral-900">{opt.title}</span>
+            {opt.subtitle && <span class="body-sm text-neutral-600">{opt.subtitle}</span>}
+            {opt.badge && <Badge variant="pill" color="brand" size="sm">{opt.badge}</Badge>}
+          </div>
+          {opt.description && <p class="mt-0.5 body-sm text-neutral-600">{opt.description}</p>}
+        </div>
+        {opt.price && <span class="body-sm font-semibold text-neutral-900">{opt.price}</span>}
+      </div>
+      <input
+        type={type}
+        name={name}
+        value={opt.value}
+        checked={opt.checked}
+        disabled={opt.disabled}
+        class:list={[type === "radio" ? "radio-input radio-sm" : "checkbox-input checkbox-sm", "mt-0.5 shrink-0"]}
+      />
+    </label>
+  ))}
+</fieldset>

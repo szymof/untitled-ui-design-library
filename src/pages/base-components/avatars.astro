@@ -1,0 +1,80 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Avatar from "@/components/base/Avatar.astro";
+import AvatarGroup from "@/components/base/AvatarGroup.astro";
+import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+import { getPublicAssetList } from "@/utils/assets";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "avatars")!;
+const userFiles = getPublicAssetList("assets/avatars-users");
+const sizes = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
+const sampleAvatars = userFiles.slice(0, 6).map((f, i) => ({
+  src: `/assets/avatars-users/${f}`,
+  alt: `User ${i + 1}`,
+}));
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Awatary, grupy nakładane z licznikiem, etykiety użytkowników oraz katalog zdjęć."
+  tabs={item.tabs}
+>
+  <div id="panel-avatars" role="tabpanel" aria-labelledby="tab-avatars" class="divide-y divide-neutral-200">
+    <ComponentPreview title="Sizes & Variants (Image, Initials, Placeholder)">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-4">
+          {sizes.map((s) => (
+            <Avatar src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" size={s} status="online" />
+          ))}
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          {sizes.map((s) => (
+            <Avatar initials="OR" size={s} status="verified" />
+          ))}
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          {sizes.map((s) => (
+            <Avatar size={s} />
+          ))}
+        </div>
+      </div>
+    </ComponentPreview>
+
+    <ComponentPreview title="Avatar Label Groups & Avatar Groups">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <AvatarLabelGroup
+          name="Olivia Rhye"
+          subtitle="olivia@untitledui.com"
+          src="/assets/avatars-users/Image-1.jpg"
+          size="md"
+          status="online"
+        />
+        <AvatarGroup items={sampleAvatars} size="sm" max={4} overflowCount={5} showAddButton />
+      </div>
+    </ComponentPreview>
+  </div>
+
+  <div id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+    <ComponentPreview title={`Users Assets (${userFiles.length})`}>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-7">
+        {userFiles.map((file) => (
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 shadow-xs">
+            <Avatar src={`/assets/avatars-users/${file}`} alt={file} size="xl" />
+            <span class="w-full truncate text-center body-xs text-neutral-600">{file}</span>
+          </div>
+        ))}
+      </div>
+    </ComponentPreview>
+  </div>
+
+  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+    <LegacyNotes file="base-components/avatars.notes.html" />
+  </div>
+  </PageTemplate>
+</DocsLayout>

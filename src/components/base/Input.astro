@@ -1,0 +1,85 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  id?: string;
+  name?: string;
+  type?: "text" | "email" | "password" | "search" | "tel" | "url" | "number";
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  hint?: string;
+  error?: string;
+  leadingIcon?: string;
+  trailingIcon?: string;
+  prefix?: string;
+  size?: "sm" | "md";
+  disabled?: boolean;
+  required?: boolean;
+  class?: string;
+}
+
+const {
+  id = `inp-${Math.random().toString(36).slice(2, 8)}`,
+  name,
+  type = "text",
+  label,
+  placeholder,
+  value,
+  hint,
+  error,
+  leadingIcon,
+  trailingIcon,
+  prefix,
+  size = "md",
+  disabled = false,
+  required = false,
+  class: className = "",
+} = Astro.props;
+
+const msgId = error || hint ? `${id}-msg` : undefined;
+const controlPadClass = prefix ? (size === "sm" ? "pr-3" : "pr-3.5") : size === "sm" ? "px-3" : "px-3.5";
+---
+
+<div class:list={["input-field", className]}>
+  {label && (
+    <label for={id} class="input-label">
+      {label}
+      {required && <span class="text-brand-600" aria-hidden="true"> *</span>}
+    </label>
+  )}
+  <div
+    class:list={[
+      "input-control gap-2",
+      `input-${size}`,
+      controlPadClass,
+      error && "is-error",
+      disabled && "is-disabled",
+    ]}
+  >
+    {prefix && <span class="input-addon shrink-0">{prefix}</span>}
+    {leadingIcon && <Icon name={leadingIcon} size="sm" class="shrink-0 text-neutral-500" />}
+    <input
+      id={id}
+      name={name}
+      type={type}
+      value={value}
+      placeholder={placeholder}
+      disabled={disabled}
+      required={required}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={msgId}
+      class="input-native min-w-0 flex-1"
+    />
+    {trailingIcon && <Icon name={trailingIcon} size="sm" class="shrink-0 text-neutral-400" />}
+  </div>
+  {error ? (
+    <p id={msgId} role="alert" class="input-hint text-error-600">
+      {error}
+    </p>
+  ) : hint ? (
+    <p id={msgId} class="input-hint">
+      {hint}
+    </p>
+  ) : null}
+</div>

@@ -1,0 +1,17 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import TreeView from "@/components/application/TreeView.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "tree-views")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Widok drzewa (role='tree' / 'treeitem') z rozwijaniem gałęzi i polami wyboru.">
+  <ComponentPreview title="Tree View (Interactive)">
+    <TreeView client:load />
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

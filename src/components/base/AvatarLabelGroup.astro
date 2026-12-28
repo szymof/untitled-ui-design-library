@@ -1,0 +1,33 @@
+---
+import Avatar, { type Props as AvatarProps } from "./Avatar.astro";
+
+export interface Props {
+  name: string;
+  subtitle?: string;
+  src?: string;
+  initials?: string;
+  size?: AvatarProps["size"];
+  status?: AvatarProps["status"];
+  class?: string;
+}
+
+const {
+  name,
+  subtitle,
+  src,
+  initials,
+  size = "md",
+  status,
+  class: className = "",
+} = Astro.props;
+const nameSizeClass = size === "lg" || size === "xl" || size === "2xl" || size === "3xl" ? "body-md" : "body-sm";
+const subSizeClass = size === "xs" || size === "sm" ? "body-xs" : "body-sm";
+---
+
+<div class:list={["avatar-label-group", className]}>
+  <Avatar src={src} alt={name} initials={initials} size={size} status={status} />
+  <div class="min-w-0">
+    <div class:list={["truncate font-semibold text-neutral-900", nameSizeClass]}>{name}</div>
+    {subtitle && <div class:list={["truncate text-neutral-600", subSizeClass]}>{subtitle}</div>}
+  </div>
+</div>

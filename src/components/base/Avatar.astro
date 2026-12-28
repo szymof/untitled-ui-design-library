@@ -1,0 +1,64 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  src?: string;
+  alt?: string;
+  initials?: string;
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+  status?: "online" | "offline" | "company" | "verified";
+  class?: string;
+}
+
+const {
+  src,
+  alt = "",
+  initials,
+  size = "md",
+  status,
+  class: className = "",
+} = Astro.props;
+
+const iconClassMap: Record<string, string> = {
+  xs: "size-3.5 text-neutral-500",
+  sm: "size-4 text-neutral-500",
+  md: "size-5 text-neutral-500",
+  lg: "size-6 text-neutral-500",
+  xl: "size-7 text-neutral-500",
+  "2xl": "size-8 text-neutral-500",
+  "3xl": "size-11 text-neutral-500",
+};
+
+const statusSize = size === "3xl" ? "2xl" : size;
+const verifiedSizeClass = size === "3xl" ? "size-5" : size === "xl" || size === "2xl" ? "size-4" : "size-3.5";
+---
+
+<span class:list={["avatar", `avatar-${size}`, className]}>
+  {src ? (
+    <img src={src} alt={alt} class="avatar-img" loading="lazy" decoding="async" />
+  ) : initials ? (
+    <span>{initials}</span>
+  ) : (
+    <Icon name="users/users-08" class={iconClassMap[size] ?? "size-5 text-neutral-500"} />
+  )}
+
+  {status === "online" && (
+    <span class:list={["avatar-status", `avatar-status-${statusSize}`, "avatar-status-online"]} aria-label="Online" />
+  )}
+  {status === "offline" && (
+    <span class:list={["avatar-status", `avatar-status-${statusSize}`, "avatar-status-offline"]} aria-label="Offline" />
+  )}
+  {status === "company" && (
+    <span class="absolute -right-px -bottom-px size-5 rounded-full bg-brand-600 ring-2 ring-white inline-flex items-center justify-center text-white text-[10px] font-bold" aria-label="Company badge">
+      U
+    </span>
+  )}
+  {status === "verified" && (
+    <span class="avatar-verified" aria-label="Zweryfikowany">
+      <svg class={verifiedSizeClass} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF" />
+        <path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  )}
+</span>

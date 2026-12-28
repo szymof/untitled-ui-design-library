@@ -1,0 +1,34 @@
+---
+export interface Props {
+  theme?: "light" | "dark";
+  device?: "desktop" | "mobile";
+  variant?: "framed" | "minimal";
+  alt?: string;
+  class?: string;
+}
+
+const {
+  theme = "light",
+  device = "desktop",
+  variant = "framed",
+  alt = "Podgląd interfejsu aplikacji",
+  class: className = "",
+} = Astro.props;
+
+const src = `/assets/misc-assets/${theme}-${device}.png`;
+---
+
+<div
+  class:list={[
+    "overflow-hidden",
+    device === "mobile" ? "aspect-[359/777] rounded-2xl" : "aspect-[3/2] rounded-xl",
+    variant === "minimal"
+      ? "border border-neutral-200 bg-white shadow-xl"
+      : theme === "dark"
+        ? "border-4 border-neutral-800 bg-neutral-950 shadow-2xl"
+        : "border-4 border-neutral-900 bg-white shadow-2xl",
+    className,
+  ]}
+>
+  <img src={src} alt={alt} loading="lazy" decoding="async" class="block h-full w-full object-cover object-top" />
+</div>

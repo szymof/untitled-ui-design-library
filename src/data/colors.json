@@ -1,0 +1,2664 @@
+{
+  "palettes": [
+    {
+      "name": "Base",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "These are base black and white color styles to quickly swap out if you need to.",
+      "shades": [
+        {
+          "step": "White",
+          "hex": "#FFFFFF",
+          "contrast": "AAA 21.00",
+          "lightText": false
+        },
+        {
+          "step": "Black",
+          "hex": "#000000",
+          "contrast": "AAA 21.00",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Brand",
+      "badge": "Default brand",
+      "badgeColor": "brand",
+      "desc": "The brand color is your \"primary\" color, and is used across all interactive elements such as buttons, links, inputs, etc. This color can define the overall feel and can elicit emotion.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F9F5FF",
+          "contrast": "AA 6.15",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F4EBFF",
+          "contrast": "AA 5.72",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E9D7FE",
+          "contrast": "AA 4.92",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D6BBFB",
+          "contrast": "3.89",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#B692F6",
+          "contrast": "2.49",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#7F56D9",
+          "contrast": "AA 4.95",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#6941C6",
+          "contrast": "AA 6.61",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#53389E",
+          "contrast": "AAA 8.65",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#42307D",
+          "contrast": "AAA 10.76",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#2C1C5F",
+          "contrast": "AAA 14.59",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Red",
+      "badge": "Default error",
+      "badgeColor": "error",
+      "desc": "Error colors are used across error states and in \"destructive\" actions. They communicate a destructive/negative action, such as removing a user from your team.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FEF2F2",
+          "contrast": "AA 5.91",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FEE2E2",
+          "contrast": "AA 5.29",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#FECACA",
+          "contrast": "4.47",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#FCA5A5",
+          "contrast": "3.40",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#F87171",
+          "contrast": "2.76",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#DC2626",
+          "contrast": "AAA 4.82",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#B91C1C",
+          "contrast": "AA 6.47",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#991B1B",
+          "contrast": "AAA 8.31",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#7F1D1D",
+          "contrast": "AAA 10.01",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#450A0A",
+          "contrast": "AAA 16.14",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Orange",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default warning color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FFF7ED",
+          "contrast": "AA 4.87",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FFEDD5",
+          "contrast": "AA 4.51",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#FED7AA",
+          "contrast": "3.82",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#FDBA74",
+          "contrast": "3.07",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#FB923C",
+          "contrast": "2.26",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#EA580C",
+          "contrast": "3.55",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#C2410C",
+          "contrast": "AA 5.17",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#9A3412",
+          "contrast": "AAA 7.30",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#7C2D12",
+          "contrast": "AAA 9.37",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#431407",
+          "contrast": "AAA 15.65",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Amber",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default warning color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FFFBEB",
+          "contrast": "AA 4.84",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FEF3C7",
+          "contrast": "AA 4.50",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#FDE68A",
+          "contrast": "4.03",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#FCD34D",
+          "contrast": "3.48",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#FBBF24",
+          "contrast": "1.66",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#D97706",
+          "contrast": "3.18",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#B45309",
+          "contrast": "AA 5.02",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#92400E",
+          "contrast": "AAA 7.09",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#78350F",
+          "contrast": "AAA 9.07",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#451A03",
+          "contrast": "AAA 14.97",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Yellow",
+      "badge": "Default warning",
+      "badgeColor": "warning",
+      "desc": "Warning colors can communicate that an action is potentially destructive or \"on-hold\". These colors are commonly used in confirmations to grab the users' attention.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FEFCE8",
+          "contrast": "AA 4.75",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FEF9C3",
+          "contrast": "AA 4.58",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#FEF08A",
+          "contrast": "4.23",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#FDE047",
+          "contrast": "3.73",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#FACC15",
+          "contrast": "1.53",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#CA8A04",
+          "contrast": "2.93",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#A16207",
+          "contrast": "AA 4.92",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#854D0E",
+          "contrast": "AA 6.85",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#713F12",
+          "contrast": "AAA 8.67",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#422006",
+          "contrast": "AAA 15.57",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Lime",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default success color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F7FEE7",
+          "contrast": "AA 4.82",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#ECFCCB",
+          "contrast": "AA 4.60",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#D9F99D",
+          "contrast": "4.27",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#BEF264",
+          "contrast": "3.82",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#A3E635",
+          "contrast": "1.50",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#65A30D",
+          "contrast": "3.08",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#4D7C0F",
+          "contrast": "AA 4.99",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#3F6212",
+          "contrast": "AA 7.07",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#365314",
+          "contrast": "AAA 8.73",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#1A2E05",
+          "contrast": "AAA 14.61",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Green",
+      "badge": "Default success",
+      "badgeColor": "success",
+      "desc": "Success colors communicate a positive action, positive trend, or a successful confirmation. If you're using green as your primary color, it can be helpful to introduce a different hue for your success green.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F0FDF4",
+          "contrast": "AA 4.79",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#DCFCE7",
+          "contrast": "AA 4.56",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#BBF7D0",
+          "contrast": "4.13",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#86EFAC",
+          "contrast": "3.57",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#4ADE80",
+          "contrast": "1.74",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#16A34A",
+          "contrast": "3.29",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#15803D",
+          "contrast": "AA 5.01",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#166534",
+          "contrast": "AAA 7.13",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#14532D",
+          "contrast": "AAA 9.11",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#052E16",
+          "contrast": "AAA 14.90",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Emerald",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default success color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#ECFDF5",
+          "contrast": "AA 5.20",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#D1FAE5",
+          "contrast": "AA 4.83",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#A7F3D0",
+          "contrast": "4.27",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#6EE7B7",
+          "contrast": "3.59",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#34D399",
+          "contrast": "1.92",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#059669",
+          "contrast": "3.76",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#047857",
+          "contrast": "AA 5.48",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#065F46",
+          "contrast": "AAA 7.68",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#064E3B",
+          "contrast": "AAA 9.71",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#022C22",
+          "contrast": "AAA 15.15",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Teal",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default success color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F0FDFA",
+          "contrast": "AA 5.24",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#CCFBF1",
+          "contrast": "AA 4.85",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#99F6E4",
+          "contrast": "4.34",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#5EEAD4",
+          "contrast": "3.69",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#2DD4BF",
+          "contrast": "1.86",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#0D9488",
+          "contrast": "3.74",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#0F766E",
+          "contrast": "AA 5.47",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#115E59",
+          "contrast": "AAA 7.58",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#134E4A",
+          "contrast": "AAA 9.47",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#042F2E",
+          "contrast": "AAA 14.47",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Cyan",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#ECFEFF",
+          "contrast": "AA 5.15",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#CFFAFE",
+          "contrast": "AA 4.78",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#A5F3FC",
+          "contrast": "4.29",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#67E8F9",
+          "contrast": "3.69",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#22D3EE",
+          "contrast": "1.80",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#0891B2",
+          "contrast": "3.68",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#0E7490",
+          "contrast": "AA 5.35",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#155E75",
+          "contrast": "AAA 7.26",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#164E63",
+          "contrast": "AAA 9.11",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#083344",
+          "contrast": "AAA 13.39",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Sky",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F0F9FF",
+          "contrast": "AA 5.56",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#E0F2FE",
+          "contrast": "AA 5.17",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#BAE6FD",
+          "contrast": "4.47",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#7DD3FC",
+          "contrast": "3.55",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#38BDF8",
+          "contrast": "2.14",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#0284C7",
+          "contrast": "4.09",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#0369A1",
+          "contrast": "AA 5.93",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#075985",
+          "contrast": "AAA 7.56",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#0C4A6E",
+          "contrast": "AAA 9.45",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#082F49",
+          "contrast": "AAA 13.87",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Blue",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#EFF6FF",
+          "contrast": "AA 6.15",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#DBEAFE",
+          "contrast": "AA 5.49",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#BFDBFE",
+          "contrast": "AA 4.71",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#93C5FD",
+          "contrast": "3.71",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#60A5FA",
+          "contrast": "2.54",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#2563EB",
+          "contrast": "AA 5.16",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#1D4ED8",
+          "contrast": "AA 6.70",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#1E40AF",
+          "contrast": "AAA 8.72",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#1E3A8A",
+          "contrast": "AAA 10.35",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#172554",
+          "contrast": "AAA 14.69",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Indigo",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#EEF2FF",
+          "contrast": "AAA 7.06",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#E0E7FF",
+          "contrast": "AA 6.41",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#C7D2FE",
+          "contrast": "AA 5.29",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#A5B4FC",
+          "contrast": "3.96",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#818CF8",
+          "contrast": "2.98",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#4F46E5",
+          "contrast": "AA 6.28",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#4338CA",
+          "contrast": "AAA 7.90",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#3730A3",
+          "contrast": "AAA 9.93",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#312E81",
+          "contrast": "AAA 11.42",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#1E1B4B",
+          "contrast": "AAA 15.98",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Violet",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F5F3FF",
+          "contrast": "AA 6.47",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#EDE9FE",
+          "contrast": "AA 5.98",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#DDD6FE",
+          "contrast": "AA 5.11",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#C4B5FD",
+          "contrast": "3.84",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#A78BFA",
+          "contrast": "2.72",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#7C3AED",
+          "contrast": "AA 5.69",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#6D28D9",
+          "contrast": "AAA 7.10",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#5B21B6",
+          "contrast": "AAA 8.98",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#4C1D95",
+          "contrast": "AAA 10.95",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#2E1065",
+          "contrast": "AAA 15.23",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Purple",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FAF5FF",
+          "contrast": "AA 6.50",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F3E8FF",
+          "contrast": "AA 5.91",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E9D5FF",
+          "contrast": "AA 5.12",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D8B4FE",
+          "contrast": "3.95",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#C084FC",
+          "contrast": "2.64",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#9333EA",
+          "contrast": "AA 5.38",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#7E22CE",
+          "contrast": "AA 6.98",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#6B21A8",
+          "contrast": "AAA 8.72",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#581C87",
+          "contrast": "AAA 10.87",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#3B0764",
+          "contrast": "AAA 14.99",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Fuchsia",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FDF4FF",
+          "contrast": "AA 5.88",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FAE8FF",
+          "contrast": "AA 5.43",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#F5D0FE",
+          "contrast": "AA 4.61",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#F0ABFC",
+          "contrast": "3.59",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#E879F9",
+          "contrast": "2.46",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#C026D3",
+          "contrast": "AA 4.70",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#A21CAF",
+          "contrast": "AA 6.32",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#86198F",
+          "contrast": "AAA 8.23",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#701A75",
+          "contrast": "AAA 10.03",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#4A044E",
+          "contrast": "AAA 14.80",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Pink",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FDF2F8",
+          "contrast": "AA 5.52",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FCE7F3",
+          "contrast": "AA 5.13",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#FBCFE8",
+          "contrast": "4.36",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#F9A8D4",
+          "contrast": "3.32",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#F472B6",
+          "contrast": "2.64",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#DB2777",
+          "contrast": "AA 4.59",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#BE185D",
+          "contrast": "AA 6.03",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#9D174D",
+          "contrast": "AAA 7.88",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#831843",
+          "contrast": "AAA 9.64",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#500724",
+          "contrast": "AAA 15.03",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Rose",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default brand color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FFF1F2",
+          "contrast": "AA 5.72",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#FFE4E6",
+          "contrast": "AA 5.23",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#FECDD3",
+          "contrast": "4.45",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#FDA4AF",
+          "contrast": "3.32",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#FB7185",
+          "contrast": "2.69",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#E11D48",
+          "contrast": "AA 4.69",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#BE123C",
+          "contrast": "AA 6.28",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#9F1239",
+          "contrast": "AAA 8.01",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#881337",
+          "contrast": "AAA 9.56",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#4C0519",
+          "contrast": "AAA 15.63",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Slate",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F8FAFC",
+          "contrast": "AAA 7.24",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F1F5F9",
+          "contrast": "AA 6.91",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E2E8F0",
+          "contrast": "AA 6.14",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#CBD5E1",
+          "contrast": "AA 5.10",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#94A3B8",
+          "contrast": "2.56",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#475569",
+          "contrast": "AAA 7.57",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#334155",
+          "contrast": "AAA 10.35",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#1E293B",
+          "contrast": "AAA 14.62",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#0F172A",
+          "contrast": "AAA 17.85",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#020617",
+          "contrast": "AAA 20.17",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Gray",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F9FAFB",
+          "contrast": "AAA 7.23",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F3F4F6",
+          "contrast": "AA 6.86",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E5E7EB",
+          "contrast": "AA 6.10",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D1D5DB",
+          "contrast": "AA 5.12",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#9CA3AF",
+          "contrast": "2.53",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#4B5563",
+          "contrast": "AAA 7.55",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#374151",
+          "contrast": "AAA 10.30",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#1F2937",
+          "contrast": "AAA 14.67",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#111827",
+          "contrast": "AAA 17.73",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#030712",
+          "contrast": "AAA 20.13",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Zinc",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FAFAFA",
+          "contrast": "AAA 7.40",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F4F4F5",
+          "contrast": "AAA 7.03",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E4E4E7",
+          "contrast": "AA 6.09",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D4D4D8",
+          "contrast": "AA 5.22",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#A1A1AA",
+          "contrast": "2.56",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#52525B",
+          "contrast": "AAA 7.72",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#3F3F46",
+          "contrast": "AAA 10.44",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#27272A",
+          "contrast": "AAA 14.89",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#18181B",
+          "contrast": "AAA 17.71",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#18181B",
+          "contrast": "AAA 17.71",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Neutral",
+      "badge": "Default gray",
+      "badgeColor": "gray",
+      "desc": "Gray is a neutral color and is the foundation of the color system. Almost everything in UI design—text, form fields, backgrounds, dividers—are usually gray.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FAFAFA",
+          "contrast": "AAA 7.48",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F5F5F5",
+          "contrast": "AAA 7.16",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E5E5E5",
+          "contrast": "AA 6.20",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D4D4D4",
+          "contrast": "AA 5.27",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#A3A3A3",
+          "contrast": "2.52",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#525252",
+          "contrast": "AAA 7.81",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#404040",
+          "contrast": "AAA 10.36",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#262626",
+          "contrast": "AAA 15.13",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#171717",
+          "contrast": "AAA 17.92",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#0A0A0A",
+          "contrast": "AAA 19.79",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Stone",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FAFAF9",
+          "contrast": "AAA 7.30",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F5F5F4",
+          "contrast": "AA 6.99",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E7E5E4",
+          "contrast": "AA 6.07",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D6D3D1",
+          "contrast": "AA 5.12",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#A8A29E",
+          "contrast": "2.52",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#57534E",
+          "contrast": "AAA 7.62",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#44403C",
+          "contrast": "AAA 10.27",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#292524",
+          "contrast": "AAA 15.16",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#1C1917",
+          "contrast": "AAA 17.48",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#0C0A09",
+          "contrast": "AAA 19.75",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Taupe",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FBFAF9",
+          "contrast": "AAA 7.55",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F3F1F1",
+          "contrast": "AAA 7.00",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E8E4E3",
+          "contrast": "AA 6.24",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D8D2D0",
+          "contrast": "AA 5.27",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#ABA09C",
+          "contrast": "3.09",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#5B4F4B",
+          "contrast": "AAA 7.88",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#473C39",
+          "contrast": "AAA 10.64",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#2B2422",
+          "contrast": "AAA 15.23",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#1D1816",
+          "contrast": "AAA 17.58",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#0C0A09",
+          "contrast": "AAA 19.75",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Mauve",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FAFAFA",
+          "contrast": "AAA 7.70",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F3F1F3",
+          "contrast": "AAA 7.16",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E7E4E7",
+          "contrast": "AA 6.37",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D7D0D7",
+          "contrast": "AA 5.32",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#A89EA9",
+          "contrast": "3.11",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#594C5B",
+          "contrast": "AAA 8.04",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#463947",
+          "contrast": "AAA 10.84",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#2A212C",
+          "contrast": "AAA 15.52",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#1D161E",
+          "contrast": "AAA 17.71",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#0C090C",
+          "contrast": "AAA 19.81",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Mist",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#F9FBFB",
+          "contrast": "AAA 7.71",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F1F3F3",
+          "contrast": "AA 6.62",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E3E7E8",
+          "contrast": "AA 5.92",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D0D6D8",
+          "contrast": "AA 5.02",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#9CA8AB",
+          "contrast": "3.02",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#4B585B",
+          "contrast": "AAA 7.37",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#394447",
+          "contrast": "AAA 10.03",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#22292B",
+          "contrast": "AAA 14.78",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#161B1D",
+          "contrast": "AAA 17.37",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#090B0C",
+          "contrast": "AAA 19.72",
+          "lightText": true
+        }
+      ]
+    },
+    {
+      "name": "Olive",
+      "badge": "",
+      "badgeColor": "",
+      "desc": "Can be swapped with the default gray color.",
+      "shades": [
+        {
+          "step": "50",
+          "hex": "#FBFBF9",
+          "contrast": "AA 6.66",
+          "lightText": false
+        },
+        {
+          "step": "100",
+          "hex": "#F4F4F0",
+          "contrast": "AA 6.25",
+          "lightText": false
+        },
+        {
+          "step": "200",
+          "hex": "#E8E8E3",
+          "contrast": "AA 5.61",
+          "lightText": false
+        },
+        {
+          "step": "300",
+          "hex": "#D8D8D0",
+          "contrast": "AA 4.81",
+          "lightText": false
+        },
+        {
+          "step": "400",
+          "hex": "#ABAB9C",
+          "contrast": "2.96",
+          "lightText": true
+        },
+        {
+          "step": "600",
+          "hex": "#5B5B4B",
+          "contrast": "AA 6.90",
+          "lightText": true
+        },
+        {
+          "step": "700",
+          "hex": "#474739",
+          "contrast": "AAA 9.42",
+          "lightText": true
+        },
+        {
+          "step": "800",
+          "hex": "#2B2B22",
+          "contrast": "AAA 14.27",
+          "lightText": true
+        },
+        {
+          "step": "900",
+          "hex": "#1D1D16",
+          "contrast": "AAA 16.94",
+          "lightText": true
+        },
+        {
+          "step": "950",
+          "hex": "#0C0C09",
+          "contrast": "AAA 19.58",
+          "lightText": true
+        }
+      ]
+    }
+  ],
+  "gradientGroups": [
+    {
+      "name": "Neutral gradients",
+      "desc": "Gray is a neutral color and is the foundation of the color system. Neutral linear gradients are useful for backgrounds and adding subtle depth and texture to designs.",
+      "items": [
+        {
+          "fromLabel": "600",
+          "fromHex": "#525252",
+          "angle": "90deg",
+          "toLabel": "500",
+          "toHex": "#737373"
+        },
+        {
+          "fromLabel": "700",
+          "fromHex": "#404040",
+          "angle": "45deg",
+          "toLabel": "600",
+          "toHex": "#525252"
+        },
+        {
+          "fromLabel": "800",
+          "fromHex": "#262626",
+          "angle": "45deg",
+          "toLabel": "600",
+          "toHex": "#525252"
+        },
+        {
+          "fromLabel": "800",
+          "fromHex": "#262626",
+          "angle": "90deg",
+          "toLabel": "600",
+          "toHex": "#525252"
+        },
+        {
+          "fromLabel": "800",
+          "fromHex": "#262626",
+          "angle": "26.5deg",
+          "toLabel": "700",
+          "toHex": "#404040"
+        },
+        {
+          "fromLabel": "900",
+          "fromHex": "#171717",
+          "angle": "45deg",
+          "toLabel": "600",
+          "toHex": "#525252"
+        },
+        {
+          "fromLabel": "900",
+          "fromHex": "#171717",
+          "angle": "45deg",
+          "toLabel": "700",
+          "toHex": "#404040"
+        },
+        {
+          "fromLabel": "50",
+          "fromHex": "#FAFAFA",
+          "angle": "180deg",
+          "toLabel": "white",
+          "toHex": "#FFFFFF"
+        },
+        {
+          "fromLabel": "100",
+          "fromHex": "#F5F5F5",
+          "angle": "180deg",
+          "toLabel": "white",
+          "toHex": "#FFFFFF"
+        },
+        {
+          "fromLabel": "100",
+          "fromHex": "#F5F5F5",
+          "angle": "180deg",
+          "toLabel": "50",
+          "toHex": "#FAFAFA"
+        },
+        {
+          "fromLabel": "200",
+          "fromHex": "#E5E5E5",
+          "angle": "180deg",
+          "toLabel": "50",
+          "toHex": "#FAFAFA"
+        },
+        {
+          "fromLabel": "200",
+          "fromHex": "#E5E5E5",
+          "angle": "180deg",
+          "toLabel": "100",
+          "toHex": "#F5F5F5"
+        },
+        {
+          "fromLabel": "white",
+          "fromHex": "#FFFFFF",
+          "angle": "180deg",
+          "toLabel": "50",
+          "toHex": "#FAFAFA"
+        },
+        {
+          "fromLabel": "50",
+          "fromHex": "#FAFAFA",
+          "angle": "180deg",
+          "toLabel": "100",
+          "toHex": "#F5F5F5"
+        }
+      ]
+    },
+    {
+      "name": "Brand gradients",
+      "desc": "The brand color is your \"primary\" color, and is used across all interactive elements such as buttons, links, inputs, etc. This color can define the overall feel and can elicit emotion.",
+      "items": [
+        {
+          "fromLabel": "600",
+          "fromHex": "#7F56D9",
+          "angle": "90deg",
+          "toLabel": "500",
+          "toHex": "#9E77ED"
+        },
+        {
+          "fromLabel": "700",
+          "fromHex": "#6941C6",
+          "angle": "45deg",
+          "toLabel": "600",
+          "toHex": "#7F56D9"
+        },
+        {
+          "fromLabel": "800",
+          "fromHex": "#53389E",
+          "angle": "45deg",
+          "toLabel": "600",
+          "toHex": "#7F56D9"
+        },
+        {
+          "fromLabel": "800",
+          "fromHex": "#53389E",
+          "angle": "90deg",
+          "toLabel": "600",
+          "toHex": "#7F56D9"
+        },
+        {
+          "fromLabel": "800",
+          "fromHex": "#53389E",
+          "angle": "26.5deg",
+          "toLabel": "700",
+          "toHex": "#6941C6"
+        },
+        {
+          "fromLabel": "900",
+          "fromHex": "#42307D",
+          "angle": "45deg",
+          "toLabel": "600",
+          "toHex": "#7F56D9"
+        },
+        {
+          "fromLabel": "900",
+          "fromHex": "#42307D",
+          "angle": "45deg",
+          "toLabel": "700",
+          "toHex": "#6941C6"
+        }
+      ]
+    },
+    {
+      "name": "Linear gradients",
+      "desc": "Colorful linear gradients are useful for backgrounds and making objects stand out by adding depth.",
+      "items": [
+        {
+          "fromLabel": "01",
+          "fromHex": "#A5C0EE",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#FBC5EC"
+        },
+        {
+          "fromLabel": "02",
+          "fromHex": "#FBC2EB",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#A18CD1"
+        },
+        {
+          "fromLabel": "03",
+          "fromHex": "#FFD1FF",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#FAD0C4"
+        },
+        {
+          "fromLabel": "04",
+          "fromHex": "#FAD0C4",
+          "angle": "225deg",
+          "toLabel": "",
+          "toHex": "#FF9A9E"
+        },
+        {
+          "fromLabel": "05",
+          "fromHex": "#FCB69F",
+          "angle": "270deg",
+          "toLabel": "",
+          "toHex": "#FFECD2"
+        },
+        {
+          "fromLabel": "06",
+          "fromHex": "#FECFEF",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#FF989C"
+        },
+        {
+          "fromLabel": "07",
+          "fromHex": "#FF9DE4",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFEAF6"
+        },
+        {
+          "fromLabel": "08",
+          "fromHex": "#E6DEE9",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#FDCAF1"
+        },
+        {
+          "fromLabel": "09",
+          "fromHex": "#A6C0FE",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFEAF6"
+        },
+        {
+          "fromLabel": "10",
+          "fromHex": "#CFC7F8",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#EBBBA7"
+        },
+        {
+          "fromLabel": "11",
+          "fromHex": "#FCCB90",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#D57EEB"
+        },
+        {
+          "fromLabel": "12",
+          "fromHex": "#7B6AE0",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFBB89"
+        },
+        {
+          "fromLabel": "13",
+          "fromHex": "#E0C3FC",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#8EC5FC"
+        },
+        {
+          "fromLabel": "14",
+          "fromHex": "#FED6E3",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#A8EDEA"
+        },
+        {
+          "fromLabel": "15",
+          "fromHex": "#F5F7FA",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#C3CFE2"
+        },
+        {
+          "fromLabel": "16",
+          "fromHex": "#DFD1C5",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFF6EB"
+        },
+        {
+          "fromLabel": "17",
+          "fromHex": "#FFF6B7",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#FB758A"
+        },
+        {
+          "fromLabel": "18",
+          "fromHex": "#FF7EC7",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFED46"
+        },
+        {
+          "fromLabel": "19",
+          "fromHex": "#FEAFA8",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#F5EFEF"
+        },
+        {
+          "fromLabel": "20",
+          "fromHex": "#FBFCDB",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#E9DEFA"
+        },
+        {
+          "fromLabel": "21",
+          "fromHex": "#FFF1EB",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#ACE0F9"
+        },
+        {
+          "fromLabel": "22",
+          "fromHex": "#C1DFC4",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#DEECDD"
+        },
+        {
+          "fromLabel": "23",
+          "fromHex": "#A1C4FD",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#C2E9FB"
+        },
+        {
+          "fromLabel": "24",
+          "fromHex": "#ACCBEE",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#E7F0FD"
+        },
+        {
+          "fromLabel": "25",
+          "fromHex": "#84FAB0",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#ACCBEE"
+        },
+        {
+          "fromLabel": "26",
+          "fromHex": "#39A0FF",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#8FFF85"
+        },
+        {
+          "fromLabel": "27",
+          "fromHex": "#74EBD5",
+          "angle": "270deg",
+          "toLabel": "",
+          "toHex": "#9FACE6"
+        },
+        {
+          "fromLabel": "28",
+          "fromHex": "#4A879A",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#C5EDF5"
+        },
+        {
+          "fromLabel": "29",
+          "fromHex": "#9890E3",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#B1F4CF"
+        },
+        {
+          "fromLabel": "30",
+          "fromHex": "#7CDADA",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#F697AA"
+        },
+        {
+          "fromLabel": "31",
+          "fromHex": "#B1FF96",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFADF7"
+        },
+        {
+          "fromLabel": "32",
+          "fromHex": "#96FBC4",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#F9F586"
+        },
+        {
+          "fromLabel": "33",
+          "fromHex": "#4DEF8E",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFEB3A"
+        },
+        {
+          "fromLabel": "34",
+          "fromHex": "#F0FF00",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#58CFFB"
+        },
+        {
+          "fromLabel": "35",
+          "fromHex": "#D1FDFF",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#FDDB92"
+        },
+        {
+          "fromLabel": "36",
+          "fromHex": "#EBC0FD",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#D9DED8"
+        },
+        {
+          "fromLabel": "37",
+          "fromHex": "#FFA4F6",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#B7DCFF"
+        },
+        {
+          "fromLabel": "38",
+          "fromHex": "#CD9CF2",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#F6F3FF"
+        },
+        {
+          "fromLabel": "39",
+          "fromHex": "#F5C8F5",
+          "angle": "315deg",
+          "toLabel": "",
+          "toHex": "#DADDFA"
+        },
+        {
+          "fromLabel": "40",
+          "fromHex": "#E6DEE9",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#BDC2E8"
+        },
+        {
+          "fromLabel": "41",
+          "fromHex": "#6A85B6",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#BAC8E0"
+        },
+        {
+          "fromLabel": "42",
+          "fromHex": "#8B8B8B",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#EAEAEA"
+        },
+        {
+          "fromLabel": "43",
+          "fromHex": "#E2B0FF",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#9F44D3"
+        },
+        {
+          "fromLabel": "44",
+          "fromHex": "#CE9FFC",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#7367F0"
+        },
+        {
+          "fromLabel": "45",
+          "fromHex": "#72EDF2",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#5151E5"
+        },
+        {
+          "fromLabel": "46",
+          "fromHex": "#A3BDED",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#6991C7"
+        },
+        {
+          "fromLabel": "47",
+          "fromHex": "#FBC8D4",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#9795F0"
+        },
+        {
+          "fromLabel": "48",
+          "fromHex": "#A7A6CB",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#8989BA"
+        },
+        {
+          "fromLabel": "49",
+          "fromHex": "#D9AFD9",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#97D9E1"
+        },
+        {
+          "fromLabel": "50",
+          "fromHex": "#81FFEF",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#F067B4"
+        },
+        {
+          "fromLabel": "51",
+          "fromHex": "#DCB0ED",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#9999CC"
+        },
+        {
+          "fromLabel": "52",
+          "fromHex": "#FFF5C3",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#9452A5"
+        },
+        {
+          "fromLabel": "53",
+          "fromHex": "#F1CA74",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#A64DB6"
+        },
+        {
+          "fromLabel": "54",
+          "fromHex": "#4D6AD0",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FF9D7E"
+        },
+        {
+          "fromLabel": "55",
+          "fromHex": "#FFCF71",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#2376DD"
+        },
+        {
+          "fromLabel": "56",
+          "fromHex": "#E8D07A",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#5312D6"
+        },
+        {
+          "fromLabel": "57",
+          "fromHex": "#BFD9FE",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#DF89B5"
+        },
+        {
+          "fromLabel": "58",
+          "fromHex": "#FA71CD",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#C471F5"
+        },
+        {
+          "fromLabel": "59",
+          "fromHex": "#43CBFF",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#9708CC"
+        },
+        {
+          "fromLabel": "60",
+          "fromHex": "#7579FF",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#B224EF"
+        },
+        {
+          "fromLabel": "61",
+          "fromHex": "#AD00FE",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#00E0EE"
+        },
+        {
+          "fromLabel": "62",
+          "fromHex": "#89F7FE",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#66A6FF"
+        },
+        {
+          "fromLabel": "63",
+          "fromHex": "#009EFD",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#2AF598"
+        },
+        {
+          "fromLabel": "64",
+          "fromHex": "#FFB800",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFF500"
+        },
+        {
+          "fromLabel": "65",
+          "fromHex": "#FFA8A8",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#FCFF00"
+        },
+        {
+          "fromLabel": "66",
+          "fromHex": "#FF7A00",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#FFD439"
+        },
+        {
+          "fromLabel": "67",
+          "fromHex": "#FFD3A5",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#FD6585"
+        },
+        {
+          "fromLabel": "68",
+          "fromHex": "#F9D423",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#E14FAD"
+        },
+        {
+          "fromLabel": "69",
+          "fromHex": "#F74FAC",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#FCB24F"
+        },
+        {
+          "fromLabel": "70",
+          "fromHex": "#F49062",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#FD371F"
+        },
+        {
+          "fromLabel": "71",
+          "fromHex": "#FF6C6C",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#DD7BFF"
+        },
+        {
+          "fromLabel": "72",
+          "fromHex": "#F97794",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#623AA2"
+        },
+        {
+          "fromLabel": "73",
+          "fromHex": "#C569CF",
+          "angle": "180deg",
+          "toLabel": "",
+          "toHex": "#EE609C"
+        },
+        {
+          "fromLabel": "74",
+          "fromHex": "#C7EAFD",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#E8198B"
+        },
+        {
+          "fromLabel": "75",
+          "fromHex": "#F093FB",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#F5576C"
+        },
+        {
+          "fromLabel": "76",
+          "fromHex": "#F6CEEC",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#D939CD"
+        },
+        {
+          "fromLabel": "77",
+          "fromHex": "#EE9AE5",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#5961F9"
+        },
+        {
+          "fromLabel": "78",
+          "fromHex": "#6A11CB",
+          "angle": "270deg",
+          "toLabel": "",
+          "toHex": "#2575FC"
+        },
+        {
+          "fromLabel": "79",
+          "fromHex": "#0017E4",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#3793FF"
+        },
+        {
+          "fromLabel": "80",
+          "fromHex": "#00C6FB",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#005BEA"
+        },
+        {
+          "fromLabel": "81",
+          "fromHex": "#4B73FF",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#7CF7FF"
+        },
+        {
+          "fromLabel": "82",
+          "fromHex": "#5EFCE8",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#736EFE"
+        },
+        {
+          "fromLabel": "83",
+          "fromHex": "#7028E4",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#E5B2CA"
+        },
+        {
+          "fromLabel": "84",
+          "fromHex": "#7873F5",
+          "angle": "90deg",
+          "toLabel": "",
+          "toHex": "#EC77AB"
+        },
+        {
+          "fromLabel": "85",
+          "fromHex": "#B01EFF",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#E1467C"
+        },
+        {
+          "fromLabel": "86",
+          "fromHex": "#D079EE",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#8A88FB"
+        },
+        {
+          "fromLabel": "87",
+          "fromHex": "#C99FFF",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#981ED2"
+        },
+        {
+          "fromLabel": "88",
+          "fromHex": "#9B23EA",
+          "angle": "0deg",
+          "toLabel": "",
+          "toHex": "#5F72BD"
+        },
+        {
+          "fromLabel": "89",
+          "fromHex": "#B39FFF",
+          "angle": "135deg",
+          "toLabel": "",
+          "toHex": "#6A1ED2"
+        },
+        {
+          "fromLabel": "90",
+          "fromHex": "#4300B1",
+          "angle": "45deg",
+          "toLabel": "",
+          "toHex": "#A531DC"
+        },
+        {
+          "fromLabel": "91",
+          "fromHex": "#764BA2",
+          "angle": "315deg",
+          "toLabel": "",
+          "toHex": "#667EEA"
+        }
+      ]
+    }
+  ]
+}

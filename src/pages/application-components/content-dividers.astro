@@ -1,0 +1,21 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import ContentDivider from "@/components/application/ContentDivider.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "content-dividers")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Separatory treści z etykietą, odznaką lub przyciskiem akcji.">
+  <ComponentPreview title="Content Dividers">
+    <div class="space-y-8 py-4">
+      <ContentDivider label="Today" />
+      <ContentDivider badgeText="New updates" />
+      <ContentDivider buttonLabel="Show more" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

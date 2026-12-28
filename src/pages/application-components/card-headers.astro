@@ -1,0 +1,24 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import CardHeader from "@/components/application/CardHeader.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "card-headers")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Nagłówki kart z odznaką, awatarem, przyciskami akcji i menu kontekstowym.">
+  <ComponentPreview title="Card Headers">
+    <div class="space-y-6">
+      <div class="rounded-xl border border-neutral-200 bg-white">
+        <CardHeader title="Team members" badgeText="100 users" description="Manage your team members and their account permissions here." />
+      </div>
+      <div class="rounded-xl border border-neutral-200 bg-white">
+        <CardHeader title="Olivia Rhye" badgeText="Admin" avatarSrc="/assets/avatars-users/Image-1.jpg" description="olivia@untitledui.com" />
+      </div>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

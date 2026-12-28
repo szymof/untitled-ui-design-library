@@ -1,0 +1,72 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import BackgroundPattern from "@/components/shared/BackgroundPattern.astro";
+import BackgroundOverlay from "@/components/shared/BackgroundOverlay.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+import { getPublicAssetList } from "@/utils/assets";
+
+const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "background-patterns")!;
+const fullWidthPatterns = getPublicAssetList("assets/background-patterns");
+const decorativePatterns = getPublicAssetList("assets/background-patterns-decorative");
+const overlays = ["default", "subtle", "heavy", "solid", "light"] as const;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Shared Assets"
+  description="20 wzorów tła SVG (full-width i decorative) oraz 5 wariantów nakładki BackgroundOverlay."
+  tabs={item.tabs}
+>
+  <div id="panel-background-patterns" role="tabpanel" aria-labelledby="tab-background-patterns" class="divide-y divide-neutral-200">
+    <ComponentPreview title={`Decorative Patterns (${decorativePatterns.length})`}>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {decorativePatterns.map((file) => {
+          const name = file.replace(/\.svg$/i, "");
+          return (
+            <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+              <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50">
+                <BackgroundPattern name={name} decorative class="max-h-28 w-auto" />
+              </div>
+              <span class="body-xs font-medium text-neutral-700">{name}</span>
+            </div>
+          );
+        })}
+      </div>
+    </ComponentPreview>
+
+    <ComponentPreview title={`Full-Width Patterns (${fullWidthPatterns.length})`}>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {fullWidthPatterns.map((file) => {
+          const name = file.replace(/\.svg$/i, "");
+          return (
+            <div class="flex flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+              <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50">
+                <BackgroundPattern name={name} decorative={false} class="h-full w-full object-cover" />
+              </div>
+              <span class="body-xs font-medium text-neutral-700">{name}</span>
+            </div>
+          );
+        })}
+      </div>
+    </ComponentPreview>
+  </div>
+
+  <div id="panel-background-overlay" role="tabpanel" aria-labelledby="tab-background-overlay" hidden>
+    <ComponentPreview title="Background Overlay Variants">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {overlays.map((variant) => (
+          <div class="relative h-44 overflow-hidden rounded-xl border border-neutral-200">
+            <img src="/assets/misc-assets/light-desktop.png" alt="" class="h-full w-full object-cover" />
+            <BackgroundOverlay variant={variant} class="absolute inset-0 flex items-center justify-center">
+              <span class="badge badge-md badge-pill badge-gray">{variant}</span>
+            </BackgroundOverlay>
+          </div>
+        ))}
+      </div>
+    </ComponentPreview>
+  </div>
+  </PageTemplate>
+</DocsLayout>

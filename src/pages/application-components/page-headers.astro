@@ -1,0 +1,36 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import PageHeader from "@/components/application/PageHeader.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "page-headers")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Nagłówki stron z banerem gradientowym, okruszkami, awatarem i wyszukiwarką.">
+  <ComponentPreview title="Page Headers">
+    <div class="space-y-10">
+      <PageHeader
+        title="Team settings"
+        subtitle="Manage your team members and their account permissions here."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Settings", href: "#" },
+          { label: "Team", current: true },
+        ]}
+        showSearch
+      />
+      <PageHeader
+        title="Olivia Rhye"
+        subtitle="olivia@untitledui.com"
+        avatarSrc="/assets/avatars-users/Image-1.jpg"
+        bannerGradient
+        primaryActionLabel="Follow"
+        secondaryActionLabel="Share"
+      />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

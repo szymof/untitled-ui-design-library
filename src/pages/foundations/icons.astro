@@ -1,0 +1,111 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import Input from "@/components/base/Input.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+import { getFoundationIconCatalog } from "@/utils/assets";
+
+const item = NAV_GROUPS.find((g) => g.id === "foundations")!.items.find((i) => i.id === "icons")!;
+const categories = getFoundationIconCatalog();
+const totalIcons = categories.reduce((sum, c) => sum + c.icons.length, 0);
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Foundations"
+    description={`Katalog ${totalIcons} ikon SVG w ${categories.length} kategoriach (renderowanych przez <Icon />).`}
+    tabs={item.tabs}
+    tabCounts={{ icons: totalIcons }}
+  >
+    <div id="panel-icons" role="tabpanel" aria-labelledby="tab-icons" class="space-y-4">
+      <div class="flex flex-col gap-3 border-b border-neutral-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-(--container-paragraph)">
+          <h2 class="text-md font-semibold text-neutral-900">Biblioteka ikon</h2>
+          <p class="mt-0.5 body-sm text-neutral-600">Filtruj po nazwie pliku lub kategorii.</p>
+        </div>
+
+        <div class="w-full sm:w-72">
+          <label for="icon-search" class="sr-only">Szukaj ikony</label>
+          <Input
+            id="icon-search"
+            type="search"
+            leadingIcon="general/search-lg"
+            placeholder={`Szukaj wśród ${totalIcons} ikon...`}
+          />
+        </div>
+      </div>
+
+      <div class="divide-y divide-neutral-200">
+        {categories.map((cat) => (
+          <ComponentPreview title={cat.label} badge={`${cat.icons.length}`} class="icon-category-block">
+            <div class="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10">
+              {cat.icons.map((iconName) => {
+                const fullName = `${cat.category}/${iconName}`;
+                return (
+                  <button
+                    type="button"
+                    data-icon-card={fullName}
+                    class="group flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40 focus-visible:outline-none focus-visible:focus-ring"
+                    title={`Kopiuj: ${fullName}`}
+                  >
+                    <Icon name={fullName} size="lg" class="text-neutral-700 group-hover:text-brand-700" />
+                    <span class="w-full truncate body-xs text-neutral-600">{iconName}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </ComponentPreview>
+        ))}
+      </div>
+    </div>
+
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="foundations/icons.notes.html" />
+    </div>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  const searchInput = document.getElementById("icon-search") as HTMLInputElement | null;
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll<HTMLElement>(".icon-category-block").forEach((block) => {
+        let visibleInBlock = 0;
+        block.querySelectorAll<HTMLElement>("[data-icon-card]").forEach((card) => {
+          const name = (card.dataset.iconCard || "").toLowerCase();
+          const match = !q || name.includes(q);
+          card.hidden = !match;
+          if (match) visibleInBlock += 1;
+        });
+        block.hidden = visibleInBlock === 0;
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-icon-card]").forEach((card) => {
+    card.addEventListener("click", async () => {
+      const name = card.dataset.iconCard;
+      if (!name) return;
+      try {
+        await navigator.clipboard.writeText(name);
+        const label = card.querySelector("span");
+        if (label) {
+          const orig = label.textContent;
+          label.textContent = "Copied!";
+          card.classList.add("border-brand-500", "bg-brand-50");
+          setTimeout(() => {
+            label.textContent = orig;
+            card.classList.remove("border-brand-500", "bg-brand-50");
+          }, 1200);
+        }
+      } catch {
+        // Ignore clipboard errors in non-secure contexts
+      }
+    });
+  });
+</script>

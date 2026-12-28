@@ -1,0 +1,48 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import InlineCTA from "@/components/application/InlineCTA.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "inline-ctas")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Karty Inline CTA: powiadomienia, zapis e-mail, zmiana planu oraz faktura.">
+    <div class="space-y-4">
+      <InlineCTA
+        variant="announcement"
+        title="We’ve just released a new update!"
+        description="Check out the all new dashboard view. Pages and exports now load faster."
+        primaryLabel="View update"
+        secondaryLabel="Dismiss"
+      />
+      <InlineCTA
+        variant="upgrade"
+        title="You’ve almost reached your limit"
+        description="You have used 80% of your available spots. Upgrade plan to add more."
+        primaryLabel="Upgrade plan"
+        secondaryLabel="Dismiss"
+      />
+      <InlineCTA
+        variant="email"
+        title="Stay up to date with product updates"
+        description="Get notified when new components ship."
+        primaryLabel="Subscribe"
+      />
+      <InlineCTA
+        variant="payment"
+        title="Payment method"
+        description="Change how you pay for your plan."
+        primaryLabel="Edit"
+      />
+      <InlineCTA
+        variant="invoice"
+        title="Invoice #007 — Dec 2026"
+        description="Paid on Dec 15, 2026 • $20.00"
+        primaryLabel="Download"
+        secondaryLabel="View"
+      />
+    </div>
+  </PageTemplate>
+</DocsLayout>

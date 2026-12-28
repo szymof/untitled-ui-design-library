@@ -1,0 +1,85 @@
+---
+export interface Props {
+  variant?: "line" | "circle" | "dots";
+  size?: "sm" | "md" | "lg" | "xl";
+  label?: string;
+  class?: string;
+}
+
+const {
+  variant = "circle",
+  size = "md",
+  label = "Loading...",
+  class: className = "",
+} = Astro.props;
+
+const dims: Record<string, number> = { sm: 32, md: 48, lg: 56, xl: 64 };
+const strokeMap: Record<string, number> = { sm: 4, md: 6, lg: 6, xl: 8 };
+const px = dims[size] ?? 48;
+const strokeWidth = strokeMap[size] ?? 6;
+const labelClass = size === "lg" || size === "xl" ? "text-lg font-medium text-neutral-700" : "text-sm font-medium text-neutral-700";
+const dotAngles = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<div role="status" aria-live="polite" class:list={["inline-flex flex-col items-center gap-3", className]}>
+  {variant === "dots" ? (
+    <svg width={px} height={px} viewBox="0 0 48 48" fill="none" class="loading-dots-pulse" aria-hidden="true">
+      {dotAngles.map((i) => {
+        const angle = (i * 30 * Math.PI) / 180;
+        const cx = 24 + 18 * Math.cos(angle);
+        const cy = 24 + 18 * Math.sin(angle);
+        return (
+          <circle
+            cx={cx.toFixed(2)}
+            cy={cy.toFixed(2)}
+            r="3"
+            fill="var(--color-brand-600)"
+            style={`--i:${i};`}
+          />
+        );
+      })}
+    </svg>
+  ) : variant === "line" ? (
+    <svg
+      width={px}
+      height={px}
+      viewBox="0 0 48 48"
+      fill="none"
+      class="loading-spinner"
+      aria-hidden="true"
+    >
+      <circle cx="24" cy="24" r="20" stroke="var(--color-neutral-100)" stroke-width={strokeWidth} />
+      <circle
+        cx="24"
+        cy="24"
+        r="20"
+        stroke="var(--color-brand-600)"
+        stroke-width={strokeWidth}
+        stroke-linecap="round"
+        pathLength="100"
+        stroke-dasharray="26 74"
+      />
+    </svg>
+  ) : (
+    <svg
+      width={px}
+      height={px}
+      viewBox="0 0 48 48"
+      fill="none"
+      class="loading-spinner"
+      aria-hidden="true"
+    >
+      <circle
+        cx="24"
+        cy="24"
+        r="20"
+        stroke="var(--color-brand-600)"
+        stroke-width={strokeWidth}
+        stroke-linecap="round"
+        pathLength="100"
+        stroke-dasharray="72 28"
+      />
+    </svg>
+  )}
+  {label && <span class={labelClass}>{label}</span>}
+</div>

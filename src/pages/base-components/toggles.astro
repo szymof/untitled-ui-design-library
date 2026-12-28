@@ -1,0 +1,32 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Toggle from "@/components/base/Toggle.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "toggles")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Przełączniki (input type='checkbox' role='switch') w rozmiarach sm i md."
+>
+  <ComponentPreview title="Toggle Switches">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div class="space-y-4">
+        <Toggle size="sm" label="Remember me (sm)" description="Save my login details for next time." />
+        <Toggle size="sm" checked label="Notifications enabled" />
+        <Toggle size="sm" disabled label="Disabled off" />
+      </div>
+      <div class="space-y-4">
+        <Toggle size="md" label="Dark mode (md)" description="Use system appearance preference." />
+        <Toggle size="md" checked label="Auto-save enabled" />
+        <Toggle size="md" disabled checked label="Disabled on" />
+      </div>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

@@ -1,0 +1,33 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Modal from "@/components/application/Modal.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "modals")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Okna modalne oparte o natywny <dialog closedby='any'> z focus trap i Escape.">
+  <ComponentPreview title="Modal Dialogs (Interactive)">
+    <div class="flex flex-wrap gap-4">
+      <Modal
+        client:load
+        triggerLabel="Open publish modal"
+        title="Blog post published"
+        description="This blog post has been published. Team members will be able to edit this post and republish changes."
+        confirmLabel="Confirm"
+      />
+      <Modal
+        client:load
+        variant="destructive"
+        triggerLabel="Open delete modal"
+        title="Delete blog post"
+        description="Are you sure you want to delete this post? This action cannot be undone."
+        confirmLabel="Delete"
+      />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

@@ -1,0 +1,38 @@
+---
+import Avatar from "./Avatar.astro";
+import CloseButton from "./CloseButton.astro";
+import Checkbox from "./Checkbox.astro";
+
+export interface Props {
+  size?: "sm" | "md" | "lg";
+  dot?: boolean;
+  avatarSrc?: string;
+  count?: number;
+  dismissible?: boolean;
+  selectable?: boolean;
+  checked?: boolean;
+  class?: string;
+}
+
+const {
+  size = "md",
+  dot = false,
+  avatarSrc,
+  count,
+  dismissible = false,
+  selectable = false,
+  checked = false,
+  class: className = "",
+} = Astro.props;
+
+const TagEl = selectable ? "label" : "span";
+---
+
+<TagEl class:list={["tag-chip", `tag-${size}`, className]} data-tag-chip>
+  {selectable && <Checkbox size="sm" checked={checked} />}
+  {dot && <span class="size-2 rounded-full bg-success-500" aria-hidden="true" />}
+  {avatarSrc && <Avatar src={avatarSrc} size="xs" class="!size-4" />}
+  <span><slot /></span>
+  {typeof count === "number" && <span class="tag-count">{count}</span>}
+  {dismissible && <CloseButton size="sm" label="Usuń tag" class="tag-close" />}
+</TagEl>

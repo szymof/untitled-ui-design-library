@@ -1,0 +1,22 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import CodeSnippet from "@/components/application/CodeSnippet.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "code-snippets")!;
+const sampleCode = `import Button from "@/components/base/Button.astro";
+
+export function renderAction() {
+  return <Button variant="primary" size="md">Save changes</Button>;
+}`;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Bloki kodu z numeracją linii i kopiowaniem do schowka.">
+  <ComponentPreview title="Code Snippet">
+    <CodeSnippet code={sampleCode} language="Astro / TypeScript" />
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

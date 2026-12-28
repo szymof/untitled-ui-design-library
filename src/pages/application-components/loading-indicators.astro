@@ -1,0 +1,22 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LoadingIndicator from "@/components/application/LoadingIndicator.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "loading-indicators")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Wskaźniki ładowania z obsługą prefers-reduced-motion i role='status'.">
+  <ComponentPreview title="Loading Indicators">
+    <div class="flex flex-wrap items-center gap-12 py-4">
+      <LoadingIndicator variant="line" size="sm" label="Submitting..." />
+      <LoadingIndicator variant="circle" size="md" label="Loading data..." />
+      <LoadingIndicator variant="dots" size="lg" label="Syncing..." />
+      <LoadingIndicator variant="circle" size="xl" label="Processing..." />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

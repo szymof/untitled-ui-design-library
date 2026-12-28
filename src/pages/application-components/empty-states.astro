@@ -1,0 +1,42 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import EmptyState from "@/components/application/EmptyState.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "empty-states")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Stany puste w rozmiarach sm–lg oraz wytyczne UX w zakładce Notes." tabs={item.tabs}>
+  <div id="panel-empty-states" role="tabpanel" aria-labelledby="tab-empty-states">
+    <ComponentPreview title="Empty States">
+      <div class="space-y-8 divide-y divide-neutral-200">
+        <EmptyState
+          variant="modern"
+          title="No projects found"
+          description="Your search “Landing page” did not match any projects. Please try again."
+          size="md"
+        />
+        <EmptyState
+          variant="rings"
+          title="Start by uploading a file"
+          description="Any assets used in projects will live here. Start creating by uploading your files."
+          size="md"
+        />
+        <EmptyState
+          variant="folder"
+          title="No files yet"
+          description="Upload your first file to get started with this folder."
+          size="sm"
+        />
+      </div>
+    </ComponentPreview>
+  </div>
+  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+    <LegacyNotes file="application-components/empty-states.notes.html" />
+  </div>
+  </PageTemplate>
+</DocsLayout>

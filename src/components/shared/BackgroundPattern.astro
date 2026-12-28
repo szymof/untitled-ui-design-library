@@ -1,0 +1,27 @@
+---
+export interface Props {
+  name: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const {
+  name,
+  decorative = true,
+  class: className = "",
+} = Astro.props;
+
+const cleanName = name.replace(/\.svg$/i, "");
+const src = decorative
+  ? `/assets/background-patterns-decorative/${cleanName}.svg`
+  : `/assets/background-patterns/${cleanName}.svg`;
+---
+
+<img
+  src={src}
+  alt=""
+  aria-hidden="true"
+  loading="lazy"
+  decoding="async"
+  class:list={["pointer-events-none select-none", className]}
+/>

@@ -1,0 +1,95 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  variant?:
+    | "primary"
+    | "secondary"
+    | "secondary-color"
+    | "tertiary"
+    | "tertiary-color"
+    | "link-gray"
+    | "link-color"
+    | "destructive-primary"
+    | "destructive-secondary"
+    | "destructive-tertiary"
+    | "destructive-link"
+    | "utility";
+  size?: "sm" | "md" | "lg" | "xl" | "2xl";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  loading?: boolean;
+  iconOnly?: boolean;
+  leadingIcon?: string;
+  trailingIcon?: string;
+  ariaLabel?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = "primary",
+  size = "md",
+  href,
+  type = "button",
+  disabled = false,
+  loading = false,
+  iconOnly = false,
+  leadingIcon,
+  trailingIcon,
+  ariaLabel,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const isLink = typeof href === "string" && href.length > 0;
+const isLinkVariant = variant === "link-gray" || variant === "link-color" || variant === "destructive-link";
+const sizeClass = iconOnly
+  ? `btn-icon-${size}`
+  : isLinkVariant
+    ? `btn-link-${size}`
+    : `btn-${size}`;
+
+const classes = ["btn", sizeClass, `btn-${variant}`, className];
+const iconSize = size === "2xl" ? "lg" : "md";
+---
+
+{isLink ? (
+  <a
+    href={disabled ? undefined : href}
+    aria-disabled={disabled ? "true" : undefined}
+    aria-label={ariaLabel}
+    class:list={classes}
+    {...rest}
+  >
+    {leadingIcon && <Icon name={leadingIcon} size={iconSize} />}
+    <slot />
+    {trailingIcon && <Icon name={trailingIcon} size={iconSize} />}
+  </a>
+) : (
+  <button
+    type={type}
+    disabled={disabled || loading}
+    aria-busy={loading ? "true" : undefined}
+    aria-label={ariaLabel}
+    class:list={classes}
+    {...rest}
+  >
+    {loading ? (
+      <svg
+        class:list={[size === "2xl" ? "size-6" : "size-5", "shrink-0 animate-spin"]}
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
+        <path d="M18 10a8 8 0 0 0-8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    ) : (
+      leadingIcon && <Icon name={leadingIcon} size={iconSize} />
+    )}
+    <slot />
+    {!loading && trailingIcon && <Icon name={trailingIcon} size={iconSize} />}
+  </button>
+)}

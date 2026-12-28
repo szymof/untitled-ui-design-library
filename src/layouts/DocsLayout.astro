@@ -1,0 +1,498 @@
+---
+import "@/styles/main.css";
+import { NAV_GROUPS, type NavTab } from "@/data/navigation";
+import Icon from "@/components/foundations/Icon.astro";
+import Badge from "@/components/base/Badge.astro";
+import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
+import CommandMenu, { type CommandItem } from "@/components/application/CommandMenu.vue";
+
+export interface Props {
+  title: string;
+  group?: string;
+  description?: string;
+  tabs?: NavTab[];
+  activeTab?: string;
+  currentPath?: string;
+  shellOnly?: boolean;
+}
+
+const {
+  title,
+  group,
+  description,
+  tabs = [],
+  activeTab = tabs[0]?.id,
+  currentPath = Astro.url.pathname.replace(/\/?$/, "/") || "/",
+  shellOnly = false,
+} = Astro.props;
+
+const groupIcons: Record<string, string> = {
+  "foundations": "shapes/shapes-01",
+  "base-components": "layout/layout-01",
+  "shared-assets": "images/images-01",
+  "marketing-components": "charts/charts-01",
+  "application-components": "development/development-01",
+};
+
+const commandItems: CommandItem[] = [
+  {
+    id: "home",
+    label: "Przegląd Design Systemu",
+    category: "Overview",
+    href: "/",
+    icon: "general/home-line",
+  },
+  ...NAV_GROUPS.flatMap((navGroup) =>
+    navGroup.items.map((item) => ({
+      id: `${navGroup.id}-${item.id}`,
+      label: item.label,
+      category: navGroup.label,
+      href: item.href,
+      icon: groupIcons[navGroup.id] ?? "layout/layout-01",
+    }))
+  ),
+];
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — UNTILTED_HTML Design System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen overflow-x-clip bg-neutral-50 text-neutral-900 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-700 focus-ring"
+    >
+      Przejdź do treści głównej
+    </a>
+
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden">
+      <a
+        href="/"
+        class="nav-brand-link"
+      >
+        <div class="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white shadow-xs">
+          <Icon name="layout/layout-01" size="sm" />
+        </div>
+        <span class="text-md font-semibold tracking-tight text-neutral-900">UNTILTED_HTML</span>
+        <Badge variant="pill" color="brand" size="sm">v4</Badge>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-open-command-menu
+          class="btn btn-utility btn-sm"
+          aria-label="Szukaj w dokumentacji (⌘K)"
+        >
+          <Icon name="general/search-lg" size="sm" />
+        </button>
+        <button
+          type="button"
+          id="mobile-sidebar-open"
+          class="btn btn-utility btn-sm"
+          aria-expanded="false"
+          aria-controls="mobile-sidebar-dialog"
+          aria-label="Otwórz nawigację"
+        >
+          <Icon name="general/menu-01" size="md" />
+        </button>
+      </div>
+    </header>
+
+    <!-- App Shell Container -->
+    <div class="flex min-h-screen flex-col lg:flex-row">
+      <!-- Desktop Floating Sidebar -->
+      <aside
+        id="docs-sidebar"
+        aria-label="Nawigacja główna"
+        class="hidden lg:sticky lg:top-3 lg:m-3 lg:flex lg:h-[calc(100vh-1.5rem)] lg:w-[280px] lg:shrink-0 lg:flex-col lg:overflow-hidden lg:rounded-2xl lg:border lg:border-neutral-200 lg:bg-white lg:shadow-xs"
+      >
+        <!-- Sidebar Header + Search ⌘K -->
+        <div class="space-y-4 px-4 pt-5 pb-3">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <a
+              href="/"
+              class="nav-brand-link group"
+            >
+              <div class="flex size-7 items-center justify-center rounded-lg bg-brand-600 text-white shadow-xs">
+                <Icon name="layout/layout-01" size="xs" />
+              </div>
+              <span class="text-md font-semibold tracking-tight text-neutral-900">UNTILTED_HTML</span>
+            </a>
+            <Badge variant="pill" color="gray" size="sm">v4</Badge>
+          </div>
+
+          <CommandMenu
+            client:load
+            triggerVariant="sidebar"
+            placeholder="Szukaj spośród 56 stron..."
+            showStatus={false}
+            items={commandItems}
+          />
+        </div>
+
+        <!-- Collapsible Category Groups -->
+        <nav
+          id="sidebar-nav"
+          aria-label="Kategorie komponentów i fundamentów"
+          class="flex-1 space-y-1 overflow-y-auto px-3 py-2"
+        >
+          <a
+            href="/"
+            aria-current={currentPath === "/" ? "page" : undefined}
+            class:list={[
+              "nav-item justify-start",
+              currentPath === "/" && "is-active",
+            ]}
+          >
+            <Icon name="general/home-line" size="sm" class="text-neutral-500" />
+            <span>Przegląd systemu</span>
+          </a>
+
+          {NAV_GROUPS.map((navGroup) => {
+            const isGroupActive = navGroup.items.some((item) => item.href === currentPath);
+            const groupIcon = groupIcons[navGroup.id] ?? "layout/layout-01";
+            return (
+              <details class="group/nav" open={isGroupActive}>
+                <summary class="nav-item list-none [&::-webkit-details-marker]:hidden">
+                  <span class="flex min-w-0 items-center gap-2.5">
+                    <Icon name={groupIcon} size="sm" class="text-neutral-500" />
+                    <span class="truncate">{navGroup.label}</span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-1.5">
+                    <Badge variant="pill" color="gray" size="sm">
+                      {navGroup.items.length}
+                    </Badge>
+                    <Icon
+                      name="arrows/chevron-right"
+                      size="xs"
+                      class="text-neutral-400 transition-transform duration-150 group-open/nav:rotate-90"
+                    />
+                  </span>
+                </summary>
+
+                <ul class="mt-0.5 space-y-0.5 pl-7">
+                  {navGroup.items.map((item) => {
+                    const isActive = currentPath === item.href;
+                    return (
+                      <li>
+                        <a
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                          class:list={[
+                            "nav-item nav-item-subtle",
+                            isActive && "is-active",
+                          ]}
+                        >
+                          <span class="truncate">{item.label}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            );
+          })}
+        </nav>
+
+        <!-- Bottom Utility Links & Footer Card -->
+        <div class="p-3 space-y-3">
+          <div class="space-y-0.5">
+            <a
+              href="/foundations/colors/"
+              class="nav-item nav-item-subtle justify-start"
+            >
+              <Icon name="general/info-circle" size="sm" class="text-neutral-500" />
+              <span>Fundamenty i tokeny</span>
+            </a>
+            <button
+              type="button"
+              data-open-command-menu
+              class="nav-item nav-item-subtle w-full text-left"
+            >
+              <span class="flex items-center gap-2.5">
+                <Icon name="general/settings-01" size="sm" class="text-neutral-500" />
+                <span>Szybka nawigacja</span>
+              </span>
+              <kbd class="command-kbd">⌘K</kbd>
+            </button>
+          </div>
+
+          <div class="rounded-xl border border-neutral-200 bg-white p-3 shadow-xs">
+            <AvatarLabelGroup
+              name="UNTILTED_HTML"
+              subtitle="v4.0 • Astro + Vue"
+              initials="UH"
+              size="sm"
+              status="online"
+            />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mobile Navigation Drawer -->
+      <dialog
+        id="mobile-sidebar-dialog"
+        closedby="any"
+        aria-label="Menu nawigacji"
+        class="fixed inset-y-0 left-0 m-0 h-dvh max-h-dvh w-80 max-w-[calc(100vw-3rem)] border-r border-neutral-200 bg-white p-0 shadow-2xl backdrop:bg-neutral-950/60 backdrop:backdrop-blur-xs lg:hidden"
+      >
+        <div class="flex h-full flex-col">
+          <div class="flex items-center justify-between border-b border-neutral-200 p-4">
+            <a
+              href="/"
+              class="nav-brand-link"
+            >
+              <div class="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white shadow-xs">
+                <Icon name="layout/layout-01" size="sm" />
+              </div>
+              <span class="text-sm font-semibold text-neutral-900">UNTILTED_HTML</span>
+            </a>
+            <button
+              type="button"
+              id="mobile-sidebar-close"
+              class="btn btn-utility btn-sm"
+              aria-label="Zamknij nawigację"
+            >
+              <Icon name="general/x-close" size="md" />
+            </button>
+          </div>
+
+          <div class="border-b border-neutral-200 p-3">
+            <button
+              type="button"
+              data-open-command-menu
+              class="nav-search-trigger"
+            >
+              <span class="flex items-center gap-2">
+                <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                <span>Search</span>
+              </span>
+              <kbd class="command-kbd">⌘K</kbd>
+            </button>
+          </div>
+
+          <nav aria-label="Mobilna nawigacja kategorii" class="flex-1 space-y-1.5 overflow-y-auto p-3">
+            <a
+              href="/"
+              aria-current={currentPath === "/" ? "page" : undefined}
+              class:list={[
+                "nav-item nav-item-brand justify-start",
+                currentPath === "/" && "is-active",
+              ]}
+            >
+              <Icon name="general/home-line" size="sm" class="text-neutral-500" />
+              <span>Przegląd systemu</span>
+            </a>
+
+            {NAV_GROUPS.map((navGroup) => {
+              const isGroupActive = navGroup.items.some((item) => item.href === currentPath);
+              const groupIcon = groupIcons[navGroup.id] ?? "layout/layout-01";
+              return (
+                <details class="group/nav" open={isGroupActive}>
+                  <summary class="nav-item list-none [&::-webkit-details-marker]:hidden">
+                    <span class="flex min-w-0 items-center gap-2.5">
+                      <Icon name={groupIcon} size="sm" class={isGroupActive ? "text-brand-600" : "text-neutral-500"} />
+                      <span class="truncate">{navGroup.label}</span>
+                    </span>
+                    <span class="flex shrink-0 items-center gap-1.5">
+                      <Badge variant="pill" color={isGroupActive ? "brand" : "gray"} size="sm">
+                        {navGroup.items.length}
+                      </Badge>
+                      <Icon
+                        name="arrows/chevron-right"
+                        size="xs"
+                        class="text-neutral-400 transition-transform duration-150 group-open/nav:rotate-90"
+                      />
+                    </span>
+                  </summary>
+                  <ul class="mt-1 ml-3.5 space-y-0.5 border-l border-neutral-200 pl-3">
+                    {navGroup.items.map((item) => {
+                      const isActive = currentPath === item.href;
+                      return (
+                        <li>
+                          <a
+                            href={item.href}
+                            aria-current={isActive ? "page" : undefined}
+                            class:list={[
+                              "nav-item nav-item-subtle nav-item-brand",
+                              isActive && "is-active",
+                            ]}
+                          >
+                            <span class="truncate">{item.label}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              );
+            })}
+          </nav>
+
+          <div class="border-t border-neutral-200 p-3">
+            <AvatarLabelGroup
+              name="UNTILTED_HTML"
+              subtitle="v4.0 • Astro + Vue"
+              initials="UH"
+              size="sm"
+              status="online"
+            />
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Clean Open Content Canvas (Unboxed) -->
+      <div class="min-w-0 flex-1">
+        {!shellOnly && (group || tabs.length > 0 || title) && (
+          <Fragment>
+            {group && (
+              <div class="border-b border-neutral-200 px-6 py-5 lg:px-10">
+                <h1 class="heading-sm text-neutral-900">{title}</h1>
+                {description && <p class="mt-1 body-md text-neutral-600">{description}</p>}
+              </div>
+            )}
+
+            {tabs.length > 0 && (
+              <div
+                role="tablist"
+                aria-label="Zakładki sekcji"
+                data-docs-tablist
+                class="tabs-tablist tabs-tablist-underline px-6 pt-2 lg:px-10"
+              >
+                {tabs.map((tab, index) => {
+                  const isSelected = tab.id === activeTab || (index === 0 && !activeTab);
+                  return (
+                    <button
+                      type="button"
+                      role="tab"
+                      id={`tab-${tab.id}`}
+                      aria-selected={isSelected ? "true" : "false"}
+                      aria-controls={`panel-${tab.id}`}
+                      tabindex={isSelected ? 0 : -1}
+                      data-tab-target={tab.id}
+                      class="tab-item tab-item-underline"
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </Fragment>
+        )}
+
+        <main id="main-content" class="mx-auto w-full max-w-[var(--container-desktop)] px-5 py-6 sm:px-8 lg:px-12 lg:py-10">
+          <slot />
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Mobile sidebar dialog drawer
+      const mobileOpenBtn = document.getElementById("mobile-sidebar-open");
+      const mobileCloseBtn = document.getElementById("mobile-sidebar-close");
+      const mobileDialog = document.getElementById("mobile-sidebar-dialog") as HTMLDialogElement | null;
+
+      if (mobileOpenBtn && mobileDialog) {
+        mobileOpenBtn.addEventListener("click", () => {
+          mobileDialog.showModal();
+          mobileOpenBtn.setAttribute("aria-expanded", "true");
+        });
+        mobileDialog.addEventListener("close", () => {
+          mobileOpenBtn.setAttribute("aria-expanded", "false");
+        });
+        mobileDialog.addEventListener("click", (e) => {
+          if (e.target === mobileDialog) mobileDialog.close();
+        });
+      }
+      if (mobileCloseBtn && mobileDialog) {
+        mobileCloseBtn.addEventListener("click", () => mobileDialog.close());
+      }
+
+      // Open global CommandMenu from mobile header or utility buttons
+      document.querySelectorAll("[data-open-command-menu]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (mobileDialog?.open) mobileDialog.close();
+          window.dispatchEvent(new CustomEvent("open-command-menu"));
+        });
+      });
+
+      // Accessible Docs Tabs (keyboard ArrowLeft/Right/Home/End + URL ?tab= sync)
+      const tablist = document.querySelector("[data-docs-tablist]");
+      if (tablist) {
+        const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        const activateTab = (tab: HTMLButtonElement, updateUrl = true) => {
+          const targetId = tab.dataset.tabTarget;
+          if (!targetId) return;
+
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute("aria-selected", String(active));
+            t.tabIndex = active ? 0 : -1;
+
+            const panel = document.getElementById(`panel-${t.dataset.tabTarget}`);
+            if (panel) {
+              panel.hidden = !active;
+            }
+          });
+
+          document.querySelectorAll<HTMLElement>("[data-hide-on-tab]").forEach((el) => {
+            el.hidden = el.dataset.hideOnTab === targetId;
+          });
+
+          if (updateUrl) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("tab", targetId);
+            window.history.replaceState({}, "", url.toString());
+          }
+        };
+
+        // Restore tab from ?tab= query param
+        const initialParam = new URLSearchParams(window.location.search).get("tab");
+        if (initialParam) {
+          const matched = tabs.find((t) => t.dataset.tabTarget === initialParam);
+          if (matched) activateTab(matched, false);
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => activateTab(tab));
+          tab.addEventListener("keydown", (e) => {
+            let nextIdx: number | null = null;
+            if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") nextIdx = 0;
+            else if (e.key === "End") nextIdx = tabs.length - 1;
+            if (nextIdx !== null) {
+              e.preventDefault();
+              tabs[nextIdx].focus();
+              activateTab(tabs[nextIdx]);
+            }
+          });
+        });
+
+        // Allow external triggers (e.g. banner "View Notes") to switch tabs
+        window.addEventListener("docs-activate-tab", (e) => {
+          const detail = (e as CustomEvent<{ tabId?: string }>).detail;
+          if (!detail?.tabId) return;
+          const matched = tabs.find((t) => t.dataset.tabTarget === detail.tabId);
+          if (matched) {
+            activateTab(matched);
+            matched.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

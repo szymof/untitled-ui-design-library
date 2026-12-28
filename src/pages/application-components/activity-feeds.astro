@@ -1,0 +1,19 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import ActivityFeed from "@/components/application/ActivityFeed.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "activity-feeds")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Strumień aktywności z osią czasu, oznaczaniem jako przeczytane i dodawaniem komentarzy.">
+  <ComponentPreview title="Activity Feed (Interactive)">
+    <div class="max-w-xl">
+      <ActivityFeed client:load />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

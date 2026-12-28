@@ -1,0 +1,30 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import SectionHeader from "@/components/application/SectionHeader.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "section-headers")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Nagłówki sekcji z akcjami oraz wyszukiwarką.">
+  <ComponentPreview title="Section Headers">
+    <div class="space-y-8">
+      <SectionHeader
+        title="Team members"
+        description="Manage your team members and their account permissions here."
+        primaryAction="Invite member"
+        secondaryAction="Export"
+      />
+      <SectionHeader
+        title="Activity log"
+        description="Filter recent workspace changes."
+        showSearch
+        primaryAction="Download"
+      />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

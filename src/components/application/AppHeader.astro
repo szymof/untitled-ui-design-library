@@ -1,0 +1,69 @@
+---
+import Logo from "@/components/foundations/Logo.astro";
+import Button from "@/components/base/Button.astro";
+import Input from "@/components/base/Input.astro";
+import Dropdown from "@/components/base/Dropdown.vue";
+
+export interface Props {
+  navItems?: { label: string; href: string; active?: boolean }[];
+  showSearch?: boolean;
+  class?: string;
+}
+
+const {
+  navItems = [
+    { label: "Home", href: "#" },
+    { label: "Dashboard", href: "#", active: true },
+    { label: "Projects", href: "#" },
+    { label: "Tasks", href: "#" },
+    { label: "Reporting", href: "#" },
+  ],
+  showSearch = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<header class:list={["border-b border-neutral-200 bg-white px-8", className]}>
+  <div class="flex h-18 flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <Button variant="utility" size="sm" iconOnly leadingIcon="general/menu-01" ariaLabel="Otwórz menu" class="md:hidden" />
+      <Logo name="company-01" class="h-8 w-auto" />
+      <nav aria-label="Nawigacja główna" class="hidden md:flex items-center gap-1">
+        {navItems.map((nav) => (
+          <a
+            href={nav.href}
+            aria-current={nav.active ? "page" : undefined}
+            class:list={[
+              "nav-item nav-item-header",
+              nav.active && "is-active",
+            ]}
+          >
+            {nav.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-2">
+      {showSearch && (
+        <Button variant="utility" size="sm" iconOnly leadingIcon="general/search-lg" ariaLabel="Szukaj" />
+      )}
+      <Button variant="utility" size="sm" iconOnly leadingIcon="general/settings-01" ariaLabel="Ustawienia" />
+      <Button variant="utility" size="sm" iconOnly leadingIcon="alerts-feedback/alerts-feedback-07" ariaLabel="Powiadomienia" />
+      <Dropdown
+        client:load
+        triggerVariant="avatar"
+        triggerLabel="Konto użytkownika"
+        avatarSrc="/assets/avatars-users/Image-1.jpg"
+        headerName="Olivia Rhye"
+        headerEmail="olivia@untitledui.com"
+        align="right"
+        items={[
+          { id: "profile", label: "View profile", icon: "users/users-08" },
+          { id: "settings", label: "Settings", icon: "general/settings-01" },
+          { id: "logout", label: "Log out", icon: "general/log-out-01", dividerBefore: true },
+        ]}
+      />
+    </div>
+  </div>
+</header>

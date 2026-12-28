@@ -1,0 +1,162 @@
+---
+import Input from "@/components/base/Input.astro";
+import Select from "@/components/base/Select.vue";
+import Button from "@/components/base/Button.astro";
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  centered?: boolean;
+  showNewsletter?: boolean;
+  showSearch?: boolean;
+  showFilters?: boolean;
+  filterStyle?: "underline" | "pills";
+  class?: string;
+}
+
+const {
+  eyebrow = "Our blog",
+  title,
+  description,
+  centered = false,
+  showNewsletter = false,
+  showSearch = false,
+  showFilters = true,
+  filterStyle = "underline",
+  class: className = "",
+} = Astro.props;
+
+const categories = [
+  { value: "all", label: "View all" },
+  { value: "design", label: "Design" },
+  { value: "product", label: "Product" },
+  { value: "engineering", label: "Software Engineering" },
+  { value: "customer-success", label: "Customer Success" },
+];
+
+const sortOptions = [
+  { value: "recent", label: "Most recent" },
+  { value: "popular", label: "Most popular" },
+  { value: "oldest", label: "Oldest first" },
+];
+---
+
+<header class:list={["space-y-8", className]}>
+  <div class:list={["max-w-2xl space-y-4", centered && "mx-auto flex flex-col items-center text-center"]}>
+    <span class="block body-md font-semibold text-brand-700">{eyebrow}</span>
+    <h2 class="heading-lg text-neutral-900">{title}</h2>
+    <p class="body-xl text-neutral-600">{description}</p>
+
+    {showNewsletter && (
+      <form class="flex w-full max-w-md flex-wrap items-start gap-3 pt-2 text-left" onsubmit="event.preventDefault()">
+        <div class="min-w-56 flex-1 space-y-1.5">
+          <Input type="email" placeholder="Enter your email" />
+          <p class="body-xs text-neutral-600">
+            We care about your data in our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.
+          </p>
+        </div>
+        <Button type="submit" variant="primary" size="lg">Get started</Button>
+      </form>
+    )}
+
+    {showSearch && (
+      <div class="w-full max-w-xs pt-2 text-left">
+        <Input type="search" placeholder="Search" leadingIcon="general/search-lg" />
+      </div>
+    )}
+  </div>
+
+  {showFilters && (
+    filterStyle === "pills" ? (
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div
+          class="inline-flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 p-1"
+          role="tablist"
+          aria-label="Blog categories"
+          data-blog-pill-tabs
+        >
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-blog-tab={cat.value}
+              class:list={[
+                "rounded-md px-3 py-1.5 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                idx === 0
+                  ? "border border-neutral-200 bg-white text-neutral-900 shadow-xs"
+                  : "border border-transparent text-neutral-500 hover:text-neutral-900",
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+        <div class="w-44">
+          <Select client:load options={sortOptions} modelValue="recent" />
+        </div>
+      </div>
+    ) : (
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200">
+        <div class="flex flex-wrap gap-4" role="tablist" aria-label="Blog categories" data-blog-tabs>
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-blog-tab={cat.value}
+              class:list={[
+                "pb-3 text-sm font-semibold transition-colors border-b-2 -mb-px cursor-pointer whitespace-nowrap",
+                idx === 0 ? "border-brand-600 text-brand-700" : "border-transparent text-neutral-500 hover:text-neutral-700",
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+        <div class="flex items-center gap-3 pb-3">
+          <div class="w-44">
+            <Select client:load options={sortOptions} modelValue="recent" />
+          </div>
+        </div>
+      </div>
+    )
+  )}
+</header>
+
+<script>
+  document.querySelectorAll("[data-blog-tabs]").forEach((tablist) => {
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[data-blog-tab]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.classList.toggle("border-brand-600", active);
+          t.classList.toggle("text-brand-700", active);
+          t.classList.toggle("border-transparent", !active);
+          t.classList.toggle("text-neutral-500", !active);
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-blog-pill-tabs]").forEach((tablist) => {
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[data-blog-tab]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.classList.toggle("bg-white", active);
+          t.classList.toggle("border-neutral-200", active);
+          t.classList.toggle("text-neutral-900", active);
+          t.classList.toggle("shadow-xs", active);
+          t.classList.toggle("border-transparent", !active);
+          t.classList.toggle("text-neutral-500", !active);
+        });
+      });
+    });
+  });
+</script>

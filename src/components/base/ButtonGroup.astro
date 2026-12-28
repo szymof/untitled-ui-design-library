@@ -1,0 +1,45 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface ButtonGroupItem {
+  id: string;
+  label?: string;
+  icon?: string;
+  active?: boolean;
+  disabled?: boolean;
+}
+
+export interface Props {
+  items: ButtonGroupItem[];
+  size?: "sm" | "md";
+  iconOnly?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  items,
+  size = "md",
+  iconOnly,
+  ariaLabel = "Grupa przycisków",
+  class: className = "",
+} = Astro.props;
+
+const isIconOnly = iconOnly ?? items.every((item) => !item.label);
+---
+
+<div role="group" aria-label={ariaLabel} class:list={["btn-group", `btn-group-${size}`, isIconOnly && "btn-group-icon-only", className]}>
+  {items.map((item) => (
+    <button
+      type="button"
+      disabled={item.disabled}
+      aria-pressed={item.active ? "true" : "false"}
+      aria-label={!item.label ? item.id : undefined}
+      data-group-item={item.id}
+      class:list={["btn-group-item", item.active && "is-active"]}
+    >
+      {item.icon && <Icon name={item.icon} size="md" class="text-neutral-500" />}
+      {item.label && <span>{item.label}</span>}
+    </button>
+  ))}
+</div>

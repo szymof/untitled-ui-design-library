@@ -1,0 +1,83 @@
+---
+export interface Props {
+  store: "app-store" | "google-play" | "mac-app-store" | "galaxy-store" | "app-gallery";
+  theme?: "dark" | "light";
+  size?: "md" | "lg";
+  href?: string;
+  class?: string;
+}
+
+const {
+  store,
+  theme = "dark",
+  size = "md",
+  href = "#",
+  class: className = "",
+} = Astro.props;
+
+const labels: Record<string, { sub: string; title: string }> = {
+  "app-store": { sub: "Download on the", title: "App Store" },
+  "google-play": { sub: "GET IT ON", title: "Google Play" },
+  "mac-app-store": { sub: "Download on the", title: "Mac App Store" },
+  "galaxy-store": { sub: "Available on", title: "Galaxy Store" },
+  "app-gallery": { sub: "EXPLORE IT ON", title: "AppGallery" },
+};
+
+const info = labels[store];
+const iconSizeClass = size === "lg" ? "size-6 shrink-0" : "size-5 shrink-0";
+const subClass =
+  size === "lg"
+    ? "text-[10px] leading-3 tracking-tight font-medium opacity-90"
+    : "text-[9px] leading-2.5 tracking-tight font-medium opacity-90";
+const titleClass =
+  size === "lg"
+    ? "text-base font-semibold leading-5 tracking-tight"
+    : "text-sm font-semibold leading-4 tracking-tight";
+const gradId = `galaxyGrad-${size}-${theme}`;
+---
+
+<a
+  href={href}
+  class:list={["btn-store", `btn-store-${theme}`, `btn-store-${size}`, className]}
+>
+  {store === "google-play" && (
+    <svg class={iconSizeClass} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3.6 2.3C3.2 2.7 3 3.3 3 4.1V19.9C3 20.7 3.2 21.3 3.6 21.7L3.7 21.8L12.6 12.9V12.7V12.5L3.7 3.6L3.6 2.3Z" fill="#00D2FF" />
+      <path d="M15.6 15.9L12.6 12.9V12.7V12.5L15.6 9.5L15.7 9.6L19.2 11.6C20.2 12.2 20.2 13.1 19.2 13.7L15.7 15.7L15.6 15.9Z" fill="#FFCE00" />
+      <path d="M15.7 15.7L12.6 12.6L3.6 21.6C3.9 22 4.5 22 5.2 21.6L15.7 15.7Z" fill="#FF3A44" />
+      <path d="M15.7 9.6L5.2 3.7C4.5 3.3 3.9 3.3 3.6 3.7L12.6 12.7L15.7 9.6Z" fill="#00F076" />
+    </svg>
+  )}
+  {(store === "app-store" || store === "mac-app-store") && (
+    <svg class={iconSizeClass} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+    </svg>
+  )}
+  {store === "galaxy-store" && (
+    <svg class={iconSizeClass} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="6" fill={theme === "dark" ? `url(#${gradId})` : "currentColor"} />
+      <path d="M8.5 9V8C8.5 6.067 10.067 4.5 12 4.5C13.933 4.5 15.5 6.067 15.5 8V9" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+      <rect x="6.5" y="9" width="11" height="9.5" rx="2.5" fill="white" />
+      {theme === "dark" && (
+        <defs>
+          <linearGradient id={gradId} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8B5CF6" />
+            <stop offset="0.5" stop-color="#EC4899" />
+            <stop offset="1" stop-color="#F97316" />
+          </linearGradient>
+        </defs>
+      )}
+    </svg>
+  )}
+  {store === "app-gallery" && (
+    <svg class={iconSizeClass} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5.5" fill={theme === "dark" ? "#CF0A2C" : "currentColor"} />
+      <path d="M9 7.5C9 9.15685 10.3431 10.5 12 10.5C13.6569 10.5 15 9.15685 15 7.5" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+      <text x="12" y="18.2" text-anchor="middle" fill="white" font-size="4.3" font-weight="700" font-family="sans-serif">HUAWEI</text>
+    </svg>
+  )}
+  <span class="flex flex-col items-start text-left">
+    <span class={subClass}>{info.sub}</span>
+    <span class={titleClass}>{info.title}</span>
+  </span>
+</a>

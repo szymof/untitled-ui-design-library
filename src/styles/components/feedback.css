@@ -1,0 +1,251 @@
+@layer components {
+  /* ==========================================================================
+   * 14. Progress Indicators (Bars & Circles)
+   * ========================================================================== */
+  .progress-track {
+    width: 100%;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: #e5e5e5;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background-color: var(--color-brand-600);
+    transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-circle-track {
+    stroke: #e5e5e5;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .progress-circle-fill {
+    stroke: var(--color-brand-600);
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+
+  /* ==========================================================================
+   * 20. Tooltips
+   * ========================================================================== */
+  .tooltip-box {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    background-color: #171717;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    white-space: nowrap;
+  }
+
+  .tooltip-rich {
+    width: 18rem;
+    padding: 0.75rem;
+    white-space: normal;
+  }
+
+  .tooltip-arrow {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #171717;
+    transform: rotate(45deg);
+  }
+
+  .tooltip-arrow-bottom { bottom: -0.25rem; left: 50%; margin-left: -0.25rem; }
+  .tooltip-arrow-bottom-left { bottom: -0.25rem; left: 0.75rem; }
+  .tooltip-arrow-bottom-right { bottom: -0.25rem; right: 0.75rem; }
+  .tooltip-arrow-top { top: -0.25rem; left: 50%; margin-left: -0.25rem; }
+  .tooltip-arrow-left { left: -0.25rem; top: 50%; margin-top: -0.25rem; }
+  .tooltip-arrow-right { right: -0.25rem; top: 50%; margin-top: -0.25rem; }
+
+  .tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tooltip-wrap .tooltip-popup {
+    position: absolute;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .tooltip-wrap:hover .tooltip-popup,
+  .tooltip-wrap:focus-within .tooltip-popup {
+    opacity: 1;
+  }
+
+  .tooltip-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-full);
+    color: #737373;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  .tooltip-trigger-btn:hover {
+    color: #171717;
+    background-color: #f5f5f5;
+  }
+
+  .tooltip-trigger-btn:focus-visible {
+    outline: none;
+    box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500);
+  }
+
+
+  /* Banners */
+  .banner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .banner-light {
+    background-color: #fafafa;
+    border-bottom: 1px solid #d4d4d4;
+  }
+
+  .banner-brand {
+    background: linear-gradient(315deg, var(--color-brand-700), var(--color-brand-500));
+    color: #ffffff;
+  }
+
+  .banner-inner {
+    width: 100%;
+    max-width: var(--container-desktop);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .banner-slim .banner-inner {
+    padding: 0.875rem 2rem;
+  }
+
+  .banner-mobile {
+    width: 24rem;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .banner-mobile.banner-light {
+    border-bottom: none;
+    border-top: 1px solid #d4d4d4;
+  }
+
+  .banner-mobile.banner-light.banner-slim-mobile {
+    border-top: none;
+    border-bottom: 1px solid #d4d4d4;
+  }
+
+  .banner-icon-modern {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid #d4d4d4;
+    box-shadow: var(--shadow-xs-skeuomorphic);
+    color: #404040;
+  }
+
+  .banner-icon-brand {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-brand-500);
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    box-shadow: var(--shadow-xs-skeuomorphic);
+    color: #ffffff;
+  }
+
+  .banner-brand-input {
+    border-color: #ffffff;
+  }
+
+  .banner-brand-secondary {
+    border-color: transparent;
+    box-shadow: var(--shadow-xs);
+  }
+
+
+  /* ==========================================================================
+   * 21. Loading Indicators
+   * ========================================================================== */
+  .loading-spinner {
+    animation: loading-spin 0.95s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+  }
+
+  .loading-spinner.is-paused,
+  .loading-dots-pulse.is-paused circle {
+    animation-play-state: paused;
+  }
+
+  .loading-dots-pulse circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: loading-dot-pulse 1s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+    animation-delay: calc(var(--i, 0) * -0.0833s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loading-spinner,
+    .loading-dots-pulse circle {
+      animation: none;
+    }
+  }
+
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  60% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+}
+

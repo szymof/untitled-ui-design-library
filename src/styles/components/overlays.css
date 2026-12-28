@@ -1,0 +1,286 @@
+@layer components {
+  /* ==========================================================================
+   * 12. Dropdown Menus & Shared Menu Surfaces
+   * ========================================================================== */
+  .dropdown-menu,
+  .select-menu {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .dropdown-menu {
+    width: 15rem;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .dropdown-header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f5f5f5;
+  }
+
+  .dropdown-section {
+    padding: 0.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    background-color: #f5f5f5;
+  }
+
+  .dropdown-item,
+  .select-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    background-color: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .dropdown-item {
+    font-weight: 500;
+    color: #404040;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .dropdown-item:hover,
+  .select-option:hover {
+    background-color: #fafafa;
+  }
+
+  .dropdown-item:hover {
+    color: #171717;
+  }
+
+  .dropdown-item:focus-visible,
+  .select-option:focus-visible {
+    outline: none;
+    background-color: #fafafa;
+    box-shadow: inset 0px 0px 0px 2px var(--color-brand-500);
+  }
+
+  .dropdown-shortcut {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 400;
+    color: #a3a3a3;
+  }
+
+  .select-search {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-neutral-200);
+    padding: 0.375rem 0.625rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-neutral-900);
+    background-color: var(--color-white);
+  }
+
+  .select-search:focus {
+    outline: none;
+    box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500);
+  }
+
+
+  /* Background Overlays */
+  .bg-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 150ms ease, backdrop-filter 150ms ease;
+  }
+
+  .bg-overlay-default {
+    background-color: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(8px);
+  }
+
+  .bg-overlay-subtle {
+    background-color: rgba(10, 10, 10, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .bg-overlay-heavy {
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(12px);
+  }
+
+  .bg-overlay-solid {
+    background-color: rgba(10, 10, 10, 0.7);
+  }
+
+  .bg-overlay-light {
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+  }
+
+
+  /* Command menus */
+  .command-menu {
+    background-color: #ffffff;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-neutral-200);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .command-search {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+
+  .command-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: calc(100% - 1rem);
+    margin-inline: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--radius-lg);
+    text-align: left;
+    transition: background-color 150ms ease;
+    cursor: pointer;
+  }
+
+  .command-item:hover,
+  .command-item.is-active {
+    background-color: var(--color-neutral-50);
+  }
+
+  .command-item:focus-visible {
+    outline: none;
+    box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500);
+  }
+
+  .command-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-neutral-50);
+    border: 1px solid var(--color-neutral-200);
+    color: var(--color-neutral-600);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.125rem;
+    white-space: nowrap;
+  }
+
+  .command-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    border-top: 1px solid var(--color-neutral-200);
+    background-color: #ffffff;
+  }
+
+  dialog.command-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(640px, calc(100vw - 2rem));
+    max-width: none;
+    overflow: visible;
+  }
+
+  dialog.command-dialog::backdrop {
+    background-color: rgba(10, 13, 18, 0.7);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  dialog.command-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+
+  /* ==========================================================================
+   * 22. Slideout Drawer Dialog
+   * ========================================================================== */
+  dialog.slideout-dialog {
+    margin: 0 0 0 auto;
+    padding: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: 100%;
+    max-width: 400px;
+    border: 0;
+    border-left: 1px solid var(--color-neutral-200);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-2xl);
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    opacity: 0;
+    transition:
+      transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.22s ease,
+      overlay 0.28s allow-discrete,
+      display 0.28s allow-discrete;
+  }
+
+  dialog.slideout-dialog[open] {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  dialog.slideout-dialog::backdrop {
+    background-color: rgba(10, 13, 18, 0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity 0.24s ease,
+      overlay 0.24s allow-discrete,
+      display 0.24s allow-discrete;
+  }
+
+  dialog.slideout-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.slideout-dialog,
+    dialog.slideout-dialog::backdrop {
+      transition: none;
+    }
+  }
+}
+
+@starting-style {
+  dialog.slideout-dialog[open] {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  dialog.slideout-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,435 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import BlogPageHeader from "@/components/marketing/BlogPageHeader.astro";
+import BlogCard from "@/components/marketing/BlogCard.astro";
+import BlogSection from "@/components/marketing/BlogSection.astro";
+import Badge from "@/components/base/Badge.astro";
+import Button from "@/components/base/Button.astro";
+import Input from "@/components/base/Input.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import Pagination from "@/components/application/Pagination.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "marketing-components")!.items.find((i) => i.id === "blog-sections")!;
+
+const samplePosts = [
+  {
+    title: "UX review presentations",
+    excerpt: "How do you create compelling presentations that wow your colleagues and impress your managers?",
+    category: "Design",
+    coverSrc: "/assets/blog-sections/cover-1.svg",
+    authorName: "Olivia Rhye",
+    authorAvatar: "/assets/avatars-users/Image.jpg",
+    date: "20 Jan 2027",
+    tags: ["Design", "Research", "Presentation"],
+    tagColors: ["brand", "indigo", "pink"] as const,
+  },
+  {
+    title: "Migrating to Linear 101",
+    excerpt: "Linear helps streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.",
+    category: "Product",
+    coverSrc: "/assets/blog-sections/cover-2.svg",
+    authorName: "Phoenix Baker",
+    authorAvatar: "/assets/avatars-users/Image-1.jpg",
+    date: "19 Jan 2027",
+    tags: ["Product", "Tools", "SaaS"],
+    tagColors: ["blue-light", "pink", "error"] as const,
+  },
+  {
+    title: "Building your API stack",
+    excerpt: "The rise of RESTful APIs has been met by a rise in tools for creating, testing, and managing them.",
+    category: "Software Engineering",
+    coverSrc: "/assets/blog-sections/cover-3.svg",
+    authorName: "Lana Steiner",
+    authorAvatar: "/assets/avatars-users/Image-2.jpg",
+    date: "18 Jan 2027",
+    tags: ["Software Development", "Tools"],
+    tagColors: ["success", "pink"] as const,
+  },
+];
+
+const cardVariants = [
+  { variant: "badge-group", cover: "/assets/blog-sections/cover-1.svg" },
+  { variant: "category", cover: "/assets/blog-sections/cover-2.svg" },
+  { variant: "author-tags", cover: "/assets/blog-sections/cover-4.svg" },
+  { variant: "overlay", cover: "/assets/blog-sections/cover-6.svg" },
+] as const;
+
+const sidebarCategories = [
+  "View all",
+  "Design",
+  "Product",
+  "Software Engineering",
+  "Customer Success",
+  "Leadership",
+  "Management",
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Marketing Components"
+    description="Nagłówki stron blogowych, karty artykułów (Clean, Bordered, Horizontal, Newsletter) oraz sekcje blogowe i mobilne podglądy."
+    tabs={item.tabs}
+  >
+    <!-- Tab 1: Blog Page Headers -->
+    <div id="panel-blog-page-headers" role="tabpanel" aria-labelledby="tab-blog-page-headers">
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Featured banner & filter bar headers"
+          description="Full-width featured post hero cards paired with category tabs, sort selects, and paginated 3-column grids."
+        >
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+            <div class="max-w-2xl space-y-3">
+              <span class="block body-md font-semibold text-brand-700">Our blog</span>
+              <h3 class="heading-lg text-neutral-900">Resources and insights</h3>
+              <p class="body-xl text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+            </div>
+
+            <article class="relative flex min-h-96 items-end overflow-hidden rounded-2xl border border-black/10">
+              <img src="/assets/blog-sections/cover-6.svg" alt="Improve your design skills" class="absolute inset-0 h-full w-full object-cover" />
+              <div class="absolute inset-0 bg-linear-to-t from-neutral-950/85 via-neutral-950/35 to-transparent"></div>
+              <div class="relative z-10 flex w-full flex-wrap items-end justify-between gap-6 p-6 text-white sm:p-8">
+                <div class="max-w-2xl space-y-3">
+                  <span class="body-xs font-semibold uppercase tracking-wider text-brand-200">Featured</span>
+                  <h4 class="heading-sm text-white">Improve your design skills: Develop an “eye” for design</h4>
+                  <p class="body-md text-white/85">Tools and trends change, but good design is timeless. Learn how to quickly develop an “eye” for design.</p>
+                  <div class="inline-flex items-center gap-3 pt-2">
+                    <img src="/assets/avatars-users/Image-3.jpg" alt="Amélie Laurent" class="size-10 rounded-full border border-white/30 object-cover" />
+                    <div class="body-sm">
+                      <p class="font-semibold">Amélie Laurent</p>
+                      <time datetime="2027-04-10" class="text-white/80">10 April 2027</time>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full border border-white/40 bg-white/10 px-3 py-1 body-xs font-medium backdrop-blur-sm">Design</span>
+                  <span class="rounded-full border border-white/40 bg-white/10 px-3 py-1 body-xs font-medium backdrop-blur-sm">Research</span>
+                  <span class="rounded-full border border-white/40 bg-white/10 px-3 py-1 body-xs font-medium backdrop-blur-sm">Presentation</span>
+                </div>
+              </div>
+            </article>
+
+            <BlogPageHeader
+              title=""
+              description=""
+              eyebrow=""
+              showFilters
+              class="[&>div:first-child]:hidden"
+            />
+
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {samplePosts.map((post) => (
+                <BlogCard {...post} variant="category" />
+              ))}
+            </div>
+
+            <Pagination client:load variant="minimal" totalPages={10} initialPage={1} />
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Newsletter & search headers"
+          description="Centered blog headers with email capture or search bars, plus inline newsletter cards."
+        >
+          <div class="flex flex-col gap-8">
+            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+              <BlogPageHeader
+                title="Resources and insights"
+                description="The latest industry news, interviews, technologies, and resources."
+                centered
+                showNewsletter
+                showFilters={false}
+              />
+
+              <article class="grid items-center gap-8 rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 lg:grid-cols-[1.2fr_1fr]">
+                <img src="/assets/blog-sections/cover-4.svg" alt="UX review presentations" class="h-64 w-full rounded-xl border border-black/10 object-cover" />
+                <div class="space-y-4">
+                  <p class="body-sm font-semibold text-brand-700">Olivia Rhye • 20 Jan 2027</p>
+                  <h4 class="heading-xs text-neutral-900">UX review presentations</h4>
+                  <p class="body-md text-neutral-600">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
+                  <div class="flex flex-wrap gap-2">
+                    <Badge variant="pill" color="brand" size="sm">Design</Badge>
+                    <Badge variant="pill" color="indigo" size="sm">Research</Badge>
+                    <Badge variant="pill" color="pink" size="sm">Presentation</Badge>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+              <BlogPageHeader
+                title="The latest writings from our team"
+                description="The latest industry news, interviews, technologies, and resources."
+                centered
+                showSearch
+                showFilters
+                filterStyle="pills"
+              />
+
+              <div class="grid items-stretch gap-8 lg:grid-cols-3">
+                <BlogCard {...samplePosts[0]} coverSrc="/assets/blog-sections/cover-7.svg" variant="category" />
+
+                <form onsubmit="event.preventDefault()" class="flex flex-col justify-between gap-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+                  <div class="space-y-4">
+                    <div class="flex size-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-xs">
+                      <Icon name="communication/communication-56" size="md" />
+                    </div>
+                    <h4 class="body-xl font-semibold text-neutral-900">Weekly newsletter</h4>
+                    <p class="body-sm text-neutral-600">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews.</p>
+                  </div>
+                  <div class="space-y-3">
+                    <Input type="email" placeholder="Enter your email" />
+                    <Button type="submit" variant="primary" size="md" class="w-full">Subscribe</Button>
+                  </div>
+                </form>
+
+                <BlogCard {...samplePosts[2]} coverSrc="/assets/blog-sections/cover-9.svg" variant="category" />
+              </div>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Sidebar & split header layouts"
+          description="Left-sidebar search + category navigation paired with a 2-column post grid."
+        >
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+            <BlogPageHeader
+              eyebrow="Resources"
+              title="Untitled blog"
+              description="Tool and strategies modern teams need to help their companies grow."
+              showNewsletter
+              showFilters={false}
+            />
+
+            <div class="grid items-start gap-10 lg:grid-cols-[240px_1fr]">
+              <aside class="space-y-6">
+                <Input type="search" placeholder="Search" leadingIcon="general/search-lg" />
+                <div class="space-y-2">
+                  <span class="block body-sm font-semibold text-brand-700">Blog categories</span>
+                  <nav aria-label="Blog categories" class="flex flex-col gap-1">
+                    {sidebarCategories.map((cat, idx) => (
+                      <a
+                        href={`#cat-${idx}`}
+                        class:list={[
+                          "rounded-lg px-3 py-2 body-sm transition-colors",
+                          idx === 0
+                            ? "bg-neutral-100 font-semibold text-neutral-900"
+                            : "font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900",
+                        ]}
+                      >
+                        {cat}
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+              </aside>
+
+              <div class="grid gap-8 sm:grid-cols-2">
+                <BlogCard {...samplePosts[0]} variant="overlay" />
+                <BlogCard {...samplePosts[1]} coverSrc="/assets/blog-sections/cover-5.svg" variant="overlay" />
+              </div>
+            </div>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 2: Blog Cards -->
+    <div id="panel-blog-cards" role="tabpanel" aria-labelledby="tab-blog-cards" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Clean blog cards"
+          description="Borderless vertical and horizontal card layouts with badge-group, category, tag-pill, and image-overlay metadata styles."
+        >
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 space-y-10">
+            <div class="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+              {cardVariants.map((cv) => (
+                <BlogCard
+                  {...samplePosts[0]}
+                  coverSrc={cv.cover}
+                  variant={cv.variant}
+                />
+              ))}
+            </div>
+
+            <div class="grid gap-8 border-t border-neutral-200 pt-8 lg:grid-cols-2">
+              <BlogCard
+                {...samplePosts[0]}
+                orientation="horizontal"
+                variant="badge-group"
+              />
+              <BlogCard
+                {...samplePosts[0]}
+                coverSrc="/assets/blog-sections/cover-8.svg"
+                orientation="horizontal"
+                variant="author-tags"
+              />
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Bordered blog cards"
+          description="Elevated card containers with rounded-2xl, subtle border, and padded content area."
+        >
+          <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            {cardVariants.map((cv) => (
+              <BlogCard
+                {...samplePosts[0]}
+                coverSrc={cv.cover}
+                variant={cv.variant}
+                bordered
+              />
+            ))}
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Newsletter cards"
+          description="Inline subscription cards designed to sit inside 3-column blog grids or sidebars."
+        >
+          <div class="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <form onsubmit="event.preventDefault()" class="flex flex-col justify-between gap-8 rounded-2xl border border-neutral-200 bg-white p-8 shadow-xs">
+              <div class="space-y-5">
+                <div class="flex size-12 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-xs">
+                  <Icon name="communication/communication-56" size="lg" />
+                </div>
+                <div class="space-y-2">
+                  <h3 class="heading-xs text-neutral-900">Weekly newsletter</h3>
+                  <p class="body-md text-neutral-600">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews in your inbox every week.</p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <Input type="email" placeholder="Enter your email" />
+                  <p class="body-xs text-neutral-600">Read about our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+                </div>
+                <Button type="submit" variant="primary" size="lg" class="w-full">Subscribe</Button>
+              </div>
+            </form>
+
+            <form onsubmit="event.preventDefault()" class="flex flex-col justify-between gap-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs">
+              <div class="space-y-4">
+                <div class="flex size-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-xs">
+                  <Icon name="communication/communication-56" size="md" />
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="body-xl font-semibold text-neutral-900">Weekly newsletter</h3>
+                  <p class="body-sm text-neutral-600">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews in your inbox every week.</p>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="space-y-1.5">
+                  <Input type="email" placeholder="Enter your email" />
+                  <p class="body-xs text-neutral-600">Read about our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+                </div>
+                <Button type="submit" variant="primary" size="md" class="w-full">Subscribe</Button>
+              </div>
+            </form>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 3: Blog Sections -->
+    <div id="panel-blog-sections" role="tabpanel" aria-labelledby="tab-blog-sections" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="3-column & split grid sections"
+          description="Standard marketing blog sections with top or left-aligned headers and 2–3 column post grids."
+        >
+          <div class="flex flex-col gap-8">
+            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
+              <BlogSection
+                heading="Latest blog posts"
+                subheading="Tool and strategies modern teams need to help their companies grow."
+                posts={samplePosts}
+                showPagination={false}
+              />
+            </div>
+
+            <div class="grid items-start gap-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 lg:grid-cols-[320px_1fr]">
+              <div class="space-y-6">
+                <div class="space-y-2.5">
+                  <span class="block body-md font-semibold text-brand-700">Latest</span>
+                  <h3 class="heading-md text-neutral-900">From the blog</h3>
+                  <p class="body-lg text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+                </div>
+                <Button variant="primary" size="xl">View all posts</Button>
+              </div>
+              <div class="flex flex-col gap-8">
+                <BlogCard {...samplePosts[0]} coverSrc="/assets/blog-sections/cover-4.svg" orientation="horizontal" variant="category" />
+                <BlogCard {...samplePosts[1]} coverSrc="/assets/blog-sections/cover-5.svg" orientation="horizontal" variant="category" />
+              </div>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Featured, 2×2 overlay & carousel layouts"
+          description="Asymmetric featured-post layouts, glassmorphic 2×2 grids, and horizontal carousel rows."
+        >
+          <div class="flex flex-col gap-8">
+            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+              <div class="mx-auto max-w-2xl text-center space-y-2">
+                <span class="block body-md font-semibold text-brand-700">Latest writings</span>
+                <h3 class="heading-md text-neutral-900">Latest writings</h3>
+                <p class="body-lg text-neutral-600">The latest news, technologies, and resources from our team.</p>
+              </div>
+
+              <div class="grid items-stretch gap-8 lg:grid-cols-2">
+                <BlogCard {...samplePosts[0]} coverSrc="/assets/blog-sections/cover-9.svg" variant="category" />
+                <div class="flex flex-col justify-between gap-8">
+                  <BlogCard {...samplePosts[1]} orientation="horizontal" variant="category" />
+                  <BlogCard {...samplePosts[2]} coverSrc="/assets/blog-sections/cover-10.svg" orientation="horizontal" variant="category" />
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-8">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="max-w-2xl space-y-2">
+                  <span class="block body-md font-semibold text-brand-700">Latest posts</span>
+                  <h3 class="heading-md text-neutral-900">Untitled blog</h3>
+                  <p class="body-lg text-neutral-600">Interviews, tips, guides, industry best practices, and news.</p>
+                </div>
+                <Button variant="primary" size="xl">View all posts</Button>
+              </div>
+
+              <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+                <BlogCard {...samplePosts[0]} variant="author-tags" />
+                <BlogCard {...samplePosts[1]} variant="author-tags" />
+                <BlogCard {...samplePosts[2]} variant="author-tags" />
+                <BlogCard
+                  title="Bill Walsh leadership lessons"
+                  excerpt="Like to know the secrets of transforming a 2-14 team into a 3x Super Bowl winning Dynasty?"
+                  category="Leadership"
+                  coverSrc="/assets/blog-sections/cover-4.svg"
+                  authorName="Alec Whitten"
+                  authorAvatar="/assets/avatars-users/Image-4.jpg"
+                  date="17 Jan 2027"
+                  tags={["Leadership", "Management"]}
+                  variant="author-tags"
+                />
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button type="button" aria-label="Previous posts" class="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer">
+                  <Icon name="arrows/arrows-24" size="md" />
+                </button>
+                <button type="button" aria-label="Next posts" class="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer">
+                  <Icon name="arrows/arrow-right" size="md" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+  </PageTemplate>
+</DocsLayout>

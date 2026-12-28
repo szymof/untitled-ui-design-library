@@ -1,0 +1,29 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Charts from "@/components/application/Charts.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "charts")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Wykresy słupkowe, pierścienie aktywności oraz wykresy kołowe." tabs={item.tabs}>
+  <div id="panel-line-bar-charts" role="tabpanel" aria-labelledby="tab-line-bar-charts">
+    <ComponentPreview title="Line & Bar Charts">
+      <Charts client:load type="line-bar" />
+    </ComponentPreview>
+  </div>
+  <div id="panel-activity-gauges" role="tabpanel" aria-labelledby="tab-activity-gauges" hidden>
+    <ComponentPreview title="Activity Gauges">
+      <Charts client:load type="gauge" />
+    </ComponentPreview>
+  </div>
+  <div id="panel-pie-charts" role="tabpanel" aria-labelledby="tab-pie-charts" hidden>
+    <ComponentPreview title="Pie Charts">
+      <Charts client:load type="pie" />
+    </ComponentPreview>
+  </div>
+  </PageTemplate>
+</DocsLayout>

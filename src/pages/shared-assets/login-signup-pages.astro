@@ -1,0 +1,85 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import Input from "@/components/base/Input.astro";
+import Button from "@/components/base/Button.astro";
+import SocialButton from "@/components/base/SocialButton.astro";
+import Checkbox from "@/components/base/Checkbox.astro";
+import OtpInput from "@/components/base/OtpInput.vue";
+import Logo from "@/components/foundations/Logo.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "login-signup-pages")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Shared Assets"
+  description="Szablony stron uwierzytelniania złożone z Input, Button, SocialButton, Checkbox, OtpInput i Logo."
+  tabs={item.tabs}
+>
+  <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+    <div class="mx-auto max-w-sm space-y-6 py-4">
+      <div class="text-center space-y-2">
+        <Logo name="company-01" class="mx-auto h-9 w-auto" />
+        <h2 class="heading-xs text-neutral-900">Log in to your account</h2>
+        <p class="body-sm text-neutral-600">Welcome back! Please enter your details.</p>
+      </div>
+      <form class="space-y-4" onsubmit="event.preventDefault()">
+        <Input label="Email" type="email" placeholder="Enter your email" required />
+        <Input label="Password" type="password" placeholder="••••••••" required />
+        <div class="flex items-center justify-between">
+          <Checkbox size="sm" label="Remember for 30 days" />
+          <Button variant="link-color" size="sm">Forgot password</Button>
+        </div>
+        <Button type="submit" variant="primary" size="lg" class="w-full">Sign in</Button>
+        <SocialButton provider="google" theme="outline" class="w-full" />
+      </form>
+    </div>
+  </div>
+
+  <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+    <div class="mx-auto max-w-sm space-y-6 py-4">
+      <div class="text-center space-y-2">
+        <Logo name="company-01" class="mx-auto h-9 w-auto" />
+        <h2 class="heading-xs text-neutral-900">Create an account</h2>
+        <p class="body-sm text-neutral-600">Start your 30-day free trial.</p>
+      </div>
+      <form class="space-y-4" onsubmit="event.preventDefault()">
+        <Input label="Name" placeholder="Enter your name" required />
+        <Input label="Email" type="email" placeholder="Enter your email" required />
+        <Input label="Password" type="password" placeholder="Create a password" hint="Must be at least 8 characters." required />
+        <Button type="submit" variant="primary" size="lg" class="w-full">Get started</Button>
+        <SocialButton provider="google" theme="outline" class="w-full" />
+      </form>
+    </div>
+  </div>
+
+  <div id="panel-forgot-password" role="tabpanel" aria-labelledby="tab-forgot-password" hidden>
+    <div class="mx-auto max-w-sm space-y-6 py-4 text-center">
+      <div class="space-y-2">
+        <h2 class="heading-xs text-neutral-900">Forgot password?</h2>
+        <p class="body-sm text-neutral-600">No worries, we’ll send you reset instructions.</p>
+      </div>
+      <form class="space-y-4 text-left" onsubmit="event.preventDefault()">
+        <Input label="Email" type="email" placeholder="Enter your email" required />
+        <Button type="submit" variant="primary" size="lg" class="w-full">Reset password</Button>
+      </form>
+    </div>
+  </div>
+
+  <div id="panel-email-verification" role="tabpanel" aria-labelledby="tab-email-verification" hidden>
+    <div class="mx-auto max-w-sm flex flex-col gap-6 py-4 text-center">
+      <div class="space-y-2">
+        <h2 class="heading-xs text-neutral-900">Check your email</h2>
+        <p class="body-sm text-neutral-600">We sent a verification code to olivia@untitledui.com.</p>
+      </div>
+      <div class="flex justify-center">
+        <OtpInput client:load length={4} size="md" label="Wpisz kod z wiadomości e-mail" />
+      </div>
+      <Button variant="primary" size="lg" class="w-full">Verify email</Button>
+    </div>
+  </div>
+  </PageTemplate>
+</DocsLayout>

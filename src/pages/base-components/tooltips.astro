@@ -1,0 +1,31 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Tooltip from "@/components/base/Tooltip.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "tooltips")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Podpowiedzi Simple i Rich z obsługą fokusu oraz najechania."
+>
+  <ComponentPreview title="Simple & Rich Tooltips">
+    <div class="flex flex-wrap items-center gap-10 py-10">
+      <Tooltip title="This is a tooltip" placement="top" />
+      <Tooltip
+        title="This is a rich tooltip"
+        description="Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand the meaning."
+        placement="bottom"
+        rich
+      />
+      <Tooltip title="Left tooltip" placement="left" />
+      <Tooltip title="Right tooltip" placement="right" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

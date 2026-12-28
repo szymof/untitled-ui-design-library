@@ -1,0 +1,56 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  title: string;
+  description?: string;
+  placement?: "top" | "bottom" | "left" | "right";
+  rich?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  placement = "top",
+  rich = false,
+  class: className = "",
+} = Astro.props;
+
+const tooltipId = `tip-${Math.random().toString(36).slice(2, 8)}`;
+
+const placementClasses: Record<string, string> = {
+  top: "bottom-full mb-2.5 left-1/2 -translate-x-1/2",
+  bottom: "top-full mt-2.5 left-1/2 -translate-x-1/2",
+  left: "right-full mr-2.5 top-1/2 -translate-y-1/2",
+  right: "left-full ml-2.5 top-1/2 -translate-y-1/2",
+};
+
+const arrowClass: Record<string, string> = {
+  top: "tooltip-arrow-bottom",
+  bottom: "tooltip-arrow-top",
+  left: "tooltip-arrow-right",
+  right: "tooltip-arrow-left",
+};
+---
+
+<div class:list={["tooltip-wrap inline-flex items-center", className]}>
+  <slot>
+    <button type="button" class="tooltip-trigger-btn" aria-label={title} aria-describedby={tooltipId}>
+      <Icon name="general/help-circle" size="sm" />
+    </button>
+  </slot>
+  <div
+    id={tooltipId}
+    role="tooltip"
+    class:list={[
+      "tooltip-box tooltip-popup",
+      rich && "tooltip-rich",
+      placementClasses[placement],
+    ]}
+  >
+    <div class="font-semibold">{title}</div>
+    {description && <div class="mt-0.5 font-normal text-neutral-300 leading-4">{description}</div>}
+    <span class:list={["tooltip-arrow", arrowClass[placement]]} aria-hidden="true" />
+  </div>
+</div>

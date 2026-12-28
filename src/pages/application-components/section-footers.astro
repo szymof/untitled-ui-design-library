@@ -1,0 +1,22 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import SectionFooter from "@/components/application/SectionFooter.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "section-footers")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Stopki sekcji w wersjach Unpadded i Card-padded z grupą przycisków zakresu czasu.">
+  <ComponentPreview title="Section Footers">
+    <div class="space-y-8">
+      <SectionFooter />
+      <div class="rounded-xl border border-neutral-200 bg-white shadow-xs">
+        <SectionFooter cardPadded showTimeframe />
+      </div>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

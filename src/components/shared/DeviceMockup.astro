@@ -1,0 +1,39 @@
+---
+import ScreenMockup from "./ScreenMockup.astro";
+
+export interface Props {
+  device?: "macbook" | "iphone";
+  theme?: "light" | "dark";
+  class?: string;
+}
+
+const {
+  device = "macbook",
+  theme = "light",
+  class: className = "",
+} = Astro.props;
+---
+
+{device === "macbook" ? (
+  <div class:list={["mx-auto w-full max-w-2xl flex flex-col items-center", className]}>
+    <div class="w-11/12 rounded-t-2xl bg-neutral-900 p-3 pb-4 border border-neutral-700 shadow-xl">
+      <div class="w-20 h-1.5 mx-auto mb-2 rounded-full bg-neutral-800" aria-hidden="true"></div>
+      <ScreenMockup
+        theme={theme}
+        device="desktop"
+        class={theme === "dark" ? "!border !border-neutral-800 !rounded-lg !shadow-none !aspect-[8/5]" : "!border-0 !rounded-lg !shadow-none !aspect-[8/5]"}
+      />
+    </div>
+    <div class="w-full h-3.5 rounded-b-xl bg-linear-to-b from-neutral-300 to-neutral-400 shadow-md flex justify-center">
+      <div class="w-20 h-1.5 rounded-b-md bg-neutral-500/40" aria-hidden="true"></div>
+    </div>
+  </div>
+) : (
+  <div class:list={["mx-auto w-72 rounded-[2.5rem] bg-neutral-900 p-3 shadow-2xl border-2 border-neutral-700", className]}>
+    <ScreenMockup
+      theme={theme}
+      device="mobile"
+      class={theme === "dark" ? "!border !border-neutral-800 !rounded-[2rem] !shadow-none !aspect-[375/812]" : "!border-0 !rounded-[2rem] !shadow-none !aspect-[375/812]"}
+    />
+  </div>
+)}

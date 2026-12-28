@@ -1,0 +1,55 @@
+---
+import Avatar from "@/components/base/Avatar.astro";
+import Badge from "@/components/base/Badge.astro";
+import Button from "@/components/base/Button.astro";
+import Dropdown from "@/components/base/Dropdown.vue";
+
+export interface Props {
+  title: string;
+  description?: string;
+  badgeText?: string;
+  avatarSrc?: string;
+  primaryAction?: string;
+  secondaryAction?: string;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  badgeText,
+  avatarSrc,
+  primaryAction = "Primary",
+  secondaryAction = "Secondary",
+  class: className = "",
+} = Astro.props;
+---
+
+<header class:list={["flex flex-wrap items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5", className]}>
+  <div class="flex items-start gap-3 min-w-0">
+    {avatarSrc && <Avatar src={avatarSrc} alt={title} size="lg" />}
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="text-base font-semibold text-neutral-900">{title}</h3>
+        {badgeText && <Badge variant="modern" color="gray" size="sm">{badgeText}</Badge>}
+      </div>
+      {description && <p class="mt-0.5 body-sm text-neutral-600">{description}</p>}
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3">
+      {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
+      {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+    </div>
+    <Dropdown
+      client:load
+      triggerVariant="icon"
+      triggerLabel="Opcje karty"
+      align="right"
+      items={[
+        { id: "edit", label: "Edit", icon: "general/edit-01" },
+        { id: "export", label: "Export CSV", icon: "general/download-01" },
+      ]}
+    />
+  </div>
+</header>

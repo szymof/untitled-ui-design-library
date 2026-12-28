@@ -1,0 +1,82 @@
+---
+export interface Props {
+  provider: "google" | "facebook" | "apple" | "twitter" | "figma" | "dribbble";
+  theme?: "brand" | "gray" | "outline";
+  iconOnly?: boolean;
+  href?: string;
+  label?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  provider,
+  theme = "outline",
+  iconOnly = false,
+  href,
+  label,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const providerNames: Record<string, string> = {
+  google: "Google",
+  facebook: "Facebook",
+  apple: "Apple",
+  twitter: "X",
+  figma: "Figma",
+  dribbble: "Dribbble",
+};
+
+const iconFiles: Record<string, string> = {
+  google: "/assets/misc-icons/social-icons/google.svg",
+  facebook: "/assets/misc-icons/social-icons/facebook.svg",
+  apple: "/assets/misc-icons/social-icons/apple.svg",
+  twitter: "/assets/misc-icons/social-icons/x.svg",
+  figma: "/assets/misc-icons/social-icons/figma.svg",
+  dribbble: "/assets/misc-icons/social-icons/dribbble.svg",
+};
+
+const text = label ?? `Sign in with ${providerNames[provider] ?? provider}`;
+const isLink = typeof href === "string" && href.length > 0;
+const brandClassMap: Record<string, string> = {
+  facebook: "btn-social-facebook",
+  apple: "btn-social-dark",
+  twitter: "btn-social-dark",
+  figma: "btn-social-dark",
+  dribbble: "btn-social-dribbble",
+};
+
+const variantClass =
+  theme === "brand"
+    ? (brandClassMap[provider] ?? "btn-social-white")
+    : theme === "gray"
+      ? "btn-social-gray"
+      : "btn-social-white";
+
+const classes = [
+  "btn-social",
+  variantClass,
+  iconOnly ? "btn-social-icon" : "",
+  className,
+];
+
+const invertProviders = ["facebook", "apple", "twitter", "dribbble"];
+const imgClasses = [
+  "size-5 shrink-0",
+  theme === "brand" && invertProviders.includes(provider) ? "brightness-0 invert" : "",
+  theme === "gray" ? "grayscale opacity-60" : "",
+];
+---
+
+{isLink ? (
+  <a href={href} aria-label={iconOnly ? text : undefined} class:list={classes} {...rest}>
+    <img src={iconFiles[provider]} alt="" class:list={imgClasses} aria-hidden="true" />
+    {!iconOnly && <span><slot>{text}</slot></span>}
+  </a>
+) : (
+  <button type="button" aria-label={iconOnly ? text : undefined} class:list={classes} {...rest}>
+    <img src={iconFiles[provider]} alt="" class:list={imgClasses} aria-hidden="true" />
+    {!iconOnly && <span><slot>{text}</slot></span>}
+  </button>
+)}

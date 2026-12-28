@@ -1,0 +1,50 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Tabs from "@/components/application/Tabs.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "tabs")!;
+const tabItems = [
+  { id: "details", label: "My details", content: "Zarządzaj danymi profilu i adresem e-mail." },
+  { id: "profile", label: "Profile", badge: 2, content: "Publiczny opis oraz zdjęcie profilowe." },
+  { id: "password", label: "Password", content: "Zmień hasło lub skonfiguruj uwierzytelnianie 2FA." },
+  { id: "team", label: "Team", badge: 8, content: "Lista członków zespołu i uprawnienia." },
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Zakładki poziome i pionowe z obsługą strzałek, Home i End." tabs={item.tabs}>
+  <div id="panel-horizontal" role="tabpanel" aria-labelledby="tab-horizontal">
+    <ComponentPreview title="Horizontal Tabs (Underline, Button Gray, Button White, Button Minimal)">
+      <div class="rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-8">
+        <div class="space-y-2">
+          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Underline (sm)</span>
+          <Tabs client:load tabs={tabItems} variant="underline" orientation="horizontal" />
+        </div>
+        <div class="space-y-2">
+          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Button gray (sm)</span>
+          <Tabs client:load tabs={tabItems} variant="button-gray" orientation="horizontal" />
+        </div>
+        <div class="space-y-2">
+          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Button white (sm)</span>
+          <Tabs client:load tabs={tabItems} variant="button-white" orientation="horizontal" />
+        </div>
+        <div class="space-y-2">
+          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Button minimal (md · full width)</span>
+          <Tabs client:load tabs={tabItems} variant="button-minimal" size="md" fullWidth orientation="horizontal" />
+        </div>
+      </div>
+    </ComponentPreview>
+  </div>
+  <div id="panel-vertical" role="tabpanel" aria-labelledby="tab-vertical" hidden>
+    <ComponentPreview title="Vertical Tabs (Underline & Button Gray)">
+      <div class="rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-8">
+        <Tabs client:load tabs={tabItems} variant="underline" orientation="vertical" />
+        <Tabs client:load tabs={tabItems} variant="button-gray" orientation="vertical" />
+      </div>
+    </ComponentPreview>
+  </div>
+  </PageTemplate>
+</DocsLayout>

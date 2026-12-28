@@ -1,0 +1,56 @@
+---
+import Badge, { type Props as BadgeProps } from "./Badge.astro";
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  addonText: string;
+  color?: BadgeProps["color"];
+  theme?: "light" | "modern";
+  align?: "leading" | "trailing";
+  size?: "md" | "lg";
+  href?: string;
+  class?: string;
+}
+
+const {
+  addonText,
+  color = "brand",
+  theme = "light",
+  align = "leading",
+  size = "md",
+  href,
+  class: className = "",
+} = Astro.props;
+
+const Tag = href ? "a" : "div";
+const groupThemeClass = theme === "modern" ? "badge-group-modern" : `badge-group-${color}`;
+const innerVariant = theme === "modern" ? "badge" : "pill";
+---
+
+<Tag
+  href={href}
+  class:list={[
+    "badge-group",
+    `badge-group-${size}`,
+    groupThemeClass,
+    align === "trailing" && "badge-group-trailing",
+    className,
+  ]}
+>
+  {align === "leading" && (
+    <Badge variant={innerVariant} color={color} size="sm" dot={theme === "modern"}>
+      {addonText}
+    </Badge>
+  )}
+  <span>
+    <slot />
+  </span>
+  {align === "leading" && (
+    <Icon name="arrows/arrow-right" size="sm" class="shrink-0" />
+  )}
+  {align === "trailing" && (
+    <Badge variant={innerVariant} color={color} size="sm" dot={theme === "modern"} trailingIcon="arrows/arrow-right">
+      {addonText}
+    </Badge>
+  )}
+</Tag>

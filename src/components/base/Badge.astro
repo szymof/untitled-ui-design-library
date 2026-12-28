@@ -1,0 +1,60 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+import Avatar from "./Avatar.astro";
+
+export interface Props {
+  variant?: "pill" | "badge" | "modern";
+  color?: "gray" | "brand" | "error" | "warning" | "success" | "gray-blue" | "blue-light" | "blue" | "indigo" | "purple" | "pink" | "orange";
+  size?: "sm" | "md" | "lg";
+  dot?: boolean;
+  iconOnly?: boolean;
+  flagSrc?: string;
+  leadingIcon?: string;
+  trailingIcon?: string;
+  avatarSrc?: string;
+  dismissible?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "pill",
+  color = "gray",
+  size = "md",
+  dot = false,
+  iconOnly = false,
+  flagSrc,
+  leadingIcon,
+  trailingIcon,
+  avatarSrc,
+  dismissible = false,
+  class: className = "",
+} = Astro.props;
+
+const isModern = variant === "modern";
+const shapeClass = variant === "pill" ? "badge-pill" : "badge-square";
+---
+
+<span
+  data-badge-root={dismissible ? "true" : undefined}
+  class:list={[
+    "badge",
+    `badge-${size}`,
+    iconOnly && `badge-icon-${size}`,
+    shapeClass,
+    `badge-${color}`,
+    isModern && "badge-modern",
+    className,
+  ]}
+>
+  {dot && <span class="badge-dot" aria-hidden="true" />}
+  {flagSrc && <img src={flagSrc} alt="" class="size-4 rounded-full object-cover shrink-0" aria-hidden="true" />}
+  {avatarSrc && <Avatar src={avatarSrc} size="xs" class="!size-4" />}
+  {leadingIcon && <Icon name={leadingIcon} size="xs" />}
+  <slot />
+  {trailingIcon && <Icon name={trailingIcon} size="xs" />}
+  {dismissible && (
+    <button type="button" class="badge-close" aria-label="Usuń odznakę" data-badge-close>
+      <Icon name="general/x-close" class="size-3" />
+    </button>
+  )}
+</span>

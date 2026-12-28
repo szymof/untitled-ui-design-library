@@ -1,0 +1,66 @@
+---
+import Breadcrumbs, { type BreadcrumbItem } from "./Breadcrumbs.astro";
+import Avatar from "@/components/base/Avatar.astro";
+import Button from "@/components/base/Button.astro";
+import Input from "@/components/base/Input.astro";
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  avatarSrc?: string;
+  bannerGradient?: boolean;
+  centered?: boolean;
+  showSearch?: boolean;
+  primaryActionLabel?: string;
+  secondaryActionLabel?: string;
+  class?: string;
+}
+
+const {
+  title,
+  subtitle,
+  breadcrumbs,
+  avatarSrc,
+  bannerGradient = false,
+  centered = false,
+  showSearch = false,
+  primaryActionLabel = "Save",
+  secondaryActionLabel = "Cancel",
+  class: className = "",
+} = Astro.props;
+---
+
+<header class:list={["space-y-4 pb-5 border-b border-neutral-200", className]}>
+  {bannerGradient && (
+    <div class="h-44 w-full rounded-xl bg-linear-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"></div>
+  )}
+
+  {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+
+  <div class:list={["flex flex-col gap-4", centered ? "items-center text-center" : "sm:flex-row sm:items-center sm:justify-between"]}>
+    <div class:list={["flex gap-4", centered ? "flex-col items-center" : "items-center"]}>
+      {avatarSrc && (
+        <Avatar
+          src={avatarSrc}
+          alt={title}
+          size="3xl"
+          status="verified"
+          class={bannerGradient ? "-mt-12 size-36 border-4 border-white shadow-lg" : ""}
+        />
+      )}
+      <div>
+        <h2 class="heading-sm text-neutral-900">{title}</h2>
+        {subtitle && <p class="mt-0.5 body-md text-neutral-600">{subtitle}</p>}
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      {showSearch && (
+        <Input type="search" size="sm" placeholder="Search ⌘K" leadingIcon="general/search-lg" class="w-60" />
+      )}
+      {secondaryActionLabel && <Button variant="secondary" size="sm">{secondaryActionLabel}</Button>}
+      {primaryActionLabel && <Button variant="primary" size="sm">{primaryActionLabel}</Button>}
+    </div>
+  </div>
+</header>

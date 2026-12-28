@@ -1,0 +1,39 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Pagination from "@/components/application/Pagination.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "pagination")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Paginacja kartowa, minimalna oraz wskaźniki karuzeli." tabs={item.tabs}>
+  <div id="panel-pagination" role="tabpanel" aria-labelledby="tab-pagination">
+    <ComponentPreview title="Pagination Variants (Interactive)">
+      <div class="flex flex-col gap-8">
+        <Pagination client:load variant="card" shape="square" totalPages={10} initialPage={1} />
+        <Pagination client:load variant="card" shape="circle" totalPages={10} initialPage={3} />
+        <Pagination client:load variant="minimal" totalPages={10} initialPage={2} />
+      </div>
+    </ComponentPreview>
+  </div>
+  <div id="panel-carousels" role="tabpanel" aria-labelledby="tab-carousels" hidden>
+    <ComponentPreview title="Carousel Indicators">
+      <div class="flex flex-wrap items-center gap-6">
+        <div class="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-2">
+          <span class="size-2.5 rounded-full bg-brand-600" />
+          <span class="size-2.5 rounded-full bg-neutral-300" />
+          <span class="size-2.5 rounded-full bg-neutral-300" />
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-3 py-2">
+          <span class="h-1.5 w-6 rounded-full bg-white" />
+          <span class="h-1.5 w-3 rounded-full bg-white/40" />
+          <span class="h-1.5 w-3 rounded-full bg-white/40" />
+        </div>
+      </div>
+    </ComponentPreview>
+  </div>
+  </PageTemplate>
+</DocsLayout>

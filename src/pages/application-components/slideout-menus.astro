@@ -1,0 +1,30 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import SlideoutMenu from "@/components/application/SlideoutMenu.vue";
+import Input from "@/components/base/Input.astro";
+import Checkbox from "@/components/base/Checkbox.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "slideout-menus")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Szuflady boczne oparte o natywny <dialog class='slideout-dialog' closedby='any'>.">
+  <ComponentPreview title="Slideout Drawer (Interactive)">
+    <SlideoutMenu
+      client:load
+      triggerLabel="Open filters drawer"
+      title="Filter projects"
+      subtitle="Refine the list by status and assignee."
+    >
+      <div class="space-y-4">
+        <Input label="Search keyword" placeholder="e.g. Astro migration" />
+        <Checkbox label="Active projects only" checked />
+        <Checkbox label="Include archived" />
+      </div>
+    </SlideoutMenu>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

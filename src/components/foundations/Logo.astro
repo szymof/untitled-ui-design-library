@@ -1,0 +1,33 @@
+---
+export interface Props {
+  name: string;
+  variant?: "default" | "badge" | "press";
+  alt?: string;
+  class?: string;
+}
+
+const {
+  name,
+  variant = "default",
+  alt,
+  class: className = "",
+} = Astro.props;
+
+const cleanName = name.replace(/\.svg$/i, "");
+const src =
+  variant === "press"
+    ? `/assets/logos-press/${cleanName}.svg`
+    : variant === "badge"
+      ? `/assets/logos/badge/${cleanName}.svg`
+      : `/assets/logos/default/${cleanName}.svg`;
+
+const resolvedAlt = alt ?? cleanName.replace(/-/g, " ");
+---
+
+<img
+  src={src}
+  alt={resolvedAlt}
+  loading="lazy"
+  decoding="async"
+  class:list={["inline-block shrink-0 select-none", className]}
+/>

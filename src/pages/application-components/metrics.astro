@@ -1,0 +1,21 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Metric from "@/components/application/Metric.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "metrics")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Karty metryk KPI ze wskaźnikami trendu i wektorowymi wykresami sparkline.">
+  <ComponentPreview title="Metrics Cards">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Metric label="Total customers" value="2,420" change="40%" trend="up" icon="users/users-01" showSparkline />
+      <Metric label="Members" value="1,210" change="10%" trend="down" icon="users/users-14" showSparkline />
+      <Metric label="Active now" value="316" change="20%" trend="up" icon="charts/charts-02" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

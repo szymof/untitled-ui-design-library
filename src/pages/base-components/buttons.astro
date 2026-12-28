@@ -1,0 +1,219 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Button from "@/components/base/Button.astro";
+import CloseButton from "@/components/base/CloseButton.astro";
+import SocialButton from "@/components/base/SocialButton.astro";
+import AppStoreButton from "@/components/base/AppStoreButton.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "buttons")!;
+const sizes = ["sm", "md", "lg", "xl", "2xl"] as const;
+const variants = ["primary", "secondary", "secondary-color", "tertiary", "tertiary-color", "link-gray", "link-color"] as const;
+const destructive = ["destructive-primary", "destructive-secondary", "destructive-tertiary", "destructive-link"] as const;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Base Components"
+    description="Przyciski standardowe, destrukcyjne, ikony, przyciski społecznościowe oraz sklepy mobilne."
+    tabs={item.tabs}
+    tabCounts={{ buttons: 4, social: 6, "mobile-app-stores": 5 }}
+  >
+    <div
+      id="buttons-status-banner"
+      slot="banner"
+      data-hide-on-tab="notes"
+      class="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3.5 min-w-0">
+          <span class="featured-icon shrink-0">
+            <Icon name="general/zap" size="sm" />
+          </span>
+          <div class="min-w-0 max-w-(--container-paragraph)">
+            <h2 class="body-md font-semibold text-neutral-900">Specyfikacja i notatki projektowe</h2>
+            <p class="mt-0.5 body-sm text-neutral-600">
+              Wszystkie warianty korzystają z tokenów <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">src/styles/theme.css</code> oraz klas <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">.btn-*</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <Button id="banner-view-notes-btn" variant="primary" size="sm">View Notes</Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 1: Buttons -->
+    <div id="panel-buttons" role="tabpanel" aria-labelledby="tab-buttons">
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Standard Variants & Sizes"
+          badge="7 wariantów"
+        >
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-neutral-200">
+                  <th scope="col" class="py-2.5 pr-4 body-xs font-semibold uppercase tracking-wider text-neutral-500">
+                    Variant
+                  </th>
+                  {sizes.map((size) => (
+                    <th scope="col" class="px-3 py-2.5 body-xs font-semibold uppercase tracking-wider text-neutral-500">
+                      {size}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                {variants.map((variant) => (
+                  <tr>
+                    <th scope="row" class="py-3.5 pr-4 align-middle body-xs font-semibold text-neutral-700 whitespace-nowrap">
+                      {variant}
+                    </th>
+                    {sizes.map((size) => (
+                      <td class="px-3 py-3.5 align-middle whitespace-nowrap">
+                        <Button variant={variant} size={size} leadingIcon="general/placeholder">
+                          Button {size}
+                        </Button>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Destructive Variants"
+          badge="4 warianty"
+        >
+          <div class="flex flex-wrap items-center gap-3">
+            {destructive.map((variant) => (
+              <Button variant={variant} size="md" leadingIcon="general/trash-01">
+                Delete
+              </Button>
+            ))}
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="States, Icon-Only & Close X"
+        >
+          <div class="flex flex-wrap items-center gap-4">
+            <Button variant="primary" size="md" disabled>Disabled</Button>
+            <Button variant="primary" size="md" loading>Loading</Button>
+            <Button variant="primary" size="md" iconOnly leadingIcon="general/plus" ariaLabel="Dodaj" />
+            <Button variant="secondary" size="md" iconOnly leadingIcon="general/settings-01" ariaLabel="Ustawienia" />
+            <CloseButton size="sm" />
+            <CloseButton size="md" />
+            <CloseButton size="lg" />
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Working Example"
+          description="Kliknij przycisk, aby zasymulować stan wysyłania."
+          badge="Interactive"
+        >
+          <div class="flex flex-wrap items-center gap-4">
+            <Button id="demo-submit-btn" variant="primary" size="md" leadingIcon="general/check">
+              Click to submit
+            </Button>
+            <span id="demo-submit-status" role="status" class="body-sm text-neutral-600"></span>
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 2: Social buttons -->
+    <div id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Full-width"
+          badge="6 dostawców"
+        >
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <SocialButton provider="google" theme="outline" />
+            <SocialButton provider="facebook" theme="brand" />
+            <SocialButton provider="apple" theme="brand" />
+            <SocialButton provider="twitter" theme="gray" />
+            <SocialButton provider="figma" theme="outline" />
+            <SocialButton provider="dribbble" theme="brand" />
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Icon-only"
+        >
+          <div class="flex flex-wrap gap-3">
+            <SocialButton provider="google" iconOnly />
+            <SocialButton provider="facebook" iconOnly />
+            <SocialButton provider="apple" iconOnly />
+            <SocialButton provider="twitter" iconOnly />
+            <SocialButton provider="figma" iconOnly />
+            <SocialButton provider="dribbble" iconOnly />
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 3: Mobile app store buttons -->
+    <div id="panel-mobile-app-stores" role="tabpanel" aria-labelledby="tab-mobile-app-stores" hidden>
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Dark & Light Themes"
+          badge="5 wariantów"
+        >
+          <div class="flex flex-wrap gap-4">
+            <AppStoreButton store="app-store" theme="dark" />
+            <AppStoreButton store="google-play" theme="dark" />
+            <AppStoreButton store="mac-app-store" theme="dark" />
+            <AppStoreButton store="app-store" theme="light" />
+            <AppStoreButton store="google-play" theme="light" />
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <!-- Tab 4: Notes (1:1) -->
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="base-components/buttons.notes.html" />
+    </div>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  // Banner interactions
+  const viewNotesBtn = document.getElementById("banner-view-notes-btn");
+
+  viewNotesBtn?.addEventListener("click", () => {
+    window.dispatchEvent(new CustomEvent("docs-activate-tab", { detail: { tabId: "notes" } }));
+  });
+
+  // Working Example submit state
+  const submitBtn = document.getElementById("demo-submit-btn") as HTMLButtonElement | null;
+  const statusEl = document.getElementById("demo-submit-status");
+  if (submitBtn && statusEl) {
+    const originalHtml = submitBtn.innerHTML;
+    submitBtn.addEventListener("click", () => {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+      submitBtn.innerHTML =
+        '<svg class="size-5 shrink-0 animate-spin" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"></circle><path d="M18 10a8 8 0 0 0-8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>Submitting...</span>';
+      statusEl.textContent = "Trwa zapisywanie...";
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
+        submitBtn.innerHTML = originalHtml;
+        statusEl.textContent = "Zapisano pomyślnie.";
+      }, 900);
+    });
+  }
+</script>

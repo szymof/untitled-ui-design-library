@@ -1,0 +1,211 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Badge from "@/components/base/Badge.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+import colorsData from "@/data/colors.json";
+
+const item = NAV_GROUPS.find((g) => g.id === "foundations")!.items.find((i) => i.id === "colors")!;
+
+type BadgeColor = "brand" | "error" | "warning" | "success" | "gray";
+const validBadgeColors = new Set<string>(["brand", "error", "warning", "success", "gray"]);
+
+const basePalettes = colorsData.palettes.slice(0, 2);
+const tailwindPalettes = colorsData.palettes.slice(2);
+const gradientGroups = colorsData.gradientGroups;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+    title={item.label}
+    group="Foundations"
+    description="Palety kolorów z kontrastem WCAG 2.2 oraz gradienty liniowe zdefiniowane w src/styles/theme.css."
+    tabs={item.tabs}
+    tabCounts={{
+      colors: colorsData.palettes.length,
+      gradients: gradientGroups.reduce((acc, g) => acc + g.items.length, 0),
+    }}
+  >
+    <div id="panel-colors" role="tabpanel" aria-labelledby="tab-colors">
+      <div class="divide-y divide-neutral-200">
+        <ComponentPreview
+          title="Base colors"
+          description="Kolory bazowe White i Black oraz domyślna paleta akcentu Brand."
+          badge="2 palety"
+        >
+          <div class="flex flex-col gap-10">
+            {basePalettes.map((palette) => (
+              <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:gap-8">
+                <div class="w-full shrink-0 space-y-1.5 xl:w-72">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="body-lg font-semibold text-neutral-900">{palette.name}</h3>
+                    {palette.badge && (
+                      <Badge
+                        variant="modern"
+                        size="sm"
+                        dot
+                        color={validBadgeColors.has(palette.badgeColor) ? (palette.badgeColor as BadgeColor) : "gray"}
+                      >
+                        {palette.badge}
+                      </Badge>
+                    )}
+                  </div>
+                  {palette.desc && <p class="body-sm text-neutral-600">{palette.desc}</p>}
+                </div>
+
+                <div class="flex-1 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
+                  {palette.shades.map((shade) => (
+                    <button
+                      type="button"
+                      data-copy-hex={shade.hex}
+                      class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-xs transition hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring cursor-pointer"
+                      title={`Kopiuj ${shade.hex}`}
+                    >
+                      <div
+                        class="flex h-16 w-full items-center justify-center border-b border-black/10 px-1.5"
+                        style={`background-color:${shade.hex};`}
+                      >
+                        {shade.contrast && (
+                          <span
+                            class:list={[
+                              "body-xs font-semibold tracking-tight",
+                              shade.lightText ? "text-white" : "text-neutral-900",
+                            ]}
+                          >
+                            {shade.contrast}
+                          </span>
+                        )}
+                      </div>
+                      <div class="p-2.5">
+                        <div class="body-xs font-semibold text-neutral-900">{shade.step}</div>
+                        <div data-hex-label class="code-sm text-[11px] text-neutral-600">{shade.hex}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Tailwind CSS v4.2 colors"
+          description="Pełny zestaw 26 skal kolorystycznych wraz ze wskaźnikami kontrastu WCAG 2.2 (AA / AAA)."
+          badge={`${tailwindPalettes.length} palet`}
+        >
+          <div class="flex flex-col gap-10">
+            {tailwindPalettes.map((palette) => (
+              <div class="flex flex-col gap-4 border-b border-neutral-100 pb-8 last:border-b-0 last:pb-0 xl:flex-row xl:items-start xl:gap-8">
+                <div class="w-full shrink-0 space-y-1.5 xl:w-72">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="body-lg font-semibold text-neutral-900">{palette.name}</h3>
+                    {palette.badge && (
+                      <Badge
+                        variant="modern"
+                        size="sm"
+                        dot
+                        color={validBadgeColors.has(palette.badgeColor) ? (palette.badgeColor as BadgeColor) : "gray"}
+                      >
+                        {palette.badge}
+                      </Badge>
+                    )}
+                  </div>
+                  {palette.desc && <p class="body-sm text-neutral-600">{palette.desc}</p>}
+                </div>
+
+                <div class="flex-1 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
+                  {palette.shades.map((shade) => (
+                    <button
+                      type="button"
+                      data-copy-hex={shade.hex}
+                      class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-xs transition hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring cursor-pointer"
+                      title={`Kopiuj ${shade.hex}`}
+                    >
+                      <div
+                        class="flex h-16 w-full items-center justify-center border-b border-black/10 px-1.5"
+                        style={`background-color:${shade.hex};`}
+                      >
+                        {shade.contrast && (
+                          <span
+                            class:list={[
+                              "body-xs font-semibold tracking-tight",
+                              shade.lightText ? "text-white" : "text-neutral-900",
+                            ]}
+                          >
+                            {shade.contrast}
+                          </span>
+                        )}
+                      </div>
+                      <div class="p-2.5">
+                        <div class="body-xs font-semibold text-neutral-900">{shade.step}</div>
+                        <div data-hex-label class="code-sm text-[11px] text-neutral-600">{shade.hex}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </ComponentPreview>
+      </div>
+    </div>
+
+    <div id="panel-gradients" role="tabpanel" aria-labelledby="tab-gradients" hidden>
+      <div class="divide-y divide-neutral-200">
+        {gradientGroups.map((group) => (
+          <ComponentPreview title={group.name} description={group.desc} badge={`${group.items.length}`}>
+            <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {group.items.map((g) => (
+                <div class="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-xs">
+                  <div
+                    class="h-36 w-full border-b border-black/10"
+                    style={`background: linear-gradient(${g.angle}, ${g.fromHex}, ${g.toHex});`}
+                  ></div>
+                  <div class="flex items-end justify-between gap-3 p-3">
+                    <div>
+                      <div class="body-sm font-semibold text-neutral-900">{g.fromLabel}</div>
+                      <div class="code-sm text-xs text-neutral-600">{g.fromHex}</div>
+                    </div>
+                    <div class="body-xs text-neutral-500">{g.angle}</div>
+                    <div class="text-right">
+                      {g.toLabel && <div class="body-sm font-semibold text-neutral-900">{g.toLabel}</div>}
+                      <div class="code-sm text-xs text-neutral-600">{g.toHex}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ComponentPreview>
+        ))}
+      </div>
+    </div>
+
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="foundations/colors.notes.html" />
+    </div>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-hex]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hex = btn.dataset.copyHex;
+      if (!hex) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+        const label = btn.querySelector<HTMLElement>("[data-hex-label]");
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = "Copied!";
+          setTimeout(() => {
+            label.textContent = prev;
+          }, 1000);
+        }
+      } catch {
+        // Ignore clipboard errors in non-secure contexts
+      }
+    });
+  });
+</script>

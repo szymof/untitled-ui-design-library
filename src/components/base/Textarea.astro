@@ -1,0 +1,62 @@
+---
+export interface Props {
+  id?: string;
+  name?: string;
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  hint?: string;
+  error?: string;
+  rows?: number;
+  disabled?: boolean;
+  required?: boolean;
+  class?: string;
+}
+
+const {
+  id = `txt-${Math.random().toString(36).slice(2, 8)}`,
+  name,
+  label,
+  placeholder,
+  value,
+  hint,
+  error,
+  rows = 4,
+  disabled = false,
+  required = false,
+  class: className = "",
+} = Astro.props;
+
+const msgId = error || hint ? `${id}-msg` : undefined;
+---
+
+<div class:list={["input-field", className]}>
+  {label && (
+    <label for={id} class="input-label">
+      {label}
+      {required && <span class="text-brand-600" aria-hidden="true"> *</span>}
+    </label>
+  )}
+  <div class:list={["textarea-control", error && "is-error", disabled && "is-disabled"]}>
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      placeholder={placeholder}
+      disabled={disabled}
+      required={required}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={msgId}
+      class="input-native resize-none flex-1 w-full"
+    >{value}</textarea>
+  </div>
+  {error ? (
+    <p id={msgId} role="alert" class="input-hint text-error-600">
+      {error}
+    </p>
+  ) : hint ? (
+    <p id={msgId} class="input-hint">
+      {hint}
+    </p>
+  ) : null}
+</div>

@@ -1,0 +1,53 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Dropdown from "@/components/base/Dropdown.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "dropdowns")!;
+
+const menuItems = [
+  { id: "profile", label: "View profile", icon: "users/users-08", shortcut: "⌘K→P" },
+  { id: "settings", label: "Settings", icon: "general/settings-01", shortcut: "⌘S" },
+  { id: "shortcuts", label: "Keyboard shortcuts", icon: "development/development-10", shortcut: "?" },
+  { id: "team", label: "Team", icon: "users/users-01", dividerBefore: true },
+  { id: "logout", label: "Log out", icon: "general/log-out-01", shortcut: "⌥⇧Q", dividerBefore: true },
+];
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Interaktywne menu rozwijane (Dropdown.vue) z obsługą klawiatury i trzema wariantami wyzwalacza."
+>
+  <ComponentPreview title="Dropdown Triggers (Button, Icon, Avatar)" description="Kliknij lub użyj Enter / strzałek na klawiaturze.">
+    <div class="flex min-h-72 flex-wrap items-start gap-8">
+      <Dropdown
+        client:load
+        triggerVariant="button"
+        triggerLabel="Account"
+        headerName="Olivia Rhye"
+        headerEmail="olivia@untitledui.com"
+        items={menuItems}
+      />
+      <Dropdown
+        client:load
+        triggerVariant="icon"
+        triggerLabel="Więcej opcji"
+        items={menuItems}
+      />
+      <Dropdown
+        client:load
+        triggerVariant="avatar"
+        triggerLabel="Menu użytkownika"
+        avatarSrc="/assets/avatars-users/Image-1.jpg"
+        headerName="Olivia Rhye"
+        headerEmail="olivia@untitledui.com"
+        items={menuItems}
+      />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

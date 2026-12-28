@@ -1,0 +1,104 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface StepItem {
+  title: string;
+  description?: string;
+  status: "complete" | "current" | "upcoming";
+}
+
+export interface Props {
+  steps: StepItem[];
+  orientation?: "horizontal" | "vertical";
+  class?: string;
+}
+
+const {
+  steps,
+  orientation = "horizontal",
+  class: className = "",
+} = Astro.props;
+---
+
+<nav aria-label="Kroki postępu" class={className}>
+  <ol
+    class:list={[
+      orientation === "horizontal"
+        ? "grid gap-0 sm:grid-cols-4"
+        : "flex flex-col",
+    ]}
+  >
+    {steps.map((step, idx) => {
+      const isLast = idx === steps.length - 1;
+      const lineActive = step.status === "complete";
+      return (
+        <li
+          aria-current={step.status === "current" ? "step" : undefined}
+          class:list={[
+            "relative flex",
+            orientation === "horizontal" ? "flex-col items-center text-center gap-3 px-2" : "items-start gap-3",
+          ]}
+        >
+          {orientation === "horizontal" && !isLast && (
+            <span
+              aria-hidden="true"
+              class:list={[
+                "hidden sm:block absolute top-3 left-1/2 w-full h-0.5 -z-0",
+                lineActive ? "bg-brand-600" : "bg-neutral-200",
+              ]}
+            />
+          )}
+
+          <div class:list={["flex flex-col items-center", orientation === "vertical" && "self-stretch"]}>
+            <span
+              class:list={[
+                "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full border-2",
+                step.status === "complete" && "border-brand-600 bg-brand-600 text-white",
+                step.status === "current" && "border-brand-600 bg-brand-600 ring-4 ring-brand-100",
+                step.status === "upcoming" && "border-neutral-200 bg-white",
+              ]}
+            >
+              {step.status === "complete" ? (
+                <Icon name="general/check" size="xs" />
+              ) : step.status === "current" ? (
+                <span class="size-2 rounded-full bg-white" />
+              ) : (
+                <span class="size-2 rounded-full bg-neutral-200" />
+              )}
+            </span>
+            {orientation === "vertical" && !isLast && (
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "w-0.5 flex-1 min-h-8 my-1",
+                  lineActive ? "bg-brand-600" : "bg-neutral-200",
+                ]}
+              />
+            )}
+          </div>
+
+          <div class:list={[orientation === "vertical" && !isLast && "pb-6"]}>
+            <div
+              class:list={[
+                "body-sm font-semibold",
+                step.status === "current" ? "text-brand-700" : "text-neutral-700",
+              ]}
+            >
+              {step.title}
+            </div>
+            {step.description && (
+              <p
+                class:list={[
+                  "mt-0.5 body-sm",
+                  step.status === "current" ? "text-brand-600" : "text-neutral-600",
+                ]}
+              >
+                {step.description}
+              </p>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</nav>

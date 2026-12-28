@@ -1,0 +1,54 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Checkbox from "@/components/base/Checkbox.astro";
+import Radio from "@/components/base/Radio.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "checkboxes")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Semantyczne pola wyboru Checkbox (unchecked, checked, indeterminate) i Radio w rozmiarach sm i md."
+>
+  <ComponentPreview title="Checkboxes">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div class="space-y-4">
+        <Checkbox size="sm" label="Remember me" description="Save my login details for next time." />
+        <Checkbox size="sm" checked label="Checked sm" />
+        <Checkbox size="sm" indeterminate label="Indeterminate sm" />
+        <Checkbox size="sm" disabled label="Disabled sm" />
+      </div>
+      <div class="space-y-4">
+        <Checkbox size="md" label="Remember me (md)" description="Save my login details for next time." />
+        <Checkbox size="md" checked label="Checked md" />
+        <Checkbox size="md" disabled checked label="Disabled checked md" />
+      </div>
+    </div>
+  </ComponentPreview>
+
+  <ComponentPreview title="Radio Buttons">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div class="space-y-3">
+        <Radio name="demo-radio-sm" value="1" size="sm" checked label="Option A (sm)" />
+        <Radio name="demo-radio-sm" value="2" size="sm" label="Option B (sm)" />
+        <Radio name="demo-radio-sm" value="3" size="sm" disabled label="Disabled (sm)" />
+      </div>
+      <div class="space-y-3">
+        <Radio name="demo-radio-md" value="1" size="md" checked label="Option A (md)" description="Helper text for radio option." />
+        <Radio name="demo-radio-md" value="2" size="md" label="Option B (md)" />
+      </div>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[data-indeterminate="true"]').forEach((el) => {
+    el.indeterminate = true;
+  });
+</script>

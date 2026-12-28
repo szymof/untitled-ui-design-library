@@ -1,0 +1,53 @@
+---
+import Button from "@/components/base/Button.astro";
+import ButtonGroup from "@/components/base/ButtonGroup.astro";
+
+export interface Props {
+  cardPadded?: boolean;
+  showTimeframe?: boolean;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  linkLabel?: string;
+  class?: string;
+}
+
+const {
+  cardPadded = false,
+  showTimeframe = false,
+  primaryLabel = "Save changes",
+  secondaryLabel = "Cancel",
+  linkLabel = "Learn more",
+  class: className = "",
+} = Astro.props;
+---
+
+<footer
+  class:list={[
+    "flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200",
+    cardPadded ? "px-6 py-4" : "pt-4",
+    className,
+  ]}
+>
+  <div class="flex flex-wrap items-center gap-4">
+    {showTimeframe && (
+      <ButtonGroup
+        size="sm"
+        items={[
+          { id: "12m", label: "12 months", active: true },
+          { id: "30d", label: "30 days" },
+          { id: "7d", label: "7 days" },
+          { id: "custom", label: "Custom", icon: "general/plus" },
+        ]}
+      />
+    )}
+    {linkLabel && (
+      <Button variant="link-gray" size="sm">
+        {linkLabel}
+      </Button>
+    )}
+  </div>
+  <div class="flex items-center gap-3">
+    {secondaryLabel && <Button variant="secondary" size="sm">{secondaryLabel}</Button>}
+    {primaryLabel && <Button variant="primary" size="sm">{primaryLabel}</Button>}
+  </div>
+</footer>

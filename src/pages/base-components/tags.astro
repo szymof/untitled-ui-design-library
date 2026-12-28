@@ -1,0 +1,36 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Tag from "@/components/base/Tag.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "tags")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Tagi / chipy w rozmiarach sm–lg (z kropką, awatarem, licznikiem, checkboxem i zamykaniem)."
+>
+  <ComponentPreview title="Standard & Dismissible Tags">
+    <div class="flex flex-wrap items-center gap-3">
+      <Tag size="sm">Label sm</Tag>
+      <Tag size="md" dot>Active</Tag>
+      <Tag size="md" avatarSrc="/assets/avatars-users/Image-1.jpg" dismissible>Olivia Rhye</Tag>
+      <Tag size="lg" count={5} dismissible>Design</Tag>
+      <Tag size="md" selectable checked>Selectable</Tag>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tag-chip]").forEach((chip) => {
+    const closeBtn = chip.querySelector<HTMLButtonElement>(".tag-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => chip.remove());
+    }
+  });
+</script>

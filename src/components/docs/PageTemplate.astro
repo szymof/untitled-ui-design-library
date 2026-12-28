@@ -1,0 +1,87 @@
+---
+import type { BreadcrumbItem } from "@/components/application/Breadcrumbs.astro";
+import Badge from "@/components/base/Badge.astro";
+import type { NavTab } from "@/data/navigation";
+
+export interface Props {
+  title: string;
+  group?: string;
+  groupHref?: string;
+  description?: string;
+  tabs?: NavTab[];
+  activeTab?: string;
+  tabCounts?: Record<string, number | string>;
+  breadcrumbs?: BreadcrumbItem[];
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  tabs = [],
+  activeTab = tabs[0]?.id,
+  tabCounts = {},
+  class: className = "",
+} = Astro.props;
+---
+
+<div class:list={["space-y-8", className]}>
+  <!-- Page Header + Underline Tabs -->
+  <header class:list={["space-y-6", tabs.length === 0 && "border-b border-neutral-200 pb-6"]}>
+    <div class="space-y-2.5">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="min-w-0 space-y-1.5">
+          <h1 class="heading-sm text-neutral-900">{title}</h1>
+          {description && (
+            <p class="max-w-(--container-paragraph) body-md text-neutral-600">
+              {description}
+            </p>
+          )}
+        </div>
+
+        <slot name="header-actions" />
+      </div>
+    </div>
+
+    {tabs.length > 0 && (
+      <div
+        role="tablist"
+        aria-label="Zakładki sekcji"
+        data-docs-tablist
+        class="tabs-tablist tabs-tablist-underline flex-nowrap overflow-x-auto overflow-y-hidden gap-6"
+      >
+        {tabs.map((tab, index) => {
+          const isSelected = tab.id === activeTab || (index === 0 && !activeTab);
+          const count = tabCounts[tab.id];
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={isSelected ? "true" : "false"}
+              aria-controls={`panel-${tab.id}`}
+              tabindex={isSelected ? 0 : -1}
+              data-tab-target={tab.id}
+              class="tab-item tab-item-underline shrink-0 whitespace-nowrap"
+            >
+              <span>{tab.label}</span>
+              {count !== undefined && (
+                <Badge variant="pill" color="gray" size="sm">
+                  {count}
+                </Badge>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    )}
+  </header>
+
+  <!-- Optional Context / Status Banner -->
+  <slot name="banner" />
+
+  <!-- Main Tab Panels / Sections -->
+  <div class="space-y-8">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,43 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Button from "@/components/base/Button.astro";
+import Input from "@/components/base/Input.astro";
+import BackgroundPattern from "@/components/shared/BackgroundPattern.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "404-pages")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Shared Assets"
+  description="Strony błędu 404 złożone z Button, Input i BackgroundPattern."
+>
+  <ComponentPreview title="Centered 404 Page">
+    <div class="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white px-6 py-16 text-center">
+      <BackgroundPattern name="grid-dot-lg" class="absolute inset-0 m-auto opacity-60" />
+      <div class="relative z-10 max-w-md space-y-5">
+        <span class="badge badge-sm badge-pill badge-brand">404 error</span>
+        <h3 class="heading-md text-neutral-900">We can’t find that page</h3>
+        <p class="body-md text-neutral-600">
+          Sorry, the page you are looking for doesn’t exist or has been moved.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button variant="secondary" size="lg" leadingIcon="arrows/arrows-24" href="/">
+            Go back
+          </Button>
+          <Button variant="primary" size="lg" href="/">
+            Take me home
+          </Button>
+        </div>
+        <div class="pt-2">
+          <Input type="search" placeholder="Search our site" leadingIcon="general/search-lg" />
+        </div>
+      </div>
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

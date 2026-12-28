@@ -1,11 +1,14 @@
 # UNTILTED_HTML — Indeks Design Systemu
 
-Lekki podgląd komponentów i fundamentów wyeksportowanych z Figmy (Untitled UI) dla **Tailwind CSS v4** (`src/styles/theme.css`).
-Oryginalne pliki w `base-components/` i `foundations/` to surowe eksporty z wtyczki Figma to Code.
+Design System oparty o **Astro + Vue 3 + Tailwind CSS v4** (`src/styles/theme.css`, `src/styles/foundations/typography.css`, `src/styles/components/*.css`).
+Pełny spis komponentów, podział `.astro`/`.vue` i mapa kompozycji znajdują się w [DESIGN_SYSTEM_INVENTORY.md](DESIGN_SYSTEM_INVENTORY.md).
+Oryginalne pliki `.html` w `foundations/`, `base-components/`, `shared-assets/`, `application-components/` i `marketing-components/` pozostają jako backup.
 
 ## Środowisko i tokeny
-- `src/styles/theme.css` — blok `@theme` z tokenami: font `Inter`, skala typograficzna (`display-2xl`..`xs`, `xl`..`xs`), paleta `brand-50`..`950`, `radius-*`, kontenery (`80rem` / `45rem`) oraz wielowarstwowe cienie `shadow-xs`..`3xl`.
-- `npm run dev` — lokalny podgląd z nawigacją i zakładkami dokumentacji (`*.notes.html`).
+- `src/styles/theme.css` — blok `@theme` z tokenami: font `Inter` / `Roboto Mono`, skala typograficzna (`display-2xl`..`xs`, `xl`..`xs`), palety `brand-50`..`950`, `neutral-50`..`950`, `gray-50`..`950`, `error/warning/success`, `radius-*`, `container-*`, wielowarstwowe cienie `shadow-xs`..`3xl` oraz zmienne `--spacing-*` w `:root`.
+- `src/styles/foundations/typography.css` — jednoklasowe style `.heading-*`, `.body-*`, `.code-*`.
+- `src/styles/components/*.css` — modularne style `@layer components` (`buttons.css`, `badges.css`, `avatars.css`, `forms.css`, `feedback.css`, `overlays.css`, `navigation.css`, `data-display.css`, `media-assets.css`).
+- `npm run dev` / `npm run build` — podgląd Astro (`src/layouts/DocsLayout.astro`, `src/pages/`) oraz budowanie statyczne (`astro check && astro build`).
 
 ---
 

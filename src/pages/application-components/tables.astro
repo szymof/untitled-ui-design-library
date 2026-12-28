@@ -1,0 +1,37 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Table from "@/components/application/Table.vue";
+import EmptyState from "@/components/application/EmptyState.astro";
+import Badge from "@/components/base/Badge.astro";
+import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
+import ProgressBar from "@/components/base/ProgressBar.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "tables")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Tabele danych z filtrowaniem, sortowaniem, zaznaczaniem wierszy, komórkami oraz dokumentacją." tabs={item.tabs}>
+  <div id="panel-tables" role="tabpanel" aria-labelledby="tab-tables">
+    <Table client:load />
+  </div>
+  <div id="panel-cells" role="tabpanel" aria-labelledby="tab-cells" hidden>
+    <ComponentPreview title="Table Cell Primitives">
+      <div class="flex flex-wrap items-center gap-8">
+        <AvatarLabelGroup name="Olivia Rhye" subtitle="olivia@untitledui.com" src="/assets/avatars-users/Image-1.jpg" size="md" />
+        <Badge variant="pill" color="success" size="sm" dot>Active</Badge>
+        <div class="w-40"><ProgressBar value={72} labelPosition="right" /></div>
+      </div>
+    </ComponentPreview>
+  </div>
+  <div id="panel-empty" role="tabpanel" aria-labelledby="tab-empty" hidden>
+    <EmptyState title="No vendors found" description="Your search did not match any vendors. Please try again." />
+  </div>
+  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+    <LegacyNotes file="application-components/tables.notes.html" />
+  </div>
+  </PageTemplate>
+</DocsLayout>

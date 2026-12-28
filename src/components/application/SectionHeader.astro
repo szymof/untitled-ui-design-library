@@ -1,0 +1,51 @@
+---
+import Button from "@/components/base/Button.astro";
+import ButtonGroup from "@/components/base/ButtonGroup.astro";
+import Input from "@/components/base/Input.astro";
+
+export interface Props {
+  title: string;
+  description?: string;
+  primaryAction?: string;
+  secondaryAction?: string;
+  showSearch?: boolean;
+  showTimeframe?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  primaryAction,
+  secondaryAction,
+  showSearch = false,
+  showTimeframe = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<div class:list={["space-y-4 border-b border-neutral-200 pb-5", className]}>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h3 class="text-base font-semibold text-neutral-900">{title}</h3>
+      {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      {showSearch && <Input type="search" size="sm" placeholder="Search ⌘K" leadingIcon="general/search-lg" class="w-56" />}
+      {showTimeframe && (
+        <ButtonGroup
+          size="sm"
+          items={[
+            { id: "12m", label: "12 months", active: true },
+            { id: "30d", label: "30 days" },
+            { id: "7d", label: "7 days" },
+          ]}
+        />
+      )}
+      {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
+      {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+      <Button variant="utility" size="sm" iconOnly leadingIcon="general/dots-vertical" ariaLabel="Opcje sekcji" />
+    </div>
+  </div>
+  <slot name="tabs" />
+</div>

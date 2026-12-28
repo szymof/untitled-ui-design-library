@@ -1,0 +1,19 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Messaging from "@/components/application/Messaging.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "messaging")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Komponent wiadomości z dymkami, reakcjami emoji i wysyłaniem nowych wpisów.">
+  <ComponentPreview title="Messaging (Interactive)">
+    <div class="max-w-xl">
+      <Messaging client:load />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

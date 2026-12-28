@@ -1,0 +1,67 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import RadioGroup from "@/components/base/RadioGroup.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "radio-groups")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Karty wyboru RadioGroup (ikona, cennik, awatar, wybór pojedynczy i wielokrotny)."
+>
+  <ComponentPreview title="Radio Group Cards">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <RadioGroup
+        name="plan"
+        legend="Wybierz plan"
+        options={[
+          {
+            value: "basic",
+            title: "Basic plan",
+            price: "$10/month",
+            description: "Includes up to 10 users, 20GB individual data and access to all features.",
+            icon: "layout/layout-02",
+            checked: true,
+          },
+          {
+            value: "business",
+            title: "Business plan",
+            price: "$20/month",
+            badge: "Popular",
+            description: "Includes up to 20 users, 40GB individual data and priority support.",
+            icon: "layout/layout-01",
+          },
+        ]}
+      />
+
+      <RadioGroup
+        name="assignee"
+        legend="Przypisz członka zespołu (multi-select)"
+        type="checkbox"
+        options={[
+          {
+            value: "olivia",
+            title: "Olivia Rhye",
+            subtitle: "@olivia",
+            description: "Product Designer • Design Systems",
+            avatarSrc: "/assets/avatars-users/Image-1.jpg",
+            checked: true,
+          },
+          {
+            value: "phoenix",
+            title: "Phoenix Baker",
+            subtitle: "@phoenix",
+            description: "Frontend Engineer • Astro & Vue",
+            avatarSrc: "/assets/avatars-users/Image-2.jpg",
+          },
+        ]}
+      />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

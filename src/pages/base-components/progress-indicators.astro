@@ -1,0 +1,41 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import ProgressBar from "@/components/base/ProgressBar.astro";
+import ProgressCircle from "@/components/base/ProgressCircle.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "progress-indicators")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Paski postępu (ProgressBar) i wskaźniki kołowe (ProgressCircle) z semantyką role='progressbar'."
+  tabs={item.tabs}
+>
+  <div id="panel-bars" role="tabpanel" aria-labelledby="tab-bars" class="divide-y divide-neutral-200">
+    <ComponentPreview title="Progress Bars">
+      <div class="max-w-lg space-y-5">
+        <ProgressBar value={20} labelPosition="none" />
+        <ProgressBar value={50} labelPosition="right" />
+        <ProgressBar value={80} labelPosition="bottom" />
+        <ProgressBar value={100} labelPosition="right" />
+      </div>
+    </ComponentPreview>
+  </div>
+
+  <div id="panel-circles" role="tabpanel" aria-labelledby="tab-circles" hidden>
+    <ComponentPreview title="Progress Circles & Half-Circles">
+      <div class="flex flex-wrap items-end gap-8">
+        <ProgressCircle value={40} size="xxs" />
+        <ProgressCircle value={60} size="xs" label="Users" />
+        <ProgressCircle value={75} size="sm" label="Active users" />
+        <ProgressCircle value={80} size="sm" shape="half" label="Storage" />
+      </div>
+    </ComponentPreview>
+  </div>
+  </PageTemplate>
+</DocsLayout>

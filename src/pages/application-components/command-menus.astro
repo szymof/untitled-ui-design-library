@@ -1,0 +1,17 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import CommandMenu from "@/components/application/CommandMenu.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "command-menus")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate title={item.label} group="Application Components" description="Paleta poleceń (⌘K) w natywnym <dialog> z wyszukiwaniem na żywo i nawigacją strzałkami.">
+  <ComponentPreview title="Command Menu (Interactive ⌘K)">
+    <CommandMenu client:load />
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

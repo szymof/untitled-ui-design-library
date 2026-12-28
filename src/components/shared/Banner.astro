@@ -1,0 +1,95 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+import Button from "@/components/base/Button.astro";
+import CloseButton from "@/components/base/CloseButton.astro";
+import Input from "@/components/base/Input.astro";
+
+export interface Props {
+  variant?: "announcement" | "email-capture" | "cookie" | "slim";
+  theme?: "default" | "brand";
+  title: string;
+  description?: string;
+  icon?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  dismissible?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "announcement",
+  theme = "default",
+  title,
+  description,
+  icon = "general/check-verified-02",
+  primaryLabel = "Confirm",
+  secondaryLabel = "Dismiss",
+  dismissible = true,
+  class: className = "",
+} = Astro.props;
+
+const isBrand = theme === "brand";
+---
+
+<aside
+  role="region"
+  aria-label={title}
+  data-banner-root
+  class:list={[
+    "banner",
+    isBrand ? "banner-brand" : "banner-light",
+    variant === "slim" && "banner-slim",
+    className,
+  ]}
+>
+  <div class="banner-inner">
+    <div class="flex flex-1 flex-wrap items-center gap-3 min-w-0">
+      {variant !== "slim" && (
+        <span class:list={[isBrand ? "banner-icon-brand" : "banner-icon-modern", "shrink-0"]}>
+          <Icon name={icon} size="md" />
+        </span>
+      )}
+      <div class:list={["min-w-0 flex-1", variant === "slim" && "text-center"]}>
+        <p class:list={["body-sm font-semibold", isBrand ? "text-white" : "text-neutral-900"]}>
+          {title}
+        </p>
+        {description && (
+          <p class:list={["body-sm", isBrand ? "text-brand-100" : "text-neutral-600"]}>
+            {description}
+          </p>
+        )}
+      </div>
+    </div>
+
+    {variant === "email-capture" ? (
+      <form class="flex flex-wrap items-center gap-2" onsubmit="event.preventDefault()">
+        <Input type="email" size="sm" placeholder="Enter your email" class:list={["w-80", isBrand && "banner-brand-input"]} />
+        <Button type="submit" variant={isBrand ? "secondary" : "primary"} size="sm" class={isBrand ? "banner-brand-secondary" : ""}>
+          {primaryLabel}
+        </Button>
+      </form>
+    ) : variant !== "slim" ? (
+      <div class="flex flex-wrap items-center gap-2">
+        {secondaryLabel && (
+          <Button variant={isBrand ? "tertiary" : "secondary"} size="sm" class={isBrand ? "!text-white hover:!bg-white/10" : ""}>
+            {secondaryLabel}
+          </Button>
+        )}
+        {primaryLabel && (
+          <Button variant={isBrand ? "secondary" : "primary"} size="sm">
+            {primaryLabel}
+          </Button>
+        )}
+      </div>
+    ) : null}
+
+    {dismissible && (
+      <CloseButton
+        size="sm"
+        label="Zamknij baner"
+        class={isBrand ? "!text-white hover:!bg-white/10" : ""}
+        data-banner-close
+      />
+    )}
+  </div>
+</aside>

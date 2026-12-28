@@ -1,0 +1,52 @@
+---
+import { readIconSvg } from "@/utils/svg";
+
+export interface Props {
+  name: string;
+  source?: "foundations" | "misc";
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | number;
+  label?: string;
+  class?: string;
+}
+
+const {
+  name,
+  source = "foundations",
+  size = "md",
+  label,
+  class: className = "",
+} = Astro.props;
+
+const sizeClasses: Record<string, string> = {
+  xs: "size-3.5",
+  sm: "size-4",
+  md: "size-5",
+  lg: "size-6",
+  xl: "size-8",
+};
+
+const resolvedSizeClass = typeof size === "number" ? "" : (sizeClasses[size] ?? "size-5");
+const inlineSizeStyle = typeof size === "number" ? `width:${size}px;height:${size}px;` : undefined;
+
+const rawSvg = readIconSvg(name, source);
+
+// Inject class & accessibility attributes on root <svg>
+const svgHtml = rawSvg
+  ? rawSvg.replace(
+      /<svg\b([^>]*)>/i,
+      (_match, attrs: string) => {
+        const cleanedAttrs = attrs
+          .replace(/\s(width|height)="[^"]*"/gi, "")
+          .replace(/\saria-(hidden|label)="[^"]*"/gi, "")
+          .replace(/\srole="[^"]*"/gi, "");
+        const a11yAttrs = label
+          ? `role="img" aria-label="${label.replace(/"/g, "&quot;")}"`
+          : `aria-hidden="true"`;
+        const styleAttr = inlineSizeStyle ? ` style="${inlineSizeStyle}"` : "";
+        return `<svg${cleanedAttrs} class="inline-block shrink-0 ${resolvedSizeClass} ${className}" ${a11yAttrs}${styleAttr}>`;
+      }
+    )
+  : `<span class="inline-block shrink-0 ${resolvedSizeClass} ${className}" aria-hidden="true"></span>`;
+---
+
+<Fragment set:html={svgHtml} />

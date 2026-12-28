@@ -1,0 +1,62 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Banner from "@/components/shared/Banner.astro";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "banners")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Shared Assets"
+  description="Banery informacyjne, zapis do newslettera i zgody cookie w wersjach Default i Brand."
+>
+  <ComponentPreview title="Announcement & Cookie Banners">
+    <div class="space-y-4">
+      <Banner
+        variant="announcement"
+        theme="default"
+        title="We’ve just launched a new feature!"
+        description="Check out the all-new dashboard view. Pages now load faster."
+        primaryLabel="View changes"
+        secondaryLabel="Dismiss"
+      />
+      <Banner
+        variant="announcement"
+        theme="brand"
+        title="We’ve just launched a new feature!"
+        description="Check out the all-new dashboard view. Pages now load faster."
+        primaryLabel="View changes"
+        secondaryLabel="Dismiss"
+      />
+      <Banner
+        variant="email-capture"
+        theme="default"
+        icon="communication/communication-12"
+        title="Stay up to date with the latest news and updates"
+        description="Subscribe to our newsletter for weekly tips."
+        primaryLabel="Subscribe"
+      />
+      <Banner
+        variant="slim"
+        theme="brand"
+        title="New: Design System v4.1 is now available for Astro + Vue."
+        primaryLabel="Learn more"
+        secondaryLabel=""
+      />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-banner-root]").forEach((banner) => {
+    const closeBtn = banner.querySelector<HTMLButtonElement>("[data-banner-close]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => banner.remove());
+    }
+  });
+</script>

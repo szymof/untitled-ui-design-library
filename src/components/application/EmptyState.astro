@@ -1,0 +1,68 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+import Button from "@/components/base/Button.astro";
+import BackgroundPattern from "@/components/shared/BackgroundPattern.astro";
+
+export interface Props {
+  variant?: "modern" | "rings" | "folder";
+  title: string;
+  description?: string;
+  icon?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const {
+  variant = "modern",
+  title,
+  description,
+  icon = "general/search-lg",
+  primaryLabel = "New project",
+  secondaryLabel = "Clear search",
+  size = "md",
+  class: className = "",
+} = Astro.props;
+
+const titleClass = size === "sm" ? "text-base font-semibold text-neutral-900" : size === "lg" ? "text-xl font-semibold text-neutral-900" : "text-lg font-semibold text-neutral-900";
+const btnSize = size === "sm" ? "sm" : size === "lg" ? "lg" : "md";
+const iconBoxClass = size === "sm" ? "size-12 rounded-[10px]" : "size-14 rounded-xl";
+---
+
+<section
+  class:list={[
+    "relative flex flex-col items-center justify-center overflow-hidden text-center",
+    size === "sm" ? "px-6 py-10" : size === "lg" ? "px-8 py-20" : "px-6 py-14",
+    className,
+  ]}
+>
+  {variant === "rings" && (
+    <BackgroundPattern name="circles-md" class="absolute inset-0 m-auto opacity-50" />
+  )}
+  <div class="relative z-10 max-w-md space-y-5">
+    {variant === "folder" ? (
+      <div class="mx-auto inline-flex flex-col items-center justify-center rounded-2xl bg-neutral-100 px-6 py-5 border border-neutral-200">
+        <Icon name="files/files-37" size="xl" class="text-neutral-400" />
+        <span class="mt-1.5 text-xs font-medium text-neutral-500">0 results</span>
+      </div>
+    ) : variant === "rings" ? (
+      <div class:list={["mx-auto flex items-center justify-center rounded-full bg-brand-100 border-8 border-brand-50 text-brand-600", iconBoxClass]}>
+        <Icon name={icon === "general/search-lg" ? "files/files-01" : icon} size="md" />
+      </div>
+    ) : (
+      <div class:list={["mx-auto flex items-center justify-center border border-neutral-200 bg-white shadow-xs-skeuomorphic", iconBoxClass]}>
+        <Icon name={icon} size="md" class="text-neutral-700" />
+      </div>
+    )}
+
+    <div class="space-y-1.5">
+      <h3 class={titleClass}>{title}</h3>
+      {description && <p class="body-sm text-neutral-600">{description}</p>}
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      {secondaryLabel && <Button variant="secondary" size={btnSize}>{secondaryLabel}</Button>}
+      {primaryLabel && <Button variant="primary" size={btnSize} leadingIcon="general/plus">{primaryLabel}</Button>}
+    </div>
+  </div>
+</section>

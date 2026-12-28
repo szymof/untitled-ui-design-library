@@ -1,0 +1,24 @@
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import PageTemplate from "@/components/docs/PageTemplate.astro";
+import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Slider from "@/components/base/Slider.vue";
+import { NAV_GROUPS } from "@/data/navigation";
+
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "sliders")!;
+---
+
+<DocsLayout title={item.label} shellOnly>
+  <PageTemplate
+  title={item.label}
+  group="Base Components"
+  description="Dwupunktowy suwak zakresowy (Slider.vue) z obsługą klawiatury."
+>
+  <ComponentPreview title="Dual-Thumb Range Sliders">
+    <div class="max-w-lg space-y-8">
+      <Slider client:load initialMin={25} initialMax={75} showLabels label="Zakres 25%–75%" />
+      <Slider client:load initialMin={10} initialMax={90} showLabels={false} label="Zakres bez etykiet" />
+    </div>
+  </ComponentPreview>
+  </PageTemplate>
+</DocsLayout>

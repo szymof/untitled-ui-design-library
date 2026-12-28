@@ -1,0 +1,87 @@
+---
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface Props {
+  code: string;
+  language?: string;
+  showLineNumbers?: boolean;
+  class?: string;
+}
+
+const {
+  code,
+  language = "TypeScript",
+  showLineNumbers = true,
+  class: className = "",
+} = Astro.props;
+
+const lines = code.trimEnd().split("\n");
+---
+
+<div
+  data-code-snippet
+  class:list={["relative overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900 shadow-xs", className]}
+>
+  <div class="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+    <span role="status" data-copy-feedback class="body-xs font-medium text-success-600 hidden bg-white/90 px-1.5 py-0.5 rounded">Copied!</span>
+    <button
+      type="button"
+      data-expand-code
+      aria-label="Rozwiń kod"
+      class="btn btn-tertiary btn-icon-sm bg-white/90"
+    >
+      <Icon name="arrows/arrows-68" size="sm" />
+    </button>
+    <button
+      type="button"
+      data-copy-code
+      data-code-text={code}
+      aria-label="Kopiuj kod"
+      class="btn btn-tertiary btn-icon-sm bg-white/90"
+    >
+      <Icon name="general/copy-01" size="sm" />
+    </button>
+  </div>
+
+  <div class="flex overflow-x-auto code-sm leading-6">
+    {showLineNumbers && (
+      <div class="shrink-0 select-none border-r border-neutral-200 bg-neutral-50 px-3 py-4 text-right text-neutral-500 tabular-nums" aria-hidden="true">
+        {lines.map((_, idx) => (
+          <div>{idx + 1}</div>
+        ))}
+      </div>
+    )}
+    <pre class="flex-1 p-4 pr-20 overflow-x-auto" data-code-pre><code>{lines.map((line) => (
+      <div class="whitespace-pre">{line || " "}</div>
+    ))}</code></pre>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-code]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.codeText ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        const feedback = btn.parentElement?.querySelector<HTMLElement>("[data-copy-feedback]");
+        if (feedback) {
+          feedback.classList.remove("hidden");
+          setTimeout(() => feedback.classList.add("hidden"), 1500);
+        }
+      } catch {
+        // Ignore clipboard errors in restricted contexts
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-expand-code]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const root = btn.closest("[data-code-snippet]");
+      const pre = root?.querySelector<HTMLElement>("[data-code-pre]");
+      if (pre) {
+        pre.classList.toggle("max-h-48");
+        pre.classList.toggle("overflow-y-auto");
+      }
+    });
+  });
+</script>
