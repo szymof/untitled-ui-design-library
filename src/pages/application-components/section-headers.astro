@@ -1,30 +1,499 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import SectionHeader from "@/components/application/SectionHeader.astro";
+import SectionHeader, { type SectionHeaderTab } from "@/components/application/SectionHeader.astro";
+import SectionHeadersDemo from "@/components/application/SectionHeadersDemo.vue";
+import Icon from "@/components/foundations/Icon.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "section-headers")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "section-headers"
+)!;
+
+const fullTabs: SectionHeaderTab[] = [
+  { id: "my-details", label: "My details", active: true },
+  { id: "profile", label: "Profile" },
+  { id: "password", label: "Password" },
+  { id: "team", label: "Team" },
+  { id: "plan", label: "Plan" },
+  { id: "billing", label: "Billing" },
+  { id: "email", label: "Email" },
+  { id: "notifications", label: "Notifications", count: 2 },
+  { id: "integrations", label: "Integrations" },
+  { id: "api", label: "API" },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Nagłówki sekcji z akcjami oraz wyszukiwarką.">
-  <ComponentPreview title="Section Headers">
-    <div class="space-y-8">
-      <SectionHeader
-        title="Team members"
-        description="Manage your team members and their account permissions here."
-        primaryAction="Invite member"
-        secondaryAction="Export"
-      />
-      <SectionHeader
-        title="Activity log"
-        description="Filter recent workspace changes."
-        showSearch
-        primaryAction="Download"
-      />
-    </div>
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Section headers provide content and actions related to the current section on a screen."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#section-headers-standard"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Standard headers
+      </a>
+      <a
+        href="#section-headers-tabs"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        With tabs
+      </a>
+      <a
+        href="#section-headers-labels"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Section labels
+      </a>
+      <a
+        href="#section-headers-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Standard Section Headers -->
+    <section id="section-headers-standard" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Standard section headers</h2>
+        <p class="text-base text-neutral-600">
+          Section header variants with action buttons, search input, or segmented button group in
+          Desktop and Mobile (<code>320px</code>) layouts.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-8 min-w-0">
+        <!-- Variant 1: Actions -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Actions · Desktop
+            </span>
+            <SectionHeader
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              secondaryAction="Secondary"
+              primaryAction="Primary"
+            />
+          </div>
+
+          <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Actions · Mobile (320px)
+            </span>
+            <SectionHeader
+              mobile
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              secondaryAction="Secondary"
+              primaryAction="Primary"
+            />
+          </div>
+        </div>
+
+        <div class="h-px bg-neutral-100" aria-hidden="true"></div>
+
+        <!-- Variant 2: Search -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Search · Desktop
+            </span>
+            <SectionHeader
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showSearch
+              searchPlaceholder="Search"
+              searchAriaLabel="Search team members"
+            />
+          </div>
+
+          <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Search · Mobile (320px)
+            </span>
+            <SectionHeader
+              mobile
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showSearch
+              searchPlaceholder="Search"
+              searchAriaLabel="Search team members"
+            />
+          </div>
+        </div>
+
+        <div class="h-px bg-neutral-100" aria-hidden="true"></div>
+
+        <!-- Variant 3: Button group -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Button group · Desktop
+            </span>
+            <SectionHeader
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showTimeframe
+            />
+          </div>
+
+          <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Button group · Mobile (320px)
+            </span>
+            <SectionHeader
+              mobile
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showTimeframe
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Section Headers with Tabs -->
+    <section id="section-headers-tabs" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Section headers with tabs</h2>
+        <p class="text-base text-neutral-600">
+          Section headers paired with a horizontal button-border tab bar on Desktop and a compact
+          select dropdown on Mobile (<code>320px</code>).
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-8 min-w-0">
+        <!-- Variant 1: Actions + Tabs -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Actions + Tabs · Desktop
+            </span>
+            <SectionHeader
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              secondaryAction="Secondary"
+              primaryAction="Primary"
+              tabs={fullTabs}
+            />
+          </div>
+
+          <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Actions + Select · Mobile (320px)
+            </span>
+            <SectionHeader
+              mobile
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              secondaryAction="Secondary"
+              primaryAction="Primary"
+              tabs={fullTabs}
+            />
+          </div>
+        </div>
+
+        <div class="h-px bg-neutral-100" aria-hidden="true"></div>
+
+        <!-- Variant 2: Search + Tabs -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Search + Tabs · Desktop
+            </span>
+            <SectionHeader
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showSearch
+              searchPlaceholder="Search"
+              searchAriaLabel="Search team members"
+              tabs={fullTabs}
+            />
+          </div>
+
+          <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Search + Select · Mobile (320px)
+            </span>
+            <SectionHeader
+              mobile
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showSearch
+              searchPlaceholder="Search"
+              searchAriaLabel="Search team members"
+              tabs={fullTabs}
+            />
+          </div>
+        </div>
+
+        <div class="h-px bg-neutral-100" aria-hidden="true"></div>
+
+        <!-- Variant 3: Button group + Tabs -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Button group + Tabs · Desktop
+            </span>
+            <SectionHeader
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showTimeframe
+              tabs={fullTabs}
+            />
+          </div>
+
+          <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Button group + Select · Mobile (320px)
+            </span>
+            <SectionHeader
+              mobile
+              title="Team members"
+              description="Manage your team members and their account permissions here."
+              showTimeframe
+              tabs={fullTabs}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section Labels -->
+    <section id="section-headers-labels" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Section labels</h2>
+        <p class="text-base text-neutral-600">
+          Compact form and settings section labels with required indicator, help tooltip icon, and
+          optional link actions in <code>sm</code> and <code>md</code> sizes.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-dashed border-brand-300 bg-white grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 w-full max-w-[664px] min-w-0">
+        <!-- sm default -->
+        <div class="w-full max-w-72 min-w-0 flex flex-col gap-1">
+          <div class="inline-flex items-center gap-1">
+            <h3 class="text-sm font-semibold text-neutral-700 leading-5">Team members</h3>
+            <span class="text-sm font-semibold text-brand-500 leading-5" aria-hidden="true">*</span>
+            <button
+              type="button"
+              class="text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring rounded-xs inline-flex items-center justify-center cursor-pointer"
+              aria-label="More information about Team members"
+            >
+              <Icon name="general/help-circle" size="sm" />
+            </button>
+          </div>
+          <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members here.</p>
+        </div>
+
+        <!-- md default -->
+        <div class="w-full max-w-72 min-w-0 flex flex-col gap-1">
+          <div class="inline-flex items-center gap-1">
+            <h3 class="text-base font-semibold text-neutral-700 leading-6">Team members</h3>
+            <span class="text-base font-semibold text-brand-500 leading-6" aria-hidden="true">*</span>
+            <button
+              type="button"
+              class="text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring rounded-xs inline-flex items-center justify-center cursor-pointer"
+              aria-label="More information about Team members"
+            >
+              <Icon name="general/help-circle" size="sm" />
+            </button>
+          </div>
+          <p class="text-base font-normal text-neutral-600 leading-6">Manage your team members here.</p>
+        </div>
+
+        <!-- sm with actions -->
+        <div class="w-full max-w-72 min-w-0 flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-1">
+              <h3 class="text-sm font-semibold text-neutral-700 leading-5">Team members</h3>
+              <span class="text-sm font-semibold text-brand-500 leading-5" aria-hidden="true">*</span>
+              <button
+                type="button"
+                class="text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring rounded-xs inline-flex items-center justify-center cursor-pointer"
+                aria-label="More information about Team members"
+              >
+                <Icon name="general/help-circle" size="sm" />
+              </button>
+            </div>
+            <p class="text-sm font-normal text-neutral-600 leading-5">Manage your team members here.</p>
+          </div>
+          <div class="inline-flex items-center gap-3">
+            <button type="button" class="btn btn-link-sm btn-link-gray focus-visible:outline-none focus-visible:focus-ring">
+              Secondary
+            </button>
+            <button type="button" class="btn btn-link-sm btn-link-color focus-visible:outline-none focus-visible:focus-ring">
+              Primary
+            </button>
+          </div>
+        </div>
+
+        <!-- md with actions -->
+        <div class="w-full max-w-72 min-w-0 flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-1">
+              <h3 class="text-base font-semibold text-neutral-700 leading-6">Team members</h3>
+              <span class="text-base font-semibold text-brand-500 leading-6" aria-hidden="true">*</span>
+              <button
+                type="button"
+                class="text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring rounded-xs inline-flex items-center justify-center cursor-pointer"
+                aria-label="More information about Team members"
+              >
+                <Icon name="general/help-circle" size="sm" />
+              </button>
+            </div>
+            <p class="text-base font-normal text-neutral-600 leading-6">Manage your team members here.</p>
+          </div>
+          <div class="inline-flex items-center gap-3">
+            <button type="button" class="btn btn-link-md btn-link-gray focus-visible:outline-none focus-visible:focus-ring">
+              Secondary
+            </button>
+            <button type="button" class="btn btn-link-md btn-link-color focus-visible:outline-none focus-visible:focus-ring">
+              Primary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working Example -->
+    <section id="section-headers-demo" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Interactive section header—switch right-side control mode, toggle tabs, filter via search,
+          or switch active tab and timeframe.
+        </p>
+      </div>
+
+      <SectionHeadersDemo client:load />
+    </section>
   </PageTemplate>
+
+  <script>
+    // Static matrix ButtonGroup interactivity
+    document.querySelectorAll<HTMLElement>("[data-section-header] .btn-group").forEach((group) => {
+      const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>(".btn-group-item"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.classList.toggle("is-active", active);
+          });
+        });
+      });
+    });
+
+    // Static matrix Desktop tabs interactivity
+    document.querySelectorAll<HTMLElement>("[data-sh-tabs]").forEach((nav) => {
+      const tabButtons = Array.from(nav.querySelectorAll<HTMLButtonElement>("[data-sh-tab]"));
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("bg-white", active);
+            b.classList.toggle("shadow-xs", active);
+            b.classList.toggle("text-neutral-700", active);
+            b.classList.toggle("text-neutral-500", !active);
+            if (active) {
+              b.setAttribute("aria-current", "page");
+            } else {
+              b.removeAttribute("aria-current");
+            }
+          });
+        });
+      });
+    });
+
+    // Static matrix Mobile select dropdown interactivity
+    const mobileSelects = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-sh-mobile-select]")
+    );
+
+    function closeMobileSelect(root: HTMLElement, restoreFocus = false) {
+      const trigger = root.querySelector<HTMLButtonElement>("[data-sh-select-trigger]");
+      const menu = root.querySelector<HTMLElement>("[data-sh-select-menu]");
+      if (!trigger || !menu || menu.classList.contains("hidden")) return;
+      menu.classList.add("hidden");
+      trigger.setAttribute("aria-expanded", "false");
+      if (restoreFocus) trigger.focus();
+    }
+
+    mobileSelects.forEach((root) => {
+      const trigger = root.querySelector<HTMLButtonElement>("[data-sh-select-trigger]");
+      const labelEl = root.querySelector<HTMLElement>("[data-sh-select-label]");
+      const menu = root.querySelector<HTMLElement>("[data-sh-select-menu]");
+      if (!trigger || !labelEl || !menu) return;
+
+      const options = Array.from(menu.querySelectorAll<HTMLButtonElement>("[data-sh-select-option]"));
+
+      trigger.addEventListener("click", () => {
+        const isOpen = !menu.classList.contains("hidden");
+        mobileSelects.forEach((other) => {
+          if (other !== root) closeMobileSelect(other);
+        });
+        menu.classList.toggle("hidden", isOpen);
+        trigger.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        if (!isOpen) {
+          const selected =
+            options.find((opt) => opt.getAttribute("aria-selected") === "true") ?? options[0];
+          selected?.focus();
+        }
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener("click", () => {
+          const value = opt.dataset.shSelectOption ?? "";
+          const count = opt.dataset.shSelectCount;
+          options.forEach((o) => {
+            const active = o === opt;
+            o.setAttribute("aria-selected", active ? "true" : "false");
+            o.classList.toggle("is-selected", active);
+          });
+          labelEl.textContent = "";
+          const textSpan = document.createElement("span");
+          textSpan.textContent = value;
+          labelEl.appendChild(textSpan);
+          if (count !== undefined) {
+            const badge = document.createElement("span");
+            badge.className = "badge badge-square badge-sm badge-modern";
+            badge.textContent = count;
+            labelEl.appendChild(badge);
+          }
+          closeMobileSelect(root, true);
+        });
+      });
+
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeMobileSelect(root, true);
+          return;
+        }
+        const currentIndex = options.findIndex((o) => o === document.activeElement);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          options[(currentIndex + 1) % options.length]?.focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          options[(currentIndex - 1 + options.length) % options.length]?.focus();
+        }
+      });
+    });
+
+    document.addEventListener("mousedown", (event) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      mobileSelects.forEach((root) => {
+        if (!root.contains(target)) closeMobileSelect(root);
+      });
+    });
+  </script>
 </DocsLayout>

@@ -1,10 +1,24 @@
 ---
 import Icon from "@/components/foundations/Icon.astro";
 
+export type CodeTokenType = "comment" | "keyword" | "identifier" | "plain";
+
+export interface CodeToken {
+  type: CodeTokenType;
+  text: string;
+}
+
 export interface Props {
   code: string;
   language?: string;
   showLineNumbers?: boolean;
+  showLanguage?: boolean;
+  highlightedLines?: number[];
+  tokens?: CodeToken[][];
+  expanded?: boolean;
+  copyLabel?: string;
+  toolbarLabel?: string;
+  id?: string;
   class?: string;
 }
 
@@ -12,76 +26,321 @@ const {
   code,
   language = "TypeScript",
   showLineNumbers = true,
+  showLanguage = false,
+  highlightedLines = [],
+  tokens,
+  expanded = false,
+  copyLabel = "Copy code",
+  toolbarLabel = "Code snippet actions",
+  id,
   class: className = "",
 } = Astro.props;
 
-const lines = code.trimEnd().split("\n");
+const TOKEN_CLASS_MAP: Record<CodeTokenType, string> = {
+  comment: "text-green-700",
+  keyword: "text-pink-700",
+  identifier: "text-blue-700",
+  plain: "",
+};
+
+const JS_KEYWORDS = new Set([
+  "import",
+  "export",
+  "from",
+  "const",
+  "let",
+  "var",
+  "function",
+  "return",
+  "new",
+  "default",
+  "if",
+  "else",
+  "type",
+  "interface",
+  "async",
+  "await",
+  "class",
+  "extends",
+]);
+
+function tokenizeLine(line: string): CodeToken[] {
+  const trimmed = line.trimStart();
+  if (
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/*") ||
+    trimmed.startsWith("<!--")
+  ) {
+    return [{ type: "comment", text: line }];
+  }
+
+  const out: CodeToken[] = [];
+  const pattern =
+    /('[^']*'|"[^"]*"|`[^`]*`|@[a-zA-Z-]+|<\/?[a-zA-Z][\w-]*|\b[A-Za-z_][\w-]*\b|\/\/.*$)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(line)) !== null) {
+    if (match.index > lastIndex) {
+      out.push({ type: "plain", text: line.slice(lastIndex, match.index) });
+    }
+    const word = match[0];
+    if (word.startsWith("//")) {
+      out.push({ type: "comment", text: word });
+    } else if (
+      word.startsWith("'") ||
+      word.startsWith('"') ||
+      word.startsWith("`")
+    ) {
+      out.push({ type: "plain", text: word });
+    } else if (
+      word.startsWith("@") ||
+      word.startsWith("<") ||
+      JS_KEYWORDS.has(word)
+    ) {
+      out.push({ type: "keyword", text: word });
+    } else if (/^[a-z]/.test(word) && !["true", "false", "null", "undefined"].includes(word)) {
+      out.push({ type: "identifier", text: word });
+    } else {
+      out.push({ type: "plain", text: word });
+    }
+    lastIndex = match.index + word.length;
+  }
+
+  if (lastIndex < line.length) {
+    out.push({ type: "plain", text: line.slice(lastIndex) });
+  }
+
+  return out.length > 0 ? out : [{ type: "plain", text: "" }];
+}
+
+const rawLines = code.replace(/\r\n/g, "\n").trimEnd().split("\n");
+const renderedLines: CodeToken[][] =
+  tokens && tokens.length > 0 ? tokens : rawLines.map(tokenizeLine);
+const highlightedSet = new Set(highlightedLines);
+const widthClass = expanded ? "max-w-full" : "max-w-[720px]";
 ---
 
 <div
   data-code-snippet
-  class:list={["relative overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900 shadow-xs", className]}
+  data-language={language}
+  class:list={[
+    "flex w-full min-w-0 items-stretch overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all",
+    widthClass,
+    className,
+  ]}
 >
-  <div class="absolute top-3 right-3 z-10 flex items-center gap-1.5">
-    <span role="status" data-copy-feedback class="body-xs font-medium text-success-600 hidden bg-white/90 px-1.5 py-0.5 rounded">Copied!</span>
-    <button
-      type="button"
-      data-expand-code
-      aria-label="Rozwiń kod"
-      class="btn btn-tertiary btn-icon-sm bg-white/90"
+  {showLineNumbers && (
+    <div
+      data-code-gutter
+      aria-hidden="true"
+      class="shrink-0 select-none border-r border-neutral-200 bg-neutral-50 px-4 py-5 text-right font-mono text-sm font-bold leading-6 text-neutral-500 tabular-nums"
     >
-      <Icon name="arrows/arrows-68" size="sm" />
-    </button>
-    <button
-      type="button"
-      data-copy-code
-      data-code-text={code}
-      aria-label="Kopiuj kod"
-      class="btn btn-tertiary btn-icon-sm bg-white/90"
-    >
-      <Icon name="general/copy-01" size="sm" />
-    </button>
-  </div>
+      {renderedLines.map((_, idx) => (
+        <div class:list={[highlightedSet.has(idx + 1) && "text-brand-700"]}>
+          {idx + 1}
+        </div>
+      ))}
+    </div>
+  )}
 
-  <div class="flex overflow-x-auto code-sm leading-6">
-    {showLineNumbers && (
-      <div class="shrink-0 select-none border-r border-neutral-200 bg-neutral-50 px-3 py-4 text-right text-neutral-500 tabular-nums" aria-hidden="true">
-        {lines.map((_, idx) => (
-          <div>{idx + 1}</div>
-        ))}
+  <div class="relative min-w-0 flex-1 p-5">
+    {showLanguage && (
+      <div class="mb-2 pr-16">
+        <span class="inline-flex items-center rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-xs font-medium text-neutral-600">
+          {language}
+        </span>
       </div>
     )}
-    <pre class="flex-1 p-4 pr-20 overflow-x-auto" data-code-pre><code>{lines.map((line) => (
-      <div class="whitespace-pre">{line || " "}</div>
-    ))}</code></pre>
+
+    <div
+      role="toolbar"
+      aria-label={toolbarLabel}
+      class="absolute right-3 top-3 z-10 flex items-center gap-1"
+    >
+      <button
+        type="button"
+        data-code-expand
+        aria-expanded={expanded ? "true" : "false"}
+        aria-label={expanded ? "Collapse code snippet" : "Expand code snippet"}
+        class="btn btn-tertiary btn-icon-sm min-h-6 min-w-6 text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        <svg
+          class:list={["size-4", expanded && "hidden"]}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          data-expand-icon="expand"
+          aria-hidden="true"
+        >
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </svg>
+        <svg
+          class:list={["size-4", !expanded && "hidden"]}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          data-expand-icon="collapse"
+          aria-hidden="true"
+        >
+          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+        </svg>
+      </button>
+
+      <span class="relative inline-flex items-center">
+        <button
+          type="button"
+          data-copy-btn
+          data-code-text={code}
+          aria-label={copyLabel}
+          class="btn btn-tertiary btn-icon-sm min-h-6 min-w-6 text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring"
+        >
+          <span
+            data-copy-icon="default"
+            class="inline-flex size-4 items-center justify-center"
+            aria-hidden="true"
+          >
+            <Icon name="general/copy-01" size="sm" />
+          </span>
+          <span
+            data-copy-icon="done"
+            class="hidden size-4 items-center justify-center text-success-600"
+            aria-hidden="true"
+          >
+            <Icon name="general/check" size="sm" />
+          </span>
+        </button>
+        <span
+          role="status"
+          data-copy-status
+          class="pointer-events-none absolute right-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-150"
+        ></span>
+      </span>
+    </div>
+
+    <pre
+      tabindex="0"
+      data-code-pre
+      class="overflow-x-auto rounded-md pr-16 font-mono text-base font-normal leading-6 text-slate-700 focus-visible:outline-none focus-visible:focus-ring"
+    ><code id={id}>{renderedLines.map((lineTokens, idx) => (
+        <div
+          class:list={[
+            "min-h-6 whitespace-pre",
+            highlightedSet.has(idx + 1) && "-mx-5 bg-brand-50/60 px-5",
+          ]}
+        >{lineTokens.length === 0 || (lineTokens.length === 1 && lineTokens[0].text === "")
+          ? "\u00A0"
+          : lineTokens.map((token) =>
+              TOKEN_CLASS_MAP[token.type] ? (
+                <span class={TOKEN_CLASS_MAP[token.type]}>{token.text}</span>
+              ) : (
+                token.text
+              )
+            )}</div>
+      ))}</code></pre>
   </div>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-copy-code]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.codeText ?? "";
-      try {
-        await navigator.clipboard.writeText(text);
-        const feedback = btn.parentElement?.querySelector<HTMLElement>("[data-copy-feedback]");
-        if (feedback) {
-          feedback.classList.remove("hidden");
-          setTimeout(() => feedback.classList.add("hidden"), 1500);
-        }
-      } catch {
-        // Ignore clipboard errors in restricted contexts
-      }
-    });
-  });
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  let lastAnnouncement = "";
 
-  document.querySelectorAll<HTMLButtonElement>("[data-expand-code]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const root = btn.closest("[data-code-snippet]");
-      const pre = root?.querySelector<HTMLElement>("[data-code-pre]");
-      if (pre) {
-        pre.classList.toggle("max-h-48");
-        pre.classList.toggle("overflow-y-auto");
-      }
+  function legacyCopyText(text: string): boolean {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+
+  function reportCopyStatus(button: HTMLButtonElement, ok: boolean): void {
+    const tip = button.nextElementSibling as HTMLElement | null;
+    if (!tip) return;
+    const existing = copyTimers.get(button);
+    if (existing !== undefined) window.clearTimeout(existing);
+
+    button.removeAttribute("data-copied");
+    button.removeAttribute("data-failed");
+
+    let message = ok ? "Copied" : "Copy failed";
+    if (message === lastAnnouncement) message += "\u00A0";
+    lastAnnouncement = message;
+
+    tip.textContent = "";
+    void button.offsetWidth;
+    button.setAttribute(ok ? "data-copied" : "data-failed", "");
+    requestAnimationFrame(() => {
+      tip.textContent = message;
     });
+
+    const timer = window.setTimeout(() => {
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      tip.textContent = "";
+      copyTimers.delete(button);
+    }, 2000);
+    copyTimers.set(button, timer);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-code-snippet]").forEach((card) => {
+    if (card.dataset.initialized === "true") return;
+    card.dataset.initialized = "true";
+
+    const expandBtn = card.querySelector<HTMLButtonElement>("[data-code-expand]");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", () => {
+        const isExpanded = expandBtn.getAttribute("aria-expanded") === "true";
+        const nextExpanded = !isExpanded;
+        expandBtn.setAttribute("aria-expanded", String(nextExpanded));
+        expandBtn.setAttribute(
+          "aria-label",
+          nextExpanded ? "Collapse code snippet" : "Expand code snippet"
+        );
+        card.classList.toggle("max-w-[720px]", !nextExpanded);
+        card.classList.toggle("max-w-full", nextExpanded);
+        expandBtn
+          .querySelector('[data-expand-icon="expand"]')
+          ?.classList.toggle("hidden", nextExpanded);
+        expandBtn
+          .querySelector('[data-expand-icon="collapse"]')
+          ?.classList.toggle("hidden", !nextExpanded);
+      });
+    }
+
+    const copyBtn = card.querySelector<HTMLButtonElement>("[data-copy-btn]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const text =
+          copyBtn.dataset.codeText ??
+          card.querySelector("code")?.textContent?.trim() ??
+          "";
+        if (!text) return;
+        try {
+          if (!navigator.clipboard?.writeText) {
+            throw new Error("Clipboard API unavailable");
+          }
+          await navigator.clipboard.writeText(text);
+          reportCopyStatus(copyBtn, true);
+        } catch {
+          reportCopyStatus(copyBtn, legacyCopyText(text));
+        }
+      });
+    }
   });
 </script>

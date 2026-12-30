@@ -8,6 +8,8 @@ import BlogSection from "@/components/marketing/BlogSection.astro";
 import Badge from "@/components/base/Badge.astro";
 import Button from "@/components/base/Button.astro";
 import Input from "@/components/base/Input.astro";
+import Select from "@/components/base/Select.vue";
+import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
 import Icon from "@/components/foundations/Icon.astro";
 import Pagination from "@/components/application/Pagination.vue";
 import { NAV_GROUPS } from "@/data/navigation";
@@ -19,10 +21,14 @@ const samplePosts = [
     title: "UX review presentations",
     excerpt: "How do you create compelling presentations that wow your colleagues and impress your managers?",
     category: "Design",
+    categorySlug: "design",
     coverSrc: "/assets/blog-sections/cover-1.svg",
     authorName: "Olivia Rhye",
     authorAvatar: "/assets/avatars-users/Image.jpg",
     date: "20 Jan 2027",
+    datetime: "2027-01-20",
+    popularity: 92,
+    readTime: "8 min read",
     tags: ["Design", "Research", "Presentation"],
     tagColors: ["brand", "indigo", "pink"] as const,
   },
@@ -30,10 +36,14 @@ const samplePosts = [
     title: "Migrating to Linear 101",
     excerpt: "Linear helps streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.",
     category: "Product",
+    categorySlug: "product",
     coverSrc: "/assets/blog-sections/cover-2.svg",
     authorName: "Phoenix Baker",
     authorAvatar: "/assets/avatars-users/Image-1.jpg",
     date: "19 Jan 2027",
+    datetime: "2027-01-19",
+    popularity: 98,
+    readTime: "6 min read",
     tags: ["Product", "Tools", "SaaS"],
     tagColors: ["blue-light", "pink", "error"] as const,
   },
@@ -41,30 +51,113 @@ const samplePosts = [
     title: "Building your API stack",
     excerpt: "The rise of RESTful APIs has been met by a rise in tools for creating, testing, and managing them.",
     category: "Software Engineering",
+    categorySlug: "software-engineering",
     coverSrc: "/assets/blog-sections/cover-3.svg",
     authorName: "Lana Steiner",
     authorAvatar: "/assets/avatars-users/Image-2.jpg",
     date: "18 Jan 2027",
+    datetime: "2027-01-18",
+    popularity: 85,
+    readTime: "10 min read",
     tags: ["Software Development", "Tools"],
     tagColors: ["success", "pink"] as const,
   },
 ];
 
-const cardVariants = [
-  { variant: "badge-group", cover: "/assets/blog-sections/cover-1.svg" },
-  { variant: "category", cover: "/assets/blog-sections/cover-2.svg" },
-  { variant: "author-tags", cover: "/assets/blog-sections/cover-4.svg" },
-  { variant: "overlay", cover: "/assets/blog-sections/cover-6.svg" },
+const carouselPosts = [
+  { ...samplePosts[0], href: "#carousel-post-1" },
+  { ...samplePosts[1], href: "#carousel-post-2" },
+  { ...samplePosts[2], href: "#carousel-post-3" },
+  {
+    title: "Bill Walsh leadership lessons",
+    excerpt: "Like to know the secrets of transforming a 2-14 team into a 3x Super Bowl winning Dynasty?",
+    category: "Leadership",
+    categorySlug: "leadership",
+    coverSrc: "/assets/blog-sections/cover-4.svg",
+    authorName: "Alec Whitten",
+    authorAvatar: "/assets/avatars-users/Image-4.jpg",
+    date: "17 Jan 2027",
+    datetime: "2027-01-17",
+    popularity: 94,
+    readTime: "7 min read",
+    tags: ["Leadership", "Management"],
+    tagColors: ["brand", "gray"] as const,
+    href: "#carousel-post-4",
+  },
+  {
+    title: "PM mental models",
+    excerpt: "Mental models are simple expressions of complex processes or relationships that sharpen decisions.",
+    category: "Product",
+    categorySlug: "product",
+    coverSrc: "/assets/blog-sections/cover-5.svg",
+    authorName: "Demi Wilkinson",
+    authorAvatar: "/assets/avatars-users/Image-5.jpg",
+    date: "16 Jan 2027",
+    datetime: "2027-01-16",
+    popularity: 90,
+    readTime: "9 min read",
+    tags: ["Product", "Research", "Frameworks"],
+    tagColors: ["blue-light", "indigo", "brand"] as const,
+    href: "#carousel-post-5",
+  },
+  {
+    title: "What is wireframing?",
+    excerpt: "Introduction to wireframing and its principles. Learn from the best in the industry.",
+    category: "Design",
+    categorySlug: "design",
+    coverSrc: "/assets/blog-sections/cover-6.svg",
+    authorName: "Candice Wu",
+    authorAvatar: "/assets/avatars-users/Image-6.jpg",
+    date: "15 Jan 2027",
+    datetime: "2027-01-15",
+    popularity: 88,
+    readTime: "5 min read",
+    tags: ["Design", "Research"],
+    tagColors: ["brand", "indigo"] as const,
+    href: "#carousel-post-6",
+  },
+];
+
+const cleanCardVariants = [
+  { variant: "badge-group", cover: "/assets/blog-sections/cover-1.svg", href: "#clean-card-1" },
+  { variant: "category", cover: "/assets/blog-sections/cover-2.svg", href: "#clean-card-2" },
+  { variant: "author-tags", cover: "/assets/blog-sections/cover-4.svg", href: "#clean-card-3" },
+  { variant: "overlay", cover: "/assets/blog-sections/cover-6.svg", href: "#clean-card-4" },
 ] as const;
 
+const borderedCardVariants = [
+  { variant: "badge-group", cover: "/assets/blog-sections/cover-1.svg", href: "#bordered-card-1" },
+  { variant: "category", cover: "/assets/blog-sections/cover-3.svg", href: "#bordered-card-2" },
+  { variant: "author-tags", cover: "/assets/blog-sections/cover-9.svg", href: "#bordered-card-3" },
+  { variant: "overlay", cover: "/assets/blog-sections/cover-6.svg", href: "#bordered-card-4" },
+] as const;
+
+const sectionAPosts = samplePosts.map((post, idx) => ({
+  ...post,
+  href: `#section-a-post-${idx + 1}`,
+}));
+
+const sectionCPosts = [
+  { ...samplePosts[0], coverSrc: "/assets/blog-sections/cover-6.svg", href: "#section-c-post-1" },
+  { ...samplePosts[1], coverSrc: "/assets/blog-sections/cover-7.svg", href: "#section-c-post-2" },
+  { ...samplePosts[2], coverSrc: "/assets/blog-sections/cover-8.svg", href: "#section-c-post-3" },
+];
+
 const sidebarCategories = [
-  "View all",
-  "Design",
-  "Product",
-  "Software Engineering",
-  "Customer Success",
-  "Leadership",
-  "Management",
+  { value: "all", label: "View all" },
+  { value: "design", label: "Design" },
+  { value: "product", label: "Product" },
+  { value: "software-engineering", label: "Software Engineering" },
+  { value: "customer-success", label: "Customer Success" },
+  { value: "leadership", label: "Leadership" },
+  { value: "management", label: "Management" },
+];
+
+const mobileCategoryOptions = [
+  { value: "recent", label: "Most recent" },
+  { value: "design", label: "Design" },
+  { value: "product", label: "Product" },
+  { value: "software-engineering", label: "Software Engineering" },
 ];
 ---
 
@@ -72,7 +165,8 @@ const sidebarCategories = [
   <PageTemplate
     title={item.label}
     group="Marketing Components"
-    description="Nagłówki stron blogowych, karty artykułów (Clean, Bordered, Horizontal, Newsletter) oraz sekcje blogowe i mobilne podglądy."
+    description="Blog page headers, article cards (clean, bordered, horizontal, newsletter), marketing blog sections, and mobile previews."
+    tablistLabel="Section tabs"
     tabs={item.tabs}
   >
     <!-- Tab 1: Blog Page Headers -->
@@ -82,14 +176,18 @@ const sidebarCategories = [
           title="Featured banner & filter bar headers"
           description="Full-width featured post hero cards paired with category tabs, sort selects, and paginated 3-column grids."
         >
-          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+          <div
+            id="all-posts"
+            data-blog-filter-scope
+            class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10"
+          >
             <div class="max-w-2xl space-y-3">
               <span class="block body-md font-semibold text-brand-700">Our blog</span>
               <h3 class="heading-lg text-neutral-900">Resources and insights</h3>
               <p class="body-xl text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
             </div>
 
-            <article class="relative flex min-h-96 items-end overflow-hidden rounded-2xl border border-black/10">
+            <article class="relative flex min-h-96 items-end overflow-hidden rounded-2xl border border-black/10 sm:min-h-[420px]">
               <img src="/assets/blog-sections/cover-6.svg" alt="Improve your design skills" class="absolute inset-0 h-full w-full object-cover" />
               <div class="absolute inset-0 bg-linear-to-t from-neutral-950/85 via-neutral-950/35 to-transparent"></div>
               <div class="relative z-10 flex w-full flex-wrap items-end justify-between gap-6 p-6 text-white sm:p-8">
@@ -113,21 +211,34 @@ const sidebarCategories = [
               </div>
             </article>
 
-            <BlogPageHeader
-              title=""
-              description=""
-              eyebrow=""
-              showFilters
-              class="[&>div:first-child]:hidden"
-            />
+            <BlogPageHeader showHeading={false} showFilters />
 
-            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {samplePosts.map((post) => (
-                <BlogCard {...post} variant="category" />
+            <p data-blog-filter-status role="status" aria-live="polite" class="sr-only"></p>
+
+            <div data-blog-grid class="grid grid-cols-1 gap-8 md:grid-cols-2 2xl:grid-cols-3">
+              {samplePosts.map((post, idx) => (
+                <BlogCard
+                  {...post}
+                  href={`#featured-post-${idx + 1}`}
+                  coverHeight="h-56"
+                  variant="category"
+                  headingLevel="h4"
+                  data-post-card
+                  data-category={post.categorySlug}
+                  data-title={post.title.toLowerCase()}
+                  data-excerpt={post.excerpt.toLowerCase()}
+                  data-date={post.datetime}
+                  data-popularity={String(post.popularity)}
+                />
               ))}
             </div>
 
-            <Pagination client:load variant="minimal" totalPages={10} initialPage={1} />
+            <div data-blog-empty role="status" hidden class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-10 text-center">
+              <p class="body-sm font-medium text-neutral-700">No articles match the selected filter.</p>
+              <Button type="button" variant="secondary" size="sm" data-blog-reset>Reset filters</Button>
+            </div>
+
+            <Pagination client:load variant="page" totalPages={10} initialPage={1} />
           </div>
         </ComponentPreview>
 
@@ -136,7 +247,7 @@ const sidebarCategories = [
           description="Centered blog headers with email capture or search bars, plus inline newsletter cards."
         >
           <div class="flex flex-col gap-8">
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+            <div class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
               <BlogPageHeader
                 title="Resources and insights"
                 description="The latest industry news, interviews, technologies, and resources."
@@ -145,11 +256,17 @@ const sidebarCategories = [
                 showFilters={false}
               />
 
-              <article class="grid items-center gap-8 rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 lg:grid-cols-[1.2fr_1fr]">
-                <img src="/assets/blog-sections/cover-4.svg" alt="UX review presentations" class="h-64 w-full rounded-xl border border-black/10 object-cover" />
-                <div class="space-y-4">
-                  <p class="body-sm font-semibold text-brand-700">Olivia Rhye • 20 Jan 2027</p>
-                  <h4 class="heading-xs text-neutral-900">UX review presentations</h4>
+              <article class="grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 2xl:grid-cols-[1.2fr_1fr]">
+                <a href="#newsletter-featured-post" class="block overflow-hidden rounded-xl border border-black/10 focus-visible:outline-none focus-visible:focus-ring">
+                  <img src="/assets/blog-sections/cover-4.svg" alt="UX review presentations" class="h-64 w-full object-cover transition-transform duration-300 hover:scale-[1.02] sm:h-72" />
+                </a>
+                <div class="min-w-0 space-y-4">
+                  <p class="body-sm font-semibold text-brand-700">Olivia Rhye • <time datetime="2027-01-20">20 Jan 2027</time></p>
+                  <h4 class="heading-xs text-neutral-900">
+                    <a href="#newsletter-featured-post" class="rounded hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring">
+                      UX review presentations
+                    </a>
+                  </h4>
                   <p class="body-md text-neutral-600">How do you create compelling presentations that wow your colleagues and impress your managers?</p>
                   <div class="flex flex-wrap gap-2">
                     <Badge variant="pill" color="brand" size="sm">Design</Badge>
@@ -160,7 +277,10 @@ const sidebarCategories = [
               </article>
             </div>
 
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+            <div
+              data-blog-filter-scope
+              class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10"
+            >
               <BlogPageHeader
                 title="The latest writings from our team"
                 description="The latest industry news, interviews, technologies, and resources."
@@ -170,10 +290,30 @@ const sidebarCategories = [
                 filterStyle="pills"
               />
 
-              <div class="grid items-stretch gap-8 lg:grid-cols-3">
-                <BlogCard {...samplePosts[0]} coverSrc="/assets/blog-sections/cover-7.svg" variant="category" />
+              <p data-blog-filter-status role="status" aria-live="polite" class="sr-only"></p>
 
-                <form onsubmit="event.preventDefault()" class="flex flex-col justify-between gap-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+              <div data-blog-grid class="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 2xl:grid-cols-3">
+                <BlogCard
+                  {...samplePosts[0]}
+                  coverSrc="/assets/blog-sections/cover-7.svg"
+                  coverHeight="h-56"
+                  href="#search-post-1"
+                  variant="category"
+                  headingLevel="h4"
+                  data-post-card
+                  data-category={samplePosts[0].categorySlug}
+                  data-title={samplePosts[0].title.toLowerCase()}
+                  data-excerpt={samplePosts[0].excerpt.toLowerCase()}
+                  data-date={samplePosts[0].datetime}
+                  data-popularity={String(samplePosts[0].popularity)}
+                />
+
+                <form
+                  data-newsletter-form
+                  data-pinned="true"
+                  novalidate
+                  class="flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6"
+                >
                   <div class="space-y-4">
                     <div class="flex size-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-xs">
                       <Icon name="communication/communication-56" size="md" />
@@ -182,12 +322,33 @@ const sidebarCategories = [
                     <p class="body-sm text-neutral-600">No spam. Just the latest releases and tips, interesting articles, and exclusive interviews.</p>
                   </div>
                   <div class="space-y-3">
-                    <Input type="email" placeholder="Enter your email" />
+                    <div class="space-y-1.5">
+                      <Input type="email" name="email" required ariaLabel="Email address" placeholder="Enter your email" />
+                      <p data-newsletter-status role="status" aria-live="polite" class="min-h-4 body-xs font-medium"></p>
+                    </div>
                     <Button type="submit" variant="primary" size="md" class="w-full">Subscribe</Button>
                   </div>
                 </form>
 
-                <BlogCard {...samplePosts[2]} coverSrc="/assets/blog-sections/cover-9.svg" variant="category" />
+                <BlogCard
+                  {...samplePosts[2]}
+                  coverSrc="/assets/blog-sections/cover-9.svg"
+                  coverHeight="h-56"
+                  href="#search-post-2"
+                  variant="category"
+                  headingLevel="h4"
+                  data-post-card
+                  data-category={samplePosts[2].categorySlug}
+                  data-title={samplePosts[2].title.toLowerCase()}
+                  data-excerpt={samplePosts[2].excerpt.toLowerCase()}
+                  data-date={samplePosts[2].datetime}
+                  data-popularity={String(samplePosts[2].popularity)}
+                />
+              </div>
+
+              <div data-blog-empty role="status" hidden class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-8 text-center">
+                <p class="body-sm font-medium text-neutral-700">No articles match your search or category filter.</p>
+                <Button type="button" variant="secondary" size="sm" data-blog-reset>Reset filters</Button>
               </div>
             </div>
           </div>
@@ -197,7 +358,10 @@ const sidebarCategories = [
           title="Sidebar & split header layouts"
           description="Left-sidebar search + category navigation paired with a 2-column post grid."
         >
-          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
+          <div
+            data-blog-filter-scope
+            class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10"
+          >
             <BlogPageHeader
               eyebrow="Resources"
               title="Untitled blog"
@@ -206,33 +370,133 @@ const sidebarCategories = [
               showFilters={false}
             />
 
-            <div class="grid items-start gap-10 lg:grid-cols-[240px_1fr]">
-              <aside class="space-y-6">
-                <Input type="search" placeholder="Search" leadingIcon="general/search-lg" />
+            <p data-blog-filter-status role="status" aria-live="polite" class="sr-only"></p>
+
+            <div class="grid grid-cols-1 items-start gap-10 2xl:grid-cols-[240px_1fr]">
+              <aside class="min-w-0 space-y-6">
+                <div data-blog-search>
+                  <Input
+                    type="search"
+                    name="search"
+                    ariaLabel="Search posts"
+                    placeholder="Search"
+                    leadingIcon="general/search-lg"
+                  />
+                </div>
                 <div class="space-y-2">
                   <span class="block body-sm font-semibold text-brand-700">Blog categories</span>
                   <nav aria-label="Blog categories" class="flex flex-col gap-1">
                     {sidebarCategories.map((cat, idx) => (
                       <a
-                        href={`#cat-${idx}`}
+                        href={`#cat-${cat.value}`}
+                        data-sidebar-category={cat.value}
+                        aria-current={idx === 0 ? "true" : undefined}
                         class:list={[
-                          "rounded-lg px-3 py-2 body-sm transition-colors",
+                          "rounded-lg px-3 py-2 body-sm transition-colors focus-visible:outline-none focus-visible:focus-ring",
                           idx === 0
                             ? "bg-neutral-100 font-semibold text-neutral-900"
                             : "font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900",
                         ]}
                       >
-                        {cat}
+                        {cat.label}
                       </a>
                     ))}
                   </nav>
                 </div>
               </aside>
 
-              <div class="grid gap-8 sm:grid-cols-2">
-                <BlogCard {...samplePosts[0]} variant="overlay" />
-                <BlogCard {...samplePosts[1]} coverSrc="/assets/blog-sections/cover-5.svg" variant="overlay" />
+              <div class="min-w-0 space-y-6">
+                <div data-blog-grid class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <BlogCard
+                    {...samplePosts[0]}
+                    coverHeight="h-56"
+                    href="#split-post-1"
+                    variant="overlay"
+                    headingLevel="h4"
+                    data-post-card
+                    data-category={samplePosts[0].categorySlug}
+                    data-title={samplePosts[0].title.toLowerCase()}
+                    data-excerpt={samplePosts[0].excerpt.toLowerCase()}
+                    data-date={samplePosts[0].datetime}
+                    data-popularity={String(samplePosts[0].popularity)}
+                  />
+                  <BlogCard
+                    {...samplePosts[1]}
+                    coverSrc="/assets/blog-sections/cover-5.svg"
+                    coverHeight="h-56"
+                    href="#split-post-2"
+                    variant="overlay"
+                    headingLevel="h4"
+                    data-post-card
+                    data-category={samplePosts[1].categorySlug}
+                    data-title={samplePosts[1].title.toLowerCase()}
+                    data-excerpt={samplePosts[1].excerpt.toLowerCase()}
+                    data-date={samplePosts[1].datetime}
+                    data-popularity={String(samplePosts[1].popularity)}
+                  />
+                </div>
+
+                <div data-blog-empty role="status" hidden class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-10 text-center">
+                  <p class="body-sm font-medium text-neutral-700">No articles match the selected category or search.</p>
+                  <Button type="button" variant="secondary" size="sm" data-blog-reset>Show all posts</Button>
+                </div>
               </div>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Mobile blog page header previews"
+          description="Compact 375px mobile header stacks with search, category dropdowns, and newsletter inputs."
+        >
+          <div id="headers-mobile" class="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
+            <div data-mobile-preview-filter class="flex w-full max-w-[375px] flex-col gap-6 rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex flex-col gap-2">
+                <span class="body-sm font-semibold text-brand-700">Our blog</span>
+                <h3 class="heading-xs text-neutral-900">Resources and insights</h3>
+                <p class="body-md text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+              </div>
+              <div data-mobile-search>
+                <Input
+                  type="search"
+                  name="mobile-search"
+                  ariaLabel="Search posts"
+                  placeholder="Search"
+                  leadingIcon="general/search-lg"
+                />
+              </div>
+              <div data-mobile-select>
+                <Select
+                  client:load
+                  options={mobileCategoryOptions}
+                  modelValue="recent"
+                  ariaLabel="Category filter"
+                />
+              </div>
+              <p data-mobile-filter-status role="status" aria-live="polite" class="min-h-4 body-xs text-neutral-600">
+                Showing: Most recent
+              </p>
+            </div>
+
+            <div class="flex w-full max-w-[375px] flex-col gap-6 rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex flex-col gap-2">
+                <span class="body-sm font-semibold text-brand-700">Our blog</span>
+                <h3 class="heading-xs text-neutral-900">Resource library</h3>
+                <p class="body-md text-neutral-600">Subscribe to learn about new product features, the latest in technology, and updates.</p>
+              </div>
+              <form data-newsletter-form novalidate class="flex flex-col gap-3">
+                <div class="space-y-1.5">
+                  <Input
+                    type="email"
+                    name="email"
+                    required
+                    ariaLabel="Email address"
+                    placeholder="Enter your email"
+                  />
+                  <p data-newsletter-status role="status" aria-live="polite" class="min-h-4 body-xs font-medium"></p>
+                </div>
+                <Button type="submit" variant="primary" size="md" class="w-full">Get started</Button>
+              </form>
             </div>
           </div>
         </ComponentPreview>
@@ -246,28 +510,37 @@ const sidebarCategories = [
           title="Clean blog cards"
           description="Borderless vertical and horizontal card layouts with badge-group, category, tag-pill, and image-overlay metadata styles."
         >
-          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 space-y-10">
-            <div class="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
-              {cardVariants.map((cv) => (
+          <div class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 2xl:grid-cols-4">
+              {cleanCardVariants.map((cv) => (
                 <BlogCard
                   {...samplePosts[0]}
                   coverSrc={cv.cover}
+                  coverHeight="h-64"
+                  href={cv.href}
                   variant={cv.variant}
+                  headingLevel="h3"
                 />
               ))}
             </div>
 
-            <div class="grid gap-8 border-t border-neutral-200 pt-8 lg:grid-cols-2">
+            <div class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-8 2xl:grid-cols-2">
               <BlogCard
                 {...samplePosts[0]}
+                href="#clean-horizontal-1"
                 orientation="horizontal"
                 variant="badge-group"
+                headingLevel="h3"
               />
               <BlogCard
                 {...samplePosts[0]}
                 coverSrc="/assets/blog-sections/cover-8.svg"
+                href="#clean-horizontal-2"
                 orientation="horizontal"
                 variant="author-tags"
+                showOverlay={true}
+                tags={["Design", "Research"]}
+                headingLevel="h3"
               />
             </div>
           </div>
@@ -277,12 +550,15 @@ const sidebarCategories = [
           title="Bordered blog cards"
           description="Elevated card containers with rounded-2xl, subtle border, and padded content area."
         >
-          <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {cardVariants.map((cv) => (
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 2xl:grid-cols-4">
+            {borderedCardVariants.map((cv) => (
               <BlogCard
                 {...samplePosts[0]}
                 coverSrc={cv.cover}
+                coverHeight="h-56"
+                href={cv.href}
                 variant={cv.variant}
+                headingLevel="h3"
                 bordered
               />
             ))}
@@ -293,8 +569,12 @@ const sidebarCategories = [
           title="Newsletter cards"
           description="Inline subscription cards designed to sit inside 3-column blog grids or sidebars."
         >
-          <div class="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <form onsubmit="event.preventDefault()" class="flex flex-col justify-between gap-8 rounded-2xl border border-neutral-200 bg-white p-8 shadow-xs">
+          <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-2 2xl:grid-cols-3">
+            <form
+              data-newsletter-form
+              novalidate
+              class="flex min-w-0 flex-col justify-between gap-8 rounded-2xl border border-neutral-200 bg-neutral-50 p-8"
+            >
               <div class="space-y-5">
                 <div class="flex size-12 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-xs">
                   <Icon name="communication/communication-56" size="lg" />
@@ -306,14 +586,19 @@ const sidebarCategories = [
               </div>
               <div class="space-y-4">
                 <div class="space-y-1.5">
-                  <Input type="email" placeholder="Enter your email" />
+                  <Input type="email" name="email" required ariaLabel="Email address" placeholder="Enter your email" />
                   <p class="body-xs text-neutral-600">Read about our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+                  <p data-newsletter-status role="status" aria-live="polite" class="min-h-4 body-xs font-medium"></p>
                 </div>
                 <Button type="submit" variant="primary" size="lg" class="w-full">Subscribe</Button>
               </div>
             </form>
 
-            <form onsubmit="event.preventDefault()" class="flex flex-col justify-between gap-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs">
+            <form
+              data-newsletter-form
+              novalidate
+              class="flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6"
+            >
               <div class="space-y-4">
                 <div class="flex size-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-xs">
                   <Icon name="communication/communication-56" size="md" />
@@ -325,8 +610,9 @@ const sidebarCategories = [
               </div>
               <div class="space-y-3">
                 <div class="space-y-1.5">
-                  <Input type="email" placeholder="Enter your email" />
+                  <Input type="email" name="email" required ariaLabel="Email address" placeholder="Enter your email" />
                   <p class="body-xs text-neutral-600">Read about our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.</p>
+                  <p data-newsletter-status role="status" aria-live="polite" class="min-h-4 body-xs font-medium"></p>
                 </div>
                 <Button type="submit" variant="primary" size="md" class="w-full">Subscribe</Button>
               </div>
@@ -341,91 +627,292 @@ const sidebarCategories = [
       <div class="divide-y divide-neutral-200">
         <ComponentPreview
           title="3-column & split grid sections"
-          description="Standard marketing blog sections with top or left-aligned headers and 2–3 column post grids."
+          description="Standard marketing blog sections with top, centered, or left-aligned headers and 2–3 column post grids."
         >
           <div class="flex flex-col gap-8">
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
+            <!-- Variant A: 3-column with top-right CTA -->
+            <div class="min-w-0 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
               <BlogSection
                 heading="Latest blog posts"
                 subheading="Tool and strategies modern teams need to help their companies grow."
-                posts={samplePosts}
+                posts={sectionAPosts}
+                cardVariant="category"
+                cardCoverHeight="h-60"
+                headingLevel="h3"
+                ctaHref="#all-posts"
                 showPagination={false}
               />
             </div>
 
-            <div class="grid items-start gap-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 lg:grid-cols-[320px_1fr]">
+            <!-- Variant B: Split Left Header + Right Horizontal Cards -->
+            <div class="grid min-w-0 grid-cols-1 items-start gap-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 2xl:grid-cols-[320px_1fr]">
               <div class="space-y-6">
                 <div class="space-y-2.5">
                   <span class="block body-md font-semibold text-brand-700">Latest</span>
                   <h3 class="heading-md text-neutral-900">From the blog</h3>
                   <p class="body-lg text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
                 </div>
-                <Button variant="primary" size="xl">View all posts</Button>
+                <Button href="#all-posts" variant="primary" size="xl">View all posts</Button>
               </div>
-              <div class="flex flex-col gap-8">
-                <BlogCard {...samplePosts[0]} coverSrc="/assets/blog-sections/cover-4.svg" orientation="horizontal" variant="category" />
-                <BlogCard {...samplePosts[1]} coverSrc="/assets/blog-sections/cover-5.svg" orientation="horizontal" variant="category" />
+              <div class="flex min-w-0 flex-col gap-8">
+                <BlogCard
+                  {...samplePosts[0]}
+                  coverSrc="/assets/blog-sections/cover-4.svg"
+                  coverHeight="h-56"
+                  href="#section-b-post-1"
+                  orientation="horizontal"
+                  variant="category"
+                  headingLevel="h4"
+                />
+                <BlogCard
+                  {...samplePosts[1]}
+                  coverSrc="/assets/blog-sections/cover-5.svg"
+                  coverHeight="h-56"
+                  href="#section-b-post-2"
+                  orientation="horizontal"
+                  variant="category"
+                  headingLevel="h4"
+                />
               </div>
+            </div>
+
+            <!-- Variant C: Centered Header + 3-col Tag Cards + Centered CTA -->
+            <div class="min-w-0 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
+              <BlogSection
+                eyebrow="Latest posts"
+                heading="Untitled blog"
+                subheading="Interviews, tips, guides, industry best practices, and news."
+                posts={sectionCPosts}
+                cardVariant="author-tags"
+                cardCoverHeight="h-60"
+                headingLevel="h3"
+                centered
+                ctaHref="#all-posts"
+                showPagination={false}
+              />
             </div>
           </div>
         </ComponentPreview>
 
         <ComponentPreview
           title="Featured, 2×2 overlay & carousel layouts"
-          description="Asymmetric featured-post layouts, glassmorphic 2×2 grids, and horizontal carousel rows."
+          description="Asymmetric featured-post layouts, glassmorphic 2-column grids, and interactive carousel rows."
         >
           <div class="flex flex-col gap-8">
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-10">
-              <div class="mx-auto max-w-2xl text-center space-y-2">
+            <!-- Variant D: Asymmetric Featured Left + 2 Horizontal Right -->
+            <div class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
+              <div class="mx-auto max-w-2xl space-y-2 text-center">
                 <span class="block body-md font-semibold text-brand-700">Latest writings</span>
                 <h3 class="heading-md text-neutral-900">Latest writings</h3>
                 <p class="body-lg text-neutral-600">The latest news, technologies, and resources from our team.</p>
               </div>
 
-              <div class="grid items-stretch gap-8 lg:grid-cols-2">
-                <BlogCard {...samplePosts[0]} coverSrc="/assets/blog-sections/cover-9.svg" variant="category" />
-                <div class="flex flex-col justify-between gap-8">
-                  <BlogCard {...samplePosts[1]} orientation="horizontal" variant="category" />
-                  <BlogCard {...samplePosts[2]} coverSrc="/assets/blog-sections/cover-10.svg" orientation="horizontal" variant="category" />
+              <div class="grid min-w-0 grid-cols-1 items-stretch gap-8 2xl:grid-cols-2">
+                <BlogCard
+                  {...samplePosts[0]}
+                  coverSrc="/assets/blog-sections/cover-9.svg"
+                  coverHeight="h-72"
+                  href="#section-d-post-1"
+                  variant="category"
+                  headingLevel="h4"
+                />
+                <div class="flex min-w-0 flex-col justify-between gap-8">
+                  <BlogCard
+                    {...samplePosts[1]}
+                    coverHeight="h-44"
+                    href="#section-d-post-2"
+                    orientation="horizontal"
+                    variant="category"
+                    headingLevel="h4"
+                  />
+                  <BlogCard
+                    {...samplePosts[2]}
+                    coverSrc="/assets/blog-sections/cover-10.svg"
+                    coverHeight="h-44"
+                    href="#section-d-post-3"
+                    orientation="horizontal"
+                    variant="category"
+                    headingLevel="h4"
+                  />
                 </div>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-8">
+            <!-- Variant E: 2-Column Glassmorphic Overlay Grid -->
+            <div class="min-w-0 space-y-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10">
+              <div class="max-w-2xl space-y-2.5">
+                <h3 class="heading-md text-neutral-900">From the blog</h3>
+                <p class="body-lg text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+              </div>
+
+              <div class="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-2">
+                <BlogCard
+                  {...samplePosts[0]}
+                  coverSrc="/assets/blog-sections/cover-1.svg"
+                  coverHeight="h-64"
+                  href="#section-e-post-1"
+                  variant="overlay"
+                  headingLevel="h4"
+                />
+                <BlogCard
+                  {...samplePosts[1]}
+                  coverSrc="/assets/blog-sections/cover-5.svg"
+                  coverHeight="h-64"
+                  href="#section-e-post-2"
+                  variant="overlay"
+                  headingLevel="h4"
+                />
+              </div>
+
+              <div class="flex justify-end">
+                <Button href="#all-posts" variant="primary" size="xl">View all posts</Button>
+              </div>
+            </div>
+
+            <!-- Interactive Carousel Row -->
+            <div
+              data-blog-carousel
+              data-page-size="4"
+              class="min-w-0 space-y-8 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10"
+            >
               <div class="flex flex-wrap items-start justify-between gap-4">
                 <div class="max-w-2xl space-y-2">
                   <span class="block body-md font-semibold text-brand-700">Latest posts</span>
                   <h3 class="heading-md text-neutral-900">Untitled blog</h3>
                   <p class="body-lg text-neutral-600">Interviews, tips, guides, industry best practices, and news.</p>
                 </div>
-                <Button variant="primary" size="xl">View all posts</Button>
+                <Button href="#all-posts" variant="primary" size="xl">View all posts</Button>
               </div>
 
-              <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-                <BlogCard {...samplePosts[0]} variant="author-tags" />
-                <BlogCard {...samplePosts[1]} variant="author-tags" />
-                <BlogCard {...samplePosts[2]} variant="author-tags" />
-                <BlogCard
-                  title="Bill Walsh leadership lessons"
-                  excerpt="Like to know the secrets of transforming a 2-14 team into a 3x Super Bowl winning Dynasty?"
-                  category="Leadership"
-                  coverSrc="/assets/blog-sections/cover-4.svg"
-                  authorName="Alec Whitten"
-                  authorAvatar="/assets/avatars-users/Image-4.jpg"
-                  date="17 Jan 2027"
-                  tags={["Leadership", "Management"]}
-                  variant="author-tags"
-                />
+              <div data-carousel-track class="grid grid-cols-1 gap-6 sm:grid-cols-2 2xl:grid-cols-4">
+                {carouselPosts.map((post, idx) => (
+                  <BlogCard
+                    {...post}
+                    coverHeight="h-52"
+                    variant="author-tags"
+                    headingLevel="h4"
+                    data-carousel-item
+                    class={idx >= 4 ? "hidden" : ""}
+                  />
+                ))}
               </div>
 
-              <div class="flex items-center gap-3">
-                <button type="button" aria-label="Previous posts" class="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer">
-                  <Icon name="arrows/arrows-24" size="md" />
-                </button>
-                <button type="button" aria-label="Next posts" class="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer">
-                  <Icon name="arrows/arrow-right" size="md" />
-                </button>
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    data-carousel-prev
+                    aria-label="Previous posts"
+                    disabled
+                    class="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition hover:bg-neutral-50 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-white disabled:hover:text-neutral-600 cursor-pointer focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <Icon name="arrows/arrows-24" size="md" />
+                  </button>
+                  <button
+                    type="button"
+                    data-carousel-next
+                    aria-label="Next posts"
+                    class="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition hover:bg-neutral-50 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-white disabled:hover:text-neutral-600 cursor-pointer focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <Icon name="arrows/arrow-right" size="md" />
+                  </button>
+                </div>
+                <p data-carousel-status role="status" aria-live="polite" class="body-sm text-neutral-600">
+                  Showing 1–4 of {carouselPosts.length} posts
+                </p>
               </div>
+            </div>
+          </div>
+        </ComponentPreview>
+
+        <ComponentPreview
+          title="Mobile blog section previews"
+          description="Compact 375px mobile stack layouts with full-width bottom View all posts actions."
+        >
+          <div id="sections-mobile" class="grid grid-cols-1 items-start gap-8 md:grid-cols-2 2xl:grid-cols-4">
+            <div class="flex w-full max-w-[375px] flex-col gap-8 rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex flex-col gap-2">
+                <span class="body-sm font-semibold text-brand-700">Our blog</span>
+                <h3 class="heading-xs text-neutral-900">Latest blog posts</h3>
+                <p class="body-md text-neutral-600">Tool and strategies modern teams need to help their companies grow.</p>
+              </div>
+              <article class="flex flex-col gap-3">
+                <a href="#mobile-section-1" class="block overflow-hidden rounded-2xl border border-black/10 focus-visible:outline-none focus-visible:focus-ring">
+                  <img src="/assets/blog-sections/cover-1.svg" alt="UX review presentations" class="h-48 w-full object-cover" loading="lazy" decoding="async" />
+                </a>
+                <span class="body-sm font-semibold text-brand-700">Design</span>
+                <h4 class="body-lg font-semibold text-neutral-900">
+                  <a href="#mobile-section-1" class="rounded hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring">UX review presentations</a>
+                </h4>
+                <p class="body-sm text-neutral-600">How do you create compelling presentations that wow your colleagues?</p>
+              </article>
+              <Button href="#all-posts" variant="primary" size="lg" class="w-full">View all posts</Button>
+            </div>
+
+            <div class="flex w-full max-w-[375px] flex-col gap-8 rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex flex-col gap-2">
+                <span class="body-sm font-semibold text-brand-700">Latest posts</span>
+                <h3 class="heading-xs text-neutral-900">Untitled blog</h3>
+                <p class="body-md text-neutral-600">Interviews, tips, guides, industry best practices, and news.</p>
+              </div>
+              <article class="flex flex-col gap-3">
+                <a href="#mobile-section-2" class="block overflow-hidden rounded-2xl border border-black/10 focus-visible:outline-none focus-visible:focus-ring">
+                  <img src="/assets/blog-sections/cover-6.svg" alt="UX review presentations" class="h-48 w-full object-cover" loading="lazy" decoding="async" />
+                </a>
+                <p class="body-sm font-semibold text-brand-700">Olivia Rhye • <time datetime="2027-01-20">20 Jan 2027</time></p>
+                <h4 class="body-lg font-semibold text-neutral-900">
+                  <a href="#mobile-section-2" class="rounded hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring">UX review presentations</a>
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <Badge variant="pill" color="brand" size="sm">Design</Badge>
+                  <Badge variant="pill" color="indigo" size="sm">Research</Badge>
+                </div>
+              </article>
+              <Button href="#all-posts" variant="primary" size="lg" class="w-full">View all posts</Button>
+            </div>
+
+            <div class="flex w-full max-w-[375px] flex-col gap-8 rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex flex-col gap-2">
+                <span class="body-sm font-semibold text-brand-700">Latest</span>
+                <h3 class="heading-xs text-neutral-900">From the blog</h3>
+                <p class="body-md text-neutral-600">The latest industry news, interviews, technologies, and resources.</p>
+              </div>
+              <article class="flex flex-col gap-3">
+                <a href="#mobile-section-3" class="relative block overflow-hidden rounded-2xl border border-black/10 focus-visible:outline-none focus-visible:focus-ring">
+                  <img src="/assets/blog-sections/cover-4.svg" alt="UX review presentations" class="h-48 w-full object-cover" loading="lazy" decoding="async" />
+                  <div class="absolute inset-x-0 bottom-0 flex justify-between gap-2 border-t border-white/30 bg-black/30 p-4 body-xs text-white backdrop-blur-md">
+                    <span class="truncate">Olivia Rhye • <time datetime="2027-01-20">20 Jan 2027</time></span>
+                    <span class="shrink-0 font-semibold">Design</span>
+                  </div>
+                </a>
+                <h4 class="body-lg font-semibold text-neutral-900">
+                  <a href="#mobile-section-3" class="rounded hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring">UX review presentations</a>
+                </h4>
+                <a href="#mobile-section-3" class="btn btn-link-color btn-link-md self-start focus-visible:outline-none focus-visible:focus-ring">
+                  <span>Read post</span>
+                  <Icon name="arrows/arrows-32" size="sm" />
+                </a>
+              </article>
+              <Button href="#all-posts" variant="primary" size="lg" class="w-full">View all posts</Button>
+            </div>
+
+            <div class="flex w-full max-w-[375px] flex-col gap-8 rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex flex-col gap-2">
+                <span class="body-sm font-semibold text-brand-700">Latest writings</span>
+                <h3 class="heading-xs text-neutral-900">Latest writings</h3>
+                <p class="body-md text-neutral-600">The latest news, technologies, and resources from our team.</p>
+              </div>
+              <article class="flex flex-col gap-3">
+                <a href="#mobile-section-4" class="block overflow-hidden rounded-2xl border border-black/10 focus-visible:outline-none focus-visible:focus-ring">
+                  <img src="/assets/blog-sections/cover-8.svg" alt="UX review presentations" class="h-48 w-full object-cover" loading="lazy" decoding="async" />
+                </a>
+                <span class="body-sm font-semibold text-brand-700">Design</span>
+                <h4 class="body-lg font-semibold text-neutral-900">
+                  <a href="#mobile-section-4" class="rounded hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring">UX review presentations</a>
+                </h4>
+                <AvatarLabelGroup name="Olivia Rhye" subtitle="20 Jan 2027" src="/assets/avatars-users/Image.jpg" size="sm" />
+              </article>
+              <Button href="#all-posts" variant="primary" size="lg" class="w-full">View all posts</Button>
             </div>
           </div>
         </ComponentPreview>
@@ -433,3 +920,200 @@ const sidebarCategories = [
     </div>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  // Filter & sort wiring for BlogPageHeader + Sidebar scopes
+  document.querySelectorAll<HTMLElement>("[data-blog-filter-scope]").forEach((scope) => {
+    const grid = scope.querySelector<HTMLElement>("[data-blog-grid]");
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-post-card]"));
+    const pinnedItems = Array.from(grid.querySelectorAll<HTMLElement>('[data-pinned="true"]'));
+    const emptyState = scope.querySelector<HTMLElement>("[data-blog-empty]");
+    const statusEl = scope.querySelector<HTMLElement>("[data-blog-filter-status]");
+    const resetBtn = scope.querySelector<HTMLButtonElement>("[data-blog-reset]");
+    const sidebarLinks = Array.from(scope.querySelectorAll<HTMLAnchorElement>("[data-sidebar-category]"));
+    const searchInput = scope.querySelector<HTMLInputElement>("[data-blog-search] input");
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let sortMode = "recent";
+
+    const updateSidebarActive = (category: string) => {
+      sidebarLinks.forEach((link) => {
+        const active = link.dataset.sidebarCategory === category;
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+        link.classList.toggle("bg-neutral-100", active);
+        link.classList.toggle("font-semibold", active);
+        link.classList.toggle("text-neutral-900", active);
+        link.classList.toggle("font-medium", !active);
+        link.classList.toggle("text-neutral-600", !active);
+        link.classList.toggle("hover:bg-neutral-50", !active);
+        link.classList.toggle("hover:text-neutral-900", !active);
+      });
+    };
+
+    const applyFilters = () => {
+      const sorted = [...cards].sort((a, b) => {
+        if (sortMode === "popular") {
+          return Number(b.dataset.popularity ?? 0) - Number(a.dataset.popularity ?? 0);
+        }
+        const dateA = a.dataset.date ?? "";
+        const dateB = b.dataset.date ?? "";
+        return sortMode === "oldest" ? dateA.localeCompare(dateB) : dateB.localeCompare(dateA);
+      });
+
+      const visibleCards: HTMLElement[] = [];
+      sorted.forEach((card) => {
+        const matchesCat = activeCategory === "all" || card.dataset.category === activeCategory;
+        const haystack = `${card.dataset.title ?? ""} ${card.dataset.excerpt ?? ""} ${card.dataset.category ?? ""}`;
+        const matchesQuery = !searchQuery || haystack.includes(searchQuery);
+        const visible = matchesCat && matchesQuery;
+        card.classList.toggle("hidden", !visible);
+        if (visible) visibleCards.push(card);
+      });
+
+      // Re-append in sorted order while keeping a pinned inline card centered when >=2 cards are visible
+      const fragment = document.createDocumentFragment();
+      if (pinnedItems.length > 0 && visibleCards.length >= 2) {
+        const visibleSet = new Set(visibleCards);
+        const hiddenCards = sorted.filter((c) => !visibleSet.has(c));
+        fragment.appendChild(visibleCards[0]);
+        pinnedItems.forEach((p) => fragment.appendChild(p));
+        visibleCards.slice(1).forEach((c) => fragment.appendChild(c));
+        hiddenCards.forEach((c) => fragment.appendChild(c));
+      } else {
+        sorted.forEach((c) => fragment.appendChild(c));
+        pinnedItems.forEach((p) => fragment.appendChild(p));
+      }
+      grid.appendChild(fragment);
+
+      if (emptyState) emptyState.hidden = visibleCards.length > 0;
+      if (statusEl) {
+        statusEl.textContent =
+          visibleCards.length === 1
+            ? "Showing 1 article"
+            : `Showing ${visibleCards.length} articles`;
+      }
+    };
+
+    scope.addEventListener("blog:category-change", (e) => {
+      activeCategory = (e as CustomEvent<{ category: string }>).detail.category || "all";
+      updateSidebarActive(activeCategory);
+      applyFilters();
+    });
+
+    scope.addEventListener("blog:search-change", (e) => {
+      searchQuery = (e as CustomEvent<{ query: string }>).detail.query || "";
+      applyFilters();
+    });
+
+    scope.addEventListener("blog:sort-change", (e) => {
+      sortMode = (e as CustomEvent<{ sort: string }>).detail.sort || "recent";
+      applyFilters();
+    });
+
+    sidebarLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        activeCategory = link.dataset.sidebarCategory ?? "all";
+        updateSidebarActive(activeCategory);
+        applyFilters();
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      activeCategory = "all";
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
+      updateSidebarActive("all");
+      const firstTab = scope.querySelector<HTMLButtonElement>('[data-blog-tab="all"]');
+      firstTab?.click();
+      applyFilters();
+    });
+  });
+
+  // Mobile preview header filter status readout
+  document.querySelectorAll<HTMLElement>("[data-mobile-preview-filter]").forEach((wrap) => {
+    const searchEl = wrap.querySelector<HTMLInputElement>("[data-mobile-search] input");
+    const statusEl = wrap.querySelector<HTMLElement>("[data-mobile-filter-status]");
+    const selectWrap = wrap.querySelector<HTMLElement>("[data-mobile-select]");
+    if (!statusEl) return;
+
+    let selectedLabel = "Most recent";
+    let query = "";
+
+    const render = () => {
+      statusEl.textContent = query
+        ? `Showing: ${selectedLabel} · Filter: “${query}”`
+        : `Showing: ${selectedLabel}`;
+    };
+
+    searchEl?.addEventListener("input", () => {
+      query = searchEl.value.trim();
+      render();
+    });
+
+    if (selectWrap) {
+      const bindSelectObserver = () => {
+        const trigger = selectWrap.querySelector<HTMLButtonElement>('[role="combobox"]');
+        if (!trigger) return false;
+        const obs = new MutationObserver(() => {
+          const text = trigger.textContent?.trim();
+          if (text) {
+            selectedLabel = text;
+            render();
+          }
+        });
+        obs.observe(trigger, { childList: true, characterData: true, subtree: true });
+        return true;
+      };
+      if (!bindSelectObserver()) {
+        const waitObs = new MutationObserver(() => {
+          if (bindSelectObserver()) waitObs.disconnect();
+        });
+        waitObs.observe(selectWrap, { childList: true, subtree: true });
+      }
+    }
+  });
+
+  // Interactive Carousel on Tab 3
+  document.querySelectorAll<HTMLElement>("[data-blog-carousel]").forEach((carousel) => {
+    const items = Array.from(carousel.querySelectorAll<HTMLElement>("[data-carousel-item]"));
+    const prevBtn = carousel.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const nextBtn = carousel.querySelector<HTMLButtonElement>("[data-carousel-next]");
+    const statusEl = carousel.querySelector<HTMLElement>("[data-carousel-status]");
+    const pageSize = Math.max(1, Number(carousel.dataset.pageSize ?? 4));
+    const maxStart = Math.max(0, items.length - pageSize);
+    let startIndex = 0;
+
+    const update = () => {
+      const endIndex = Math.min(items.length, startIndex + pageSize);
+      items.forEach((item, idx) => {
+        item.classList.toggle("hidden", idx < startIndex || idx >= endIndex);
+      });
+      if (prevBtn) prevBtn.disabled = startIndex <= 0;
+      if (nextBtn) nextBtn.disabled = startIndex >= maxStart;
+      if (statusEl) {
+        statusEl.textContent = `Showing ${startIndex + 1}–${endIndex} of ${items.length} posts`;
+      }
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      if (startIndex > 0) {
+        startIndex -= 1;
+        update();
+      }
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      if (startIndex < maxStart) {
+        startIndex += 1;
+        update();
+      }
+    });
+
+    update();
+  });
+</script>

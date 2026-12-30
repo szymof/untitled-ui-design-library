@@ -1,21 +1,161 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import ContentDivider from "@/components/application/ContentDivider.astro";
+import ContentDivider, {
+  type ContentDividerButtonGroupItem,
+} from "@/components/application/ContentDivider.astro";
+import ContentDividerDemo from "@/components/application/ContentDividerDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "content-dividers")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "content-dividers"
+)!;
+
+const filterGroupItems: ContentDividerButtonGroupItem[] = [
+  { id: "all", label: "View all", active: true },
+  { id: "active", label: "Active", active: false },
+  { id: "inactive", label: "Inactive", active: false },
+];
+
+const iconGroupItems: ContentDividerButtonGroupItem[] = [
+  {
+    id: "previous",
+    icon: "arrows/arrow-right",
+    iconClass: "rotate-180",
+    ariaLabel: "Previous",
+  },
+  {
+    id: "add",
+    icon: "general/plus",
+    ariaLabel: "Add",
+  },
+  {
+    id: "next",
+    icon: "arrows/arrow-right",
+    ariaLabel: "Next",
+  },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Separatory treści z etykietą, odznaką lub przyciskiem akcji.">
-  <ComponentPreview title="Content Dividers">
-    <div class="space-y-8 py-4">
-      <ContentDivider label="Today" />
-      <ContentDivider badgeText="New updates" />
-      <ContentDivider buttonLabel="Show more" />
-    </div>
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Content dividers are useful for subtly splitting up sections in information-dense UI."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#divider-variants"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Divider variants
+      </a>
+      <a
+        href="#divider-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Divider Variants Matrix -->
+    <section id="divider-variants" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Divider variants</h2>
+        <p class="text-base text-neutral-600">
+          Six centered divider styles for splitting sections with headings, labels, single actions,
+          or segmented button groups.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col min-w-0">
+        <div
+          class="hidden sm:grid sm:grid-cols-[180px_minmax(0,1fr)] items-center gap-6 pb-3 border-b border-neutral-200"
+        >
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Preview</div>
+        </div>
+
+        <!-- Title -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-5 border-b border-neutral-100 min-w-0"
+        >
+          <span class="text-xs font-medium text-neutral-500">Title</span>
+          <ContentDivider title="Notifications" />
+        </div>
+
+        <!-- Label -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-5 border-b border-neutral-100 min-w-0"
+        >
+          <span class="text-xs font-medium text-neutral-500">Label</span>
+          <ContentDivider label="Today" />
+        </div>
+
+        <!-- Button -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-5 border-b border-neutral-100 min-w-0"
+        >
+          <span class="text-xs font-medium text-neutral-500">Button</span>
+          <ContentDivider buttonLabel="Add" />
+        </div>
+
+        <!-- Button · Icon only -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-5 border-b border-neutral-100 min-w-0"
+        >
+          <span class="text-xs font-medium text-neutral-500">Button · Icon only</span>
+          <ContentDivider iconOnly buttonAriaLabel="Add item" />
+        </div>
+
+        <!-- Button group · Text -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-5 border-b border-neutral-100 min-w-0"
+        >
+          <span class="text-xs font-medium text-neutral-500">Button group · Text</span>
+          <ContentDivider
+            buttonGroup={filterGroupItems}
+            buttonGroupAriaLabel="Filter items"
+            interactiveGroup
+          />
+        </div>
+
+        <!-- Button group · Icon -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-5 min-w-0"
+        >
+          <span class="text-xs font-medium text-neutral-500">Button group · Icon</span>
+          <ContentDivider buttonGroup={iconGroupItems} buttonGroupAriaLabel="Navigate or add" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="divider-demo" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Interactive notification feed using content dividers to separate sections, filter items by
+          status, add new entries, and navigate pages.
+        </p>
+      </div>
+
+      <ContentDividerDemo client:load />
+    </section>
   </PageTemplate>
+
+  <script>
+    document.querySelectorAll<HTMLElement>("[data-divider-btn-group]").forEach((wrapper) => {
+      const buttons = Array.from(wrapper.querySelectorAll<HTMLButtonElement>(".btn-group-item"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.classList.toggle("is-active", active);
+          });
+        });
+      });
+    });
+  </script>
 </DocsLayout>

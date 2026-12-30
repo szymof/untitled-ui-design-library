@@ -1,43 +1,599 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Button from "@/components/base/Button.astro";
 import Input from "@/components/base/Input.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import BackgroundPattern from "@/components/shared/BackgroundPattern.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "404-pages")!;
+
+const helpfulLinks = [
+  {
+    label: "Documentation",
+    description: "Dive in to learn all about our product.",
+    cardCta: "Start learning",
+    icon: "education/education-12",
+    href: "/base-components/buttons/",
+  },
+  {
+    label: "Our blog",
+    description: "Read the latest posts on our blog.",
+    cardCta: "View latest posts",
+    icon: "files/files-02",
+    href: "/marketing-components/blog-sections/",
+  },
+  {
+    label: "Chat to support",
+    cardLabel: "Chat to us",
+    description: "Our friendly team is here to help.",
+    cardDescription: "Can’t find what you’re looking for?",
+    cardCta: "Chat to our team",
+    icon: "communication/communication-24",
+    action: "Opening support chat",
+  },
+] as const;
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Shared Assets"
-  description="Strony błędu 404 złożone z Button, Input i BackgroundPattern."
->
-  <ComponentPreview title="Centered 404 Page">
-    <div class="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white px-6 py-16 text-center">
-      <BackgroundPattern name="grid-dot-lg" class="absolute inset-0 m-auto opacity-60" />
-      <div class="relative z-10 max-w-md space-y-5">
-        <span class="badge badge-sm badge-pill badge-brand">404 error</span>
-        <h3 class="heading-md text-neutral-900">We can’t find that page</h3>
-        <p class="body-md text-neutral-600">
-          Sorry, the page you are looking for doesn’t exist or has been moved.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <Button variant="secondary" size="lg" leadingIcon="arrows/arrows-24" href="/">
-            Go back
-          </Button>
-          <Button variant="primary" size="lg" href="/">
-            Take me home
-          </Button>
+    title={item.label}
+    description="404 pages are displayed when a user navigates to a URL that doesn’t exist. Good 404 pages help users recover gracefully with clear messaging, navigation actions, or site search."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2 -mt-2">
+      <a
+        href="#404-simple"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Simple &amp; links
+      </a>
+      <a
+        href="#404-cards"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Grid &amp; link cards
+      </a>
+      <a
+        href="#404-search"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Watermark &amp; search
+      </a>
+      <a
+        href="#404-split"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Split screen
+      </a>
+      <a
+        href="#404-working"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Simple & links -->
+    <section
+      id="404-simple"
+      class="w-full min-w-0 p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      data-404-scope
+    >
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Simple &amp; helpful links</h2>
+        <p class="text-sm text-neutral-500">Desktop simple layout, badge with helpful links, and stacked mobile variant.</p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-[1fr_1fr_360px] gap-6 items-stretch">
+        <!-- Simple -->
+        <div class="min-w-0 rounded-xl border border-neutral-200 bg-white p-6 sm:p-10 lg:p-12 flex items-center">
+          <div class="w-full max-w-(--container-paragraph) flex flex-col gap-8">
+            <div class="flex flex-col gap-3">
+              <span class="text-sm font-semibold text-brand-700">404 error</span>
+              <h3 class="heading-lg text-neutral-900">We can’t find that page</h3>
+              <p class="body-lg text-neutral-600">Sorry, the page you are looking for doesn’t exist or has been moved.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <Button variant="secondary" size="lg" leadingIcon="arrows/arrows-24" class="whitespace-nowrap" data-404-action="Go back">
+                Go back
+              </Button>
+              <Button variant="primary" size="lg" class="whitespace-nowrap" data-404-action="Take me home">
+                Take me home
+              </Button>
+            </div>
+          </div>
         </div>
-        <div class="pt-2">
-          <Input type="search" placeholder="Search our site" leadingIcon="general/search-lg" />
+
+        <!-- With badge & links -->
+        <div class="min-w-0 rounded-xl border border-neutral-200 bg-white p-6 sm:p-10 lg:p-12 flex items-center">
+          <div class="w-full max-w-(--container-paragraph) flex flex-col gap-10">
+            <div class="flex flex-col gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-neutral-300 bg-white text-xs font-medium text-neutral-700 shadow-xs">
+                  <span class="size-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
+                  404 error
+                </span>
+              </div>
+              <h3 class="heading-lg text-neutral-900">Page not found</h3>
+              <p class="body-lg text-neutral-600">Sorry, the page you are looking for doesn’t exist.</p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <Button variant="secondary" size="md" leadingIcon="arrows/arrows-24" class="whitespace-nowrap" data-404-action="Go back">
+                  Go back
+                </Button>
+                <Button variant="primary" size="md" class="whitespace-nowrap" data-404-action="Go home">
+                  Go home
+                </Button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-5">
+              {helpfulLinks.map((link) =>
+                "href" in link ? (
+                  <a
+                    href={link.href}
+                    class="group flex flex-col gap-0.5 rounded-md focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 group-hover:underline">
+                      <span>{link.label}</span>
+                      <Icon name="arrows/arrow-right" size="sm" class="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                    <span class="text-sm text-neutral-600">{link.description}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    data-404-action={link.action}
+                    class="group flex flex-col gap-0.5 text-left rounded-md cursor-pointer focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 group-hover:underline">
+                      <span>{link.label}</span>
+                      <Icon name="arrows/arrow-right" size="sm" class="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                    <span class="text-sm text-neutral-600">{link.description}</span>
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="min-w-0 w-full max-w-[400px] 2xl:max-w-none rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex flex-col justify-center gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="text-sm font-semibold text-brand-700">404 error</span>
+            <h3 class="heading-sm text-neutral-900">We can’t find that page</h3>
+            <p class="body-md text-neutral-600">Sorry, the page you are looking for doesn’t exist or has been moved.</p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <Button variant="primary" size="md" class="w-full justify-center" data-404-action="Take me home">
+              Take me home
+            </Button>
+            <Button variant="secondary" size="md" leadingIcon="arrows/arrows-24" class="w-full justify-center" data-404-action="Go back">
+              Go back
+            </Button>
+          </div>
         </div>
       </div>
-    </div>
-  </ComponentPreview>
+
+      <p role="status" aria-live="polite" class="hidden text-sm font-medium text-brand-700 bg-brand-50 border border-brand-200 rounded-lg px-3.5 py-2" data-404-status></p>
+    </section>
+
+    <!-- 2. Grid & link cards -->
+    <section
+      id="404-cards"
+      class="w-full min-w-0 p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      data-404-scope
+    >
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Centered with decorative grid &amp; link cards</h2>
+        <p class="text-sm text-neutral-500">Centered empty-state style with decorative grid backdrop and a three-column row of helpful link cards.</p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-stretch">
+        <!-- Decorative Grid + Search icon -->
+        <div class="relative min-w-0 rounded-xl border border-neutral-200 bg-white overflow-hidden min-h-[420px] sm:min-h-[540px] p-6 sm:p-10 lg:p-12 flex items-center justify-center">
+          <BackgroundPattern name="grid-lg" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
+          <div class="relative z-10 w-full max-w-(--container-paragraph) flex flex-col items-center text-center gap-6">
+            <div class="banner-icon-modern" aria-hidden="true">
+              <Icon name="general/search-lg" size="md" />
+            </div>
+            <div class="flex flex-col gap-3">
+              <h3 class="heading-lg text-neutral-900">Page not found</h3>
+              <p class="body-lg text-neutral-600">The page you are looking for doesn’t exist. Here are some helpful links:</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <Button variant="secondary" size="md" leadingIcon="arrows/arrows-24" class="whitespace-nowrap" data-404-action="Go back">
+                Go back
+              </Button>
+              <Button variant="primary" size="md" class="whitespace-nowrap" data-404-action="Take me home">
+                Take me home
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered + 3-column link cards -->
+        <div class="min-w-0 rounded-xl border border-neutral-200 bg-white p-6 sm:p-10 lg:p-12 flex flex-col items-center justify-center gap-10 sm:gap-12">
+          <div class="w-full max-w-(--container-paragraph) flex flex-col items-center text-center gap-4">
+            <span class="text-sm font-semibold text-brand-700">404 error</span>
+            <h3 class="heading-lg text-neutral-900">We lost this page</h3>
+            <p class="body-lg text-neutral-600">We searched high and low, but couldn’t find what you’re looking for. Let’s find a better place for you to go.</p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Button variant="secondary" size="md" leadingIcon="arrows/arrows-24" class="whitespace-nowrap" data-404-action="Go back">
+                Go back
+              </Button>
+              <Button variant="primary" size="md" class="whitespace-nowrap" data-404-action="Go home">
+                Go home
+              </Button>
+            </div>
+          </div>
+
+          <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            {helpfulLinks.map((link) => {
+              const title = "cardLabel" in link ? link.cardLabel : link.label;
+              const desc = "cardDescription" in link ? link.cardDescription : link.description;
+              return "href" in link ? (
+                <a
+                  href={link.href}
+                  class="group min-w-0 p-5 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between gap-6 hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring transition"
+                >
+                  <div class="banner-icon-modern" aria-hidden="true">
+                    <Icon name={link.icon} size="md" />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <p class="text-base font-semibold text-neutral-900">{title}</p>
+                    <p class="text-sm text-neutral-600">{desc}</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                    <span>{link.cardCta}</span>
+                    <Icon name="arrows/arrow-right" size="sm" class="transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  data-404-action={link.action}
+                  class="group min-w-0 p-5 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between gap-6 text-left hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring transition cursor-pointer"
+                >
+                  <div class="banner-icon-modern" aria-hidden="true">
+                    <Icon name={link.icon} size="md" />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <p class="text-base font-semibold text-neutral-900">{title}</p>
+                    <p class="text-sm text-neutral-600">{desc}</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                    <span>{link.cardCta}</span>
+                    <Icon name="arrows/arrow-right" size="sm" class="transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" class="hidden text-sm font-medium text-brand-700 bg-brand-50 border border-brand-200 rounded-lg px-3.5 py-2" data-404-status></p>
+    </section>
+
+    <!-- 3. Watermark & search -->
+    <section
+      id="404-search"
+      class="w-full min-w-0 p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      data-404-scope
+    >
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Large 404 watermark &amp; site search</h2>
+        <p class="text-sm text-neutral-500">Oversized background watermark with site search, and decorative top grid with divided link rows.</p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-stretch">
+        <!-- Giant 404 watermark + search -->
+        <div class="relative min-w-0 rounded-xl border border-neutral-200 bg-white overflow-hidden min-h-[420px] sm:min-h-[500px] p-6 sm:p-10 lg:p-12 flex items-center justify-center">
+          <span
+            class="pointer-events-none select-none absolute inset-0 flex items-center justify-center text-[8rem] sm:text-[12rem] lg:text-[15rem] font-bold leading-none text-neutral-100 tracking-tight"
+            aria-hidden="true"
+          >
+            404
+          </span>
+          <div class="relative z-10 w-full max-w-(--container-paragraph) flex flex-col items-center text-center gap-6">
+            <div class="flex flex-col gap-2">
+              <h3 class="heading-lg text-neutral-900">We lost this page</h3>
+              <p class="body-lg text-neutral-600">The page you are looking for doesn’t exist or has been moved.</p>
+            </div>
+            <div class="w-full max-w-[26rem] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Input
+                type="search"
+                ariaLabel="Search our site"
+                placeholder="Search our site"
+                leadingIcon="general/search-lg"
+                readonly
+                tabindex={-1}
+                class="min-w-0 flex-1"
+              />
+              <Button variant="secondary" size="md" class="whitespace-nowrap justify-center" data-404-action="Preview search (use Working example below)">
+                Search
+              </Button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <Button variant="secondary" size="md" class="whitespace-nowrap" data-404-action="Go back">
+                Go back
+              </Button>
+              <Button variant="primary" size="md" class="whitespace-nowrap" data-404-action="Go home">
+                Go home
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered with grid + link list -->
+        <div class="relative min-w-0 rounded-xl border border-neutral-200 bg-white overflow-hidden min-h-[420px] sm:min-h-[500px] p-6 sm:p-10 lg:p-12 flex items-center justify-center">
+          <BackgroundPattern name="grid-lg" class="absolute inset-x-0 top-0 w-full h-80 object-contain pointer-events-none" />
+          <div class="relative z-10 w-full max-w-(--container-paragraph) flex flex-col items-center gap-8">
+            <div class="flex flex-col items-center text-center gap-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-neutral-300 bg-white text-xs font-medium text-neutral-700 shadow-xs">
+                <span class="size-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
+                404 error
+              </span>
+              <h3 class="heading-lg text-neutral-900">We can’t find this page</h3>
+              <p class="body-lg text-neutral-600">The page you are looking for doesn’t exist or has been moved.</p>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Button variant="secondary" size="md" class="whitespace-nowrap" data-404-action="Go back">
+                  Go back
+                </Button>
+                <Button variant="primary" size="md" class="whitespace-nowrap" data-404-action="Go home">
+                  Go home
+                </Button>
+              </div>
+            </div>
+
+            <div class="w-full max-w-[28rem] divide-y divide-neutral-200 border-t border-b border-neutral-200">
+              {helpfulLinks.map((link) => {
+                const title = "cardLabel" in link ? link.cardLabel : link.label;
+                const desc = "cardDescription" in link ? link.cardDescription : link.description;
+                return "href" in link ? (
+                  <a
+                    href={link.href}
+                    class="group py-4 flex items-center justify-between gap-4 hover:bg-neutral-50 px-2 rounded-lg focus-visible:outline-none focus-visible:focus-ring transition"
+                  >
+                    <div class="min-w-0">
+                      <p class="text-sm font-semibold text-neutral-900">{title}</p>
+                      <p class="text-xs text-neutral-600">{desc}</p>
+                    </div>
+                    <Icon name="arrows/arrow-right" size="sm" class="text-neutral-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-600" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    data-404-action={link.action}
+                    class="group w-full py-4 flex items-center justify-between gap-4 text-left hover:bg-neutral-50 px-2 rounded-lg focus-visible:outline-none focus-visible:focus-ring transition cursor-pointer"
+                  >
+                    <div class="min-w-0">
+                      <p class="text-sm font-semibold text-neutral-900">{title}</p>
+                      <p class="text-xs text-neutral-600">{desc}</p>
+                    </div>
+                    <Icon name="arrows/arrow-right" size="sm" class="text-neutral-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-600" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" class="hidden text-sm font-medium text-brand-700 bg-brand-50 border border-brand-200 rounded-lg px-3.5 py-2" data-404-status></p>
+    </section>
+
+    <!-- 4. Split screen -->
+    <section
+      id="404-split"
+      class="w-full min-w-0 p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      data-404-scope
+    >
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Split screen 404 pages</h2>
+        <p class="text-sm text-neutral-500">Two-column split layouts pairing search or helpful links with decorative artwork.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 items-stretch">
+        <!-- Split Circles + Search -->
+        <div class="min-w-0 rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[460px] md:min-h-[540px]">
+          <div class="relative min-w-0 p-6 sm:p-10 flex flex-col justify-center overflow-hidden">
+            <BackgroundPattern name="circles-lg" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
+            <div class="relative z-10 flex flex-col gap-6">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <Icon name="general/search-lg" size="md" />
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="heading-md text-neutral-900">404 error</h3>
+                <p class="body-md text-neutral-600">Sorry, the page you are looking for doesn’t exist or has been moved. Try searching our site:</p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Input
+                  type="search"
+                  ariaLabel="Search our site"
+                  placeholder="Search our site"
+                  leadingIcon="general/search-lg"
+                  readonly
+                  tabindex={-1}
+                  class="min-w-0 flex-1"
+                />
+                <Button variant="primary" size="md" class="whitespace-nowrap justify-center" data-404-action="Preview search (use Working example below)">
+                  Search
+                </Button>
+              </div>
+            </div>
+          </div>
+          <div class="relative overflow-hidden min-h-[220px] md:min-h-0">
+            <img
+              src="/assets/effect-styles/blurs/blurs_background.png"
+              alt="Abstract decorative 3D surface"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Split Links + Brand Overlay Image -->
+        <div class="min-w-0 rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[460px] md:min-h-[540px]">
+          <div class="min-w-0 p-6 sm:p-10 flex flex-col justify-center gap-8">
+            <div class="flex flex-col gap-2">
+              <span class="text-sm font-semibold text-brand-700">404 error</span>
+              <h3 class="heading-md text-neutral-900">We lost this page</h3>
+              <p class="body-md text-neutral-600">Sorry, the page you are looking for doesn’t exist.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Input
+                type="search"
+                ariaLabel="Search our site"
+                placeholder="Search our site"
+                leadingIcon="general/search-lg"
+                readonly
+                tabindex={-1}
+                class="min-w-0 flex-1"
+              />
+              <Button variant="primary" size="md" class="whitespace-nowrap justify-center" data-404-action="Preview search (use Working example below)">
+                Search
+              </Button>
+            </div>
+            <div class="flex flex-col items-start gap-4">
+              {helpfulLinks.map((link) =>
+                "href" in link ? (
+                  <a
+                    href={link.href}
+                    class="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline rounded-sm focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <span>{link.label}</span>
+                    <Icon name="arrows/arrow-right" size="sm" class="transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    data-404-action={link.action}
+                    class="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline rounded-sm cursor-pointer focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <span>{link.label}</span>
+                    <Icon name="arrows/arrow-right" size="sm" class="transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+          <div class="relative overflow-hidden min-h-[220px] md:min-h-0 bg-linear-315 from-brand-700 to-brand-400">
+            <img
+              src="/assets/effect-styles/blurs/blurs_background.png"
+              alt="Abstract decorative glass surface"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover mix-blend-overlay opacity-80"
+            />
+          </div>
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" class="hidden text-sm font-medium text-brand-700 bg-brand-50 border border-brand-200 rounded-lg px-3.5 py-2" data-404-status></p>
+    </section>
+
+    <!-- 5. Working example -->
+    <section
+      id="404-working"
+      class="w-full min-w-0 p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      data-404-scope
+    >
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-sm text-neutral-500">Test the interactive site search and navigation actions.</p>
+      </div>
+
+      <div class="relative rounded-xl border border-neutral-200 bg-neutral-50 overflow-hidden p-4 sm:p-8 lg:p-12 flex items-center justify-center">
+        <BackgroundPattern name="grid-lg" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
+        <form
+          class="relative z-10 w-full max-w-(--container-paragraph) bg-white/90 backdrop-blur-sm rounded-2xl border border-neutral-200 p-6 sm:p-10 shadow-sm flex flex-col items-center text-center gap-6"
+          data-404-search-form
+        >
+          <span class="text-sm font-semibold text-brand-700">404 error</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="heading-md text-neutral-900">We lost this page</h3>
+            <p class="body-md text-neutral-600">Try searching our site or return to the homepage.</p>
+          </div>
+          <div class="w-full max-w-[30rem] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Input
+              id="working-404-search"
+              name="query"
+              type="search"
+              required
+              ariaLabel="Search our site"
+              placeholder="Search our site (e.g. buttons)"
+              leadingIcon="general/search-lg"
+              class="min-w-0 flex-1"
+            />
+            <div class="flex items-center gap-2 shrink-0">
+              <Button type="submit" variant="primary" size="md" class="flex-1 sm:flex-none whitespace-nowrap justify-center">
+                Search
+              </Button>
+              <Button type="reset" variant="secondary" size="md" class="flex-1 sm:flex-none whitespace-nowrap justify-center">
+                Clear
+              </Button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <Button variant="secondary" size="md" leadingIcon="arrows/arrows-24" class="whitespace-nowrap" data-404-action="Go back">
+              Go back
+            </Button>
+            <Button variant="primary" size="md" class="whitespace-nowrap" data-404-action="Take me home">
+              Take me home
+            </Button>
+          </div>
+          <p role="status" aria-live="polite" class="hidden text-sm text-brand-700 font-medium" data-404-status></p>
+        </form>
+      </div>
+    </section>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  const setStatus = (scope: Element | null, message: string) => {
+    const status = scope?.querySelector<HTMLElement>("[data-404-status]");
+    if (!status) return;
+    if (message) {
+      status.textContent = message;
+      status.classList.remove("hidden");
+    } else {
+      status.textContent = "";
+      status.classList.add("hidden");
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-404-action]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const action = btn.getAttribute("data-404-action") ?? "Action";
+      const scope = btn.closest("[data-404-scope]");
+      setStatus(scope, `${action} (demo preview — stayed on 404 pages docs).`);
+    });
+  });
+
+  document.querySelectorAll<HTMLFormElement>("[data-404-search-form]").forEach((form) => {
+    const scope = form.closest("[data-404-scope]");
+    const input = form.querySelector<HTMLInputElement>('input[type="search"]');
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!input) return;
+      const query = input.value.trim();
+      if (!query) {
+        input.focus();
+        setStatus(scope, "Please enter a search query.");
+        return;
+      }
+      setStatus(scope, `Searching for: ${query}`);
+    });
+
+    form.addEventListener("reset", () => {
+      setStatus(scope, "");
+      requestAnimationFrame(() => {
+        input?.focus();
+      });
+    });
+  });
+</script>

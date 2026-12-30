@@ -1,8 +1,8 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import LegacyNotes from "@/components/docs/LegacyNotes.astro";
+import Badge from "@/components/base/Badge.astro";
 import Icon from "@/components/foundations/Icon.astro";
 import Input from "@/components/base/Input.astro";
 import { NAV_GROUPS } from "@/data/navigation";
@@ -35,30 +35,103 @@ const totalIcons = categories.reduce((sum, c) => sum + c.icons.length, 0);
             type="search"
             leadingIcon="general/search-lg"
             placeholder={`Szukaj wśród ${totalIcons} ikon...`}
-          />
+            controlClass="[&_input::-webkit-search-cancel-button]:hidden"
+          >
+            <button
+              slot="trailing"
+              id="icon-search-clear"
+              type="button"
+              hidden
+              aria-label="Wyczyść wyszukiwanie"
+              class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700 focus-visible:outline-none focus-visible:focus-ring"
+            >
+              <Icon name="general/x-close" size="sm" />
+            </button>
+          </Input>
         </div>
+      </div>
+
+      <nav aria-label="Kategorie ikon" class="flex flex-wrap gap-2">
+        {categories.map((cat) => (
+          <a
+            href={`#icon-cat-${cat.category}`}
+            class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring"
+          >
+            <span>{cat.label}</span>
+            <span class="text-neutral-500">({cat.icons.length})</span>
+          </a>
+        ))}
+      </nav>
+
+      <div
+        id="icons-status"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+      <div
+        id="icons-empty"
+        hidden
+        class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-12 text-center"
+      >
+        <div class="mb-3 flex size-10 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-500">
+          <Icon name="general/search-lg" size="md" />
+        </div>
+        <h3 class="text-md font-semibold text-neutral-900">Brak wyników</h3>
+        <p id="icons-empty-text" class="mt-1 body-sm text-neutral-600">
+          Brak ikon pasujących do wyszukiwania.
+        </p>
+        <button
+          id="icons-empty-clear"
+          type="button"
+          class="mt-4 inline-flex items-center justify-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 text-sm font-semibold text-neutral-700 shadow-xs transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring"
+        >
+          Wyczyść
+        </button>
       </div>
 
       <div class="divide-y divide-neutral-200">
         {categories.map((cat) => (
-          <ComponentPreview title={cat.label} badge={`${cat.icons.length}`} class="icon-category-block">
-            <div class="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10">
+          <section
+            id={`icon-cat-${cat.category}`}
+            aria-labelledby={`icon-cat-heading-${cat.category}`}
+            data-category-label={cat.label.toLowerCase()}
+            class="icon-category-block scroll-mt-6 py-8 first:pt-0 last:pb-0"
+          >
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0 max-w-(--container-paragraph)">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h2 id={`icon-cat-heading-${cat.category}`} class="text-md font-semibold text-neutral-900">
+                    {cat.label}
+                  </h2>
+                  <Badge variant="pill" color="gray" size="sm">
+                    {`${cat.icons.length}`}
+                  </Badge>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
               {cat.icons.map((iconName) => {
                 const fullName = `${cat.category}/${iconName}`;
                 return (
                   <button
                     type="button"
                     data-icon-card={fullName}
-                    class="group flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40 focus-visible:outline-none focus-visible:focus-ring"
+                    data-orig-label={iconName}
+                    class="group flex min-w-0 flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white px-2.5 py-3 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40 focus-visible:outline-none focus-visible:focus-ring"
                     title={`Kopiuj: ${fullName}`}
+                    aria-label={`Kopiuj nazwę ikony ${fullName}`}
                   >
-                    <Icon name={fullName} size="lg" class="text-neutral-700 group-hover:text-brand-700" />
-                    <span class="w-full truncate body-xs text-neutral-600">{iconName}</span>
+                    <Icon name={fullName} size="lg" class="shrink-0 text-neutral-700 group-hover:text-brand-700" />
+                    <span data-icon-label class="w-full min-w-0 truncate body-xs text-neutral-600">{iconName}</span>
                   </button>
                 );
               })}
             </div>
-          </ComponentPreview>
+          </section>
         ))}
       </div>
     </div>
@@ -71,41 +144,171 @@ const totalIcons = categories.reduce((sum, c) => sum + c.icons.length, 0);
 
 <script>
   const searchInput = document.getElementById("icon-search") as HTMLInputElement | null;
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      const q = searchInput.value.trim().toLowerCase();
-      document.querySelectorAll<HTMLElement>(".icon-category-block").forEach((block) => {
-        let visibleInBlock = 0;
-        block.querySelectorAll<HTMLElement>("[data-icon-card]").forEach((card) => {
-          const name = (card.dataset.iconCard || "").toLowerCase();
-          const match = !q || name.includes(q);
-          card.hidden = !match;
-          if (match) visibleInBlock += 1;
-        });
-        block.hidden = visibleInBlock === 0;
-      });
+  const searchClearBtn = document.getElementById("icon-search-clear") as HTMLButtonElement | null;
+  const emptyState = document.getElementById("icons-empty") as HTMLElement | null;
+  const emptyText = document.getElementById("icons-empty-text") as HTMLElement | null;
+  const emptyClearBtn = document.getElementById("icons-empty-clear") as HTMLButtonElement | null;
+  const statusEl = document.getElementById("icons-status") as HTMLElement | null;
+  const categoryBlocks = Array.from(document.querySelectorAll<HTMLElement>(".icon-category-block"));
+  const totalIcons = document.querySelectorAll("[data-icon-card]").length;
+
+  let statusTimer: number | undefined;
+
+  function announce(message: string) {
+    if (!statusEl) return;
+    statusEl.textContent = "";
+    window.requestAnimationFrame(() => {
+      statusEl.textContent = message;
     });
   }
+
+  function polishIconNoun(count: number): string {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (count === 1) return "ikonę";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "ikony";
+    return "ikon";
+  }
+
+  function applyFilter() {
+    if (!searchInput) return;
+    const rawQuery = searchInput.value.trim();
+    const q = rawQuery.toLowerCase();
+
+    if (searchClearBtn) {
+      searchClearBtn.hidden = rawQuery.length === 0;
+    }
+
+    let totalVisible = 0;
+
+    categoryBlocks.forEach((block) => {
+      const catLabel = block.dataset.categoryLabel ?? "";
+      const catMatches = Boolean(q) && catLabel.includes(q);
+      let visibleInBlock = 0;
+
+      block.querySelectorAll<HTMLElement>("[data-icon-card]").forEach((card) => {
+        const name = (card.dataset.iconCard ?? "").toLowerCase();
+        const match = !q || catMatches || name.includes(q);
+        card.hidden = !match;
+        if (match) visibleInBlock += 1;
+      });
+
+      block.hidden = visibleInBlock === 0;
+      totalVisible += visibleInBlock;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = totalVisible > 0;
+    }
+    if (emptyText && totalVisible === 0) {
+      emptyText.textContent = `Brak ikon pasujących do „${rawQuery}”`;
+    }
+
+    if (statusTimer !== undefined) {
+      window.clearTimeout(statusTimer);
+    }
+    statusTimer = window.setTimeout(() => {
+      if (!rawQuery) {
+        announce(`Wyświetlono wszystkie ikony (${totalIcons}).`);
+      } else if (totalVisible === 0) {
+        announce(`Brak ikon pasujących do „${rawQuery}”.`);
+      } else {
+        announce(`Znaleziono ${totalVisible} ${polishIconNoun(totalVisible)} dla „${rawQuery}”.`);
+      }
+    }, 150);
+  }
+
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    applyFilter();
+    searchInput.focus();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilter);
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && searchInput.value) {
+        event.preventDefault();
+        clearSearch();
+      }
+    });
+  }
+
+  searchClearBtn?.addEventListener("click", clearSearch);
+  emptyClearBtn?.addEventListener("click", clearSearch);
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below
+      }
+    }
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return copied;
+    } catch {
+      return false;
+    }
+  }
+
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
 
   document.querySelectorAll<HTMLButtonElement>("[data-icon-card]").forEach((card) => {
     card.addEventListener("click", async () => {
       const name = card.dataset.iconCard;
+      const origLabel = card.dataset.origLabel ?? "";
       if (!name) return;
-      try {
-        await navigator.clipboard.writeText(name);
-        const label = card.querySelector("span");
-        if (label) {
-          const orig = label.textContent;
-          label.textContent = "Copied!";
-          card.classList.add("border-brand-500", "bg-brand-50");
-          setTimeout(() => {
-            label.textContent = orig;
-            card.classList.remove("border-brand-500", "bg-brand-50");
-          }, 1200);
-        }
-      } catch {
-        // Ignore clipboard errors in non-secure contexts
+
+      const label = card.querySelector<HTMLElement>("[data-icon-label]");
+      const preTimer = copyTimers.get(card);
+      if (preTimer !== undefined) {
+        window.clearTimeout(preTimer);
+        copyTimers.delete(card);
       }
+
+      const copied = await copyText(name);
+
+      const postTimer = copyTimers.get(card);
+      if (postTimer !== undefined) {
+        window.clearTimeout(postTimer);
+        copyTimers.delete(card);
+      }
+
+      if (label) {
+        label.textContent = copied ? "Skopiowano!" : "Błąd kopiowania";
+      }
+
+      if (copied) {
+        card.classList.add("border-brand-500", "bg-brand-50");
+        card.classList.remove("border-error-300", "bg-error-50");
+        announce(`Skopiowano nazwę ikony ${name} do schowka.`);
+      } else {
+        card.classList.add("border-error-300", "bg-error-50");
+        card.classList.remove("border-brand-500", "bg-brand-50");
+        announce(`Nie udało się skopiować nazwy ikony ${name}.`);
+      }
+
+      const timer = window.setTimeout(() => {
+        if (label) {
+          label.textContent = origLabel;
+        }
+        card.classList.remove("border-brand-500", "bg-brand-50", "border-error-300", "bg-error-50");
+        copyTimers.delete(card);
+      }, 1200);
+      copyTimers.set(card, timer);
     });
   });
 </script>

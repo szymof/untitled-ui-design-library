@@ -124,6 +124,11 @@
     box-shadow: var(--shadow-xs);
   }
 
+  /* Low specificity so colored .badge-*.badge-modern keeps its themed dot color */
+  :where(.badge-modern) .badge-dot {
+    background-color: var(--color-neutral-500);
+  }
+
   /* ==========================================================================
    * 8. Badge Groups
    * ========================================================================== */
@@ -216,6 +221,38 @@
     border-color: var(--color-brand-600);
     background-color: var(--color-brand-50);
     color: var(--color-brand-700);
+  }
+
+  label.tag-chip:has(input:focus-visible) {
+    outline: none;
+    border-color: var(--color-brand-300);
+    box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500);
+  }
+
+  label.tag-chip:has(input:focus-visible) .checkbox-input:focus-visible {
+    box-shadow: none;
+  }
+
+  label.tag-chip:has(input:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: #fafafa;
+    border-color: #e5e5e5;
+    color: #a3a3a3;
+  }
+
+  label.tag-chip:has(input:disabled):hover {
+    border-color: #e5e5e5;
+    background-color: #fafafa;
+  }
+
+  label.tag-chip:has(input:disabled) .checkbox-input {
+    cursor: not-allowed;
+  }
+
+  label.tag-chip:has(input:disabled) .tag-close {
+    cursor: not-allowed;
+    pointer-events: none;
   }
 
   .tag-sm {

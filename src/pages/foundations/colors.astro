@@ -15,6 +15,25 @@ const validBadgeColors = new Set<string>(["brand", "error", "warning", "success"
 const basePalettes = colorsData.palettes.slice(0, 2);
 const tailwindPalettes = colorsData.palettes.slice(2);
 const gradientGroups = colorsData.gradientGroups;
+
+function relativeLuminance(hex: string): number {
+  const clean = hex.replace("#", "");
+  const [r, g, b] = [0, 2, 4].map((offset) => {
+    const channel = parseInt(clean.slice(offset, offset + 2), 16) / 255;
+    return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA: string, hexB: string): number {
+  const l1 = relativeLuminance(hexA);
+  const l2 = relativeLuminance(hexB);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function useLightText(hex: string): boolean {
+  return contrastRatio(hex, "#FFFFFF") >= contrastRatio(hex, "#000000");
+}
 ---
 
 <DocsLayout title={item.label} shellOnly>
@@ -28,6 +47,8 @@ const gradientGroups = colorsData.gradientGroups;
       gradients: gradientGroups.reduce((acc, g) => acc + g.items.length, 0),
     }}
   >
+    <div id="colors-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
     <div id="panel-colors" role="tabpanel" aria-labelledby="tab-colors">
       <div class="divide-y divide-neutral-200">
         <ComponentPreview
@@ -37,8 +58,8 @@ const gradientGroups = colorsData.gradientGroups;
         >
           <div class="flex flex-col gap-10">
             {basePalettes.map((palette) => (
-              <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:gap-8">
-                <div class="w-full shrink-0 space-y-1.5 xl:w-72">
+              <div class="flex flex-col gap-4 border-b border-neutral-100 pb-8 last:border-b-0 last:pb-0">
+                <div class="w-full max-w-(--container-paragraph) space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="body-lg font-semibold text-neutral-900">{palette.name}</h3>
                     {palette.badge && (
@@ -55,13 +76,22 @@ const gradientGroups = colorsData.gradientGroups;
                   {palette.desc && <p class="body-sm text-neutral-600">{palette.desc}</p>}
                 </div>
 
-                <div class="flex-1 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
+                <div
+                  class:list={[
+                    "grid gap-3",
+                    palette.shades.length <= 2
+                      ? "grid-cols-2 sm:w-fit sm:grid-cols-[repeat(2,minmax(136px,160px))]"
+                      : "grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-11 2xl:gap-2.5",
+                  ]}
+                >
                   {palette.shades.map((shade) => (
                     <button
                       type="button"
                       data-copy-hex={shade.hex}
-                      class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-xs transition hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring cursor-pointer"
+                      data-orig-hex={shade.hex}
+                      class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-xs transition hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring cursor-pointer"
                       title={`Kopiuj ${shade.hex}`}
+                      aria-label={`Kopiuj kolor ${palette.name} ${shade.step} (${shade.hex})`}
                     >
                       <div
                         class="flex h-16 w-full items-center justify-center border-b border-black/10 px-1.5"
@@ -70,17 +100,17 @@ const gradientGroups = colorsData.gradientGroups;
                         {shade.contrast && (
                           <span
                             class:list={[
-                              "body-xs font-semibold tracking-tight",
-                              shade.lightText ? "text-white" : "text-neutral-900",
+                              "body-xs whitespace-nowrap font-semibold tracking-tight",
+                              useLightText(shade.hex) ? "text-white" : "text-black",
                             ]}
                           >
                             {shade.contrast}
                           </span>
                         )}
                       </div>
-                      <div class="p-2.5">
+                      <div class="min-w-0 px-2 py-2.5 sm:px-2.5">
                         <div class="body-xs font-semibold text-neutral-900">{shade.step}</div>
-                        <div data-hex-label class="code-sm text-[11px] text-neutral-600">{shade.hex}</div>
+                        <div data-hex-label class="code-sm whitespace-nowrap text-[11px] leading-tight text-neutral-600">{shade.hex}</div>
                       </div>
                     </button>
                   ))}
@@ -97,8 +127,8 @@ const gradientGroups = colorsData.gradientGroups;
         >
           <div class="flex flex-col gap-10">
             {tailwindPalettes.map((palette) => (
-              <div class="flex flex-col gap-4 border-b border-neutral-100 pb-8 last:border-b-0 last:pb-0 xl:flex-row xl:items-start xl:gap-8">
-                <div class="w-full shrink-0 space-y-1.5 xl:w-72">
+              <div class="flex flex-col gap-4 border-b border-neutral-100 pb-8 last:border-b-0 last:pb-0">
+                <div class="w-full max-w-(--container-paragraph) space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="body-lg font-semibold text-neutral-900">{palette.name}</h3>
                     {palette.badge && (
@@ -115,13 +145,15 @@ const gradientGroups = colorsData.gradientGroups;
                   {palette.desc && <p class="body-sm text-neutral-600">{palette.desc}</p>}
                 </div>
 
-                <div class="flex-1 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-11 2xl:gap-2.5">
                   {palette.shades.map((shade) => (
                     <button
                       type="button"
                       data-copy-hex={shade.hex}
-                      class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-xs transition hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring cursor-pointer"
+                      data-orig-hex={shade.hex}
+                      class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-xs transition hover:border-brand-300 focus-visible:outline-none focus-visible:focus-ring cursor-pointer"
                       title={`Kopiuj ${shade.hex}`}
+                      aria-label={`Kopiuj kolor ${palette.name} ${shade.step} (${shade.hex})`}
                     >
                       <div
                         class="flex h-16 w-full items-center justify-center border-b border-black/10 px-1.5"
@@ -130,17 +162,17 @@ const gradientGroups = colorsData.gradientGroups;
                         {shade.contrast && (
                           <span
                             class:list={[
-                              "body-xs font-semibold tracking-tight",
-                              shade.lightText ? "text-white" : "text-neutral-900",
+                              "body-xs whitespace-nowrap font-semibold tracking-tight",
+                              useLightText(shade.hex) ? "text-white" : "text-black",
                             ]}
                           >
                             {shade.contrast}
                           </span>
                         )}
                       </div>
-                      <div class="p-2.5">
+                      <div class="min-w-0 px-2 py-2.5 sm:px-2.5">
                         <div class="body-xs font-semibold text-neutral-900">{shade.step}</div>
-                        <div data-hex-label class="code-sm text-[11px] text-neutral-600">{shade.hex}</div>
+                        <div data-hex-label class="code-sm whitespace-nowrap text-[11px] leading-tight text-neutral-600">{shade.hex}</div>
                       </div>
                     </button>
                   ))}
@@ -189,23 +221,102 @@ const gradientGroups = colorsData.gradientGroups;
 </DocsLayout>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-copy-hex]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const hex = btn.dataset.copyHex;
-      if (!hex) return;
-      try {
-        await navigator.clipboard.writeText(hex);
-        const label = btn.querySelector<HTMLElement>("[data-hex-label]");
-        if (label) {
-          const prev = label.textContent;
-          label.textContent = "Copied!";
-          setTimeout(() => {
-            label.textContent = prev;
-          }, 1000);
-        }
-      } catch {
-        // Ignore clipboard errors in non-secure contexts
+  let statusEl = document.getElementById("colors-copy-status");
+  let announceRaf: number | undefined;
+  const resetTimers = new WeakMap<HTMLButtonElement, number>();
+
+  function announce(message: string): void {
+    statusEl = statusEl ?? document.getElementById("colors-copy-status");
+    if (!statusEl) return;
+    if (announceRaf !== undefined) {
+      window.cancelAnimationFrame(announceRaf);
+    }
+    statusEl.textContent = "";
+    announceRaf = window.requestAnimationFrame(() => {
+      announceRaf = undefined;
+      if (statusEl) {
+        statusEl.textContent = message;
       }
+    });
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below when Clipboard API is blocked or unavailable
+      }
+    }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      textarea.style.pointerEvents = "none";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return copied;
+    } catch {
+      return false;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-hex]").forEach((btn) => {
+    const origHex = btn.dataset.origHex ?? btn.dataset.copyHex ?? "";
+    if (!btn.dataset.origHex && origHex) {
+      btn.dataset.origHex = origHex;
+    }
+
+    btn.addEventListener("click", async () => {
+      const hex = btn.dataset.origHex ?? btn.dataset.copyHex;
+      if (!hex) return;
+
+      const label = btn.querySelector<HTMLElement>("[data-hex-label]");
+      const existingTimer = resetTimers.get(btn);
+      if (existingTimer !== undefined) {
+        window.clearTimeout(existingTimer);
+      }
+
+      const ok = await copyText(hex);
+      if (label) {
+        if (ok) {
+          label.textContent = "Skopiowano!";
+          label.classList.remove("code-sm", "text-neutral-600", "text-error-700");
+          label.classList.add("font-sans", "font-medium", "text-brand-700");
+        } else {
+          label.textContent = "Błąd!";
+          label.classList.remove("code-sm", "text-neutral-600", "text-brand-700");
+          label.classList.add("font-sans", "font-medium", "text-error-700");
+        }
+      }
+
+      announce(
+        ok
+          ? `Skopiowano ${hex} do schowka.`
+          : `Nie udało się skopiować ${hex} do schowka.`,
+      );
+
+      const latestTimer = resetTimers.get(btn);
+      if (latestTimer !== undefined) {
+        window.clearTimeout(latestTimer);
+      }
+
+      const timer = window.setTimeout(() => {
+        if (label) {
+          label.textContent = hex;
+          label.classList.remove("font-sans", "font-medium", "text-brand-700", "text-error-700");
+          label.classList.add("code-sm", "text-neutral-600");
+        }
+        resetTimers.delete(btn);
+      }, 1200);
+
+      resetTimers.set(btn, timer);
     });
   });
 </script>

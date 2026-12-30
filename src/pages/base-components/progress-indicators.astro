@@ -1,41 +1,320 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import ProgressBar from "@/components/base/ProgressBar.astro";
 import ProgressCircle from "@/components/base/ProgressCircle.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "progress-indicators")!;
+
+const barSteps = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+const compactCircleSizes = [
+  { size: "xxs", label: "Users" },
+  { size: "xs", label: "Active users" },
+  { size: "sm", label: "Active users" },
+] as const;
+const largeCircleSizes = [
+  { size: "md", label: "Active users" },
+  { size: "lg", label: "Active users" },
+] as const;
+const defaultDemoValue = 40;
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Paski postępu (ProgressBar) i wskaźniki kołowe (ProgressCircle) z semantyką role='progressbar'."
-  tabs={item.tabs}
->
-  <div id="panel-bars" role="tabpanel" aria-labelledby="tab-bars" class="divide-y divide-neutral-200">
-    <ComponentPreview title="Progress Bars">
-      <div class="max-w-lg space-y-5">
-        <ProgressBar value={20} labelPosition="none" />
-        <ProgressBar value={50} labelPosition="right" />
-        <ProgressBar value={80} labelPosition="bottom" />
-        <ProgressBar value={100} labelPosition="right" />
-      </div>
-    </ComponentPreview>
-  </div>
+    title={item.label}
+    group="Base components"
+    description="Progress bars and progress circles indicate the completion percentage of a task or resource usage with role='progressbar' semantics."
+    tabs={item.tabs}
+    tablistLabel="Progress indicator variants"
+  >
+    <!-- Tab 1: Progress Bars -->
+    <div id="panel-bars" role="tabpanel" aria-labelledby="tab-bars" class="divide-y divide-neutral-200">
+      <div class="flex min-w-0 flex-col gap-6 pb-8">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Progress bar variants</h2>
 
-  <div id="panel-circles" role="tabpanel" aria-labelledby="tab-circles" hidden>
-    <ComponentPreview title="Progress Circles & Half-Circles">
-      <div class="flex flex-wrap items-end gap-8">
-        <ProgressCircle value={40} size="xxs" />
-        <ProgressCircle value={60} size="xs" label="Users" />
-        <ProgressCircle value={75} size="sm" label="Active users" />
-        <ProgressCircle value={80} size="sm" shape="half" label="Storage" />
+        <section
+          class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+          data-demo-progress-scope
+        >
+          <h3 class="text-lg font-semibold text-neutral-900">Linear progress (0% – 100%)</h3>
+
+          <div class="flex min-w-0 flex-col">
+            <div class="hidden sm:grid sm:grid-cols-[80px_repeat(3,minmax(0,1fr))] sm:items-center sm:gap-6 lg:gap-10 border-b border-neutral-200 pb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Progress</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No label</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Label right</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Label bottom</span>
+            </div>
+
+            {barSteps.map((step) => (
+              <div class="grid grid-cols-1 gap-3 border-b border-neutral-100 py-3.5 last:border-b-0 sm:grid-cols-[80px_repeat(3,minmax(0,1fr))] sm:items-center sm:gap-6 lg:gap-10">
+                <span class="w-20 shrink-0 text-xs font-medium text-neutral-500 tabular-nums">
+                  {step}%
+                </span>
+
+                <div class="min-w-0 flex flex-col gap-1">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    No label
+                  </span>
+                  <ProgressBar value={step} labelPosition="none" />
+                </div>
+
+                <div class="min-w-0 flex flex-col gap-1">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    Label right
+                  </span>
+                  <ProgressBar value={step} labelPosition="right" />
+                </div>
+
+                <div class="min-w-0 flex flex-col gap-1">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    Label bottom
+                  </span>
+                  <ProgressBar value={step} labelPosition="bottom" />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-2 flex min-w-0 flex-col gap-4 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200/80 pb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Drag the slider to update all progress bars</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={defaultDemoValue}
+                  aria-label="Adjust progress bar percentage"
+                  data-demo-progress-range
+                  class="w-36 sm:w-48 accent-brand-600 cursor-pointer rounded-sm focus-visible:outline-none focus-visible:focus-ring"
+                />
+                <span
+                  role="status"
+                  aria-live="polite"
+                  class="w-10 text-right text-sm font-semibold text-neutral-900 tabular-nums"
+                  data-demo-progress-label
+                >
+                  {defaultDemoValue}%
+                </span>
+                <button
+                  type="button"
+                  data-demo-progress-reset
+                  disabled
+                  class="btn btn-secondary btn-sm whitespace-nowrap focus-visible:outline-none focus-visible:focus-ring"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="grid min-w-0 grid-cols-1 items-center gap-6 md:grid-cols-3 lg:gap-10">
+              <div class="min-w-0 flex flex-col gap-1.5">
+                <span class="text-xs font-medium text-neutral-500">No label</span>
+                <ProgressBar value={defaultDemoValue} labelPosition="none" demo />
+              </div>
+              <div class="min-w-0 flex flex-col gap-1.5">
+                <span class="text-xs font-medium text-neutral-500">Label right</span>
+                <ProgressBar value={defaultDemoValue} labelPosition="right" demo />
+              </div>
+              <div class="min-w-0 flex flex-col gap-1.5">
+                <span class="text-xs font-medium text-neutral-500">Label bottom</span>
+                <ProgressBar value={defaultDemoValue} labelPosition="bottom" demo />
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </ComponentPreview>
-  </div>
+    </div>
+
+    <!-- Tab 2: Progress Circles -->
+    <div id="panel-circles" role="tabpanel" aria-labelledby="tab-circles" hidden class="divide-y divide-neutral-200">
+      <div class="flex min-w-0 flex-col gap-6 pb-8">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Progress circle variants</h2>
+
+        <section
+          class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+          data-demo-progress-scope
+        >
+          <h3 class="text-lg font-semibold text-neutral-900">Full &amp; Half circles (xxs – lg)</h3>
+
+          <!-- Sub-table 1: Compact sizes (xxs, xs, sm) -->
+          <div class="flex min-w-0 flex-col">
+            <div class="hidden sm:grid sm:grid-cols-[112px_repeat(3,minmax(0,1fr))] sm:items-center sm:gap-6 border-b border-neutral-200 pb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Shape</span>
+              {compactCircleSizes.map(({ size }) => (
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">
+                  {size}
+                </span>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 border-b border-neutral-100 py-6 sm:grid-cols-[112px_repeat(3,minmax(0,1fr))] sm:items-center">
+              <span class="text-xs font-medium text-neutral-500">Full circle</span>
+              {compactCircleSizes.map(({ size, label }) => (
+                <div class="flex flex-col items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    {size}
+                  </span>
+                  <ProgressCircle value={40} size={size} shape="circle" label={label} />
+                </div>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 border-b border-neutral-100 py-6 sm:grid-cols-[112px_repeat(3,minmax(0,1fr))] sm:items-center">
+              <span class="text-xs font-medium text-neutral-500">Half circle</span>
+              {compactCircleSizes.map(({ size, label }) => (
+                <div class="flex flex-col items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    {size}
+                  </span>
+                  <ProgressCircle value={40} size={size} shape="half" label={label} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Sub-table 2: Large sizes (md, lg) -->
+          <div class="flex min-w-0 flex-col">
+            <div class="hidden sm:grid sm:grid-cols-[112px_repeat(2,minmax(0,1fr))] sm:items-center sm:gap-6 border-b border-neutral-200 pb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Shape</span>
+              {largeCircleSizes.map(({ size }) => (
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">
+                  {size}
+                </span>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 border-b border-neutral-100 py-6 sm:grid-cols-[112px_repeat(2,minmax(0,1fr))] sm:items-center">
+              <span class="text-xs font-medium text-neutral-500">Full circle</span>
+              {largeCircleSizes.map(({ size, label }) => (
+                <div class="flex flex-col items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    {size}
+                  </span>
+                  <ProgressCircle value={40} size={size} shape="circle" label={label} />
+                </div>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 py-6 sm:grid-cols-[112px_repeat(2,minmax(0,1fr))] sm:items-center">
+              <span class="text-xs font-medium text-neutral-500">Half circle</span>
+              {largeCircleSizes.map(({ size, label }) => (
+                <div class="flex flex-col items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    {size}
+                  </span>
+                  <ProgressCircle value={40} size={size} shape="half" label={label} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-2 flex min-w-0 flex-col gap-5 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200/80 pb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Drag the slider to animate both circles</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={defaultDemoValue}
+                  aria-label="Adjust circle progress percentage"
+                  data-demo-progress-range
+                  class="w-36 sm:w-48 accent-brand-600 cursor-pointer rounded-sm focus-visible:outline-none focus-visible:focus-ring"
+                />
+                <span
+                  role="status"
+                  aria-live="polite"
+                  class="w-10 text-right text-sm font-semibold text-neutral-900 tabular-nums"
+                  data-demo-progress-label
+                >
+                  {defaultDemoValue}%
+                </span>
+                <button
+                  type="button"
+                  data-demo-progress-reset
+                  disabled
+                  class="btn btn-secondary btn-sm whitespace-nowrap focus-visible:outline-none focus-visible:focus-ring"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-end justify-center gap-8 sm:justify-start sm:gap-12">
+              <div class="flex flex-col items-center gap-2">
+                <ProgressCircle value={defaultDemoValue} size="sm" shape="circle" label="Active users" demo />
+                <span class="text-xs font-medium text-neutral-500">Full circle</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <ProgressCircle value={defaultDemoValue} size="sm" shape="half" label="Active users" demo />
+                <span class="text-xs font-medium text-neutral-500">Half circle</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-demo-progress-scope]").forEach((scope) => {
+    const range = scope.querySelector<HTMLInputElement>("[data-demo-progress-range]");
+    if (!range) return;
+
+    const resetBtn = scope.querySelector<HTMLButtonElement>("[data-demo-progress-reset]");
+    const barFills = Array.from(scope.querySelectorAll<HTMLElement>("[data-demo-progress-fill]"));
+    const circleFills = Array.from(scope.querySelectorAll<SVGGeometryElement>("[data-demo-circle-fill]"));
+    const labels = Array.from(scope.querySelectorAll<HTMLElement>("[data-demo-progress-label]"));
+    const progressbars = Array.from(scope.querySelectorAll<HTMLElement>("[data-demo-label-prefix]"));
+    const defaultValue = Number(range.defaultValue || 40);
+
+    const updateProgress = (rawValue: number) => {
+      const val = Math.max(0, Math.min(100, Math.round(rawValue)));
+
+      barFills.forEach((el) => {
+        el.style.width = `${val}%`;
+      });
+
+      circleFills.forEach((el) => {
+        const len = Number(el.dataset.arcLength || 0);
+        el.style.strokeDashoffset = (len * (1 - val / 100)).toFixed(2);
+      });
+
+      labels.forEach((el) => {
+        el.textContent = `${val}%`;
+      });
+
+      progressbars.forEach((el) => {
+        el.setAttribute("aria-valuenow", String(val));
+        const prefix = el.dataset.demoLabelPrefix;
+        if (prefix) {
+          el.setAttribute("aria-label", `${prefix}: ${val}%`);
+        }
+      });
+
+      if (resetBtn) {
+        resetBtn.disabled = val === defaultValue;
+      }
+    };
+
+    range.addEventListener("input", () => {
+      updateProgress(Number(range.value));
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      range.value = String(defaultValue);
+      updateProgress(defaultValue);
+      range.focus();
+    });
+  });
+</script>

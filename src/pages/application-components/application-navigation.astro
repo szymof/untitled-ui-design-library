@@ -4,22 +4,148 @@ import PageTemplate from "@/components/docs/PageTemplate.astro";
 import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import AppHeader from "@/components/application/AppHeader.astro";
 import AppSidebar from "@/components/application/AppSidebar.astro";
+import AppHeaderDemo from "@/components/application/AppHeaderDemo.vue";
+import AppSidebarDemo from "@/components/application/AppSidebarDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "application-navigation")!;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Nawigacja aplikacyjna: Header (AppHeader) oraz Sidebar (AppSidebar)." tabs={item.tabs}>
-  <div id="panel-header" role="tabpanel" aria-labelledby="tab-header">
-    <ComponentPreview title="Header Navigation">
-      <AppHeader />
-    </ComponentPreview>
-  </div>
-  <div id="panel-sidebar" role="tabpanel" aria-labelledby="tab-sidebar" hidden>
-    <ComponentPreview title="Sidebar Navigation">
-      <AppSidebar />
-    </ComponentPreview>
-  </div>
+  <PageTemplate
+    title={item.label}
+    group="Application Components"
+    description="Header navigations and sidebar navigations with mobile drawer states, sub-navigation, usage bars, folder trees, team shortcuts, and interactive working examples."
+    tabs={item.tabs}
+  >
+    <!-- TAB 1: HEADER NAVIGATION -->
+    <div id="panel-header" role="tabpanel" aria-labelledby="tab-header" class="space-y-2 divide-y divide-neutral-200">
+      <ComponentPreview
+        title="Simple header navigation"
+        description="Single-row top navigation bar with utility icon actions and account dropdown, paired with mobile closed header and slide-over drawer states."
+      >
+        <div class="space-y-6">
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+            <AppHeader variant="simple" ariaLabel="Simple header primary navigation" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Closed)</span>
+              <AppHeader variant="mobile-closed" ariaLabel="Simple header mobile bar" />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Open drawer)</span>
+              <AppHeader variant="mobile-drawer" ariaLabel="Simple header mobile drawer" />
+            </div>
+          </div>
+        </div>
+      </ComponentPreview>
+
+      <ComponentPreview
+        title="Header navigation with sub-navigation"
+        description="Two-tier header featuring primary section links, an upgrade CTA, user avatar, secondary sub-navigation tabs, and a ⌘K search bar."
+      >
+        <div class="space-y-6">
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+            <AppHeader variant="subnav" ariaLabel="Sub-nav header primary navigation" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Closed)</span>
+              <AppHeader variant="mobile-closed" ariaLabel="Sub-nav header mobile bar" />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Open drawer)</span>
+              <AppHeader variant="mobile-drawer" ariaLabel="Sub-nav header mobile drawer" />
+            </div>
+          </div>
+        </div>
+      </ComponentPreview>
+
+      <ComponentPreview
+        title="Working example"
+        description="Switch primary or sub-navigation tabs, open the Projects dropdown, and inspect the Account menu."
+      >
+        <AppHeaderDemo client:load />
+      </ComponentPreview>
+    </div>
+
+    <!-- TAB 2: SIDEBAR NAVIGATION -->
+    <div id="panel-sidebar" role="tabpanel" aria-labelledby="tab-sidebar" hidden class="space-y-2 divide-y divide-neutral-200">
+      <ComponentPreview
+        title="Sidebar with usage bar & account switcher"
+        description="Standard 296px sidebar with ⌘K search, expandable items, storage usage progress bar, account switcher popover, and mobile drawer states."
+      >
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+              <AppSidebar variant="usage-bar" />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Account switcher popover</span>
+              <AppSidebar variant="account-popover" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Closed)</span>
+              <AppSidebar variant="mobile-closed" />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (Open drawer)</span>
+              <AppSidebar variant="mobile-drawer" />
+            </div>
+          </div>
+        </div>
+      </ComponentPreview>
+
+      <ComponentPreview
+        title="Dual-panel sidebar with circular progress"
+        description="Primary sidebar paired with a secondary sub-navigation panel and an 80% circular progress ring card."
+      >
+        <AppSidebar variant="dual-panel" />
+      </ComponentPreview>
+
+      <ComponentPreview
+        title="Slim icon rail & expandable sub-navigation"
+        description="Compact 64px icon-only rail paired with a contextual 256px sub-navigation drawer."
+      >
+        <AppSidebar variant="slim-rail" />
+      </ComponentPreview>
+
+      <ComponentPreview
+        title="Collapsible folder tree & grouped team shortcuts"
+        description="Nested folder sub-items with item counters alongside sectioned groups (GENERAL, UNTITLED UI, YOUR TEAMS) with ⌘1–⌘4 shortcuts."
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Collapsible folder tree</span>
+            <AppSidebar variant="folders" />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Grouped &amp; teams</span>
+            <AppSidebar variant="teams" />
+          </div>
+        </div>
+      </ComponentPreview>
+
+      <ComponentPreview
+        title="Working example"
+        description="Select navigation items, toggle the Folders accordion, dismiss or restore the usage card, and switch accounts."
+      >
+        <AppSidebarDemo client:load />
+      </ComponentPreview>
+    </div>
   </PageTemplate>
 </DocsLayout>

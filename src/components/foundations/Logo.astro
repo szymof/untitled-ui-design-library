@@ -21,7 +21,30 @@ const src =
       ? `/assets/logos/badge/${cleanName}.svg`
       : `/assets/logos/default/${cleanName}.svg`;
 
-const resolvedAlt = alt ?? cleanName.replace(/-/g, " ");
+const PRESS_BRAND_LABELS: Record<string, string> = {
+  bloomberg: "Bloomberg",
+  "business-insider": "Business Insider",
+  engadget: "Engadget",
+  "fast-company": "Fast Company",
+  forbes: "Forbes",
+  gizmodo: "Gizmodo",
+  techcrunch: "TechCrunch",
+  "the-guardian": "The Guardian",
+  "the-new-york-times": "The New York Times",
+  "the-washington-post": "The Washington Post",
+  wired: "Wired",
+};
+
+function formatLogoTitle(slug: string, logoVariant: NonNullable<Props["variant"]>): string {
+  if (logoVariant === "press" && PRESS_BRAND_LABELS[slug]) {
+    return PRESS_BRAND_LABELS[slug];
+  }
+  return slug
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+const resolvedAlt = alt ?? `${formatLogoTitle(cleanName, variant)} logo`;
 ---
 
 <img

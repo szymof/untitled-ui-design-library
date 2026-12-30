@@ -3,6 +3,7 @@ import Icon from "@/components/foundations/Icon.astro";
 
 export interface Props {
   size?: "sm" | "md" | "lg";
+  theme?: "light" | "dark";
   label?: string;
   class?: string;
   [key: string]: unknown;
@@ -10,7 +11,8 @@ export interface Props {
 
 const {
   size = "md",
-  label = "Zamknij",
+  theme = "light",
+  label = "Close",
   class: className = "",
   ...rest
 } = Astro.props;
@@ -19,7 +21,7 @@ const {
 <button
   type="button"
   aria-label={label}
-  class:list={["btn-close-x", `btn-close-x-${size}`, className]}
+  class:list={["btn-close-x", theme === "dark" && "btn-close-x-dark", `btn-close-x-${size}`, className]}
   {...rest}
 >
   <Icon name="general/x-close" size={size === "lg" ? "lg" : "md"} />

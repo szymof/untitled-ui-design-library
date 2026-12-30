@@ -1,38 +1,101 @@
 ---
 import Avatar from "./Avatar.astro";
-import CloseButton from "./CloseButton.astro";
-import Checkbox from "./Checkbox.astro";
+import Icon from "@/components/foundations/Icon.astro";
 
 export interface Props {
   size?: "sm" | "md" | "lg";
   dot?: boolean;
+  countryFlagSrc?: string;
+  countryFlagAlt?: string;
   avatarSrc?: string;
+  avatarAlt?: string;
   count?: number;
   dismissible?: boolean;
+  dismissLabel?: string;
   selectable?: boolean;
   checked?: boolean;
+  disabled?: boolean;
+  id?: string;
+  name?: string;
+  value?: string;
   class?: string;
 }
 
 const {
   size = "md",
   dot = false,
+  countryFlagSrc,
+  countryFlagAlt = "",
   avatarSrc,
+  avatarAlt = "",
   count,
   dismissible = false,
+  dismissLabel,
   selectable = false,
   checked = false,
+  disabled = false,
+  id,
+  name,
+  value,
   class: className = "",
 } = Astro.props;
 
 const TagEl = selectable ? "label" : "span";
+
+function decodeBasicEntities(input: string): string {
+  return input
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+const needSlotText = selectable || (dismissible && !dismissLabel);
+const renderedSlot = needSlotText ? await Astro.slots.render("default") : null;
+const plainLabel = renderedSlot
+  ? decodeBasicEntities(renderedSlot.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim()
+  : "";
+
+const resolvedDismissLabel =
+  dismissLabel ?? (plainLabel ? `Remove ${plainLabel} tag` : "Remove tag");
 ---
 
 <TagEl class:list={["tag-chip", `tag-${size}`, className]} data-tag-chip>
-  {selectable && <Checkbox size="sm" checked={checked} />}
-  {dot && <span class="size-2 rounded-full bg-success-500" aria-hidden="true" />}
-  {avatarSrc && <Avatar src={avatarSrc} size="xs" class="!size-4" />}
-  <span><slot /></span>
+  {selectable && (
+    <input
+      type="checkbox"
+      id={id}
+      name={name}
+      value={value}
+      checked={checked}
+      disabled={disabled}
+      aria-label={plainLabel || undefined}
+      class="checkbox-input checkbox-sm"
+    />
+  )}
+  {countryFlagSrc && (
+    <img
+      src={countryFlagSrc}
+      alt={countryFlagAlt}
+      class="size-4 rounded-full shrink-0 object-cover"
+    />
+  )}
+  {avatarSrc && <Avatar src={avatarSrc} alt={avatarAlt} size="2xs" class="shrink-0" />}
+  {dot && <span class="status-dot status-dot-success" aria-hidden="true" />}
+  <span>
+    {renderedSlot !== null ? <Fragment set:html={renderedSlot} /> : <slot />}
+  </span>
   {typeof count === "number" && <span class="tag-count">{count}</span>}
-  {dismissible && <CloseButton size="sm" label="Usuń tag" class="tag-close" />}
+  {dismissible && (
+    <button
+      type="button"
+      class="tag-close"
+      aria-label={resolvedDismissLabel}
+      disabled={disabled || undefined}
+      data-tag-close
+    >
+      <Icon name="general/x-close" size={12} />
+    </button>
+  )}
 </TagEl>

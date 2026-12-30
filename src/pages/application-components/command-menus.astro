@@ -1,17 +1,566 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import CommandMenu from "@/components/application/CommandMenu.vue";
+import Icon from "@/components/foundations/Icon.astro";
+import Avatar from "@/components/base/Avatar.astro";
+import Badge from "@/components/base/Badge.astro";
+import Button from "@/components/base/Button.astro";
+import CommandMenuDemo from "@/components/application/CommandMenuDemo.vue";
+import {
+  COMMAND_INTEGRATIONS,
+  COMMAND_RECENT_USERS,
+  COMMAND_TEAM_USERS,
+} from "@/data/commandMenus";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "command-menus")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "command-menus"
+)!;
+
+const stackedTeamUsers = COMMAND_TEAM_USERS.slice(1, 4);
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Paleta poleceń (⌘K) w natywnym <dialog> z wyszukiwaniem na żywo i nawigacją strzałkami.">
-  <ComponentPreview title="Command Menu (Interactive ⌘K)">
-    <CommandMenu client:load />
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Command menus (also known as command bars, quick action menus or command+k menus) help users explore features and run actions rapidly from the keyboard."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#command-compact"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Compact menus
+      </a>
+      <a
+        href="#command-stacked"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Stacked menus
+      </a>
+      <a
+        href="#command-split"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Split preview menus
+      </a>
+      <a
+        href="#command-states"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Search &amp; empty states
+      </a>
+      <a
+        href="#command-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Compact Command Menus -->
+    <section id="command-compact" class="flex w-full min-w-0 flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Compact command menus</h2>
+        <p class="text-base text-neutral-600">
+          Single-line command items for rapid keyboard navigation across recent people, projects, and keyboard-shortcut actions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-8 items-start min-w-0">
+        <!-- 1a. Users list (compact) -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Users list (compact)</h3>
+          <div class="flex items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[640px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+
+              <div class="flex flex-col gap-0.5 border-b border-neutral-200 py-2">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                {COMMAND_RECENT_USERS.map((user) => (
+                  <button type="button" class="command-item">
+                    <Avatar src={user.avatar} alt={user.name} size="xs" class="shrink-0" />
+                    <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
+                      <span class="truncate text-sm font-medium text-neutral-900">{user.name}</span>
+                      <span class="truncate text-sm text-neutral-500">{user.handle}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex max-h-60 flex-col gap-0.5 overflow-y-auto py-2">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Team members</div>
+                {COMMAND_TEAM_USERS.map((user) => (
+                  <button
+                    type="button"
+                    class:list={["command-item", user.id === "team-olivia" && "is-active"]}
+                  >
+                    <Avatar src={user.avatar} alt={user.name} size="xs" class="shrink-0" />
+                    <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
+                      <span class="truncate text-sm font-medium text-neutral-900">{user.name}</span>
+                      <span class="truncate text-sm text-neutral-500">{user.handle}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="command-footer">
+                <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-500">
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">↑</kbd><kbd class="command-kbd">↓</kbd> to navigate
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">↵</kbd> to select
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">esc</kbd> to close
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">←</kbd> return to parent
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="rounded-md p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700 focus-visible:outline-none focus-visible:focus-ring"
+                  aria-label="Command menu settings"
+                >
+                  <Icon name="general/settings-01" size="sm" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1b. Actions & shortcuts (compact) -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Actions &amp; shortcuts (compact)</h3>
+          <div class="flex items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[640px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+
+              <div class="flex flex-col gap-0.5 border-b border-neutral-200 py-2">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                <button type="button" class="command-item">
+                  <Icon name="files/files-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Marketing site redesign</span>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="files/files-02" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Create new document</span>
+                  <kbd class="command-kbd shrink-0">⌘N</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="users/users-02" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Invite colleagues</span>
+                  <kbd class="command-kbd shrink-0">⌘I</kbd>
+                </button>
+              </div>
+
+              <div class="flex max-h-60 flex-col gap-0.5 overflow-y-auto py-2">
+                <button type="button" class="command-item">
+                  <Icon name="users/users-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">My profile</span>
+                  <span class="inline-flex shrink-0 items-center gap-1">
+                    <kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">P</kbd>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="users/users-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Team profile</span>
+                  <span class="inline-flex shrink-0 items-center gap-1">
+                    <kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">T</kbd>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="files/files-02" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Create new project</span>
+                  <kbd class="command-kbd shrink-0">⌘N</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="general/life-buoy-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Support</span>
+                  <kbd class="command-kbd shrink-0">⌘H</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="general/help-circle" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex-1 min-w-0 truncate text-sm font-medium text-neutral-900">Keyboard shortcuts</span>
+                  <kbd class="command-kbd shrink-0">⌘?</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Stacked Command Menus -->
+    <section id="command-stacked" class="flex w-full min-w-0 flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Stacked command menus</h2>
+        <p class="text-base text-neutral-600">
+          Two-line command rows with supporting handles, project breadcrumbs, or action descriptions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-8 items-start min-w-0">
+        <!-- 2a. Users list (stacked) -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Users list (stacked)</h3>
+          <div class="flex items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[640px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+
+              <div class="flex flex-col gap-0.5 border-b border-neutral-200 py-2">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                {COMMAND_RECENT_USERS.map((user) => (
+                  <button type="button" class="command-item">
+                    <Avatar src={user.avatar} alt={user.name} size="sm" class="shrink-0" />
+                    <span class="flex min-w-0 flex-1 flex-col">
+                      <span class="truncate text-sm font-medium text-neutral-900">{user.name}</span>
+                      <span class="truncate text-xs text-neutral-500">{user.handle}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex max-h-56 flex-col gap-0.5 overflow-y-auto py-2">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Team members</div>
+                {stackedTeamUsers.map((user) => (
+                  <button
+                    type="button"
+                    class:list={["command-item", user.id === "team-olivia" && "is-active"]}
+                  >
+                    <Avatar src={user.avatar} alt={user.name} size="sm" class="shrink-0" />
+                    <span class="flex min-w-0 flex-1 flex-col">
+                      <span class="truncate text-sm font-medium text-neutral-900">{user.name}</span>
+                      <span class="truncate text-xs text-neutral-500">{user.handle}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="command-footer">
+                <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-500">
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">↑</kbd><kbd class="command-kbd">↓</kbd> to navigate
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">↵</kbd> to select
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <kbd class="command-kbd">esc</kbd> to close
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="rounded-md p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700 focus-visible:outline-none focus-visible:focus-ring"
+                  aria-label="Command menu settings"
+                >
+                  <Icon name="general/settings-01" size="sm" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2b. Actions & descriptions (stacked) -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Actions &amp; descriptions (stacked)</h3>
+          <div class="flex items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[640px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+
+              <div class="flex flex-col gap-0.5 border-b border-neutral-200 py-2">
+                <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                <button type="button" class="command-item">
+                  <Icon name="files/files-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="truncate text-sm font-medium text-neutral-900">Marketing site redesign</span>
+                    <span class="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500">
+                      <span>Project by Olivia Rhye in</span>
+                      <Badge variant="pill" size="sm" color="gray">Notion migration</Badge>
+                    </span>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="files/files-02" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="truncate text-sm font-medium text-neutral-900">New document</span>
+                    <span class="truncate text-xs text-neutral-500">Create a new blank document</span>
+                  </span>
+                  <kbd class="command-kbd shrink-0">⌘N</kbd>
+                </button>
+              </div>
+
+              <div class="flex max-h-56 flex-col gap-0.5 overflow-y-auto py-2">
+                <button type="button" class="command-item">
+                  <Icon name="users/users-02" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="truncate text-sm font-medium text-neutral-900">Invite colleagues</span>
+                    <span class="truncate text-xs text-neutral-500">Collaborate with your team on projects</span>
+                  </span>
+                  <kbd class="command-kbd shrink-0">⌘I</kbd>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="users/users-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="truncate text-sm font-medium text-neutral-900">My profile</span>
+                    <span class="truncate text-xs text-neutral-500">View and edit your personal profile</span>
+                  </span>
+                  <span class="inline-flex shrink-0 items-center gap-1">
+                    <kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">P</kbd>
+                  </span>
+                </button>
+                <button type="button" class="command-item">
+                  <Icon name="users/users-01" size="md" class="text-neutral-500 shrink-0" />
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="truncate text-sm font-medium text-neutral-900">Team profile</span>
+                    <span class="truncate text-xs text-neutral-500">View and edit your team profile</span>
+                  </span>
+                  <span class="inline-flex shrink-0 items-center gap-1">
+                    <kbd class="command-kbd">⌘K</kbd><span class="text-xs text-neutral-400">→</span><kbd class="command-kbd">T</kbd>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Split Preview Command Menus -->
+    <section id="command-split" class="flex w-full min-w-0 flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Split preview command menus</h2>
+        <p class="text-base text-neutral-600">
+          Two-pane command palettes with a live detail preview card for team profiles and connected integrations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-8 items-start min-w-0">
+        <!-- 3a. Split preview — Users -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Split preview — Users</h3>
+          <div class="flex items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[680px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+
+              <div class="grid min-h-[340px] grid-cols-1 sm:grid-cols-[260px_minmax(0,1fr)]">
+                <div class="flex flex-col gap-0.5 border-b border-neutral-200 py-2 sm:border-r sm:border-b-0">
+                  <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                  {COMMAND_TEAM_USERS.map((user) => (
+                    <button
+                      type="button"
+                      class:list={["command-item", user.id === "team-olivia" && "is-active"]}
+                    >
+                      <Avatar src={user.avatar} alt={user.name} size="xs" class="shrink-0" />
+                      <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
+                        <span class="truncate text-sm font-medium text-neutral-900">{user.name}</span>
+                        <span class="truncate text-xs text-neutral-500">{user.handle}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+
+                <div class="flex flex-col items-center justify-between gap-4 p-4 text-center">
+                  <div class="flex w-full flex-col items-center">
+                    <div class="h-20 w-full rounded-xl bg-linear-to-r from-brand-200 via-pink-200 to-indigo-200"></div>
+                    <Avatar
+                      src="/assets/avatars-users/Image-1.jpg"
+                      alt="Olivia Rhye"
+                      size="xl"
+                      class="-mt-8 shadow-sm ring-4 ring-white"
+                    />
+                    <div class="mt-3 flex flex-col items-center gap-1">
+                      <div class="text-base font-semibold text-neutral-900">Olivia Rhye</div>
+                      <p class="max-w-[260px] text-xs text-neutral-600">
+                        I'm a Product Designer and Webflow Developer based in Melbourne, Australia.
+                      </p>
+                    </div>
+                    <div class="mt-3 flex items-center gap-3">
+                      <a
+                        href="#x"
+                        class="rounded-md p-1.5 transition hover:bg-neutral-100 focus-visible:outline-none focus-visible:focus-ring"
+                        aria-label="Olivia Rhye on X"
+                      >
+                        <img src="/assets/misc-icons/social-icons/x.svg" alt="" class="size-4" aria-hidden="true" />
+                      </a>
+                      <a
+                        href="#linkedin"
+                        class="rounded-md p-1.5 transition hover:bg-neutral-100 focus-visible:outline-none focus-visible:focus-ring"
+                        aria-label="Olivia Rhye on LinkedIn"
+                      >
+                        <img src="/assets/misc-icons/social-icons/linkedin.svg" alt="" class="size-4" aria-hidden="true" />
+                      </a>
+                      <a
+                        href="#dribbble"
+                        class="rounded-md p-1.5 transition hover:bg-neutral-100 focus-visible:outline-none focus-visible:focus-ring"
+                        aria-label="Olivia Rhye on Dribbble"
+                      >
+                        <img src="/assets/misc-icons/social-icons/dribbble.svg" alt="" class="size-4" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                  <div class="flex w-full flex-wrap items-center justify-center gap-2 pt-2">
+                    <Button variant="secondary" size="sm">View portfolio</Button>
+                    <Button variant="primary" size="sm" leadingIcon="general/plus">Follow</Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3b. Split preview — Integrations -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Split preview — Integrations</h3>
+          <div class="flex items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[680px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <label class="inline-flex shrink-0 cursor-pointer items-center gap-2">
+                  <span class="sr-only">Show connected integrations only</span>
+                  <input
+                    id="cmd-split-integrations-toggle"
+                    type="checkbox"
+                    role="switch"
+                    checked
+                    class="toggle-input toggle-sm"
+                    aria-label="Toggle connected integrations"
+                  />
+                </label>
+              </div>
+
+              <div class="grid min-h-[340px] grid-cols-1 sm:grid-cols-[260px_minmax(0,1fr)]">
+                <div class="flex flex-col gap-0.5 border-b border-neutral-200 py-2 sm:border-r sm:border-b-0">
+                  <div class="px-4 pt-1.5 pb-1 text-xs font-semibold text-neutral-900">Recent</div>
+                  {COMMAND_INTEGRATIONS.map((app) => (
+                    <button
+                      type="button"
+                      class:list={["command-item", app.id === "linear" && "is-active"]}
+                    >
+                      <img src={app.icon} alt="" class="size-5 shrink-0" aria-hidden="true" />
+                      <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
+                        <span class="truncate text-sm font-medium text-neutral-900">{app.name}</span>
+                        <span class="truncate text-xs text-neutral-500">{app.domain}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+
+                <div class="flex flex-col items-center justify-center gap-4 p-6 text-center">
+                  <div class="flex size-12 items-center justify-center rounded-xl border border-neutral-200 bg-white shadow-xs">
+                    <img src="/assets/misc-icons/app-icons/linear.svg" alt="Linear logo" class="size-8" />
+                  </div>
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="text-base font-semibold text-neutral-900">Linear</div>
+                    <p class="max-w-[260px] text-xs text-neutral-600">
+                      Linear helps streamline software projects, sprints, tasks, and bug tracking.
+                    </p>
+                  </div>
+                  <div class="flex w-full max-w-[220px] flex-col gap-2 pt-1">
+                    <Button variant="primary" size="sm" class="w-full justify-center">
+                      View integration
+                    </Button>
+                    <Button variant="secondary" size="sm" class="w-full justify-center">
+                      Learn more
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Search & Empty States -->
+    <section id="command-states" class="flex w-full min-w-0 flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Search &amp; empty states</h2>
+        <p class="text-base text-neutral-600">
+          Collapsed initial search bar and zero-results fallback with quick recovery actions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-8 items-start min-w-0">
+        <!-- 4a. Collapsed search bar -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Collapsed search bar</h3>
+          <div class="flex min-h-[280px] items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[640px] min-w-0">
+              <div class="command-search border-b-0">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-500">Search</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4b. Empty state -->
+        <div class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-semibold text-neutral-700">Empty state (no results)</h3>
+          <div class="flex min-h-[280px] items-center justify-center rounded-2xl bg-neutral-900/75 p-4 sm:p-8 min-w-0">
+            <div class="command-menu w-full max-w-[640px] min-w-0">
+              <div class="command-search">
+                <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                <span class="flex-1 min-w-0 truncate text-base text-neutral-900">Landing page design</span>
+                <kbd class="command-kbd shrink-0">⌘/</kbd>
+              </div>
+              <div class="flex flex-col items-center gap-4 px-6 py-10 text-center">
+                <div class="banner-icon-modern">
+                  <Icon name="general/search-lg" size="md" class="text-neutral-700" />
+                </div>
+                <div class="flex max-w-[320px] flex-col gap-1">
+                  <div class="text-base font-semibold text-neutral-900">No projects found</div>
+                  <p class="text-sm text-neutral-600">
+                    Your search “Landing page design” did not match any projects. Please try again.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <Button variant="secondary" size="sm">Clear search</Button>
+                  <Button variant="primary" size="sm" leadingIcon="general/plus">New project</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Working Example -->
+    <section id="command-demo" class="flex w-full min-w-0 flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Interactive command palette with live search filtering, keyboard arrow navigation, split detail preview, and a native <code class="code-sm">&lt;dialog&gt;</code> modal launcher.
+        </p>
+      </div>
+
+      <CommandMenuDemo client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>

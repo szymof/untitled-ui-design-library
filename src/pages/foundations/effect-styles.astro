@@ -18,14 +18,35 @@ const shadows = [
   { name: "shadow-3xl", cls: "shadow-3xl" },
 ];
 
-const focusRings = [
-  { name: "focus-ring", cls: "focus-ring" },
-  { name: "focus-ring-error", cls: "focus-ring-error" },
-  { name: "focus-ring-shadow-xs", cls: "focus-ring-shadow-xs" },
-  { name: "focus-ring-shadow-sm", cls: "focus-ring-shadow-sm" },
-  { name: "focus-ring-error-shadow-xs", cls: "focus-ring-error-shadow-xs" },
-  { name: "focus-ring-shadow-xs-skeuomorphic", cls: "focus-ring-shadow-xs-skeuomorphic" },
-  { name: "focus-ring-error-shadow-xs-skeuomorphic", cls: "focus-ring-error-shadow-xs-skeuomorphic" },
+const focusRingGroups = [
+  {
+    title: "Focus rings",
+    description: "Jednowarstwowe pierścienie fokusu używane m.in. w przełącznikach i checkboxach bez cienia.",
+    gridCls: "grid-cols-1 sm:grid-cols-2",
+    items: [
+      { cls: "focus-ring", tokens: ["brand-500"] },
+      { cls: "focus-ring-error", tokens: ["red-500"] },
+    ],
+  },
+  {
+    title: "Focus rings with shadows",
+    description: "Połączenie pierścienia fokusu z cieniami dla przycisków i pól formularzy.",
+    gridCls: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+    items: [
+      { cls: "focus-ring-shadow-xs", tokens: ["brand-500", "shadow-xs"] },
+      { cls: "focus-ring-shadow-sm", tokens: ["brand-500", "shadow-sm"] },
+      { cls: "focus-ring-error-shadow-xs", tokens: ["red-500", "shadow-xs"] },
+    ],
+  },
+  {
+    title: "Focus rings with shadows (skeuomorphic)",
+    description: "Pierścienie fokusu połączone z cieniem oraz subtelnymi cieniami wewnętrznymi.",
+    gridCls: "grid-cols-1 sm:grid-cols-2",
+    items: [
+      { cls: "focus-ring-shadow-xs-skeuomorphic", tokens: ["brand-500", "shadow-xs", "subtle inner shadows"] },
+      { cls: "focus-ring-error-shadow-xs-skeuomorphic", tokens: ["red-500", "shadow-xs", "subtle inner shadows"] },
+    ],
+  },
 ];
 
 const blurs = [
@@ -45,7 +66,7 @@ const blurs = [
     tabs={item.tabs}
   >
   <div id="panel-shadows" role="tabpanel" aria-labelledby="tab-shadows">
-    <ComponentPreview title="Shadows" description="Skala cieni od shadow-xs do shadow-3xl.">
+    <ComponentPreview title="Shadows" description="7 bazowych poziomów cieni (shadow-xs – shadow-3xl) oraz wariant skeuomorficzny shadow-xs-skeuomorphic z theme.css.">
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {shadows.map((s) => (
           <div class:list={["flex h-28 flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4", s.cls]}>
@@ -58,24 +79,41 @@ const blurs = [
   </div>
 
   <div id="panel-focus-rings" role="tabpanel" aria-labelledby="tab-focus-rings" hidden>
-    <ComponentPreview title="Focus Rings" description="Pierścienie fokusu dla klawiatury (:focus-visible) i stanów błędów.">
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {focusRings.map((ring) => (
-          <div class:list={["flex h-24 items-center justify-center rounded-xl border border-neutral-300 bg-white p-4", ring.cls]}>
-            <code class="code-sm text-neutral-900">.{ring.cls}</code>
-          </div>
-        ))}
-      </div>
-    </ComponentPreview>
+    {focusRingGroups.map((group) => (
+      <ComponentPreview title={group.title} description={group.description}>
+        <div class:list={["grid gap-6 p-1", group.gridCls]}>
+          {group.items.map((ring) => (
+            <div class:list={["flex min-h-40 min-w-0 flex-col justify-between gap-4 rounded-xl border border-neutral-300 bg-white p-5", ring.cls]}>
+              <code class="code-sm min-w-0 break-words font-semibold text-neutral-900">.{ring.cls}</code>
+              <ul class="flex flex-col gap-0.5 text-sm font-medium text-neutral-600">
+                {ring.tokens.map((token) => (
+                  <li>{token}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </ComponentPreview>
+    ))}
   </div>
 
   <div id="panel-blurs" role="tabpanel" aria-labelledby="tab-blurs" hidden>
-    <ComponentPreview title="Backdrop Blurs" description="Rozmycia tła dla nakładek i nagłówków.">
-      <div class="grid gap-4 rounded-xl bg-linear-to-r from-brand-500 via-purple-500 to-pink-500 p-6 sm:grid-cols-2 lg:grid-cols-5">
+    <ComponentPreview title="Backdrop Blurs" description="Rozmycia tła dla nakładek i nagłówków w wariantach light oraz dark.">
+      <div
+        class="grid grid-cols-1 gap-6 rounded-2xl bg-neutral-900 bg-cover bg-center p-6 sm:p-10 md:grid-cols-2"
+        style="background-image: url('/assets/effect-styles/blurs/blurs_background.png');"
+      >
         {blurs.map((b) => (
-          <div class:list={["flex h-28 items-center justify-center rounded-xl border border-white/30 bg-white/60 p-3 text-center", b.cls]}>
-            <span class="body-xs font-semibold text-neutral-900">{b.name}</span>
-          </div>
+          <>
+            <div class:list={["flex min-h-40 min-w-0 items-start justify-between gap-4 rounded-xl border border-white/50 bg-white/60 p-6 text-neutral-900 sm:min-h-48", b.cls]}>
+              <span class="min-w-0 break-words text-base font-medium leading-6 sm:text-lg sm:leading-7">{b.name}</span>
+              <span class="shrink-0 text-sm font-medium leading-6 sm:text-base sm:leading-7">light</span>
+            </div>
+            <div class:list={["flex min-h-40 min-w-0 items-start justify-between gap-4 rounded-xl border border-white/20 bg-black/60 p-6 text-white sm:min-h-48", b.cls]}>
+              <span class="min-w-0 break-words text-base font-medium leading-6 sm:text-lg sm:leading-7">{b.name}</span>
+              <span class="shrink-0 text-sm font-medium leading-6 sm:text-base sm:leading-7">dark</span>
+            </div>
+          </>
         ))}
       </div>
     </ComponentPreview>

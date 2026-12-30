@@ -1,21 +1,227 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Metric from "@/components/application/Metric.astro";
+import Metric, { type MetricVariant } from "@/components/application/Metric.astro";
+import MetricsDemo from "@/components/application/MetricsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "metrics")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "metrics"
+)!;
+
+interface MatrixRow {
+  label: string;
+  variant: MetricVariant;
+  icon?: string;
+  stdChartId?: string;
+  cmpChartId?: string;
+}
+
+const simpleRows: MatrixRow[] = [
+  { label: "Simple", variant: "simple" },
+  { label: "Icon top (Success)", variant: "icon-top" },
+  { label: "Icon + heading", variant: "icon-heading", icon: "general/zap" },
+  { label: "Modern icon", variant: "modern-icon" },
+  { label: "Modern horizontal", variant: "modern-horizontal" },
+];
+
+const chartRows: MatrixRow[] = [
+  {
+    label: "Sparkline + marker",
+    variant: "sparkline-marker",
+    stdChartId: "metric-grad-1",
+    cmpChartId: "metric-grad-2",
+  },
+  {
+    label: "Icon + layered chart",
+    variant: "icon-layered-chart",
+    icon: "general/eye",
+  },
+  {
+    label: "Wavy area chart",
+    variant: "wavy-area",
+    stdChartId: "metric-grad-3",
+    cmpChartId: "metric-grad-4",
+  },
+  {
+    label: "Framed card",
+    variant: "framed-card",
+    stdChartId: "metric-grad-5",
+    cmpChartId: "metric-grad-6",
+  },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Karty metryk KPI ze wskaźnikami trendu i wektorowymi wykresami sparkline.">
-  <ComponentPreview title="Metrics Cards">
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <Metric label="Total customers" value="2,420" change="40%" trend="up" icon="users/users-01" showSparkline />
-      <Metric label="Members" value="1,210" change="10%" trend="down" icon="users/users-14" showSparkline />
-      <Metric label="Active now" value="316" change="20%" trend="up" icon="charts/charts-02" />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Metrics are useful for presenting key data points or numbers to users. They’re commonly used in dashboards to quickly summarise changes in data."
+  >
+    <div class="space-y-12 min-w-0">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a
+          href="#metrics-simple"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Simple &amp; icon metrics
+        </a>
+        <a
+          href="#metrics-charts"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Chart metrics
+        </a>
+        <a
+          href="#metrics-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      <!-- 1. Simple & icon metrics -->
+      <section id="metrics-simple" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Simple &amp; icon metrics</h2>
+          <p class="text-base text-neutral-600">
+            Compact KPI cards in standard (<code>384px</code>) and narrow (<code>320px</code>) widths
+            with trend pills, inline percentage deltas, and featured icons.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0">
+          <div class="hidden 2xl:grid 2xl:grid-cols-[140px_384px_320px] 2xl:gap-8 items-center border-b border-neutral-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Standard (384px)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Compact (320px)</span>
+          </div>
+
+          {simpleRows.map((row, idx) => (
+            <div
+              class:list={[
+                "flex flex-col gap-4 2xl:grid 2xl:grid-cols-[140px_384px_320px] 2xl:gap-8 2xl:items-start min-w-0",
+                idx < simpleRows.length - 1 && "border-b border-neutral-100 pb-6",
+              ]}
+            >
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 2xl:font-medium 2xl:normal-case 2xl:tracking-normal 2xl:pt-2">
+                {row.label}
+              </span>
+
+              <div class="grid grid-cols-1 md:grid-cols-[minmax(0,384px)_minmax(0,320px)] gap-6 items-start 2xl:contents min-w-0">
+                <div class="flex flex-col gap-2 min-w-0">
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-neutral-400 2xl:hidden">
+                    Standard (384px)
+                  </span>
+                  <Metric
+                    variant={row.variant}
+                    size="standard"
+                    label="Views 24 hours"
+                    value="2,000"
+                    change="100%"
+                    trend="up"
+                    icon={row.icon}
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2 min-w-0">
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-neutral-400 2xl:hidden">
+                    Compact (320px)
+                  </span>
+                  <Metric
+                    variant={row.variant}
+                    size="compact"
+                    label="Views 24 hours"
+                    value="2,000"
+                    change="100%"
+                    trend="up"
+                    icon={row.icon}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. Chart metrics -->
+      <section id="metrics-charts" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Chart metrics</h2>
+          <p class="text-base text-neutral-600">
+            KPI cards paired with vector <code>&lt;svg&gt;</code> sparklines, layered area charts,
+            wavy trendlines, and header-framed cards.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0">
+          <div class="hidden 2xl:grid 2xl:grid-cols-[140px_384px_320px] 2xl:gap-8 items-center border-b border-neutral-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Standard (384px)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Compact (320px)</span>
+          </div>
+
+          {chartRows.map((row, idx) => (
+            <div
+              class:list={[
+                "flex flex-col gap-4 2xl:grid 2xl:grid-cols-[140px_384px_320px] 2xl:gap-8 2xl:items-start min-w-0",
+                idx < chartRows.length - 1 && "border-b border-neutral-100 pb-6",
+              ]}
+            >
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 2xl:font-medium 2xl:normal-case 2xl:tracking-normal 2xl:pt-2">
+                {row.label}
+              </span>
+
+              <div class="grid grid-cols-1 md:grid-cols-[minmax(0,384px)_minmax(0,320px)] gap-6 items-start 2xl:contents min-w-0">
+                <div class="flex flex-col gap-2 min-w-0">
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-neutral-400 2xl:hidden">
+                    Standard (384px)
+                  </span>
+                  <Metric
+                    variant={row.variant}
+                    size="standard"
+                    label="Views 24 hours"
+                    value="2,000"
+                    change="100%"
+                    trend="up"
+                    icon={row.icon}
+                    chartId={row.stdChartId}
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2 min-w-0">
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-neutral-400 2xl:hidden">
+                    Compact (320px)
+                  </span>
+                  <Metric
+                    variant={row.variant}
+                    size="compact"
+                    label="Views 24 hours"
+                    value="2,000"
+                    change="100%"
+                    trend="up"
+                    icon={row.icon}
+                    chartId={row.cmpChartId}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. Working example -->
+      <section id="metrics-demo" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Switch time ranges or toggle positive/negative trend states to update KPI values, deltas,
+            and sparklines live.
+          </p>
+        </div>
+
+        <MetricsDemo client:load />
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

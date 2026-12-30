@@ -1,19 +1,151 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Badge from "@/components/base/Badge.astro";
 import ActivityFeed from "@/components/application/ActivityFeed.vue";
+import {
+  DEFAULT_TIMELINE_ENTRIES,
+  DEFAULT_VARIANT_ENTRIES,
+} from "@/data/activityFeeds";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "activity-feeds")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "activity-feeds"
+)!;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Strumień aktywności z osią czasu, oznaczaniem jako przeczytane i dodawaniem komentarzy.">
-  <ComponentPreview title="Activity Feed (Interactive)">
-    <div class="max-w-xl">
-      <ActivityFeed client:load />
-    </div>
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Activity feeds are useful for conveying linear data feeds and updating users with recent activity."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#activity-feed-items"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Feed item variants
+      </a>
+      <a
+        href="#activity-feed-connected"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Connected timeline
+      </a>
+    </nav>
+
+    <!-- 1. Feed item variants (sm & md, Connector: True & False = 16 variants) -->
+    <section id="activity-feed-items" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Feed item variants</h2>
+        <p class="text-base text-neutral-600">
+          Two avatar sizes (<code class="code-sm">sm</code> 32px and <code class="code-sm">md</code> 40px) across four activity types, shown both with a timeline connector and as standalone items.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 items-start min-w-0">
+        <!-- Size sm -->
+        <article class="@container p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 sm:gap-8 min-w-0">
+          <div class="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4">
+            <h3 class="text-lg font-semibold text-neutral-900">Size sm (32px avatar)</h3>
+            <Badge variant="pill" size="sm" color="gray">sm</Badge>
+          </div>
+
+          <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-8 items-start min-w-0">
+            <div class="flex flex-col gap-4 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Connector: True
+              </span>
+              <ActivityFeed
+                initialEntries={DEFAULT_VARIANT_ENTRIES}
+                size="sm"
+                connector={true}
+                interactive={false}
+                showToolbar={false}
+                showComposer={false}
+                ariaLabel="Small activity feed items with connector"
+              />
+            </div>
+
+            <div class="flex flex-col gap-4 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Connector: False
+              </span>
+              <ActivityFeed
+                initialEntries={DEFAULT_VARIANT_ENTRIES}
+                size="sm"
+                connector={false}
+                interactive={false}
+                showToolbar={false}
+                showComposer={false}
+                ariaLabel="Small standalone activity feed items"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Size md -->
+        <article class="@container p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 sm:gap-8 min-w-0">
+          <div class="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4">
+            <h3 class="text-lg font-semibold text-neutral-900">Size md (40px avatar)</h3>
+            <Badge variant="pill" size="sm" color="brand">md</Badge>
+          </div>
+
+          <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-8 items-start min-w-0">
+            <div class="flex flex-col gap-4 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Connector: True
+              </span>
+              <ActivityFeed
+                initialEntries={DEFAULT_VARIANT_ENTRIES}
+                size="md"
+                connector={true}
+                interactive={false}
+                showToolbar={false}
+                showComposer={false}
+                ariaLabel="Medium activity feed items with connector"
+              />
+            </div>
+
+            <div class="flex flex-col gap-4 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Connector: False
+              </span>
+              <ActivityFeed
+                initialEntries={DEFAULT_VARIANT_ENTRIES}
+                size="md"
+                connector={false}
+                interactive={false}
+                showToolbar={false}
+                showComposer={false}
+                ariaLabel="Medium standalone activity feed items"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Connected Timeline (Working example) -->
+    <section id="activity-feed-connected" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Connected timeline</h2>
+        <p class="text-base text-neutral-600">
+          Interactive activity stream combining multiple team members, attachments, labels, and comments.
+        </p>
+      </div>
+
+      <ActivityFeed
+        client:load
+        initialEntries={DEFAULT_TIMELINE_ENTRIES}
+        size="md"
+        connector={true}
+        interactive={true}
+        showToolbar={true}
+        showComposer={true}
+        ariaLabel="Connected activity timeline"
+      />
+    </section>
   </PageTemplate>
 </DocsLayout>

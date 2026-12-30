@@ -45,14 +45,18 @@ const {
 
 const isLink = typeof href === "string" && href.length > 0;
 const isLinkVariant = variant === "link-gray" || variant === "link-color" || variant === "destructive-link";
+const isUtility = variant === "utility";
 const sizeClass = iconOnly
   ? `btn-icon-${size}`
   : isLinkVariant
     ? `btn-link-${size}`
     : `btn-${size}`;
 
-const classes = ["btn", sizeClass, `btn-${variant}`, className];
+const classes = isUtility
+  ? ["btn-utility", className]
+  : ["btn", sizeClass, `btn-${variant}`, className];
 const iconSize = size === "2xl" ? "lg" : "md";
+const hasDefaultSlot = Astro.slots.has("default");
 ---
 
 {isLink ? (
@@ -64,32 +68,37 @@ const iconSize = size === "2xl" ? "lg" : "md";
     {...rest}
   >
     {leadingIcon && <Icon name={leadingIcon} size={iconSize} />}
-    <slot />
+    {hasDefaultSlot && (iconOnly ? <slot /> : <span class="px-0.5"><slot /></span>)}
     {trailingIcon && <Icon name={trailingIcon} size={iconSize} />}
   </a>
 ) : (
   <button
     type={type}
-    disabled={disabled || loading}
+    disabled={disabled}
     aria-busy={loading ? "true" : undefined}
+    data-loading-active={loading ? "true" : undefined}
     aria-label={ariaLabel}
     class:list={classes}
     {...rest}
   >
     {loading ? (
       <svg
-        class:list={[size === "2xl" ? "size-6" : "size-5", "shrink-0 animate-spin"]}
+        class:list={[size === "2xl" ? "size-6" : "size-5", "shrink-0 loading-spinner"]}
         viewBox="0 0 20 20"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
-        <path d="M18 10a8 8 0 0 0-8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path
+          d="M10 2.5C5.85786 2.5 2.5 5.85786 2.5 10C2.5 14.1421 5.85786 17.5 10 17.5C14.1421 17.5 17.5 14.1421 17.5 10"
+          stroke="currentColor"
+          stroke-width="1.67"
+          stroke-linecap="round"
+        />
       </svg>
     ) : (
       leadingIcon && <Icon name={leadingIcon} size={iconSize} />
     )}
-    <slot />
+    {hasDefaultSlot && (iconOnly ? (!loading && <slot />) : <span class="px-0.5"><slot /></span>)}
     {!loading && trailingIcon && <Icon name={trailingIcon} size={iconSize} />}
   </button>
 )}

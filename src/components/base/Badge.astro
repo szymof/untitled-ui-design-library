@@ -1,6 +1,5 @@
 ---
 import Icon from "@/components/foundations/Icon.astro";
-import Avatar from "./Avatar.astro";
 
 export interface Props {
   variant?: "pill" | "badge" | "modern";
@@ -9,11 +8,19 @@ export interface Props {
   dot?: boolean;
   iconOnly?: boolean;
   flagSrc?: string;
+  countryFlagSrc?: string;
+  countryFlagAlt?: string;
   leadingIcon?: string;
   trailingIcon?: string;
+  trailingIconSize?: number;
   avatarSrc?: string;
+  avatarAlt?: string;
+  placeholderAvatar?: boolean;
   dismissible?: boolean;
+  closeLabel?: string;
+  ariaLabel?: string;
   class?: string;
+  [key: string]: unknown;
 }
 
 const {
@@ -23,38 +30,78 @@ const {
   dot = false,
   iconOnly = false,
   flagSrc,
+  countryFlagSrc,
+  countryFlagAlt = "",
   leadingIcon,
   trailingIcon,
+  trailingIconSize,
   avatarSrc,
+  avatarAlt = "",
+  placeholderAvatar = false,
   dismissible = false,
+  closeLabel = "Remove badge",
+  ariaLabel,
   class: className = "",
+  ...rest
 } = Astro.props;
 
 const isModern = variant === "modern";
 const shapeClass = variant === "pill" ? "badge-pill" : "badge-square";
+const resolvedFlagSrc = countryFlagSrc ?? flagSrc;
+const isFlagDecorative = countryFlagAlt.length === 0;
+const iconOnlySizes: Record<"sm" | "md" | "lg", number> = {
+  sm: 12,
+  md: 14,
+  lg: 16,
+};
+const leadingSize = iconOnly ? iconOnlySizes[size] : 12;
+const trailingSize = trailingIconSize ?? (iconOnly ? iconOnlySizes[size] : 12);
 ---
 
 <span
+  role={iconOnly && ariaLabel ? "img" : undefined}
+  aria-label={ariaLabel}
   data-badge-root={dismissible ? "true" : undefined}
   class:list={[
     "badge",
-    `badge-${size}`,
-    iconOnly && `badge-icon-${size}`,
+    iconOnly ? `badge-icon-${size}` : `badge-${size}`,
     shapeClass,
     `badge-${color}`,
     isModern && "badge-modern",
     className,
   ]}
+  {...rest}
 >
   {dot && <span class="badge-dot" aria-hidden="true" />}
-  {flagSrc && <img src={flagSrc} alt="" class="size-4 rounded-full object-cover shrink-0" aria-hidden="true" />}
-  {avatarSrc && <Avatar src={avatarSrc} size="xs" class="!size-4" />}
-  {leadingIcon && <Icon name={leadingIcon} size="xs" />}
+  {resolvedFlagSrc && (
+    <img
+      src={resolvedFlagSrc}
+      alt={countryFlagAlt}
+      class="size-4 rounded-full object-cover shrink-0"
+      aria-hidden={isFlagDecorative ? "true" : undefined}
+    />
+  )}
+  {avatarSrc && (
+    <span class="avatar avatar-2xs shrink-0 overflow-hidden" aria-hidden={avatarAlt.length === 0 ? "true" : undefined}>
+      <img src={avatarSrc} alt={avatarAlt} class="avatar-img" loading="lazy" decoding="async" />
+    </span>
+  )}
+  {!avatarSrc && placeholderAvatar && (
+    <span class="avatar avatar-2xs bg-neutral-200 text-neutral-600 shrink-0" aria-hidden="true">
+      <Icon name="users/users-08" size={12} />
+    </span>
+  )}
+  {leadingIcon && <Icon name={leadingIcon} size={leadingSize} />}
   <slot />
-  {trailingIcon && <Icon name={trailingIcon} size="xs" />}
+  {trailingIcon && <Icon name={trailingIcon} size={trailingSize} />}
   {dismissible && (
-    <button type="button" class="badge-close" aria-label="Usuń odznakę" data-badge-close>
-      <Icon name="general/x-close" class="size-3" />
+    <button
+      type="button"
+      class="badge-close"
+      aria-label={closeLabel}
+      data-badge-close
+    >
+      <Icon name="general/x-close" size={12} />
     </button>
   )}
 </span>

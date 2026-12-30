@@ -2,7 +2,10 @@
 export interface Props {
   theme?: "light" | "dark";
   device?: "desktop" | "mobile";
-  variant?: "framed" | "minimal";
+  variant?: "framed" | "minimal" | "embedded";
+  aspect?: "3/2" | "8/5" | "359/777" | "375/812";
+  borderClass?: string;
+  radiusClass?: string;
   alt?: string;
   class?: string;
 }
@@ -11,24 +14,37 @@ const {
   theme = "light",
   device = "desktop",
   variant = "framed",
-  alt = "Podgląd interfejsu aplikacji",
+  aspect,
+  borderClass,
+  radiusClass,
+  alt = "Application interface preview",
   class: className = "",
 } = Astro.props;
 
 const src = `/assets/misc-assets/${theme}-${device}.png`;
+
+const aspectClasses: Record<NonNullable<Props["aspect"]>, string> = {
+  "3/2": "aspect-[3/2]",
+  "8/5": "aspect-[8/5]",
+  "359/777": "aspect-[359/777]",
+  "375/812": "aspect-[375/812]",
+};
+
+const resolvedAspect = aspect ? aspectClasses[aspect] : device === "mobile" ? "aspect-[359/777]" : "aspect-[3/2]";
+const resolvedRadius = radiusClass ?? (device === "mobile" ? "rounded-2xl" : "rounded-xl");
+
+const frameClass =
+  variant === "minimal"
+    ? `border ${borderClass ?? "border-neutral-200"} bg-white shadow-xl`
+    : variant === "embedded"
+      ? theme === "dark"
+        ? `border ${borderClass ?? "border-neutral-800"} bg-neutral-950`
+        : "border-0 bg-white"
+      : theme === "dark"
+        ? `border-4 ${borderClass ?? "border-neutral-800"} bg-neutral-950 shadow-2xl`
+        : `border-4 ${borderClass ?? "border-neutral-900"} bg-white shadow-2xl`;
 ---
 
-<div
-  class:list={[
-    "overflow-hidden",
-    device === "mobile" ? "aspect-[359/777] rounded-2xl" : "aspect-[3/2] rounded-xl",
-    variant === "minimal"
-      ? "border border-neutral-200 bg-white shadow-xl"
-      : theme === "dark"
-        ? "border-4 border-neutral-800 bg-neutral-950 shadow-2xl"
-        : "border-4 border-neutral-900 bg-white shadow-2xl",
-    className,
-  ]}
->
+<div class:list={["overflow-hidden", resolvedAspect, resolvedRadius, frameClass, className]}>
   <img src={src} alt={alt} loading="lazy" decoding="async" class="block h-full w-full object-cover object-top" />
 </div>

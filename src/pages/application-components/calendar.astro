@@ -1,17 +1,847 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import Calendar from "@/components/application/Calendar.vue";
 import { NAV_GROUPS } from "@/data/navigation";
+import {
+  CALENDAR_CURRENT_TIME_TOP,
+  CALENDAR_GUEST_AVATARS,
+  CALENDAR_HOURS,
+  CALENDAR_OVERFLOW_COUNTS,
+  CALENDAR_TODAY_ISO,
+  CALENDAR_TONE_STYLES,
+  CALENDAR_WEEKDAYS,
+  CALENDAR_WEEKDAYS_MINI,
+  INITIAL_CALENDAR_EVENTS,
+  buildMonthGrid,
+  computeTimedEventLayout,
+  type CalendarEvent,
+} from "@/data/calendar";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "calendar")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "calendar"
+)!;
+
+const monthCells = buildMonthGrid(2027, 0, CALENDAR_TODAY_ISO);
+
+const eventsByDate = new Map<string, CalendarEvent[]>();
+for (const ev of INITIAL_CALENDAR_EVENTS) {
+  const list = eventsByDate.get(ev.date);
+  if (list) list.push(ev);
+  else eventsByDate.set(ev.date, [ev]);
+}
+for (const list of eventsByDate.values()) {
+  list.sort((a, b) => a.startHour - b.startHour);
+}
+
+const staticWeekDays = [
+  { iso: "2027-01-04", label: "Mon", day: 4, isToday: false },
+  { iso: "2027-01-05", label: "Tue", day: 5, isToday: false },
+  { iso: "2027-01-06", label: "Wed", day: 6, isToday: false },
+  { iso: "2027-01-07", label: "Thu", day: 7, isToday: false },
+  { iso: "2027-01-08", label: "Fri", day: 8, isToday: true },
+  { iso: "2027-01-09", label: "Sat", day: 9, isToday: false },
+  { iso: "2027-01-10", label: "Sun", day: 10, isToday: false },
+];
+
+const friJan8Events = eventsByDate.get(CALENDAR_TODAY_ISO) ?? [];
+const friJan8DesktopLayout = computeTimedEventLayout(friJan8Events);
+const featuredEvent = friJan8Events.find((ev) => ev.id === "ev-2027-01-08-demo")!;
+
+const mobileWeekHours = ["9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM"];
+const mobileDayHours = ["12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM"];
+
+function fmtTitle(ev: CalendarEvent): string {
+  return ev.personal ? `• ${ev.title}` : ev.title;
+}
+
+function fmtShortTime(ev: CalendarEvent): string {
+  return ev.timeLabel ? ev.timeLabel.replace(" AM", "a").replace(" PM", "p") : "";
+}
+
+function fmtRange(ev: CalendarEvent): string {
+  if (!ev.timeLabel) return "All day";
+  return ev.endTimeLabel ? `${ev.timeLabel} – ${ev.endTimeLabel}` : ev.timeLabel;
+}
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Interaktywny kalendarz z przełączaniem widoków i dodawaniem wydarzeń.">
-  <ComponentPreview title="Calendar (Interactive)">
-    <Calendar client:load />
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Calendars act as a larger format of the date picker component, allowing users to view and edit upcoming tasks, organize new tasks and events, and navigate through various views (e.g. days, weeks, months)."
+  >
+    <!-- Anchor Navigation -->
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#calendar-month"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Month view
+      </a>
+      <a
+        href="#calendar-week"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Week view
+      </a>
+      <a
+        href="#calendar-day"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Day view
+      </a>
+      <a
+        href="#calendar-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Month View (Desktop + Mobile) -->
+    <section id="calendar-month" class="w-full flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Month view</h2>
+        <p class="text-base text-neutral-600">
+          Full 5-week monthly grid (Dec 28 – Jan 31) with muted previous-month events, active day highlight, and mobile dot indicators.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 2xl:grid-cols-[minmax(0,1fr)_375px] items-start">
+        <!-- Desktop Month View -->
+        <div class="flex flex-col gap-2 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+            <div class="px-4 sm:px-6 py-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 sm:w-14 rounded-lg border border-neutral-200 overflow-hidden flex flex-col text-center shrink-0">
+                  <span class="bg-neutral-50 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 border-b border-neutral-200">Jan</span>
+                  <span class="py-1 text-base font-bold text-neutral-900 leading-5">8</span>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base sm:text-lg font-semibold text-neutral-900 leading-6">January 2027</h3>
+                    <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-neutral-600">Jan 1, 2027 – Jan 31, 2027</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search events">
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                </button>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" class="btn-group-item px-2" aria-label="Previous month">
+                    <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                  </button>
+                  <button type="button" class="btn-group-item">Today</button>
+                  <button type="button" class="btn-group-item px-2" aria-label="Next month">
+                    <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                  </button>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary">
+                  <span>Month view</span>
+                  <Icon name="arrows/chevron-right" size="xs" class="text-neutral-500 rotate-90" />
+                </button>
+                <button type="button" class="btn btn-sm btn-primary">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add event</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <div class="min-w-[680px]">
+                <div class="grid grid-cols-7 border-b border-neutral-200 bg-white">
+                  {CALENDAR_WEEKDAYS.map((wd, idx) => (
+                    <div
+                      class:list={[
+                        "py-2 text-center text-xs font-medium text-neutral-600 border-neutral-200",
+                        idx < 6 && "border-r",
+                      ]}
+                    >
+                      {wd}
+                    </div>
+                  ))}
+                </div>
+
+                <div class="grid grid-cols-7">
+                  {monthCells.map((cell, idx) => {
+                    const dayEvents = (eventsByDate.get(cell.iso) ?? []).slice(0, 3);
+                    const overflow = CALENDAR_OVERFLOW_COUNTS[cell.iso] ?? 0;
+                    const isLastCol = (idx + 1) % 7 === 0;
+                    const isLastRow = idx >= monthCells.length - 7;
+                    return (
+                      <div
+                        class:list={[
+                          "min-h-28 p-1.5 flex flex-col gap-1 border-neutral-200 min-w-0",
+                          !isLastCol && "border-r",
+                          !isLastRow && "border-b",
+                          cell.outside ? "bg-neutral-50" : "bg-white",
+                        ]}
+                      >
+                        <span
+                          class:list={[
+                            "inline-flex size-6 items-center justify-center rounded-full text-xs",
+                            cell.isToday
+                              ? "bg-brand-600 text-white font-semibold"
+                              : cell.outside
+                                ? "text-neutral-400 font-medium"
+                                : "text-neutral-700 font-medium",
+                          ]}
+                        >
+                          {cell.day}
+                        </span>
+                        {dayEvents.map((ev) => (
+                          <div
+                            class:list={[
+                              "px-1.5 py-0.5 rounded border flex items-center justify-between gap-1 text-[11px] leading-4",
+                              CALENDAR_TONE_STYLES[ev.tone].card,
+                              cell.outside && "opacity-50",
+                            ]}
+                          >
+                            <span class="font-semibold truncate min-w-0">{fmtTitle(ev)}</span>
+                            {ev.timeLabel && (
+                              <span class:list={["shrink-0 text-[10px]", CALENDAR_TONE_STYLES[ev.tone].time]}>
+                                {fmtShortTime(ev)}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                        {overflow > 0 && (
+                          <span
+                            class:list={[
+                              "text-[11px] font-medium text-neutral-500 px-1",
+                              cell.outside && "opacity-50",
+                            ]}
+                          >
+                            {overflow} more...
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Month View -->
+        <div class="flex flex-col gap-2 w-full max-w-[375px]">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+          <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-neutral-200 flex flex-col gap-3">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-semibold text-neutral-900">January 2027</h3>
+                  <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                </div>
+                <p class="text-xs text-neutral-600">Jan 1, 2027 – Jan 31, 2027</p>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" class="btn btn-sm btn-secondary flex-1">
+                  <span>Month view</span>
+                  <Icon name="arrows/chevron-right" size="xs" class="text-neutral-500 rotate-90" />
+                </button>
+                <button type="button" class="btn btn-sm btn-primary flex-1">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add event</span>
+                </button>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search events">
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                </button>
+              </div>
+              <div class="btn-group btn-group-sm w-full">
+                <button type="button" class="btn-group-item flex-1" aria-label="Previous month">
+                  <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                </button>
+                <button type="button" class="btn-group-item flex-1">Today</button>
+                <button type="button" class="btn-group-item flex-1" aria-label="Next month">
+                  <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2.5 border-b border-neutral-200">
+              <div class="grid grid-cols-7 text-center text-xs font-medium text-neutral-500">
+                {["M", "T", "W", "T", "F", "S", "S"].map((l) => <span>{l}</span>)}
+              </div>
+              <div class="grid grid-cols-7 text-center text-xs gap-y-1">
+                {monthCells.map((cell) => {
+                  const dayEvents = (eventsByDate.get(cell.iso) ?? []).slice(0, 3);
+                  const overflow = CALENDAR_OVERFLOW_COUNTS[cell.iso] ?? 0;
+                  return (
+                    <div
+                      class:list={[
+                        "min-h-14 py-1 flex flex-col items-center gap-1",
+                        cell.outside && "opacity-50",
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          "size-6 inline-flex items-center justify-center rounded-full",
+                          cell.isToday
+                            ? "bg-brand-600 text-white font-semibold"
+                            : cell.outside
+                              ? "text-neutral-500"
+                              : "text-neutral-700 font-medium",
+                        ]}
+                      >
+                        {cell.day}
+                      </span>
+                      {dayEvents.length > 0 && (
+                        <span class="inline-flex items-center gap-0.5">
+                          {dayEvents.map((ev) => (
+                            <span
+                              class:list={["size-1.5 rounded-full", CALENDAR_TONE_STYLES[ev.tone].dot]}
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </span>
+                      )}
+                      {overflow > 0 && (
+                        <span class="text-[10px] text-neutral-500 leading-3">+{overflow}</span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <h4 class="text-sm font-semibold text-neutral-900">Friday Jan 8, 2027</h4>
+              {friJan8Events.map((ev) => (
+                <div
+                  class:list={[
+                    "px-2.5 py-1.5 rounded border flex items-center justify-between gap-2 text-xs",
+                    CALENDAR_TONE_STYLES[ev.tone].card,
+                  ]}
+                >
+                  <span class="font-semibold truncate">{ev.title}</span>
+                  <span class:list={["shrink-0", CALENDAR_TONE_STYLES[ev.tone].time]}>{ev.timeLabel}</span>
+                </div>
+              ))}
+              <span class="text-xs font-medium text-neutral-500">2 more...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Week View (Desktop + Mobile, 2:20 PM Line) -->
+    <section id="calendar-week" class="w-full flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Week view</h2>
+        <p class="text-base text-neutral-600">
+          Hourly grid (9 AM–4 PM) with proportional durations (30-min, 1-hour, and 2-hour blocks), 2:20 PM current-time indicator line, and mobile view.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 2xl:grid-cols-[minmax(0,1fr)_375px] items-start">
+        <!-- Desktop Week View -->
+        <div class="flex flex-col gap-2 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+            <div class="px-4 sm:px-6 py-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 rounded-lg border border-neutral-200 overflow-hidden flex flex-col text-center shrink-0">
+                  <span class="bg-neutral-50 py-0.5 text-[10px] font-semibold uppercase text-neutral-500 border-b border-neutral-200">Jan</span>
+                  <span class="py-0.5 text-sm font-bold text-neutral-900">8</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-base font-semibold text-neutral-900">January 2027</h3>
+                    <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                  </div>
+                  <p class="text-xs text-neutral-600">Jan 4, 2027 – Jan 10, 2027</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search events">
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                </button>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" class="btn-group-item px-2" aria-label="Previous week">
+                    <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                  </button>
+                  <button type="button" class="btn-group-item">Today</button>
+                  <button type="button" class="btn-group-item px-2" aria-label="Next week">
+                    <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                  </button>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary">
+                  <span>Week view</span>
+                  <Icon name="arrows/chevron-right" size="xs" class="text-neutral-500 rotate-90" />
+                </button>
+                <button type="button" class="btn btn-sm btn-primary">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add event</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <div class="min-w-[680px]">
+                <div class="grid grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b border-neutral-200 bg-neutral-50 text-xs font-medium text-neutral-600">
+                  <div class="py-2.5 border-r border-neutral-200" />
+                  {staticWeekDays.map((wd, idx) => (
+                    <div
+                      class:list={[
+                        "py-2.5 text-center border-neutral-200 flex items-center justify-center gap-1",
+                        idx < 6 && "border-r",
+                      ]}
+                    >
+                      <span>{wd.label}</span>
+                      {wd.isToday ? (
+                        <span class="size-5 rounded-full bg-brand-600 text-white inline-flex items-center justify-center font-semibold">
+                          {wd.day}
+                        </span>
+                      ) : (
+                        <span>{wd.day}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <div class="relative grid grid-cols-[64px_repeat(7,minmax(0,1fr))] h-[512px]">
+                  <div class="border-r border-neutral-200 flex flex-col text-right text-xs text-neutral-500">
+                    {CALENDAR_HOURS.map((hr, idx) => (
+                      <div
+                        class:list={[
+                          "h-16 pr-2 pt-1 border-neutral-100",
+                          idx < CALENDAR_HOURS.length - 1 && "border-b",
+                        ]}
+                      >
+                        {hr}
+                      </div>
+                    ))}
+                  </div>
+
+                  {staticWeekDays.map((wd, idx) => {
+                    const layout = computeTimedEventLayout(eventsByDate.get(wd.iso) ?? []);
+                    return (
+                      <div
+                        class:list={[
+                          "relative border-neutral-200 bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px] min-w-0",
+                          idx < 6 && "border-r",
+                        ]}
+                      >
+                        {layout.map((item) => (
+                          <div
+                            style={`top:${item.top}px;height:${item.height}px;left:calc(${item.leftPct}% + 3px);width:calc(${item.widthPct}% - 6px);`}
+                            class:list={[
+                              "absolute rounded-md border text-xs overflow-hidden",
+                              item.compact
+                                ? "px-1.5 py-1 flex items-center justify-between gap-1"
+                                : "p-1.5 flex flex-col",
+                              CALENDAR_TONE_STYLES[item.event.tone].card,
+                            ]}
+                          >
+                            <span class="font-semibold truncate min-w-0">{fmtTitle(item.event)}</span>
+                            <span
+                              class:list={[
+                                "text-[11px] truncate shrink-0",
+                                CALENDAR_TONE_STYLES[item.event.tone].time,
+                              ]}
+                            >
+                              {item.compact
+                                ? item.event.timeLabel.replace(" AM", "").replace(" PM", "")
+                                : fmtRange(item.event)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })}
+
+                  <!-- Current Time Indicator Line at 2:20 PM -->
+                  <div
+                    class="pointer-events-none absolute inset-x-0 flex items-center z-10"
+                    style={`top:${CALENDAR_CURRENT_TIME_TOP}px`}
+                    aria-label="Current time 2:20 PM"
+                  >
+                    <span class="w-16 pr-2 text-right text-[11px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                    <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0" />
+                    <span class="flex-1 h-0.5 bg-brand-600" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Week View (9 AM – 3 PM, 56px/hr, 2:20 PM line) -->
+        <div class="flex flex-col gap-2 w-full max-w-[375px]">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+          <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-neutral-200 flex flex-col gap-3">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-semibold text-neutral-900">January 2027</h3>
+                  <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                </div>
+                <p class="text-xs text-neutral-600">Jan 4, 2027 – Jan 10, 2027</p>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" class="btn btn-sm btn-secondary flex-1">
+                  <span>Week view</span>
+                  <Icon name="arrows/chevron-right" size="xs" class="text-neutral-500 rotate-90" />
+                </button>
+                <button type="button" class="btn btn-sm btn-primary flex-1">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add event</span>
+                </button>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search events">
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                </button>
+              </div>
+              <div class="btn-group btn-group-sm w-full">
+                <button type="button" class="btn-group-item flex-1" aria-label="Previous week">
+                  <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                </button>
+                <button type="button" class="btn-group-item flex-1">Today</button>
+                <button type="button" class="btn-group-item flex-1" aria-label="Next week">
+                  <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 py-2 px-2 border-b border-neutral-200 text-center text-xs">
+              {staticWeekDays.map((wd) => (
+                <div class="flex flex-col items-center gap-0.5">
+                  <span class:list={[wd.isToday ? "text-brand-700 font-medium" : "text-neutral-500"]}>
+                    {wd.label}
+                  </span>
+                  {wd.isToday ? (
+                    <span class="size-5 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">
+                      {wd.day}
+                    </span>
+                  ) : (
+                    <span class="font-medium text-neutral-700">{wd.day}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div class="relative grid grid-cols-[52px_1fr] h-[392px]">
+              <div class="border-r border-neutral-200 flex flex-col text-right text-[11px] text-neutral-500">
+                {mobileWeekHours.map((hr, idx) => (
+                  <div
+                    class:list={[
+                      "h-14 pr-2 pt-1 border-neutral-100",
+                      idx < mobileWeekHours.length - 1 && "border-b",
+                    ]}
+                  >
+                    {hr}
+                  </div>
+                ))}
+              </div>
+              <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_56px]">
+                <div class="absolute inset-x-2 top-1 h-12 p-2 rounded-md bg-neutral-50 border border-neutral-200 text-xs">
+                  <p class="font-semibold text-neutral-700">Friday standup</p>
+                  <p class="text-neutral-500">9:00 AM</p>
+                </div>
+                <div class="absolute inset-x-2 top-[56px] h-14 p-2 rounded-md bg-brand-50 border border-brand-200 text-xs">
+                  <p class="font-semibold text-brand-700">Olivia x Riley</p>
+                  <p class="text-brand-600">10:00 AM</p>
+                </div>
+                <div class="absolute inset-x-2 top-[252px] h-28 p-2 rounded-md bg-indigo-50 border border-indigo-200 text-xs">
+                  <p class="font-semibold text-indigo-700">Product demo</p>
+                  <p class="text-indigo-600">1:30 PM – 3:30 PM</p>
+                </div>
+              </div>
+              <div
+                class="pointer-events-none absolute inset-x-0 top-[298px] flex items-center z-10"
+                aria-label="Current time 2:20 PM"
+              >
+                <span class="w-[52px] pr-1.5 text-right text-[10px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0" />
+                <span class="flex-1 h-0.5 bg-brand-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Day View & Event Details (Desktop + Mobile) -->
+    <section id="calendar-day" class="w-full flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Day view &amp; event details</h2>
+        <p class="text-base text-neutral-600">
+          Single-day timeline paired with mini-month date picker, event inspector, guest avatars, and mobile day view.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 2xl:grid-cols-[minmax(0,1fr)_375px] items-start">
+        <!-- Desktop Day View -->
+        <div class="flex flex-col gap-2 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+            <div class="px-4 sm:px-6 py-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 rounded-lg border border-neutral-200 overflow-hidden flex flex-col text-center shrink-0">
+                  <span class="bg-neutral-50 py-0.5 text-[10px] font-semibold uppercase text-neutral-500 border-b border-neutral-200">Jan</span>
+                  <span class="py-0.5 text-sm font-bold text-neutral-900">8</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-base font-semibold text-neutral-900">January 8, 2027</h3>
+                    <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                  </div>
+                  <p class="text-xs text-neutral-600">Friday</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search events">
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                </button>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" class="btn-group-item px-2" aria-label="Previous day">
+                    <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                  </button>
+                  <button type="button" class="btn-group-item">Today</button>
+                  <button type="button" class="btn-group-item px-2" aria-label="Next day">
+                    <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                  </button>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary">
+                  <span>Day view</span>
+                  <Icon name="arrows/chevron-right" size="xs" class="text-neutral-500 rotate-90" />
+                </button>
+                <button type="button" class="btn btn-sm btn-primary">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add event</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px]">
+              <!-- Day Timeline -->
+              <div class="relative grid grid-cols-[64px_1fr] h-[512px] min-w-0">
+                <div class="border-r border-neutral-200 flex flex-col text-right text-xs text-neutral-500">
+                  {CALENDAR_HOURS.map((hr, idx) => (
+                    <div
+                      class:list={[
+                        "h-16 pr-2 pt-1 border-neutral-100",
+                        idx < CALENDAR_HOURS.length - 1 && "border-b",
+                      ]}
+                    >
+                      {hr}
+                    </div>
+                  ))}
+                </div>
+                <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_64px] min-w-0">
+                  {friJan8DesktopLayout.map((item) => (
+                    <div
+                      style={`top:${item.top}px;height:${item.height}px;left:12px;right:12px;`}
+                      class:list={[
+                        "absolute rounded-md border text-xs overflow-hidden",
+                        item.compact
+                          ? "px-2.5 py-1 flex items-center justify-between gap-2"
+                          : "p-2.5 flex flex-col gap-0.5",
+                        CALENDAR_TONE_STYLES[item.event.tone].card,
+                        item.event.id === featuredEvent.id && "ring-2 ring-brand-500",
+                      ]}
+                    >
+                      <span class="font-semibold truncate">{fmtTitle(item.event)}</span>
+                      <span class:list={["text-[11px] shrink-0", CALENDAR_TONE_STYLES[item.event.tone].time]}>
+                        {fmtRange(item.event)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div
+                  class="pointer-events-none absolute inset-x-0 flex items-center z-10"
+                  style={`top:${CALENDAR_CURRENT_TIME_TOP}px`}
+                  aria-label="Current time 2:20 PM"
+                >
+                  <span class="w-16 pr-2 text-right text-[11px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                  <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0" />
+                  <span class="flex-1 h-0.5 bg-brand-600" />
+                </div>
+              </div>
+
+              <!-- Right Sidebar: Mini-Month Picker + Event Details -->
+              <aside
+                aria-label="Mini calendar and event details"
+                class="p-5 flex flex-col gap-5 bg-white border-t lg:border-t-0 lg:border-l border-neutral-200 min-w-0"
+              >
+                <div class="flex flex-col gap-3 pb-4 border-b border-neutral-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Previous month">
+                      <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                    </button>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-semibold text-neutral-900">January 2027</span>
+                      <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                    </div>
+                    <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Next month">
+                      <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-7 text-center text-[11px] font-medium text-neutral-500">
+                    {CALENDAR_WEEKDAYS_MINI.map((wd) => <span>{wd}</span>)}
+                  </div>
+                  <div class="grid grid-cols-7 text-center text-xs gap-y-1.5 text-neutral-700">
+                    {monthCells.map((cell) => (
+                      <span
+                        class:list={[
+                          "mx-auto size-6 rounded-full inline-flex items-center justify-center",
+                          cell.isToday
+                            ? "bg-brand-600 text-white font-semibold"
+                            : cell.outside
+                              ? "text-neutral-400"
+                              : "text-neutral-700",
+                        ]}
+                      >
+                        {cell.day}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5 pb-4 border-b border-neutral-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-base font-semibold text-neutral-900">{featuredEvent.title}</h4>
+                    <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Edit event">
+                      <Icon name="general/settings-01" size="sm" class="text-neutral-500" />
+                    </button>
+                  </div>
+                  <p class="text-sm text-neutral-600">Friday, Jan 8, 2027</p>
+                  <p class="text-sm text-neutral-600">1:30 PM – 3:30 PM · 10 min before</p>
+                </div>
+
+                <div class="flex flex-col gap-2.5 pb-4 border-b border-neutral-200">
+                  <div class="avatar-group avatar-group-sm">
+                    {CALENDAR_GUEST_AVATARS.map((guest) => (
+                      <div class="avatar avatar-sm">
+                        <img src={guest.avatar} alt={guest.name} class="avatar-img" />
+                      </div>
+                    ))}
+                  </div>
+                  <p class="text-xs text-neutral-600">
+                    <strong class="text-neutral-900">6 guests</strong> · 5 yes · 1 awaiting
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-1.5 text-sm text-neutral-600">
+                  <h5 class="font-semibold text-neutral-900">About this event</h5>
+                  <p>Sienna is inviting you to a scheduled Zoom meeting.</p>
+                  <p>Topic: Product demo for the new dashboard and Q&amp;A session.</p>
+                  <a
+                    href={featuredEvent.zoomUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-brand-700 font-medium underline break-all hover:text-brand-800"
+                  >
+                    {featuredEvent.zoomUrl}
+                  </a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Day View (12 PM – 6 PM, 56px/hr, 2:20 PM line) -->
+        <div class="flex flex-col gap-2 w-full max-w-[375px]">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+          <div class="bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-neutral-200 flex flex-col gap-3">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-semibold text-neutral-900">January 8, 2027</h3>
+                  <span class="badge badge-pill badge-sm badge-modern">Week 1</span>
+                </div>
+                <p class="text-xs text-neutral-600">Friday</p>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" class="btn btn-sm btn-secondary flex-1">
+                  <span>Day view</span>
+                  <Icon name="arrows/chevron-right" size="xs" class="text-neutral-500 rotate-90" />
+                </button>
+                <button type="button" class="btn btn-sm btn-primary flex-1">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add event</span>
+                </button>
+                <button type="button" class="btn btn-icon-sm btn-tertiary" aria-label="Search events">
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-500" />
+                </button>
+              </div>
+              <div class="btn-group btn-group-sm w-full">
+                <button type="button" class="btn-group-item flex-1" aria-label="Previous day">
+                  <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600 rotate-180" />
+                </button>
+                <button type="button" class="btn-group-item flex-1">Today</button>
+                <button type="button" class="btn-group-item flex-1" aria-label="Next day">
+                  <Icon name="arrows/chevron-right" size="sm" class="text-neutral-600" />
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 py-2 px-2 border-b border-neutral-200 text-center text-xs">
+              {staticWeekDays.map((wd) => (
+                <div class="flex flex-col items-center gap-0.5">
+                  <span class:list={[wd.isToday ? "text-brand-700 font-medium" : "text-neutral-500"]}>
+                    {wd.label}
+                  </span>
+                  {wd.isToday ? (
+                    <span class="size-5 rounded-full bg-brand-600 text-white font-semibold inline-flex items-center justify-center">
+                      {wd.day}
+                    </span>
+                  ) : (
+                    <span class="font-medium text-neutral-700">{wd.day}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div class="relative grid grid-cols-[52px_1fr] h-[392px]">
+              <div class="border-r border-neutral-200 flex flex-col text-right text-[11px] text-neutral-500">
+                {mobileDayHours.map((hr, idx) => (
+                  <div
+                    class:list={[
+                      "h-14 pr-2 pt-1 border-neutral-100",
+                      idx < mobileDayHours.length - 1 && "border-b",
+                    ]}
+                  >
+                    {hr}
+                  </div>
+                ))}
+              </div>
+              <div class="relative bg-[linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] bg-[length:100%_56px]">
+                <div class="absolute inset-x-2 top-[84px] h-28 p-2 rounded-md bg-indigo-50 border border-indigo-200 text-xs">
+                  <p class="font-semibold text-indigo-700">Product demo</p>
+                  <p class="text-indigo-600">1:30 PM – 3:30 PM</p>
+                </div>
+              </div>
+              <div
+                class="pointer-events-none absolute inset-x-0 top-[130px] flex items-center z-10"
+                aria-label="Current time 2:20 PM"
+              >
+                <span class="w-[52px] pr-1.5 text-right text-[10px] font-semibold text-brand-600 bg-white">2:20 PM</span>
+                <span class="size-2 rounded-full bg-brand-600 -ml-1 shrink-0" />
+                <span class="flex-1 h-0.5 bg-brand-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working Example (Interactive Month / Week / Day + Search + Add Event) -->
+    <section id="calendar-demo" class="w-full flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Switch between Month, Week, and Day views, navigate dates, filter events, inspect details in the sidebar, or add a new event without overlaps.
+        </p>
+      </div>
+
+      <Calendar client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>

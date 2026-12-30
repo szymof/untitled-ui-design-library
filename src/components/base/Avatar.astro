@@ -5,7 +5,7 @@ export interface Props {
   src?: string;
   alt?: string;
   initials?: string;
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+  size?: "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
   status?: "online" | "offline" | "company" | "verified";
   class?: string;
 }
@@ -19,7 +19,8 @@ const {
   class: className = "",
 } = Astro.props;
 
-const iconClassMap: Record<string, string> = {
+const iconClassMap: Record<NonNullable<Props["size"]>, string> = {
+  "2xs": "size-2.5 text-neutral-500",
   xs: "size-3.5 text-neutral-500",
   sm: "size-4 text-neutral-500",
   md: "size-5 text-neutral-500",
@@ -29,8 +30,36 @@ const iconClassMap: Record<string, string> = {
   "3xl": "size-11 text-neutral-500",
 };
 
+const companyBadgeClassMap: Record<NonNullable<Props["size"]>, string> = {
+  "2xs": "-right-0.5 -bottom-0.5 size-2 text-[5px] ring-1",
+  xs: "-right-0.5 -bottom-0.5 size-2.5 text-[6px] ring-1",
+  sm: "-right-0.5 -bottom-0.5 size-3 text-[7px] ring-1",
+  md: "-right-px -bottom-px size-4 text-[9px] ring-2",
+  lg: "-right-px -bottom-px size-4.5 text-[10px] ring-2",
+  xl: "-right-px -bottom-px size-5 text-[10px] ring-2",
+  "2xl": "-right-px -bottom-px size-5.5 text-[11px] ring-2",
+  "3xl": "right-0.5 bottom-0.5 size-6 text-xs ring-2",
+};
+
+const verifiedSizeClassMap: Record<NonNullable<Props["size"]>, string> = {
+  "2xs": "size-2",
+  xs: "size-2.5",
+  sm: "size-3",
+  md: "size-3.5",
+  lg: "size-4",
+  xl: "size-4",
+  "2xl": "size-4",
+  "3xl": "size-5",
+};
+
+const verifiedOffsetClass =
+  size === "2xs" || size === "xs" || size === "sm"
+    ? "-right-0.5 -bottom-0.5"
+    : "";
+
 const statusSize = size === "3xl" ? "2xl" : size;
-const verifiedSizeClass = size === "3xl" ? "size-5" : size === "xl" || size === "2xl" ? "size-4" : "size-3.5";
+const verifiedSizeClass = verifiedSizeClassMap[size] ?? "size-3.5";
+const companyBadgeClass = companyBadgeClassMap[size] ?? companyBadgeClassMap.md;
 ---
 
 <span class:list={["avatar", `avatar-${size}`, className]}>
@@ -43,18 +72,37 @@ const verifiedSizeClass = size === "3xl" ? "size-5" : size === "xl" || size === 
   )}
 
   {status === "online" && (
-    <span class:list={["avatar-status", `avatar-status-${statusSize}`, "avatar-status-online"]} aria-label="Online" />
+    <span
+      role="img"
+      class:list={["avatar-status", `avatar-status-${statusSize}`, "avatar-status-online"]}
+      aria-label="Online"
+    />
   )}
   {status === "offline" && (
-    <span class:list={["avatar-status", `avatar-status-${statusSize}`, "avatar-status-offline"]} aria-label="Offline" />
+    <span
+      role="img"
+      class:list={["avatar-status", `avatar-status-${statusSize}`, "avatar-status-offline"]}
+      aria-label="Offline"
+    />
   )}
   {status === "company" && (
-    <span class="absolute -right-px -bottom-px size-5 rounded-full bg-brand-600 ring-2 ring-white inline-flex items-center justify-center text-white text-[10px] font-bold" aria-label="Company badge">
-      U
+    <span
+      role="img"
+      class:list={[
+        "absolute rounded-full bg-brand-600 ring-white inline-flex items-center justify-center text-white font-bold leading-none",
+        companyBadgeClass,
+      ]}
+      aria-label="Company badge"
+    >
+      <span aria-hidden="true">U</span>
     </span>
   )}
   {status === "verified" && (
-    <span class="avatar-verified" aria-label="Zweryfikowany">
+    <span
+      role="img"
+      class:list={["avatar-verified", verifiedOffsetClass]}
+      aria-label="Verified"
+    >
       <svg class={verifiedSizeClass} viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF" />
         <path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />

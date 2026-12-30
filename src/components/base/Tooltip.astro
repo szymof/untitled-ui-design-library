@@ -1,56 +1,444 @@
 ---
 import Icon from "@/components/foundations/Icon.astro";
 
+export type TooltipPlacement = "top" | "bottom" | "left" | "right";
+export type TooltipArrow =
+  | "none"
+  | "bottom"
+  | "bottom-left"
+  | "bottom-right"
+  | "top"
+  | "left"
+  | "right";
+
 export interface Props {
+  id?: string;
   title: string;
   description?: string;
-  placement?: "top" | "bottom" | "left" | "right";
+  placement?: TooltipPlacement;
+  arrow?: TooltipArrow;
   rich?: boolean;
+  open?: boolean;
+  showTrigger?: boolean;
   class?: string;
 }
 
 const {
+  id,
   title,
   description,
   placement = "top",
+  arrow,
   rich = false,
+  open = false,
+  showTrigger = true,
   class: className = "",
 } = Astro.props;
 
-const tooltipId = `tip-${Math.random().toString(36).slice(2, 8)}`;
+const globalState = globalThis as typeof globalThis & { __untiltedTooltipSeq?: number };
+globalState.__untiltedTooltipSeq = (globalState.__untiltedTooltipSeq ?? 0) + 1;
+const tooltipId = id ?? `tip-${globalState.__untiltedTooltipSeq}`;
 
-const placementClasses: Record<string, string> = {
-  top: "bottom-full mb-2.5 left-1/2 -translate-x-1/2",
-  bottom: "top-full mt-2.5 left-1/2 -translate-x-1/2",
-  left: "right-full mr-2.5 top-1/2 -translate-y-1/2",
-  right: "left-full ml-2.5 top-1/2 -translate-y-1/2",
+const defaultArrowForPlacement: Record<TooltipPlacement, TooltipArrow> = {
+  top: "bottom",
+  bottom: "top",
+  left: "right",
+  right: "left",
 };
 
-const arrowClass: Record<string, string> = {
-  top: "tooltip-arrow-bottom",
-  bottom: "tooltip-arrow-top",
-  left: "tooltip-arrow-right",
-  right: "tooltip-arrow-left",
+const effectiveArrow: TooltipArrow = arrow ?? defaultArrowForPlacement[placement];
+
+const getPlacementClass = (p: TooltipPlacement, a: TooltipArrow): string => {
+  if (p === "top") {
+    if (a === "bottom-left") return "bottom-full mb-2.5 left-0";
+    if (a === "bottom-right") return "bottom-full mb-2.5 right-0";
+    return "bottom-full mb-2.5 left-1/2 -translate-x-1/2";
+  }
+  if (p === "bottom") return "top-full mt-2.5 left-1/2 -translate-x-1/2";
+  if (p === "left") return "right-full mr-2.5 top-1/2 -translate-y-1/2";
+  return "left-full ml-2.5 top-1/2 -translate-y-1/2";
+};
+
+const arrowClasses: Record<Exclude<TooltipArrow, "none">, string> = {
+  bottom: "tooltip-arrow-bottom",
+  "bottom-left": "tooltip-arrow-bottom-left",
+  "bottom-right": "tooltip-arrow-bottom-right",
+  top: "tooltip-arrow-top",
+  left: "tooltip-arrow-left",
+  right: "tooltip-arrow-right",
+};
+
+const staticArrowLayout: Record<TooltipArrow, { wrapClass: string; triggerFirst: boolean }> = {
+  none: { wrapClass: "inline-flex flex-col items-center gap-2 max-w-full min-w-0", triggerFirst: false },
+  bottom: { wrapClass: "inline-flex flex-col items-center gap-2 max-w-full min-w-0", triggerFirst: false },
+  "bottom-left": { wrapClass: "inline-flex flex-col items-center gap-2 max-w-full min-w-0", triggerFirst: false },
+  "bottom-right": { wrapClass: "inline-flex flex-col items-center gap-2 max-w-full min-w-0", triggerFirst: false },
+  top: { wrapClass: "inline-flex flex-col items-center gap-2 max-w-full min-w-0", triggerFirst: true },
+  left: { wrapClass: "inline-flex items-center gap-2 max-w-full min-w-0", triggerFirst: true },
+  right: { wrapClass: "inline-flex items-center gap-2 max-w-full min-w-0", triggerFirst: false },
 };
 ---
 
-<div class:list={["tooltip-wrap inline-flex items-center", className]}>
-  <slot>
-    <button type="button" class="tooltip-trigger-btn" aria-label={title} aria-describedby={tooltipId}>
-      <Icon name="general/help-circle" size="sm" />
-    </button>
-  </slot>
+{open ? (
+  showTrigger ? (
+    <div class:list={[staticArrowLayout[effectiveArrow].wrapClass, className]}>
+      {staticArrowLayout[effectiveArrow].triggerFirst && (
+        <slot>
+          <span class="tooltip-trigger-btn shrink-0" aria-hidden="true">
+            <Icon name="general/help-circle" size="sm" />
+          </span>
+        </slot>
+      )}
+      <div
+        id={tooltipId}
+        role="tooltip"
+        class:list={[
+          "tooltip-box max-w-full min-w-0",
+          rich && "tooltip-rich",
+        ]}
+      >
+        <span class="font-semibold">{title}</span>
+        {description && <span class="font-normal text-neutral-300 leading-4">{description}</span>}
+        {effectiveArrow !== "none" && (
+          <span class:list={["tooltip-arrow", arrowClasses[effectiveArrow]]} aria-hidden="true" />
+        )}
+      </div>
+      {!staticArrowLayout[effectiveArrow].triggerFirst && (
+        <slot>
+          <span class="tooltip-trigger-btn shrink-0" aria-hidden="true">
+            <Icon name="general/help-circle" size="sm" />
+          </span>
+        </slot>
+      )}
+    </div>
+  ) : (
+    <div
+      id={tooltipId}
+      role="tooltip"
+      class:list={[
+        "tooltip-box max-w-full min-w-0",
+        rich && "tooltip-rich",
+        className,
+      ]}
+    >
+      <span class="font-semibold">{title}</span>
+      {description && <span class="font-normal text-neutral-300 leading-4">{description}</span>}
+      {effectiveArrow !== "none" && (
+        <span class:list={["tooltip-arrow", arrowClasses[effectiveArrow]]} aria-hidden="true" />
+      )}
+    </div>
+  )
+) : (
   <div
-    id={tooltipId}
-    role="tooltip"
-    class:list={[
-      "tooltip-box tooltip-popup",
-      rich && "tooltip-rich",
-      placementClasses[placement],
-    ]}
+    class:list={["tooltip-wrap inline-flex items-center", className]}
+    data-tooltip-root=""
+    data-tooltip-id={tooltipId}
   >
-    <div class="font-semibold">{title}</div>
-    {description && <div class="mt-0.5 font-normal text-neutral-300 leading-4">{description}</div>}
-    <span class:list={["tooltip-arrow", arrowClass[placement]]} aria-hidden="true" />
+    <slot>
+      <button
+        type="button"
+        class="tooltip-trigger-btn"
+        aria-label={title}
+        aria-describedby={tooltipId}
+      >
+        <Icon name="general/help-circle" size="sm" />
+      </button>
+    </slot>
+    <div
+      id={tooltipId}
+      role="tooltip"
+      data-tooltip-placement={placement}
+      data-tooltip-arrow={effectiveArrow}
+      class:list={[
+        "tooltip-box tooltip-popup",
+        rich && "tooltip-rich",
+        getPlacementClass(placement, effectiveArrow),
+      ]}
+    >
+      <span class="font-semibold">{title}</span>
+      {description && <span class="font-normal text-neutral-300 leading-4">{description}</span>}
+      {effectiveArrow !== "none" && (
+        <span class:list={["tooltip-arrow", arrowClasses[effectiveArrow]]} aria-hidden="true" />
+      )}
+    </div>
   </div>
-</div>
+)}
+
+<script>
+  type Placement = "top" | "bottom" | "left" | "right";
+
+  const ALL_PLACEMENT_CLASSES = [
+    "bottom-full",
+    "mb-2.5",
+    "top-full",
+    "mt-2.5",
+    "right-full",
+    "mr-2.5",
+    "left-full",
+    "ml-2.5",
+    "left-0",
+    "right-0",
+    "left-1/2",
+    "-translate-x-1/2",
+    "top-1/2",
+    "-translate-y-1/2",
+  ];
+
+  const PLACEMENT_CLASSES: Record<Placement, string[]> = {
+    top: ["bottom-full", "mb-2.5", "left-1/2", "-translate-x-1/2"],
+    bottom: ["top-full", "mt-2.5", "left-1/2", "-translate-x-1/2"],
+    left: ["right-full", "mr-2.5", "top-1/2", "-translate-y-1/2"],
+    right: ["left-full", "ml-2.5", "top-1/2", "-translate-y-1/2"],
+  };
+
+  const ALL_ARROW_CLASSES = [
+    "tooltip-arrow-bottom",
+    "tooltip-arrow-bottom-left",
+    "tooltip-arrow-bottom-right",
+    "tooltip-arrow-top",
+    "tooltip-arrow-left",
+    "tooltip-arrow-right",
+  ];
+
+  const ARROW_CLASS_FOR_PLACEMENT: Record<Placement, string> = {
+    top: "tooltip-arrow-bottom",
+    bottom: "tooltip-arrow-top",
+    left: "tooltip-arrow-right",
+    right: "tooltip-arrow-left",
+  };
+
+  const getArrowEl = (popup: HTMLElement): HTMLElement | null =>
+    popup.querySelector<HTMLElement>(".tooltip-arrow");
+
+  const getBaseArrowClass = (arrow: HTMLElement | null): string => {
+    if (!arrow) return "";
+    if (!arrow.dataset.tooltipBaseArrow) {
+      const found = ALL_ARROW_CLASSES.find((cls) => arrow.classList.contains(cls)) ?? "";
+      arrow.dataset.tooltipBaseArrow = found;
+    }
+    return arrow.dataset.tooltipBaseArrow;
+  };
+
+  const getBasePlacementClasses = (popup: HTMLElement): string[] => {
+    if (!popup.dataset.tooltipBaseClasses) {
+      const found = ALL_PLACEMENT_CLASSES.filter((cls) => popup.classList.contains(cls));
+      popup.dataset.tooltipBaseClasses = found.join(" ");
+    }
+    return popup.dataset.tooltipBaseClasses.split(" ").filter(Boolean);
+  };
+
+  const getBasePlacement = (popup: HTMLElement): Placement => {
+    if (!popup.dataset.tooltipBasePlacement) {
+      const raw = popup.dataset.tooltipPlacement;
+      popup.dataset.tooltipBasePlacement =
+        raw === "bottom" || raw === "left" || raw === "right" ? raw : "top";
+    }
+    return popup.dataset.tooltipBasePlacement as Placement;
+  };
+
+  const wireAriaDescribedBy = (root: ParentNode = document): void => {
+    root.querySelectorAll<HTMLElement>(".tooltip-wrap[data-tooltip-root]").forEach((wrap) => {
+      const tooltipEl = wrap.querySelector<HTMLElement>('[role="tooltip"][id]');
+      if (!tooltipEl || !tooltipEl.id) return;
+      const tipId = tooltipEl.id;
+
+      const candidates = wrap.querySelectorAll<HTMLElement>(
+        'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      const trigger = Array.from(candidates).find((el) => !tooltipEl.contains(el));
+      if (!trigger) return;
+
+      const current = (trigger.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean);
+      if (!current.includes(tipId)) {
+        current.push(tipId);
+        trigger.setAttribute("aria-describedby", current.join(" "));
+      }
+    });
+  };
+
+  const resetPopup = (popup: HTMLElement): void => {
+    const basePlacement = getBasePlacement(popup);
+    const baseClasses = getBasePlacementClasses(popup);
+    const arrow = getArrowEl(popup);
+    const baseArrow = getBaseArrowClass(arrow);
+
+    popup.classList.remove(...ALL_PLACEMENT_CLASSES);
+    popup.classList.add(...baseClasses);
+    popup.dataset.tooltipPlacement = basePlacement;
+    popup.style.transform = "";
+    delete popup.dataset.tooltipClamped;
+
+    if (arrow) {
+      arrow.classList.remove(...ALL_ARROW_CLASSES);
+      if (baseArrow) arrow.classList.add(baseArrow);
+      arrow.style.left = "";
+      arrow.style.right = "";
+      arrow.style.marginLeft = "";
+      arrow.style.top = "";
+      arrow.style.marginTop = "";
+    }
+  };
+
+  const applyFlippedPlacement = (popup: HTMLElement, nextPlacement: Placement): void => {
+    const arrow = getArrowEl(popup);
+    popup.classList.remove(...ALL_PLACEMENT_CLASSES);
+    popup.classList.add(...PLACEMENT_CLASSES[nextPlacement]);
+    popup.dataset.tooltipPlacement = nextPlacement;
+
+    if (arrow && popup.dataset.tooltipArrow !== "none") {
+      arrow.classList.remove(...ALL_ARROW_CLASSES);
+      arrow.classList.add(ARROW_CLASS_FOR_PLACEMENT[nextPlacement]);
+    }
+  };
+
+  const positionPopup = (wrap: HTMLElement): void => {
+    if (wrap.dataset.tooltipDismissed === "true") return;
+    const popup = wrap.querySelector<HTMLElement>(".tooltip-popup");
+    if (!popup) return;
+
+    resetPopup(popup);
+
+    const basePlacement = getBasePlacement(popup);
+    const pad = 8;
+    let minLeft = pad;
+    let maxRight = window.innerWidth - pad;
+
+    const main = wrap.closest("main");
+    if (main) {
+      const mainRect = main.getBoundingClientRect();
+      if (mainRect.left > pad) {
+        minLeft = Math.max(minLeft, mainRect.left + pad);
+      }
+      if (mainRect.right < window.innerWidth - pad) {
+        maxRight = Math.min(maxRight, mainRect.right - pad);
+      }
+    }
+
+    const wrapRect = wrap.getBoundingClientRect();
+    let popupRect = popup.getBoundingClientRect();
+    let currentPlacement: Placement = basePlacement;
+    let flipped = false;
+
+    const gap = 10;
+    if (basePlacement === "left" && popupRect.left < minLeft) {
+      if (wrapRect.right + gap + popupRect.width <= maxRight) {
+        currentPlacement = "right";
+      } else {
+        currentPlacement = "top";
+      }
+      applyFlippedPlacement(popup, currentPlacement);
+      popupRect = popup.getBoundingClientRect();
+      flipped = true;
+    } else if (basePlacement === "right" && popupRect.right > maxRight) {
+      if (wrapRect.left - gap - popupRect.width >= minLeft) {
+        currentPlacement = "left";
+      } else {
+        currentPlacement = "top";
+      }
+      applyFlippedPlacement(popup, currentPlacement);
+      popupRect = popup.getBoundingClientRect();
+      flipped = true;
+    }
+
+    let dx = 0;
+    if (popupRect.left < minLeft) {
+      dx = minLeft - popupRect.left;
+    } else if (popupRect.right > maxRight) {
+      dx = maxRight - popupRect.right;
+    }
+
+    if (flipped || Math.abs(dx) > 0.5) {
+      popup.dataset.tooltipClamped = "true";
+    }
+
+    if (Math.abs(dx) > 0.5) {
+      popup.style.transform = `translate3d(${Math.round(dx * 10) / 10}px, 0, 0)`;
+      const arrow = getArrowEl(popup);
+      if (
+        arrow &&
+        popup.dataset.tooltipArrow !== "none" &&
+        (currentPlacement === "top" || currentPlacement === "bottom")
+      ) {
+        const clampedRect = popup.getBoundingClientRect();
+        const triggerCenterX = wrapRect.left + wrapRect.width / 2;
+        const arrowCenterX = Math.max(
+          clampedRect.left + 14,
+          Math.min(clampedRect.right - 14, triggerCenterX),
+        );
+        arrow.style.left = `${Math.round((arrowCenterX - clampedRect.left) * 10) / 10}px`;
+        arrow.style.right = "auto";
+        arrow.style.marginLeft = "-0.25rem";
+      }
+    }
+  };
+
+  const win = window as typeof window & { __untiltedTooltipInit?: boolean };
+
+  const initTooltips = (): void => {
+    wireAriaDescribedBy(document);
+    if (win.__untiltedTooltipInit) return;
+    win.__untiltedTooltipInit = true;
+
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target as Element | null;
+      const wrap = target?.closest<HTMLElement>(".tooltip-wrap[data-tooltip-root]");
+      if (!wrap) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && wrap.contains(related)) return;
+      delete wrap.dataset.tooltipDismissed;
+      positionPopup(wrap);
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target as Element | null;
+      const wrap = target?.closest<HTMLElement>(".tooltip-wrap");
+      if (!wrap) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && wrap.contains(related)) return;
+      delete wrap.dataset.tooltipDismissed;
+    });
+
+    document.addEventListener("focusin", (e) => {
+      const target = e.target as Element | null;
+      const wrap = target?.closest<HTMLElement>(".tooltip-wrap[data-tooltip-root]");
+      if (!wrap) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && wrap.contains(related)) return;
+      delete wrap.dataset.tooltipDismissed;
+      positionPopup(wrap);
+    });
+
+    document.addEventListener("focusout", (e) => {
+      const target = e.target as Element | null;
+      const wrap = target?.closest<HTMLElement>(".tooltip-wrap");
+      if (!wrap) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && wrap.contains(related)) return;
+      delete wrap.dataset.tooltipDismissed;
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document
+        .querySelectorAll<HTMLElement>(".tooltip-wrap:hover, .tooltip-wrap:focus-within")
+        .forEach((wrap) => {
+          wrap.dataset.tooltipDismissed = "true";
+        });
+    });
+
+    window.addEventListener("resize", () => {
+      document
+        .querySelectorAll<HTMLElement>(
+          ".tooltip-wrap[data-tooltip-root]:hover, .tooltip-wrap[data-tooltip-root]:focus-within",
+        )
+        .forEach((wrap) => {
+          positionPopup(wrap);
+        });
+    });
+  };
+
+  initTooltips();
+  document.addEventListener("astro:page-load", () => wireAriaDescribedBy(document));
+</script>

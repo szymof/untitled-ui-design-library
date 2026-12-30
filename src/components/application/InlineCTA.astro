@@ -3,154 +3,468 @@ import Icon from "@/components/foundations/Icon.astro";
 import Button from "@/components/base/Button.astro";
 import Input from "@/components/base/Input.astro";
 
+export interface FeatureItem {
+  title: string;
+  description: string;
+}
+
 export interface Props {
-  variant?: "announcement" | "announcement-simple" | "email" | "upgrade" | "features" | "payment" | "invoice";
+  variant?:
+    | "announcement"
+    | "announcement-simple"
+    | "email"
+    | "upgrade"
+    | "features"
+    | "payment"
+    | "invoice";
+  layout?: "desktop" | "mobile";
   title: string;
   description?: string;
   primaryLabel?: string;
+  primaryHref?: string;
   secondaryLabel?: string;
+  secondaryHref?: string;
   thumbnailSrc?: string;
-  features?: string[];
+  thumbnailAlt?: string;
+  emailLabel?: string;
+  emailPlaceholder?: string;
+  inputId?: string;
+  planName?: string;
+  planPrice?: string;
+  planPeriod?: string;
+  planDescription?: string;
+  planIcon?: string;
+  features?: Array<string | FeatureItem>;
+  cardLogoSrc?: string;
+  cardLogoAlt?: string;
+  cardTitle?: string;
+  cardExpiry?: string;
+  billingEmail?: string;
+  fileName?: string;
+  fileSize?: string;
   class?: string;
 }
 
 const {
   variant = "announcement",
+  layout = "desktop",
   title,
   description,
   primaryLabel = "Upgrade",
+  primaryHref,
   secondaryLabel = "Learn more",
+  secondaryHref,
   thumbnailSrc = "/assets/avatars-users/Image-1.jpg",
-  features = ["Access to all basic features", "Basic reporting and analytics", "Up to 10 individual users"],
+  thumbnailAlt = "Team member smiling in office",
+  emailLabel = "Subscribe to updates",
+  emailPlaceholder = "you@untitledui.com",
+  inputId,
+  planName = "Basic plan",
+  planPrice = "$10",
+  planPeriod = "per month",
+  planDescription = "Includes up to 10 users, 20 GB individual data and access to all features.",
+  planIcon = "shapes/shapes-01",
+  features = [
+    { title: "10 users", description: "Add up to 10 team members." },
+    { title: "20 GB data", description: "Up to 20 GB individual data." },
+    { title: "All features", description: "Access to advanced features and analytics." },
+  ],
+  cardLogoSrc = "/assets/misc-icons/payment-method-icons/visa.svg",
+  cardLogoAlt = "Visa",
+  cardTitle = "Visa ending in 1234",
+  cardExpiry = "Expiry 06/2028",
+  billingEmail = "billing@untitledui.com",
+  fileName = "Receipt_January_2027.pdf",
+  fileSize = "200 KB",
   class: className = "",
 } = Astro.props;
+
+const isMobile = layout === "mobile";
+const resolvedInputId =
+  inputId ?? `cta-email-${layout}-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 {variant === "announcement" ? (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs", className]}>
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
-      <img src={thumbnailSrc} alt="" class="w-full sm:w-60 h-36 rounded-lg object-cover shrink-0 bg-neutral-100" />
-      <div class="flex-1 min-w-0 space-y-4">
-        <div>
-          <h4 class="text-lg font-semibold text-neutral-900">{title}</h4>
-          {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          {secondaryLabel && <Button variant="secondary" size="md">{secondaryLabel}</Button>}
-          {primaryLabel && <Button variant="primary" size="md">{primaryLabel}</Button>}
-        </div>
+  <article
+    class:list={[
+      "bg-white rounded-xl border border-neutral-200 shadow-xs flex overflow-hidden",
+      isMobile ? "w-full max-w-80 flex-col" : "w-full flex-col sm:flex-row",
+      className,
+    ]}
+  >
+    <img
+      src={thumbnailSrc}
+      alt={thumbnailAlt}
+      class:list={[
+        "object-cover shrink-0 bg-neutral-100",
+        isMobile
+          ? "w-full h-48 border-b border-neutral-200"
+          : "w-full h-48 sm:w-60 sm:h-auto sm:self-stretch border-b sm:border-b-0 sm:border-r border-neutral-200",
+      ]}
+    />
+    <div
+      class:list={[
+        "flex-1 min-w-0 flex flex-col gap-5",
+        isMobile ? "px-4 py-5" : "p-6",
+      ]}
+    >
+      <div class="flex flex-col gap-0.5">
+        <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+        {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
       </div>
+      {isMobile ? (
+        <div class="flex flex-col gap-3">
+          {primaryLabel && (
+            <Button variant="primary" size="sm" href={primaryHref} class="w-full">
+              {primaryLabel}
+            </Button>
+          )}
+          {secondaryLabel && (
+            <Button variant="secondary" size="sm" href={secondaryHref} class="w-full">
+              {secondaryLabel}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <div class="flex flex-wrap items-center gap-3">
+          {secondaryLabel && (
+            <Button variant="secondary" size="sm" href={secondaryHref}>
+              {secondaryLabel}
+            </Button>
+          )}
+          {primaryLabel && (
+            <Button variant="primary" size="sm" href={primaryHref}>
+              {primaryLabel}
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   </article>
 ) : variant === "announcement-simple" ? (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs", className]}>
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="min-w-0">
-        <h4 class="text-lg font-semibold text-neutral-900">{title}</h4>
-        {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
-      </div>
-      <div class="flex shrink-0 items-center gap-3">
-        {secondaryLabel && <Button variant="secondary" size="md">{secondaryLabel}</Button>}
-        {primaryLabel && <Button variant="primary" size="md">{primaryLabel}</Button>}
-      </div>
+  <article
+    class:list={[
+      "bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      isMobile ? "w-full max-w-80 p-4" : "w-full p-6",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
     </div>
+    {isMobile ? (
+      <div class="flex flex-col gap-3">
+        {primaryLabel && (
+          <Button variant="primary" size="sm" href={primaryHref} class="w-full">
+            {primaryLabel}
+          </Button>
+        )}
+        {secondaryLabel && (
+          <Button variant="secondary" size="sm" href={secondaryHref} class="w-full">
+            {secondaryLabel}
+          </Button>
+        )}
+      </div>
+    ) : (
+      <div class="flex flex-wrap items-center gap-3">
+        {secondaryLabel && (
+          <Button variant="secondary" size="sm" href={secondaryHref}>
+            {secondaryLabel}
+          </Button>
+        )}
+        {primaryLabel && (
+          <Button variant="primary" size="sm" href={primaryHref}>
+            {primaryLabel}
+          </Button>
+        )}
+      </div>
+    )}
   </article>
 ) : variant === "email" ? (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs", className]}>
-    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-      <div class="min-w-0">
-        <h4 class="text-lg font-semibold text-neutral-900">{title}</h4>
-        {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
-      </div>
-      <form class="flex flex-col gap-1.5 shrink-0" onsubmit="event.preventDefault()">
-        <span class="body-sm font-medium text-neutral-700">Subscribe to updates</span>
-        <div class="flex flex-wrap items-center gap-3">
-          <Input type="email" placeholder="you@untitledui.com" leadingIcon="communication/communication-12" class="w-64" />
-          <Button type="submit" variant="primary" size="md">{primaryLabel}</Button>
-        </div>
-      </form>
+  <article
+    class:list={[
+      "bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      isMobile ? "w-full max-w-80 px-4 py-5" : "w-full p-6",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
     </div>
+    <form
+      class:list={[
+        isMobile
+          ? "flex flex-col gap-3"
+          : "w-full max-w-96 flex flex-col sm:flex-row sm:items-end gap-4",
+      ]}
+      onsubmit="return false;"
+    >
+      <Input
+        id={resolvedInputId}
+        type="email"
+        label={emailLabel}
+        placeholder={emailPlaceholder}
+        leadingIcon="communication/communication-12"
+        size="md"
+        class={isMobile ? "" : "flex-1 min-w-0 w-auto"}
+      />
+      <Button
+        type="submit"
+        variant="primary"
+        size="md"
+        class={isMobile ? "w-full" : "shrink-0"}
+      >
+        {primaryLabel}
+      </Button>
+    </form>
   </article>
 ) : variant === "upgrade" ? (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs space-y-5", className]}>
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-      <div class="min-w-0">
-        <h4 class="text-lg font-semibold text-neutral-900">{title}</h4>
-        {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
-      </div>
-      <div class="flex shrink-0 items-center gap-3">
-        {secondaryLabel && <Button variant="secondary" size="md">{secondaryLabel}</Button>}
-        {primaryLabel && <Button variant="primary" size="md">{primaryLabel}</Button>}
-      </div>
+  <article
+    class:list={[
+      "bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      isMobile ? "w-full max-w-80 px-4 pt-5 pb-4" : "w-full p-6",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
     </div>
-    <div class="rounded-xl border border-neutral-200 p-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="featured-icon featured-icon-brand shrink-0">
-          <Icon name="general/zap" size="sm" />
-        </span>
-        <div>
-          <div class="body-sm font-semibold text-neutral-900">Basic plan</div>
-          <div class="body-sm text-neutral-600">$10 per month • Includes up to 10 users</div>
+    <div class="bg-white rounded-lg border border-neutral-200 flex flex-col">
+      <div class="px-4 py-4 border-b border-neutral-200 flex items-center gap-3">
+        <div class="featured-icon featured-icon-brand shrink-0">
+          <Icon name={planIcon} size="sm" />
+        </div>
+        <span class="text-base font-semibold text-neutral-700 leading-6">{planName}</span>
+      </div>
+      <div class="p-4 flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-semibold text-neutral-700 leading-9">{planPrice}</span>
+            <span class="text-sm text-neutral-600 leading-5">{planPeriod}</span>
+          </div>
+          <p class="text-sm text-neutral-600 leading-5">{planDescription}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          {secondaryLabel && (
+            <Button variant="secondary" size="sm" href={secondaryHref}>
+              {secondaryLabel}
+            </Button>
+          )}
+          {primaryLabel && (
+            <Button variant="primary" size="sm" href={primaryHref}>
+              {primaryLabel}
+            </Button>
+          )}
         </div>
       </div>
-      <span class="badge badge-sm badge-pill badge-brand">Current plan</span>
     </div>
   </article>
 ) : variant === "features" ? (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs", className]}>
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-      <div class="space-y-4 min-w-0">
-        <div>
-          <h4 class="text-lg font-semibold text-neutral-900">{title}</h4>
-          {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
-        </div>
-        <ul class="space-y-2">
-          {features.map((feat) => (
-            <li class="flex items-center gap-2.5 body-sm text-neutral-600">
-              <Icon name="general/check-circle" size="sm" class="text-brand-600 shrink-0" />
-              <span>{feat}</span>
-            </li>
-          ))}
-        </ul>
+  <article
+    class:list={[
+      "bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      isMobile ? "w-full max-w-80 px-4 py-5" : "w-full p-6",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
+    </div>
+    <ul class="flex flex-col gap-4">
+      {features.map((feat) => (
+        <li class="flex items-start gap-3">
+          <Icon name="general/check-circle" size="lg" class="text-success-600 shrink-0 mt-0.5" />
+          {typeof feat === "string" ? (
+            <span class="text-base text-neutral-600 leading-6">{feat}</span>
+          ) : (
+            <div class="flex flex-col">
+              <span class="text-base font-medium text-neutral-700 leading-6">{feat.title}</span>
+              <span class="text-base text-neutral-600 leading-6">{feat.description}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+    {isMobile ? (
+      <div class="flex flex-col gap-3">
+        {primaryLabel && (
+          <Button variant="primary" size="sm" href={primaryHref} class="w-full">
+            {primaryLabel}
+          </Button>
+        )}
+        {secondaryLabel && (
+          <Button variant="secondary" size="sm" href={secondaryHref} class="w-full">
+            {secondaryLabel}
+          </Button>
+        )}
       </div>
-      <div class="flex shrink-0 items-center gap-3">
-        {secondaryLabel && <Button variant="secondary" size="md">{secondaryLabel}</Button>}
-        {primaryLabel && <Button variant="primary" size="md">{primaryLabel}</Button>}
+    ) : (
+      <div class="flex flex-wrap items-center gap-3">
+        {secondaryLabel && (
+          <Button variant="secondary" size="sm" href={secondaryHref}>
+            {secondaryLabel}
+          </Button>
+        )}
+        {primaryLabel && (
+          <Button variant="primary" size="sm" href={primaryHref}>
+            {primaryLabel}
+          </Button>
+        )}
+      </div>
+    )}
+  </article>
+) : variant === "payment" ? (
+  <article
+    class:list={[
+      "bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      isMobile ? "w-full max-w-80 px-4 pt-5 pb-4" : "w-full p-6",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
+    </div>
+    <div class="p-4 bg-white rounded-lg border border-neutral-200 flex items-start gap-3">
+      <img src={cardLogoSrc} alt={cardLogoAlt} class="w-11 h-8 shrink-0 object-contain" />
+      <div class="flex-1 flex flex-col gap-2 min-w-0">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm font-medium text-neutral-700 leading-5">{cardTitle}</span>
+            <span class="text-sm text-neutral-600 leading-5">{cardExpiry}</span>
+          </div>
+          {isMobile ? (
+            <Button variant="link-gray" size="sm" href={primaryHref} class="shrink-0">
+              {primaryLabel}
+            </Button>
+          ) : (
+            <Button variant="secondary" size="sm" href={primaryHref} class="shrink-0">
+              {primaryLabel}
+            </Button>
+          )}
+        </div>
+        <div class="flex items-center gap-1.5 text-sm text-neutral-600 leading-5 min-w-0">
+          <Icon name="communication/communication-12" size="sm" class="text-neutral-400 shrink-0" />
+          <span class="truncate">{billingEmail}</span>
+        </div>
       </div>
     </div>
   </article>
-) : variant === "payment" ? (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs space-y-4", className]}>
-    <div>
-      <h4 class="text-lg font-semibold text-neutral-900">{title}</h4>
-      {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
+) : isMobile ? (
+  <article
+    class:list={[
+      "w-full max-w-80 p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
     </div>
-    <div class="rounded-xl border border-neutral-200 p-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="flex h-8 w-12 items-center justify-center rounded-md border border-neutral-200 bg-white text-xs font-bold italic text-brand-700">VISA</div>
-        <div>
-          <div class="body-sm font-medium text-neutral-900">Visa ending in 1234</div>
-          <div class="body-xs text-neutral-500">Expiry 06/2026 • billing@untitledui.com</div>
-        </div>
+    <div class="flex items-start gap-3 min-w-0">
+      <svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true">
+        <path
+          d="M9 3.5h15.5L33 12v24.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-31a2 2 0 0 1 2-2Z"
+          fill="#ffffff"
+          stroke="#d5d7da"
+          stroke-width="1.5"
+        />
+        <path
+          d="M24.5 3.5V10a2 2 0 0 0 2 2H33"
+          fill="none"
+          stroke="#d5d7da"
+          stroke-width="1.5"
+        />
+        <rect x="1" y="18" width="26" height="14" rx="2" fill="#dc2626" />
+        <text
+          x="14"
+          y="28"
+          text-anchor="middle"
+          fill="#ffffff"
+          font-size="9"
+          font-weight="700"
+          font-family="Inter, sans-serif"
+        >
+          PDF
+        </text>
+      </svg>
+      <div class="flex flex-col min-w-0">
+        <span class="text-sm font-medium text-neutral-700 leading-5 truncate">{fileName}</span>
+        <span class="text-sm text-neutral-600 leading-5">{fileSize}</span>
       </div>
-      <Button variant="secondary" size="sm">{primaryLabel || "Edit"}</Button>
+    </div>
+    <div class="flex flex-col gap-3">
+      {primaryLabel && (
+        <Button variant="primary" size="sm" href={primaryHref} class="w-full">
+          {primaryLabel}
+        </Button>
+      )}
+      {secondaryLabel && (
+        <Button variant="secondary" size="sm" href={secondaryHref} class="w-full">
+          {secondaryLabel}
+        </Button>
+      )}
     </div>
   </article>
 ) : (
-  <article class:list={["rounded-xl border border-neutral-200 bg-white p-6 shadow-xs", className]}>
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-start gap-3.5 min-w-0">
-        <span class="featured-icon shrink-0">
-          <Icon name="files/files-06" size="sm" />
-        </span>
-        <div class="min-w-0">
-          <h4 class="body-md font-semibold text-neutral-900">{title}</h4>
-          {description && <p class="mt-0.5 body-sm text-neutral-600">{description}</p>}
+  <article
+    class:list={[
+      "w-full p-6 bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col gap-5",
+      className,
+    ]}
+  >
+    <div class="flex flex-col gap-0.5">
+      <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+      {description && <p class="text-sm text-neutral-600 leading-5">{description}</p>}
+    </div>
+    <div class="p-4 bg-white rounded-lg border border-neutral-200 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true">
+          <path
+            d="M9 3.5h15.5L33 12v24.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-31a2 2 0 0 1 2-2Z"
+            fill="#ffffff"
+            stroke="#d5d7da"
+            stroke-width="1.5"
+          />
+          <path
+            d="M24.5 3.5V10a2 2 0 0 0 2 2H33"
+            fill="none"
+            stroke="#d5d7da"
+            stroke-width="1.5"
+          />
+          <rect x="1" y="18" width="26" height="14" rx="2" fill="#dc2626" />
+          <text
+            x="14"
+            y="28"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-size="9"
+            font-weight="700"
+            font-family="Inter, sans-serif"
+          >
+            PDF
+          </text>
+        </svg>
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-medium text-neutral-700 leading-5 truncate">{fileName}</span>
+          <span class="text-sm text-neutral-600 leading-5">{fileSize}</span>
         </div>
       </div>
-      <div class="flex shrink-0 items-center gap-2">
-        {secondaryLabel && <Button variant="secondary" size="sm">{secondaryLabel}</Button>}
-        {primaryLabel && <Button variant="primary" size="sm">{primaryLabel}</Button>}
+      <div class="flex items-center gap-3 shrink-0">
+        {secondaryLabel && (
+          <Button variant="secondary" size="sm" href={secondaryHref}>
+            {secondaryLabel}
+          </Button>
+        )}
+        {primaryLabel && (
+          <Button variant="primary" size="sm" href={primaryHref}>
+            {primaryLabel}
+          </Button>
+        )}
       </div>
     </div>
   </article>

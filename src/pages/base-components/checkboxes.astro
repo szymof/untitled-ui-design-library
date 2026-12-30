@@ -1,54 +1,600 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Checkbox from "@/components/base/Checkbox.astro";
 import Radio from "@/components/base/Radio.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "checkboxes")!;
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find(
+  (i) => i.id === "checkboxes"
+)!;
+
+const sizes = ["sm", "md"] as const;
+
+const stateRows = [
+  { id: "default", label: "Default", stateClass: "", disabled: false },
+  { id: "hover", label: "Hover", stateClass: "is-hover", disabled: false },
+  { id: "focused", label: "Focused", stateClass: "is-focused", disabled: false },
+  { id: "disabled", label: "Disabled", stateClass: "", disabled: true },
+] as const;
+
+const combineClasses = (...parts: (string | false | undefined)[]) =>
+  parts.filter(Boolean).join(" ");
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Semantyczne pola wyboru Checkbox (unchecked, checked, indeterminate) i Radio w rozmiarach sm i md."
->
-  <ComponentPreview title="Checkboxes">
-    <div class="grid gap-6 sm:grid-cols-2">
-      <div class="space-y-4">
-        <Checkbox size="sm" label="Remember me" description="Save my login details for next time." />
-        <Checkbox size="sm" checked label="Checked sm" />
-        <Checkbox size="sm" indeterminate label="Indeterminate sm" />
-        <Checkbox size="sm" disabled label="Disabled sm" />
-      </div>
-      <div class="space-y-4">
-        <Checkbox size="md" label="Remember me (md)" description="Save my login details for next time." />
-        <Checkbox size="md" checked label="Checked md" />
-        <Checkbox size="md" disabled checked label="Disabled checked md" />
-      </div>
-    </div>
-  </ComponentPreview>
+    title={item.label}
+    group="Base components"
+    description="Checkboxes allow users to select one or more items from a set, while radio buttons allow users to select just one option from a set. Both can also be used to turn an option on or off."
+  >
+    <div class="flex flex-col gap-6 w-full max-w-[1440px] min-w-0">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Checkbox &amp; Radio variants</h2>
 
-  <ComponentPreview title="Radio Buttons">
-    <div class="grid gap-6 sm:grid-cols-2">
-      <div class="space-y-3">
-        <Radio name="demo-radio-sm" value="1" size="sm" checked label="Option A (sm)" />
-        <Radio name="demo-radio-sm" value="2" size="sm" label="Option B (sm)" />
-        <Radio name="demo-radio-sm" value="3" size="sm" disabled label="Disabled (sm)" />
-      </div>
-      <div class="space-y-3">
-        <Radio name="demo-radio-md" value="1" size="md" checked label="Option A (md)" description="Helper text for radio option." />
-        <Radio name="demo-radio-md" value="2" size="md" label="Option B (md)" />
-      </div>
+      <!-- 1. Checkbox (base) -->
+      <section
+        id="group-checkbox-base"
+        aria-labelledby="heading-checkbox-base"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+      >
+        <h3 id="heading-checkbox-base" class="text-lg font-semibold text-neutral-900">
+          Checkbox (base)
+        </h3>
+
+        <div class="overflow-x-auto min-w-0">
+          <div class="flex flex-col min-w-[320px]">
+            <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 px-1.5 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm (16px)
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md (20px)
+              </span>
+            </div>
+
+            {stateRows.map((row, idx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 py-3 px-1.5",
+                  idx < stateRows.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex items-center gap-4">
+                    <Checkbox
+                      size={size}
+                      disabled={row.disabled}
+                      ariaLabel={`Checkbox ${size} ${row.label} unchecked`}
+                      inputClass={row.stateClass}
+                    />
+                    <Checkbox
+                      size={size}
+                      checked
+                      disabled={row.disabled}
+                      ariaLabel={`Checkbox ${size} ${row.label} checked`}
+                      inputClass={combineClasses("is-checked", row.stateClass)}
+                    />
+                    <Checkbox
+                      size={size}
+                      indeterminate
+                      disabled={row.disabled}
+                      ariaLabel={`Checkbox ${size} ${row.label} indeterminate`}
+                      inputClass={row.stateClass}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="demo-checkbox-base"
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 min-w-0"
+        >
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">Click or Tab to test states</span>
+            </div>
+            <p
+              id="status-checkbox-base"
+              role="status"
+              aria-live="polite"
+              class="text-xs font-medium text-neutral-600"
+            >
+              State: 1 checked, 1 indeterminate
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <Checkbox size="md" ariaLabel="Demo unchecked checkbox" />
+            <Checkbox
+              size="md"
+              checked
+              ariaLabel="Demo checked checkbox"
+            />
+            <Checkbox
+              size="md"
+              indeterminate
+              ariaLabel="Demo indeterminate checkbox"
+            />
+            <Checkbox size="md" disabled ariaLabel="Demo disabled checkbox" />
+            <button
+              type="button"
+              id="reset-checkbox-base"
+              class="btn btn-secondary btn-sm whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Radio (base) -->
+      <section
+        id="group-radio-base"
+        aria-labelledby="heading-radio-base"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+      >
+        <h3 id="heading-radio-base" class="text-lg font-semibold text-neutral-900">
+          Radio (base)
+        </h3>
+
+        <div class="overflow-x-auto min-w-0">
+          <div class="flex flex-col min-w-[320px]">
+            <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 px-1.5 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm (16px)
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md (20px)
+              </span>
+            </div>
+
+            {stateRows.map((row, idx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 py-3 px-1.5",
+                  idx < stateRows.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex items-center gap-4">
+                    <Radio
+                      name={`matrix-radio-base-${size}-${row.id}`}
+                      value="false"
+                      size={size}
+                      disabled={row.disabled}
+                      ariaLabel={`Radio ${size} ${row.label} False`}
+                      inputClass={row.stateClass}
+                    />
+                    <Radio
+                      name={`matrix-radio-base-${size}-${row.id}`}
+                      value="true"
+                      size={size}
+                      checked
+                      disabled={row.disabled}
+                      ariaLabel={`Radio ${size} ${row.label} True`}
+                      inputClass={combineClasses("is-checked", row.stateClass)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="demo-radio-base"
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 min-w-0"
+        >
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">Select an option or Tab to focus</span>
+            </div>
+            <p
+              id="status-radio-base"
+              role="status"
+              aria-live="polite"
+              class="text-xs font-medium text-neutral-600"
+            >
+              Selected: Option 1
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <Radio
+              name="demo-radio-base"
+              value="Option 1"
+              size="md"
+              checked
+              ariaLabel="Demo radio option 1"
+            />
+            <Radio
+              name="demo-radio-base"
+              value="Option 2"
+              size="md"
+              ariaLabel="Demo radio option 2"
+            />
+            <Radio
+              name="demo-radio-base-disabled"
+              value="disabled"
+              size="md"
+              disabled
+              ariaLabel="Demo disabled radio"
+            />
+            <button
+              type="button"
+              id="reset-radio-base"
+              class="btn btn-secondary btn-sm whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Checkbox with text -->
+      <section
+        id="group-checkbox-text"
+        aria-labelledby="heading-checkbox-text"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+      >
+        <h3 id="heading-checkbox-text" class="text-lg font-semibold text-neutral-900">
+          Checkbox with text
+        </h3>
+
+        <div class="overflow-x-auto min-w-0">
+          <div class="flex flex-col min-w-[480px]">
+            <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 px-1.5 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md
+              </span>
+            </div>
+
+            {stateRows.map((row, idx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-start gap-4 sm:gap-6 py-3.5 px-1.5",
+                  idx < stateRows.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500 pt-1">{row.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex flex-col gap-3 min-w-0">
+                    <Checkbox
+                      size={size}
+                      disabled={row.disabled}
+                      label="Remember me"
+                      description="Save my login details for next time."
+                      inputClass={row.stateClass}
+                    />
+                    <Checkbox
+                      size={size}
+                      checked
+                      disabled={row.disabled}
+                      label="Remember me"
+                      description="Save my login details for next time."
+                      inputClass={combineClasses("is-checked", row.stateClass)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="demo-checkbox-text"
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 min-w-0"
+        >
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">
+                Interactive checkbox with label &amp; supporting text
+              </span>
+            </div>
+            <p
+              id="status-checkbox-text"
+              role="status"
+              aria-live="polite"
+              class="text-xs font-medium text-neutral-600"
+            >
+              Remember me: Checked
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-6">
+            <Checkbox
+              id="demo-chk-text-remember"
+              size="md"
+              checked
+              label="Remember me"
+              description="Save my login details for next time."
+            />
+            <Checkbox
+              size="md"
+              disabled
+              label="Disabled option"
+              description="Cannot be changed."
+            />
+            <button
+              type="button"
+              id="reset-checkbox-text"
+              class="btn btn-secondary btn-sm whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Radio with text -->
+      <section
+        id="group-radio-text"
+        aria-labelledby="heading-radio-text"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+      >
+        <h3 id="heading-radio-text" class="text-lg font-semibold text-neutral-900">
+          Radio with text
+        </h3>
+
+        <div class="overflow-x-auto min-w-0">
+          <div class="flex flex-col min-w-[480px]">
+            <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 px-1.5 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md
+              </span>
+            </div>
+
+            {stateRows.map((row, idx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-start gap-4 sm:gap-6 py-3.5 px-1.5",
+                  idx < stateRows.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500 pt-1">{row.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex flex-col gap-3 min-w-0">
+                    <Radio
+                      name={`matrix-radio-text-${size}-${row.id}`}
+                      value="false"
+                      size={size}
+                      disabled={row.disabled}
+                      label="Remember me"
+                      description="Save my login details for next time."
+                      inputClass={row.stateClass}
+                    />
+                    <Radio
+                      name={`matrix-radio-text-${size}-${row.id}`}
+                      value="true"
+                      size={size}
+                      checked
+                      disabled={row.disabled}
+                      label="Remember me"
+                      description="Save my login details for next time."
+                      inputClass={combineClasses("is-checked", row.stateClass)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="demo-radio-text"
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 min-w-0"
+        >
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">
+                Interactive radio with label &amp; supporting text
+              </span>
+            </div>
+            <p
+              id="status-radio-text"
+              role="status"
+              aria-live="polite"
+              class="text-xs font-medium text-neutral-600"
+            >
+              Selected: Remember me
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-6">
+            <Radio
+              name="demo-radio-text"
+              value="Remember me"
+              size="md"
+              checked
+              label="Remember me"
+              description="Save my login details for next time."
+            />
+            <Radio
+              name="demo-radio-text"
+              value="Ask every time"
+              size="md"
+              label="Ask every time"
+              description="Require login on each session."
+            />
+            <button
+              type="button"
+              id="reset-radio-text"
+              class="btn btn-secondary btn-sm whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>
 
 <script>
-  document.querySelectorAll<HTMLInputElement>('input[data-indeterminate="true"]').forEach((el) => {
-    el.indeterminate = true;
+  const setIndeterminate = (el: HTMLInputElement, value: boolean) => {
+    el.indeterminate = value;
+    if (value) {
+      el.checked = false;
+      el.dataset.indeterminate = "true";
+      el.setAttribute("aria-checked", "mixed");
+      el.classList.add("is-indeterminate");
+      el.classList.remove("is-checked");
+    } else {
+      delete el.dataset.indeterminate;
+      if (el.getAttribute("aria-checked") === "mixed") {
+        el.removeAttribute("aria-checked");
+      }
+      el.classList.remove("is-indeterminate");
+    }
+  };
+
+  // Initialize all indeterminate checkboxes (both matrix and working examples)
+  document.querySelectorAll<HTMLInputElement>('input[type="checkbox"][data-indeterminate="true"]').forEach((el) => {
+    setIndeterminate(el, true);
   });
+
+  // Keep preview classes in sync when interactive users toggle controls in matrices or demos
+  document.querySelectorAll<HTMLInputElement>("input.checkbox-input").forEach((el) => {
+    el.addEventListener("change", () => {
+      if (!el.indeterminate) {
+        setIndeterminate(el, false);
+      }
+      el.classList.toggle("is-checked", el.checked);
+    });
+  });
+
+  document.querySelectorAll<HTMLInputElement>("input.radio-input").forEach((el) => {
+    el.addEventListener("change", () => {
+      if (!el.name) return;
+      document
+        .querySelectorAll<HTMLInputElement>(`input.radio-input[name="${CSS.escape(el.name)}"]`)
+        .forEach((peer) => {
+          peer.classList.toggle("is-checked", peer.checked);
+        });
+    });
+  });
+
+  // 1. Working example: Checkbox (base)
+  const chkBaseWrap = document.getElementById("demo-checkbox-base");
+  const chkBaseStatus = document.getElementById("status-checkbox-base");
+  const chkBaseReset = document.getElementById("reset-checkbox-base");
+  if (chkBaseWrap && chkBaseStatus) {
+    const inputs = Array.from(
+      chkBaseWrap.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:not(:disabled)')
+    );
+    const updateStatus = () => {
+      const checkedCount = inputs.filter((i) => !i.indeterminate && i.checked).length;
+      const indetCount = inputs.filter((i) => i.indeterminate).length;
+      chkBaseStatus.textContent = `State: ${checkedCount} checked, ${indetCount} indeterminate`;
+    };
+    inputs.forEach((i) => i.addEventListener("change", updateStatus));
+    chkBaseReset?.addEventListener("click", () => {
+      inputs.forEach((el, idx) => {
+        if (idx === 0) {
+          setIndeterminate(el, false);
+          el.checked = false;
+          el.classList.remove("is-checked");
+        } else if (idx === 1) {
+          setIndeterminate(el, false);
+          el.checked = true;
+          el.classList.add("is-checked");
+        } else if (idx === 2) {
+          setIndeterminate(el, true);
+        }
+      });
+      updateStatus();
+    });
+    updateStatus();
+  }
+
+  // 2. Working example: Radio (base)
+  const radBaseWrap = document.getElementById("demo-radio-base");
+  const radBaseStatus = document.getElementById("status-radio-base");
+  const radBaseReset = document.getElementById("reset-radio-base");
+  if (radBaseWrap && radBaseStatus) {
+    const inputs = Array.from(
+      radBaseWrap.querySelectorAll<HTMLInputElement>('input[type="radio"][name="demo-radio-base"]')
+    );
+    const updateStatus = () => {
+      const selected = inputs.find((i) => i.checked);
+      radBaseStatus.textContent = `Selected: ${selected?.value ?? "None"}`;
+    };
+    inputs.forEach((i) => i.addEventListener("change", updateStatus));
+    radBaseReset?.addEventListener("click", () => {
+      inputs.forEach((el, idx) => {
+        el.checked = idx === 0;
+        el.classList.toggle("is-checked", el.checked);
+      });
+      updateStatus();
+    });
+  }
+
+  // 3. Working example: Checkbox with text
+  const chkTextInput = document.getElementById("demo-chk-text-remember") as HTMLInputElement | null;
+  const chkTextStatus = document.getElementById("status-checkbox-text");
+  const chkTextReset = document.getElementById("reset-checkbox-text");
+  if (chkTextInput && chkTextStatus) {
+    const updateStatus = () => {
+      chkTextStatus.textContent = `Remember me: ${chkTextInput.checked ? "Checked" : "Unchecked"}`;
+    };
+    chkTextInput.addEventListener("change", updateStatus);
+    chkTextReset?.addEventListener("click", () => {
+      chkTextInput.checked = true;
+      chkTextInput.classList.add("is-checked");
+      updateStatus();
+    });
+  }
+
+  // 4. Working example: Radio with text
+  const radTextWrap = document.getElementById("demo-radio-text");
+  const radTextStatus = document.getElementById("status-radio-text");
+  const radTextReset = document.getElementById("reset-radio-text");
+  if (radTextWrap && radTextStatus) {
+    const inputs = Array.from(
+      radTextWrap.querySelectorAll<HTMLInputElement>('input[type="radio"][name="demo-radio-text"]')
+    );
+    const updateStatus = () => {
+      const selected = inputs.find((i) => i.checked);
+      radTextStatus.textContent = `Selected: ${selected?.value ?? "None"}`;
+    };
+    inputs.forEach((i) => i.addEventListener("change", updateStatus));
+    radTextReset?.addEventListener("click", () => {
+      inputs.forEach((el, idx) => {
+        el.checked = idx === 0;
+        el.classList.toggle("is-checked", el.checked);
+      });
+      updateStatus();
+    });
+  }
 </script>

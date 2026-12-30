@@ -7,74 +7,883 @@ import Avatar from "@/components/base/Avatar.astro";
 import AvatarGroup from "@/components/base/AvatarGroup.astro";
 import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
 import { NAV_GROUPS } from "@/data/navigation";
-import { getPublicAssetList } from "@/utils/assets";
 
-const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "avatars")!;
-const userFiles = getPublicAssetList("assets/avatars-users");
-const sizes = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
-const sampleAvatars = userFiles.slice(0, 6).map((f, i) => ({
-  src: `/assets/avatars-users/${f}`,
-  alt: `User ${i + 1}`,
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find(
+  (i) => i.id === "avatars"
+)!;
+
+interface AvatarUser {
+  file: string;
+  name: string;
+  photographer: string;
+}
+
+const AVATAR_USERS: AvatarUser[] = [
+  { file: "Image.jpg", name: "Olivia Rhye", photographer: "Aiony Haust" },
+  { file: "Image-1.jpg", name: "Phoenix Baker", photographer: "Diana Simumpan" },
+  { file: "Image-2.jpg", name: "Lana Steiner", photographer: "Anna Nekrash." },
+  { file: "Image-3.jpg", name: "Demi Wilkinson", photographer: "Jessica Felicio" },
+  { file: "Image-4.jpg", name: "Candice Wu", photographer: "Aiony Haust" },
+  { file: "Image-5.jpg", name: "Natali Craig", photographer: "Joe Gardner" },
+  { file: "Image-6.jpg", name: "Drew Cano", photographer: "Andrea Piacquad." },
+  { file: "Image-7.jpg", name: "Orlando Diggs", photographer: "Andrew Davie" },
+  { file: "Image-8.jpg", name: "Andi Lane", photographer: "Artem Podrez" },
+  { file: "Image-9.jpg", name: "Kate Morrison", photographer: "Maryia Plashchy." },
+  { file: "Image-10.jpg", name: "Koray Okumus", photographer: "Leilani Angel" },
+  { file: "Image-11.jpg", name: "Ava Wright", photographer: "Edmond Dantès" },
+  { file: "Image-12.jpg", name: "Eve Leroy", photographer: "Ussama Azam" },
+  { file: "Image-13.jpg", name: "Zahir Mays", photographer: "Zen Chung" },
+];
+
+const avatarSizes = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
+const profileSizes = ["xl", "2xl", "3xl"] as const;
+const groupSizes = ["xs", "sm", "md"] as const;
+const labelGroupSizes = ["sm", "md", "lg"] as const;
+const statusOptions = [
+  { id: "online", label: "Online" },
+  { id: "offline", label: "Offline" },
+  { id: "company", label: "Company" },
+  { id: "verified", label: "Verified" },
+] as const;
+
+const groupAvatars = AVATAR_USERS.slice(0, 5).map((u) => ({
+  src: `/assets/avatars-users/${u.file}`,
+  alt: u.name,
 }));
+
+const demoGroupInitial = AVATAR_USERS.slice(0, 4).map((u) => ({
+  src: `/assets/avatars-users/${u.file}`,
+  alt: u.name,
+}));
+
+const demoGroupPool = AVATAR_USERS.slice(4).map((u) => ({
+  src: `/assets/avatars-users/${u.file}`,
+  alt: u.name,
+}));
+
+const demoBtnBase =
+  "inline-flex items-center justify-center rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:focus-ring cursor-pointer";
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Awatary, grupy nakładane z licznikiem, etykiety użytkowników oraz katalog zdjęć."
-  tabs={item.tabs}
->
-  <div id="panel-avatars" role="tabpanel" aria-labelledby="tab-avatars" class="divide-y divide-neutral-200">
-    <ComponentPreview title="Sizes & Variants (Image, Initials, Placeholder)">
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center gap-4">
-          {sizes.map((s) => (
-            <Avatar src="/assets/avatars-users/Image-1.jpg" alt="Olivia Rhye" size={s} status="online" />
-          ))}
+    title={item.label}
+    group="Base Components"
+    description="Avatars, status indicators, stacked avatar groups with counters, label groups, and the curated user portrait library."
+    tabs={item.tabs}
+    tablistLabel="Avatar documentation tabs"
+  >
+    <!-- Tab 1: Avatars -->
+    <div id="panel-avatars" role="tabpanel" aria-labelledby="tab-avatars" class="flex flex-col gap-6">
+      <!-- Card 1: Status & indicators -->
+      <section class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6 min-w-0">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-lg font-semibold text-neutral-900">Status &amp; indicators</h2>
+          <p class="text-sm text-neutral-600">
+            Presence dots, company badges, verification marks, and notification counters.
+          </p>
         </div>
-        <div class="flex flex-wrap items-center gap-4">
-          {sizes.map((s) => (
-            <Avatar initials="OR" size={s} status="verified" />
-          ))}
-        </div>
-        <div class="flex flex-wrap items-center gap-4">
-          {sizes.map((s) => (
-            <Avatar size={s} />
-          ))}
-        </div>
-      </div>
-    </ComponentPreview>
 
-    <ComponentPreview title="Avatar Label Groups & Avatar Groups">
-      <div class="flex flex-wrap items-center justify-between gap-6">
-        <AvatarLabelGroup
-          name="Olivia Rhye"
-          subtitle="olivia@untitledui.com"
-          src="/assets/avatars-users/Image-1.jpg"
-          size="md"
-          status="online"
-        />
-        <AvatarGroup items={sampleAvatars} size="sm" max={4} overflowCount={5} showAddButton />
-      </div>
-    </ComponentPreview>
-  </div>
-
-  <div id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
-    <ComponentPreview title={`Users Assets (${userFiles.length})`}>
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-7">
-        {userFiles.map((file) => (
-          <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 shadow-xs">
-            <Avatar src={`/assets/avatars-users/${file}`} alt={file} size="xl" />
-            <span class="w-full truncate text-center body-xs text-neutral-600">{file}</span>
+        <div class="flex flex-col">
+          <div class="hidden sm:grid sm:grid-cols-5 items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Offline</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Online</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Company</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Verified</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Count</span>
           </div>
-        ))}
-      </div>
-    </ComponentPreview>
-  </div>
 
-  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
-    <LegacyNotes file="base-components/avatars.notes.html" />
-  </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 items-center gap-x-4 gap-y-5 sm:gap-6 py-4">
+            <div class="flex flex-col sm:block items-start gap-1.5">
+              <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Offline</span>
+              <span
+                role="img"
+                class="size-3.5 rounded-full bg-neutral-300 ring-2 ring-white inline-block"
+                aria-label="Offline status"
+              ></span>
+            </div>
+            <div class="flex flex-col sm:block items-start gap-1.5">
+              <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Online</span>
+              <span
+                role="img"
+                class="size-3.5 rounded-full bg-success-500 ring-2 ring-white inline-block"
+                aria-label="Online status"
+              ></span>
+            </div>
+            <div class="flex flex-col sm:block items-start gap-1.5">
+              <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Company</span>
+              <span
+                role="img"
+                class="size-5 rounded-full bg-brand-600 ring-2 ring-white inline-flex items-center justify-center text-white text-[10px] font-bold"
+                aria-label="Company badge"
+              >
+                <span aria-hidden="true">U</span>
+              </span>
+            </div>
+            <div class="flex flex-col sm:block items-start gap-1.5">
+              <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Verified</span>
+              <span role="img" class="inline-flex items-center justify-center" aria-label="Verified badge">
+                <svg class="size-5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z" fill="#1570EF" />
+                  <path d="M5.5 8.2L7.2 9.9L10.7 6.4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <div class="flex flex-col sm:block items-start gap-1.5">
+              <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Count</span>
+              <span
+                class="size-5 rounded-full bg-error-600 ring-2 ring-white inline-flex items-center justify-center text-white text-[11px] font-semibold"
+                aria-label="8 notifications"
+              >
+                8
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3 min-w-0"
+          data-demo-status-root="indicators"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Switch live status &amp; verification badge</span>
+              </div>
+              <p
+                id="status-indicators-readout"
+                role="status"
+                aria-live="polite"
+                class="text-xs font-medium text-neutral-600"
+              >
+                Active indicator: Online
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Switch avatar status indicator">
+                {statusOptions.map((opt, idx) => (
+                  <button
+                    type="button"
+                    data-status-choice={opt.id}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                    class:list={[
+                      demoBtnBase,
+                      idx === 0
+                        ? "border-brand-300 bg-brand-50 text-brand-700"
+                        : "border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+                    ]}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex items-center gap-3" data-demo-avatars>
+                <Avatar src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" size="md" status="online" />
+                <Avatar initials="PB" size="md" status="online" />
+                <Avatar size="md" status="online" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Avatar label groups -->
+      <section class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6 min-w-0">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-lg font-semibold text-neutral-900">Avatar label groups</h2>
+          <p class="text-sm text-neutral-600">
+            Paired avatars with user name and email across small, medium, and large scales.
+          </p>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="hidden sm:grid sm:grid-cols-3 items-center gap-6 pb-2 border-b border-neutral-200">
+            {labelGroupSizes.map((s) => (
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{s}</span>
+            ))}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 items-start sm:items-center gap-5 sm:gap-6 py-4">
+            {labelGroupSizes.map((s) => (
+              <div class="flex flex-col items-start gap-1.5 min-w-0">
+                <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">{s}</span>
+                <AvatarLabelGroup
+                  name="Olivia Rhye"
+                  subtitle="olivia@untitledui.com"
+                  src="/assets/avatars-users/Image.jpg"
+                  size={s}
+                  status="online"
+                  class="max-w-full"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3 min-w-0"
+          data-demo-status-root="label-group"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">User profile row with live status badge</span>
+              </div>
+              <p
+                id="status-label-group-readout"
+                role="status"
+                aria-live="polite"
+                class="text-xs font-medium text-neutral-600"
+              >
+                Candice Wu status: Online
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Switch Candice Wu status">
+                {statusOptions.map((opt, idx) => (
+                  <button
+                    type="button"
+                    data-status-choice={opt.id}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                    class:list={[
+                      demoBtnBase,
+                      idx === 0
+                        ? "border-brand-300 bg-brand-50 text-brand-700"
+                        : "border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+                    ]}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
+              <div data-demo-avatars>
+                <AvatarLabelGroup
+                  name="Candice Wu"
+                  subtitle="candice@untitledui.com"
+                  src="/assets/avatars-users/Image-4.jpg"
+                  size="md"
+                  status="online"
+                  class="max-w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Avatars (xs – 2xl) -->
+      <section class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6 min-w-0">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-lg font-semibold text-neutral-900">Avatars (xs – 2xl)</h2>
+          <p class="text-sm text-neutral-600">
+            Core avatar sizes across photo, placeholder icon, and initials fallbacks with online status dot.
+          </p>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="hidden sm:grid sm:grid-cols-[100px_repeat(6,minmax(0,1fr))] items-center gap-4 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Type</span>
+            {avatarSizes.map((s) => (
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{s}</span>
+            ))}
+          </div>
+
+          <!-- Row: Image -->
+          <div class="grid grid-cols-1 sm:grid-cols-[100px_repeat(6,minmax(0,1fr))] items-start sm:items-center gap-3 sm:gap-4 py-3 border-b border-neutral-100">
+            <span class="w-24 text-xs font-medium text-neutral-500">Image</span>
+            <div class="flex flex-wrap items-center gap-4 sm:contents">
+              {avatarSizes.map((s) => (
+                <div class="flex flex-col items-center gap-1 sm:block">
+                  <Avatar src="/assets/avatars-users/Image.jpg" alt={`Olivia Rhye (${s})`} size={s} status="online" />
+                  <span class="sm:hidden text-[10px] font-medium uppercase text-neutral-400">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Row: Placeholder -->
+          <div class="grid grid-cols-1 sm:grid-cols-[100px_repeat(6,minmax(0,1fr))] items-start sm:items-center gap-3 sm:gap-4 py-3 border-b border-neutral-100">
+            <span class="w-24 text-xs font-medium text-neutral-500">Placeholder</span>
+            <div class="flex flex-wrap items-center gap-4 sm:contents">
+              {avatarSizes.map((s) => (
+                <div class="flex flex-col items-center gap-1 sm:block">
+                  <Avatar size={s} status="online" />
+                  <span class="sm:hidden text-[10px] font-medium uppercase text-neutral-400">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Row: Initials -->
+          <div class="grid grid-cols-1 sm:grid-cols-[100px_repeat(6,minmax(0,1fr))] items-start sm:items-center gap-3 sm:gap-4 py-3">
+            <span class="w-24 text-xs font-medium text-neutral-500">Initials</span>
+            <div class="flex flex-wrap items-center gap-4 sm:contents">
+              {avatarSizes.map((s) => (
+                <div class="flex flex-col items-center gap-1 sm:block">
+                  <Avatar initials="OR" size={s} status="online" />
+                  <span class="sm:hidden text-[10px] font-medium uppercase text-neutral-400">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3 min-w-0"
+          data-demo-status-root="sizes"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Preview image, placeholder &amp; initials with any status</span>
+              </div>
+              <p
+                id="status-sizes-readout"
+                role="status"
+                aria-live="polite"
+                class="text-xs font-medium text-neutral-600"
+              >
+                Status: Online · Size: lg
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Switch demo avatar size">
+                {avatarSizes.map((s) => (
+                  <button
+                    type="button"
+                    data-size-choice={s}
+                    aria-pressed={s === "lg" ? "true" : "false"}
+                    class:list={[
+                      demoBtnBase,
+                      s === "lg"
+                        ? "border-brand-300 bg-brand-50 text-brand-700"
+                        : "border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+                    ]}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Switch demo avatar status">
+                {statusOptions.map((opt, idx) => (
+                  <button
+                    type="button"
+                    data-status-choice={opt.id}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                    class:list={[
+                      demoBtnBase,
+                      idx === 0
+                        ? "border-brand-300 bg-brand-50 text-brand-700"
+                        : "border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+                    ]}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1 min-h-16" data-demo-avatars>
+            <Avatar src="/assets/avatars-users/Image-3.jpg" alt="Demi Wilkinson" size="lg" status="online" />
+            <Avatar size="lg" status="online" />
+            <Avatar initials="DW" size="lg" status="online" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 4: Avatar groups (stacked) -->
+      <section class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6 min-w-0">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-lg font-semibold text-neutral-900">Avatar groups (stacked)</h2>
+          <p class="text-sm text-neutral-600">
+            Overlapping team member stacks with overflow counters and an add-user action button.
+          </p>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="hidden sm:grid sm:grid-cols-[100px_1fr] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Stacked avatars + counter + add action
+            </span>
+          </div>
+
+          {groupSizes.map((s) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[100px_1fr] items-start sm:items-center gap-2.5 sm:gap-6 py-3 border-b border-neutral-100 last:border-b-0">
+              <span class="w-24 text-xs font-medium text-neutral-500">{s}</span>
+              <div class="max-w-full overflow-x-auto py-1 -my-1 px-0.5 -mx-0.5">
+                <AvatarGroup
+                  items={groupAvatars}
+                  size={s}
+                  max={5}
+                  overflowCount={5}
+                  showAddButton
+                  addLabel={`Add user to ${s} group`}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3 min-w-0"
+          data-demo-avatar-group
+          data-pool={JSON.stringify(demoGroupPool)}
+          data-initial-count="5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Click + to add a user and increment the counter</span>
+              </div>
+              <p
+                id="avatar-group-readout"
+                role="status"
+                aria-live="polite"
+                class="text-xs font-medium text-neutral-600"
+              >
+                4 shown · +5 counter
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 max-w-full min-w-0">
+              <div class="max-w-full overflow-x-auto py-1 -my-1 px-0.5 -mx-0.5">
+                <AvatarGroup
+                  items={demoGroupInitial}
+                  size="md"
+                  max={4}
+                  overflowCount={5}
+                  showAddButton
+                  addLabel="Add user to demo group"
+                />
+              </div>
+
+              <button
+                type="button"
+                data-avatar-group-reset
+                class:list={[
+                  demoBtnBase,
+                  "border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+                ]}
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 5: Profile avatars (verified) -->
+      <section class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6 min-w-0">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-lg font-semibold text-neutral-900">Profile avatars (verified)</h2>
+          <p class="text-sm text-neutral-600">
+            Large profile avatars (xl, 2xl, 3xl) with verified badges across image, placeholder, and initials.
+          </p>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="hidden sm:grid sm:grid-cols-[100px_repeat(3,minmax(0,1fr))] items-center gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Type</span>
+            {profileSizes.map((s) => (
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{s}</span>
+            ))}
+          </div>
+
+          <!-- Row: Image -->
+          <div class="grid grid-cols-1 sm:grid-cols-[100px_repeat(3,minmax(0,1fr))] items-start sm:items-center gap-3 sm:gap-6 py-4 border-b border-neutral-100">
+            <span class="w-24 text-xs font-medium text-neutral-500">Image</span>
+            <div class="flex flex-wrap items-center gap-5 sm:contents">
+              {profileSizes.map((s) => (
+                <div class="flex flex-col items-center gap-1 sm:block">
+                  <Avatar src="/assets/avatars-users/Image.jpg" alt={`Olivia Rhye verified (${s})`} size={s} status="verified" />
+                  <span class="sm:hidden text-[10px] font-medium uppercase text-neutral-400">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Row: Placeholder -->
+          <div class="grid grid-cols-1 sm:grid-cols-[100px_repeat(3,minmax(0,1fr))] items-start sm:items-center gap-3 sm:gap-6 py-4 border-b border-neutral-100">
+            <span class="w-24 text-xs font-medium text-neutral-500">Placeholder</span>
+            <div class="flex flex-wrap items-center gap-5 sm:contents">
+              {profileSizes.map((s) => (
+                <div class="flex flex-col items-center gap-1 sm:block">
+                  <Avatar size={s} status="verified" />
+                  <span class="sm:hidden text-[10px] font-medium uppercase text-neutral-400">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Row: Initials -->
+          <div class="grid grid-cols-1 sm:grid-cols-[100px_repeat(3,minmax(0,1fr))] items-start sm:items-center gap-3 sm:gap-6 py-4">
+            <span class="w-24 text-xs font-medium text-neutral-500">Initials</span>
+            <div class="flex flex-wrap items-center gap-5 sm:contents">
+              {profileSizes.map((s) => (
+                <div class="flex flex-col items-center gap-1 sm:block">
+                  <Avatar initials="OR" size={s} status="verified" />
+                  <span class="sm:hidden text-[10px] font-medium uppercase text-neutral-400">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3 min-w-0"
+          data-demo-verified-root
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Toggle verified badge on profile avatars</span>
+              </div>
+              <p
+                id="verified-profile-readout"
+                role="status"
+                aria-live="polite"
+                class="text-xs font-medium text-neutral-600"
+              >
+                Verification badge: Visible
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                data-toggle-verified
+                aria-pressed="true"
+                class:list={[demoBtnBase, "border-brand-300 bg-brand-50 text-brand-700"]}
+              >
+                Verified badge: On
+              </button>
+
+              <div class="flex items-center gap-4" data-demo-avatars>
+                <Avatar src="/assets/avatars-users/Image-5.jpg" alt="Natali Craig" size="xl" status="verified" />
+                <Avatar size="xl" status="verified" />
+                <Avatar initials="NC" size="xl" status="verified" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 2: Users -->
+    <div id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+      <ComponentPreview
+        title={`Avatar users (${AVATAR_USERS.length})`}
+        description="All images are sourced from Unsplash and Pexels and can be used freely for commercial and non-commercial purposes."
+      >
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 2xl:grid-cols-7 gap-4 w-full">
+          {AVATAR_USERS.map((user) => (
+            <div class="flex flex-col gap-2 min-w-0">
+              <img
+                class="w-full aspect-square rounded-xl object-cover border border-black/10"
+                src={`/assets/avatars-users/${user.file}`}
+                alt={user.name}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col min-w-0">
+                <span class="truncate text-neutral-900 text-md font-medium leading-6">{user.name}</span>
+                <span class="truncate text-neutral-600 text-sm font-normal leading-5">{user.photographer}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ComponentPreview>
+    </div>
+
+    <!-- Tab 3: Notes -->
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="base-components/avatars.notes.html" />
+    </div>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  type AvatarStatus = "online" | "offline" | "company" | "verified";
+  type AvatarSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+
+  const STATUS_LABELS: Record<AvatarStatus, string> = {
+    online: "Online",
+    offline: "Offline",
+    company: "Company",
+    verified: "Verified",
+  };
+
+  const ICON_CLASS_MAP: Record<AvatarSize, string> = {
+    "2xs": "size-2.5 text-neutral-500",
+    xs: "size-3.5 text-neutral-500",
+    sm: "size-4 text-neutral-500",
+    md: "size-5 text-neutral-500",
+    lg: "size-6 text-neutral-500",
+    xl: "size-7 text-neutral-500",
+    "2xl": "size-8 text-neutral-500",
+    "3xl": "size-11 text-neutral-500",
+  };
+
+  const COMPANY_CLASS_MAP: Record<AvatarSize, string> = {
+    "2xs": "-right-0.5 -bottom-0.5 size-2 text-[5px] ring-1",
+    xs: "-right-0.5 -bottom-0.5 size-2.5 text-[6px] ring-1",
+    sm: "-right-0.5 -bottom-0.5 size-3 text-[7px] ring-1",
+    md: "-right-px -bottom-px size-4 text-[9px] ring-2",
+    lg: "-right-px -bottom-px size-4.5 text-[10px] ring-2",
+    xl: "-right-px -bottom-px size-5 text-[10px] ring-2",
+    "2xl": "-right-px -bottom-px size-5.5 text-[11px] ring-2",
+    "3xl": "right-0.5 bottom-0.5 size-6 text-xs ring-2",
+  };
+
+  const VERIFIED_SIZE_MAP: Record<AvatarSize, string> = {
+    "2xs": "size-2",
+    xs: "size-2.5",
+    sm: "size-3",
+    md: "size-3.5",
+    lg: "size-4",
+    xl: "size-4",
+    "2xl": "size-4",
+    "3xl": "size-5",
+  };
+
+  const ALL_SIZE_CLASSES: AvatarSize[] = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
+  const ACTIVE_BTN_CLASSES = ["border-brand-300", "bg-brand-50", "text-brand-700"];
+  const IDLE_BTN_CLASSES = [
+    "border-neutral-200",
+    "bg-white",
+    "text-neutral-600",
+    "hover:bg-neutral-100",
+    "hover:text-neutral-900",
+  ];
+
+  function setButtonActive(btn: HTMLButtonElement, active: boolean) {
+    btn.setAttribute("aria-pressed", String(active));
+    ACTIVE_BTN_CLASSES.forEach((cls) => btn.classList.toggle(cls, active));
+    IDLE_BTN_CLASSES.forEach((cls) => btn.classList.toggle(cls, !active));
+  }
+
+  function detectAvatarSize(el: HTMLElement): AvatarSize {
+    for (const s of ALL_SIZE_CLASSES) {
+      if (el.classList.contains(`avatar-${s}`)) return s;
+    }
+    return "md";
+  }
+
+  function createStatusIndicator(status: AvatarStatus, size: AvatarSize): HTMLElement {
+    const span = document.createElement("span");
+    span.setAttribute("role", "img");
+
+    if (status === "online" || status === "offline") {
+      const statusSize = size === "3xl" ? "2xl" : size;
+      span.className = `avatar-status avatar-status-${statusSize} avatar-status-${status}`;
+      span.setAttribute("aria-label", STATUS_LABELS[status]);
+      return span;
+    }
+
+    if (status === "company") {
+      span.className = `absolute rounded-full bg-brand-600 ring-white inline-flex items-center justify-center text-white font-bold leading-none ${COMPANY_CLASS_MAP[size]}`;
+      span.setAttribute("aria-label", "Company badge");
+      const letter = document.createElement("span");
+      letter.setAttribute("aria-hidden", "true");
+      letter.textContent = "U";
+      span.appendChild(letter);
+      return span;
+    }
+
+    const offset = size === "2xs" || size === "xs" || size === "sm" ? " -right-0.5 -bottom-0.5" : "";
+    span.className = `avatar-verified${offset}`;
+    span.setAttribute("aria-label", "Verified");
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", VERIFIED_SIZE_MAP[size]);
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    const star = document.createElementNS(svgNS, "path");
+    star.setAttribute(
+      "d",
+      "M8 0L9.8 1.6L12.2 1.2L13 3.5L15.2 4.5L14.8 6.9L16 9L14.4 10.8L14.8 13.2L12.5 14L11.5 16L9.1 15.6L8 16L6.9 15.6L4.5 16L3.5 14L1.2 13.2L1.6 10.8L0 9L1.2 6.9L0.8 4.5L3 3.5L3.8 1.2L6.2 1.6L8 0Z"
+    );
+    star.setAttribute("fill", "#1570EF");
+
+    const check = document.createElementNS(svgNS, "path");
+    check.setAttribute("d", "M5.5 8.2L7.2 9.9L10.7 6.4");
+    check.setAttribute("stroke", "white");
+    check.setAttribute("stroke-width", "1.5");
+    check.setAttribute("stroke-linecap", "round");
+    check.setAttribute("stroke-linejoin", "round");
+
+    svg.append(star, check);
+    span.appendChild(svg);
+    return span;
+  }
+
+  function applyStatusAndSize(container: HTMLElement, status: AvatarStatus, nextSize?: AvatarSize) {
+    container.querySelectorAll<HTMLElement>(".avatar").forEach((avatar) => {
+      if (nextSize) {
+        ALL_SIZE_CLASSES.forEach((s) => avatar.classList.remove(`avatar-${s}`));
+        avatar.classList.add(`avatar-${nextSize}`);
+        const placeholderIcon = avatar.querySelector<SVGElement>(":scope > svg");
+        if (placeholderIcon) {
+          placeholderIcon.setAttribute("class", `${ICON_CLASS_MAP[nextSize]} inline-block shrink-0`);
+        }
+      }
+
+      const size = nextSize ?? detectAvatarSize(avatar);
+      avatar
+        .querySelectorAll(
+          ":scope > .avatar-status, :scope > .avatar-verified, :scope > [aria-label='Company badge']"
+        )
+        .forEach((node) => node.remove());
+
+      avatar.appendChild(createStatusIndicator(status, size));
+    });
+  }
+
+  // Interactive status switchers (Cards 1, 2, 3)
+  document.querySelectorAll<HTMLElement>("[data-demo-status-root]").forEach((root) => {
+    const mode = root.dataset.demoStatusRoot;
+    const statusButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-status-choice]"));
+    const sizeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-size-choice]"));
+    const avatarsWrap = root.querySelector<HTMLElement>("[data-demo-avatars]");
+    const readout = root.querySelector<HTMLElement>("[role='status']");
+    if (!avatarsWrap) return;
+
+    let currentStatus: AvatarStatus = "online";
+    let currentSize: AvatarSize | undefined = mode === "sizes" ? "lg" : undefined;
+
+    const updateReadout = () => {
+      if (!readout) return;
+      if (mode === "indicators") {
+        readout.textContent = `Active indicator: ${STATUS_LABELS[currentStatus]}`;
+      } else if (mode === "label-group") {
+        readout.textContent = `Candice Wu status: ${STATUS_LABELS[currentStatus]}`;
+      } else if (mode === "sizes" && currentSize) {
+        readout.textContent = `Status: ${STATUS_LABELS[currentStatus]} · Size: ${currentSize}`;
+      }
+    };
+
+    statusButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.statusChoice as AvatarStatus | undefined;
+        if (!chosen) return;
+        currentStatus = chosen;
+        statusButtons.forEach((b) => setButtonActive(b, b === btn));
+        applyStatusAndSize(avatarsWrap, currentStatus, currentSize);
+        updateReadout();
+      });
+    });
+
+    sizeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.sizeChoice as AvatarSize | undefined;
+        if (!chosen) return;
+        currentSize = chosen;
+        sizeButtons.forEach((b) => setButtonActive(b, b === btn));
+        applyStatusAndSize(avatarsWrap, currentStatus, currentSize);
+        updateReadout();
+      });
+    });
+  });
+
+  // Card 4: Interactive stacked AvatarGroup (+ add user & Reset)
+  document.querySelectorAll<HTMLElement>("[data-demo-avatar-group]").forEach((root) => {
+    const groupEl = root.querySelector<HTMLElement>(".avatar-group");
+    const addBtn = root.querySelector<HTMLButtonElement>(".avatar-add-btn");
+    const resetBtn = root.querySelector<HTMLButtonElement>("[data-avatar-group-reset]");
+    const countEl = root.querySelector<HTMLElement>("[data-avatar-group-count]");
+    const readout = root.querySelector<HTMLElement>("[role='status']");
+    if (!groupEl || !addBtn || !countEl) return;
+
+    const pool: { src: string; alt: string }[] = JSON.parse(root.dataset.pool ?? "[]");
+    const initialCount = Number(root.dataset.initialCount ?? "5");
+    const initialShown = groupEl.querySelectorAll(":scope > .avatar:not([data-avatar-group-count])").length;
+
+    let added = 0;
+
+    const updateUI = (lastAdded?: string) => {
+      const count = initialCount + added;
+      const shown = initialShown + added;
+      countEl.textContent = `+${count}`;
+      addBtn.disabled = added >= pool.length;
+      if (addBtn.disabled) {
+        addBtn.classList.add("opacity-50", "cursor-not-allowed");
+      } else {
+        addBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+      if (readout) {
+        readout.textContent = lastAdded
+          ? `Added ${lastAdded} · ${shown} shown · +${count} counter`
+          : `${shown} shown · +${count} counter`;
+      }
+    };
+
+    addBtn.addEventListener("click", () => {
+      if (added >= pool.length) return;
+      const user = pool[added];
+      const avatar = document.createElement("span");
+      avatar.className = "avatar avatar-md";
+      avatar.setAttribute("data-added-avatar", "true");
+
+      const img = document.createElement("img");
+      img.src = user.src;
+      img.alt = user.alt;
+      img.className = "avatar-img";
+      img.loading = "lazy";
+      img.decoding = "async";
+      avatar.appendChild(img);
+
+      groupEl.insertBefore(avatar, countEl);
+      added += 1;
+      updateUI(user.alt);
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      groupEl.querySelectorAll("[data-added-avatar]").forEach((node) => node.remove());
+      added = 0;
+      updateUI();
+    });
+  });
+
+  // Card 5: Toggle verified badge on profile avatars
+  document.querySelectorAll<HTMLElement>("[data-demo-verified-root]").forEach((root) => {
+    const toggleBtn = root.querySelector<HTMLButtonElement>("[data-toggle-verified]");
+    const avatarsWrap = root.querySelector<HTMLElement>("[data-demo-avatars]");
+    const readout = root.querySelector<HTMLElement>("[role='status']");
+    if (!toggleBtn || !avatarsWrap) return;
+
+    let isVerified = true;
+
+    toggleBtn.addEventListener("click", () => {
+      isVerified = !isVerified;
+      setButtonActive(toggleBtn, isVerified);
+      toggleBtn.textContent = `Verified badge: ${isVerified ? "On" : "Off"}`;
+
+      avatarsWrap.querySelectorAll<HTMLElement>(".avatar").forEach((avatar) => {
+        avatar.querySelectorAll(":scope > .avatar-verified").forEach((node) => node.remove());
+        if (isVerified) {
+          avatar.appendChild(createStatusIndicator("verified", detectAvatarSize(avatar)));
+        }
+      });
+
+      if (readout) {
+        readout.textContent = `Verification badge: ${isVerified ? "Visible" : "Hidden"}`;
+      }
+    });
+  });
+</script>

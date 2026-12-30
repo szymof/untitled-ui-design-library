@@ -12,6 +12,27 @@ const defaultLogos = getPublicAssetList("assets/logos/default");
 const badgeLogos = getPublicAssetList("assets/logos/badge");
 const pressLogos = getPublicAssetList("assets/logos-press");
 const total = defaultLogos.length + badgeLogos.length + pressLogos.length;
+
+const PRESS_LABELS: Record<string, string> = {
+  bloomberg: "Bloomberg",
+  "business-insider": "Business Insider",
+  engadget: "Engadget",
+  "fast-company": "Fast Company",
+  forbes: "Forbes",
+  gizmodo: "Gizmodo",
+  techcrunch: "TechCrunch",
+  "the-guardian": "The Guardian",
+  "the-new-york-times": "The New York Times",
+  "the-washington-post": "The Washington Post",
+  wired: "Wired",
+};
+
+function formatPressLabel(slug: string): string {
+  return (
+    PRESS_LABELS[slug] ??
+    slug.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase())
+  );
+}
 ---
 
 <DocsLayout title={item.label} shellOnly>
@@ -22,49 +43,95 @@ const total = defaultLogos.length + badgeLogos.length + pressLogos.length;
     tabs={item.tabs}
     tabCounts={{ logos: total }}
   >
-    <div id="panel-logos" role="tabpanel" aria-labelledby="tab-logos">
+    <div id="panel-logos" role="tabpanel" aria-labelledby="tab-logos" class="space-y-6">
+      <nav aria-label="Kategorie logotypów" class="flex flex-wrap gap-2">
+        <a
+          href="#logo-default"
+          class="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring"
+        >
+          Company Logos — Default <span class="text-neutral-500">({defaultLogos.length})</span>
+        </a>
+        <a
+          href="#logo-badge"
+          class="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring"
+        >
+          Company Logos — Badge <span class="text-neutral-500">({badgeLogos.length})</span>
+        </a>
+        <a
+          href="#logo-press"
+          class="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring"
+        >
+          Press Logos <span class="text-neutral-500">({pressLogos.length})</span>
+        </a>
+      </nav>
+
       <div class="divide-y divide-neutral-200">
-        <ComponentPreview title="Company Logos — Default" badge={`${defaultLogos.length}`}>
-          <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-6">
-            {defaultLogos.map((file) => {
-              const name = file.replace(/\.svg$/i, "");
-              return (
-                <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
-                  <Logo name={name} variant="default" class="h-9 w-auto max-w-full" />
-                  <span class="body-xs text-neutral-600">{name}</span>
-                </div>
-              );
-            })}
-          </div>
-        </ComponentPreview>
+        <div id="logo-default" class="scroll-mt-6 py-8 first:pt-0 last:pb-0">
+          <ComponentPreview
+            title="Company Logos — Default"
+            description="These company logos are fictional and can be used freely for commercial and non-commercial purposes."
+            badge={`${defaultLogos.length}`}
+          >
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+              {defaultLogos.map((file) => {
+                const name = file.replace(/\.svg$/i, "");
+                return (
+                  <div class="flex min-w-0 flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
+                    <div class="flex h-12 w-full items-center justify-center">
+                      <Logo name={name} variant="default" class="max-h-9 w-auto max-w-full object-contain" />
+                    </div>
+                    <span class="w-full truncate text-center body-xs text-neutral-600">{name}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ComponentPreview>
+        </div>
 
-        <ComponentPreview title="Company Logos — Badge" badge={`${badgeLogos.length}`}>
-          <div class="grid grid-cols-3 gap-4 sm:grid-cols-6 md:grid-cols-9">
-            {badgeLogos.map((file) => {
-              const name = file.replace(/\.svg$/i, "");
-              return (
-                <div class="flex flex-col items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white p-3">
-                  <Logo name={name} variant="badge" class="size-10" />
-                  <span class="w-full truncate text-center body-xs text-neutral-600">{name}</span>
-                </div>
-              );
-            })}
-          </div>
-        </ComponentPreview>
+        <div id="logo-badge" class="scroll-mt-6 py-8 first:pt-0 last:pb-0">
+          <ComponentPreview
+            title="Company Logos — Badge"
+            description="Warianty z zaokrąglonym emblematem (Badge) wyodrębnione z pliku Company logo.svg."
+            badge={`${badgeLogos.length}`}
+          >
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+              {badgeLogos.map((file) => {
+                const name = file.replace(/\.svg$/i, "");
+                return (
+                  <div class="flex min-w-0 flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
+                    <div class="flex h-12 w-full items-center justify-center">
+                      <Logo name={name} variant="badge" class="max-h-10 w-auto max-w-full object-contain" />
+                    </div>
+                    <span class="w-full truncate text-center body-xs text-neutral-600">{name}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ComponentPreview>
+        </div>
 
-        <ComponentPreview title="Press Logos" badge={`${pressLogos.length}`}>
-          <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-6">
-            {pressLogos.map((file) => {
-              const name = file.replace(/\.svg$/i, "");
-              return (
-                <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
-                  <Logo name={name} variant="press" class="h-8 w-auto max-w-full" />
-                  <span class="body-xs text-neutral-600">{name}</span>
-                </div>
-              );
-            })}
-          </div>
-        </ComponentPreview>
+        <div id="logo-press" class="scroll-mt-6 py-8 first:pt-0 last:pb-0">
+          <ComponentPreview
+            title="Press Logos"
+            description="All product names, logos, brands, trademarks and registered trademarks are property of their respective owners and are used in this file for identification and educational purposes only. Use of these names, trademarks and brands does not imply endorsement."
+            badge={`${pressLogos.length}`}
+          >
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+              {pressLogos.map((file) => {
+                const name = file.replace(/\.svg$/i, "");
+                const label = formatPressLabel(name);
+                return (
+                  <div class="flex min-w-0 flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
+                    <div class="flex h-12 w-full items-center justify-center">
+                      <Logo name={name} variant="press" alt={`${label} logo`} class="max-h-8 w-auto max-w-full object-contain" />
+                    </div>
+                    <span class="w-full truncate text-center body-xs text-neutral-600" title={label}>{label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ComponentPreview>
+        </div>
       </div>
     </div>
 

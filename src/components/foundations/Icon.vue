@@ -15,13 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
   class: "",
 });
 
-const iconLoaders = import.meta.glob("/foundations/icons/**/*.svg", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
-const miscLoaders = import.meta.glob("/foundations/misc-icons/**/*.svg", {
+const iconLoaders = import.meta.glob("/foundations/icons/*/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -43,14 +37,20 @@ const inlineStyle = computed(() =>
   typeof props.size === "number" ? { width: `${props.size}px`, height: `${props.size}px` } : undefined
 );
 
+const cleanName = computed(() => props.name.replace(/^\/+/, "").replace(/\.svg$/i, ""));
+const miscSrc = computed(() => `/assets/misc-icons/${cleanName.value}.svg`);
+
 const svgContent = ref<string>("");
 const viewBox = ref<string>("0 0 24 24");
 
 watchEffect(() => {
-  const clean = props.name.replace(/^\/+/, "").replace(/\.svg$/i, "");
-  const isMisc = props.source === "misc";
-  const key = isMisc ? `/foundations/misc-icons/${clean}.svg` : `/foundations/icons/${clean}.svg`;
-  const raw = isMisc ? miscLoaders[key] : iconLoaders[key];
+  if (props.source === "misc") {
+    svgContent.value = "";
+    viewBox.value = "0 0 24 24";
+    return;
+  }
+  const key = `/foundations/icons/${cleanName.value}.svg`;
+  const raw = iconLoaders[key];
   if (!raw) {
     svgContent.value = "";
     viewBox.value = "0 0 24 24";
@@ -66,7 +66,18 @@ watchEffect(() => {
 </script>
 
 <template>
+  <img
+    v-if="source === 'misc'"
+    :src="miscSrc"
+    :alt="label || ''"
+    :aria-hidden="label ? undefined : 'true'"
+    :class="['inline-block shrink-0 object-contain', resolvedSizeClass, props.class]"
+    :style="inlineStyle"
+    loading="lazy"
+    decoding="async"
+  />
   <svg
+    v-else
     xmlns="http://www.w3.org/2000/svg"
     :viewBox="viewBox"
     fill="none"

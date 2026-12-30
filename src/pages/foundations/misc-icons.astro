@@ -1,61 +1,518 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Badge from "@/components/base/Badge.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import Input from "@/components/base/Input.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 import { getPublicAssetList } from "@/utils/assets";
 
+interface SubcategoryDef {
+  id: string;
+  title: string;
+  prefixes: string[];
+}
+
+interface TabDef {
+  id: string;
+  dir: string;
+  title: string;
+  subcategories?: SubcategoryDef[];
+}
+
+interface MiscSection {
+  id: string;
+  title: string;
+  files: string[];
+}
+
+interface MiscTabData {
+  id: string;
+  dir: string;
+  title: string;
+  files: string[];
+  sections: MiscSection[];
+  hasSubcategories: boolean;
+}
+
 const item = NAV_GROUPS.find((g) => g.id === "foundations")!.items.find((i) => i.id === "misc-icons")!;
 
-const tabFolders: Record<string, { dir: string; title: string }> = {
-  "featured-icons": { dir: "assets/misc-icons/featured-icons", title: "Featured icons" },
-  "miscellaneous-icons": { dir: "assets/misc-icons/miscellaneous-icons", title: "Miscellaneous icons" },
-  "social-icons": { dir: "assets/misc-icons/social-icons", title: "Social icons" },
-  "integration-icons": { dir: "assets/misc-icons/integration-icons", title: "Integration icons" },
-  "cursors": { dir: "assets/misc-icons/cursors", title: "Cursors" },
-  "country-flag-icons": { dir: "assets/misc-icons/country-flag-icons", title: "Country flag icons" },
-  "payment-method-icons": { dir: "assets/misc-icons/payment-method-icons", title: "Payment method icons" },
-  "app-icons": { dir: "assets/misc-icons/app-icons", title: "App icons" },
-};
+const tabDefinitions: TabDef[] = [
+  {
+    id: "featured-icons",
+    dir: "assets/misc-icons/featured-icons",
+    title: "Featured icons",
+    subcategories: [
+      { id: "featured", title: "Featured icons", prefixes: ["featured-"] },
+      { id: "outline", title: "Featured icon outline", prefixes: ["outline-"] },
+      { id: "file", title: "File type icons", prefixes: ["file-"] },
+      { id: "folder", title: "Folder icons", prefixes: ["folder-"] },
+    ],
+  },
+  {
+    id: "miscellaneous-icons",
+    dir: "assets/misc-icons/miscellaneous-icons",
+    title: "Miscellaneous icons",
+    subcategories: [
+      { id: "star", title: "Star icons", prefixes: ["star-"] },
+      { id: "check", title: "Check icons", prefixes: ["check-"] },
+      { id: "dot", title: "Dots", prefixes: ["dot-"] },
+      { id: "emoji", title: "Emoji", prefixes: ["emoji-"] },
+      { id: "ratings", title: "Ratings badges", prefixes: ["ratings-"] },
+    ],
+  },
+  { id: "social-icons", dir: "assets/misc-icons/social-icons", title: "Social icons" },
+  { id: "integration-icons", dir: "assets/misc-icons/integration-icons", title: "Integration icons" },
+  { id: "cursors", dir: "assets/misc-icons/cursors", title: "Cursors" },
+  { id: "country-flag-icons", dir: "assets/misc-icons/country-flag-icons", title: "Country flag icons" },
+  { id: "payment-method-icons", dir: "assets/misc-icons/payment-method-icons", title: "Payment method icons" },
+  { id: "app-icons", dir: "assets/misc-icons/app-icons", title: "App icons" },
+];
+
+const tabsData: MiscTabData[] = tabDefinitions.map((def) => {
+  const files = getPublicAssetList(def.dir);
+  let sections: MiscSection[];
+
+  if (def.subcategories) {
+    const assigned = new Set<string>();
+    sections = def.subcategories.map((sub) => {
+      const matched = files.filter((file) => {
+        if (!sub.prefixes.some((prefix) => file.startsWith(prefix))) return false;
+        if (assigned.has(file)) {
+          throw new Error(`Duplicate misc icon assignment in ${def.id}: ${file}`);
+        }
+        assigned.add(file);
+        return true;
+      });
+      return { id: sub.id, title: sub.title, files: matched };
+    });
+
+    const unassigned = files.filter((file) => !assigned.has(file));
+    if (unassigned.length > 0) {
+      throw new Error(`Unassigned misc icon files in ${def.id}: ${unassigned.join(", ")}`);
+    }
+  } else {
+    sections = [{ id: def.id, title: def.title, files }];
+  }
+
+  return {
+    id: def.id,
+    dir: def.dir,
+    title: def.title,
+    files,
+    sections,
+    hasSubcategories: Boolean(def.subcategories),
+  };
+});
+
+const tabCounts: Record<string, number> = Object.fromEntries(
+  tabsData.map((tab) => [tab.id, tab.files.length]),
+);
+const totalIcons = tabsData.reduce((sum, tab) => sum + tab.files.length, 0);
+const defaultTab = tabsData[0];
+
+function formatAlt(name: string): string {
+  const words = name.replace(/[-_]+/g, " ").trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : name;
+}
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
     title={item.label}
     group="Foundations"
-    description="Katalog 827 ikon specjalistycznych: Featured, Social, Integration, Cursors, Country Flags, Payment Methods i App Icons."
+    description={`Katalog ${totalIcons} ikon specjalistycznych: Featured, Miscellaneous, Social, Integration, Cursors, Country Flags, Payment Methods i App Icons.`}
     tabs={item.tabs}
+    tabCounts={tabCounts}
   >
-    {Object.entries(tabFolders).map(([tabId, cfg], index) => {
-      const files = getPublicAssetList(cfg.dir);
-      return (
-        <div
-          id={`panel-${tabId}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${tabId}`}
-          hidden={index !== 0}
-        >
-          <ComponentPreview title={cfg.title} badge={`${files.length}`}>
-            <div class="grid grid-cols-3 gap-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
-              {files.map((file) => {
-                const name = file.replace(/\.svg$/i, "");
-                return (
-                  <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-center">
-                    <img
-                      src={`/${cfg.dir}/${file}`}
-                      alt={name}
-                      loading="lazy"
-                      decoding="async"
-                      class="size-8 object-contain"
-                    />
-                    <span class="w-full truncate body-xs text-neutral-600">{name}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </ComponentPreview>
+    <div class="space-y-4">
+      <div class="flex flex-col gap-3 border-b border-neutral-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-(--container-paragraph)">
+          <h2 class="text-md font-semibold text-neutral-900">Biblioteka ikon specjalistycznych</h2>
+          <p class="mt-0.5 body-sm text-neutral-600">
+            Filtruj w aktywnej zakładce i kliknij kartę, aby skopiować ścieżkę pliku SVG.
+          </p>
         </div>
-      );
-    })}
+
+        <div class="w-full sm:w-80">
+          <label for="misc-icon-search" class="sr-only">Szukaj ikony w aktywnej zakładce</label>
+          <Input
+            id="misc-icon-search"
+            type="search"
+            leadingIcon="general/search-lg"
+            placeholder={`Szukaj w „${defaultTab.title}” (${defaultTab.files.length})...`}
+            controlClass="[&_input::-webkit-search-cancel-button]:hidden"
+          >
+            <button
+              slot="trailing"
+              id="misc-icon-search-clear"
+              type="button"
+              hidden
+              aria-label="Wyczyść wyszukiwanie"
+              class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700 focus-visible:outline-none focus-visible:focus-ring"
+            >
+              <Icon name="general/x-close" size="sm" />
+            </button>
+          </Input>
+        </div>
+      </div>
+
+      <div
+        id="misc-icons-status"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+      <div
+        id="misc-icons-empty"
+        hidden
+        class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-12 text-center"
+      >
+        <div class="mb-3 flex size-10 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-500">
+          <Icon name="general/search-lg" size="md" />
+        </div>
+        <h3 class="text-md font-semibold text-neutral-900">Brak wyników</h3>
+        <p id="misc-icons-empty-text" class="mt-1 body-sm text-neutral-600">
+          Brak ikon pasujących do wyszukiwania.
+        </p>
+        <button
+          id="misc-icons-empty-clear"
+          type="button"
+          class="mt-4 inline-flex items-center justify-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 text-sm font-semibold text-neutral-700 shadow-xs transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring"
+        >
+          Wyczyść
+        </button>
+      </div>
+
+      <div id="misc-panels-container">
+        {tabsData.map((tab, index) => (
+          <div
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tab.id}`}
+            data-misc-panel
+            data-panel-title={tab.title}
+            data-panel-count={tab.files.length}
+            hidden={index !== 0}
+            class="space-y-6"
+          >
+            {tab.hasSubcategories && (
+              <nav
+                aria-label={`Podkategorie ${tab.title}`}
+                data-misc-subnav
+                class="flex flex-wrap gap-2"
+              >
+                {tab.sections.map((section) => (
+                  <a
+                    href={`#misc-cat-${section.id}`}
+                    class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:focus-ring"
+                  >
+                    <span>{section.title}</span>
+                    <span class="text-neutral-500">({section.files.length})</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+
+            <div class="divide-y divide-neutral-200">
+              {tab.sections.map((section) => (
+                <section
+                  id={tab.hasSubcategories ? `misc-cat-${section.id}` : undefined}
+                  aria-labelledby={`misc-cat-heading-${section.id}`}
+                  data-misc-section
+                  data-section-label={section.title.toLowerCase()}
+                  class="scroll-mt-6 py-8 first:pt-0 last:pb-0"
+                >
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div class="min-w-0 max-w-(--container-paragraph)">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <h2
+                          id={`misc-cat-heading-${section.id}`}
+                          class="text-md font-semibold text-neutral-900"
+                        >
+                          {section.title}
+                        </h2>
+                        <Badge variant="pill" color="gray" size="sm">
+                          {`${section.files.length}`}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+                    {section.files.map((file) => {
+                      const name = file.replace(/\.svg$/i, "");
+                      const altText = formatAlt(name);
+                      const assetPath = `/${tab.dir}/${file}`;
+                      return (
+                        <button
+                          type="button"
+                          data-misc-copy={assetPath}
+                          data-orig-label={name}
+                          data-misc-search={`${name} ${altText}`.toLowerCase()}
+                          title={`Kopiuj: ${assetPath}`}
+                          aria-label={`Kopiuj ścieżkę ikony ${altText}`}
+                          class="group flex min-w-0 flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white px-2.5 py-3 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40 focus-visible:outline-none focus-visible:focus-ring"
+                        >
+                          <span class="flex h-10 w-full items-center justify-center">
+                            <img
+                              src={assetPath}
+                              alt={altText}
+                              loading="lazy"
+                              decoding="async"
+                              class="h-8 w-auto max-w-full object-contain"
+                            />
+                          </span>
+                          <span
+                            data-misc-label
+                            class="w-full min-w-0 truncate body-xs text-neutral-600"
+                          >
+                            {name}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  const searchInput = document.getElementById("misc-icon-search") as HTMLInputElement | null;
+  const searchClearBtn = document.getElementById("misc-icon-search-clear") as HTMLButtonElement | null;
+  const emptyState = document.getElementById("misc-icons-empty") as HTMLElement | null;
+  const emptyText = document.getElementById("misc-icons-empty-text") as HTMLElement | null;
+  const emptyClearBtn = document.getElementById("misc-icons-empty-clear") as HTMLButtonElement | null;
+  const statusEl = document.getElementById("misc-icons-status") as HTMLElement | null;
+  const panelsContainer = document.getElementById("misc-panels-container") as HTMLElement | null;
+  const tabPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-misc-panel]"));
+
+  let statusTimer: number | undefined;
+  let lastActivePanelId = "";
+
+  function announce(message: string) {
+    if (!statusEl) return;
+    statusEl.textContent = "";
+    window.requestAnimationFrame(() => {
+      statusEl.textContent = message;
+    });
+  }
+
+  function polishIconNoun(count: number): string {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (count === 1) return "ikonę";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "ikony";
+    return "ikon";
+  }
+
+  function getActivePanel(): HTMLElement | undefined {
+    return tabPanels.find((panel) => !panel.hidden) ?? tabPanels[0];
+  }
+
+  function resetPanelVisibility(panel: HTMLElement) {
+    const subnav = panel.querySelector<HTMLElement>("[data-misc-subnav]");
+    if (subnav) subnav.hidden = false;
+    panel.querySelectorAll<HTMLElement>("[data-misc-section]").forEach((section) => {
+      section.hidden = false;
+    });
+    panel.querySelectorAll<HTMLElement>("[data-misc-copy]").forEach((card) => {
+      card.hidden = false;
+    });
+  }
+
+  function applyFilter(options: { announceResult?: boolean } = {}) {
+    const { announceResult = true } = options;
+    const activePanel = getActivePanel();
+    if (!searchInput || !activePanel) return;
+
+    const panelTitle = activePanel.dataset.panelTitle ?? "";
+    const panelTotal = activePanel.dataset.panelCount ?? "0";
+    searchInput.placeholder = `Szukaj w „${panelTitle}” (${panelTotal})...`;
+
+    const rawQuery = searchInput.value.trim();
+    const q = rawQuery.toLowerCase();
+
+    if (searchClearBtn) {
+      searchClearBtn.hidden = rawQuery.length === 0;
+    }
+
+    tabPanels.forEach((panel) => {
+      if (panel !== activePanel) {
+        resetPanelVisibility(panel);
+      }
+    });
+
+    let totalVisible = 0;
+
+    activePanel.querySelectorAll<HTMLElement>("[data-misc-section]").forEach((section) => {
+      const sectionLabel = section.dataset.sectionLabel ?? "";
+      const sectionMatches = Boolean(q) && sectionLabel.includes(q);
+      let visibleInSection = 0;
+
+      section.querySelectorAll<HTMLElement>("[data-misc-copy]").forEach((card) => {
+        const haystack = (card.dataset.miscSearch ?? "").toLowerCase();
+        const match = !q || sectionMatches || haystack.includes(q);
+        card.hidden = !match;
+        if (match) visibleInSection += 1;
+      });
+
+      section.hidden = visibleInSection === 0;
+      totalVisible += visibleInSection;
+    });
+
+    const subnav = activePanel.querySelector<HTMLElement>("[data-misc-subnav]");
+    if (subnav) {
+      subnav.hidden = totalVisible === 0;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = totalVisible > 0;
+    }
+    if (emptyText && totalVisible === 0) {
+      emptyText.textContent = `Brak ikon pasujących do „${rawQuery}”`;
+    }
+
+    if (!announceResult) return;
+
+    if (statusTimer !== undefined) {
+      window.clearTimeout(statusTimer);
+    }
+    statusTimer = window.setTimeout(() => {
+      if (!rawQuery) {
+        announce(`Wyświetlono wszystkie ikony w zakładce ${panelTitle} (${panelTotal}).`);
+      } else if (totalVisible === 0) {
+        announce(`Brak ikon pasujących do „${rawQuery}”.`);
+      } else {
+        announce(
+          `Znaleziono ${totalVisible} ${polishIconNoun(totalVisible)} w zakładce ${panelTitle} dla „${rawQuery}”.`,
+        );
+      }
+    }, 150);
+  }
+
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    applyFilter();
+    searchInput.focus();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => applyFilter());
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && searchInput.value) {
+        event.preventDefault();
+        clearSearch();
+      }
+    });
+  }
+
+  searchClearBtn?.addEventListener("click", clearSearch);
+  emptyClearBtn?.addEventListener("click", clearSearch);
+
+  // Sync placeholder and active-tab filtering whenever the visible tabpanel changes
+  const initialActive = getActivePanel();
+  lastActivePanelId = initialActive?.id ?? "";
+  applyFilter({ announceResult: false });
+
+  if (tabPanels.length > 0 && typeof MutationObserver !== "undefined") {
+    const observer = new MutationObserver(() => {
+      const currentActive = getActivePanel();
+      const currentId = currentActive?.id ?? "";
+      if (currentId && currentId !== lastActivePanelId) {
+        lastActivePanelId = currentId;
+        applyFilter({ announceResult: Boolean(searchInput?.value.trim()) });
+      }
+    });
+
+    tabPanels.forEach((panel) => {
+      observer.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    });
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below
+      }
+    }
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return copied;
+    } catch {
+      return false;
+    }
+  }
+
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+
+  panelsContainer?.addEventListener("click", async (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest<HTMLButtonElement>("[data-misc-copy]");
+    if (!card) return;
+
+    const assetPath = card.dataset.miscCopy;
+    const origLabel = card.dataset.origLabel ?? "";
+    if (!assetPath) return;
+
+    const label = card.querySelector<HTMLElement>("[data-misc-label]");
+    const preTimer = copyTimers.get(card);
+    if (preTimer !== undefined) {
+      window.clearTimeout(preTimer);
+      copyTimers.delete(card);
+    }
+
+    const copied = await copyText(assetPath);
+
+    const postTimer = copyTimers.get(card);
+    if (postTimer !== undefined) {
+      window.clearTimeout(postTimer);
+      copyTimers.delete(card);
+    }
+
+    if (label) {
+      label.textContent = copied ? "Skopiowano!" : "Błąd kopiowania";
+    }
+
+    if (copied) {
+      card.classList.add("border-brand-500", "bg-brand-50");
+      card.classList.remove("border-error-300", "bg-error-50");
+      announce(`Skopiowano ścieżkę ${assetPath} do schowka.`);
+    } else {
+      card.classList.add("border-error-300", "bg-error-50");
+      card.classList.remove("border-brand-500", "bg-brand-50");
+      announce(`Nie udało się skopiować ścieżki ${assetPath}.`);
+    }
+
+    const timer = window.setTimeout(() => {
+      if (label) {
+        label.textContent = origLabel;
+      }
+      card.classList.remove("border-brand-500", "bg-brand-50", "border-error-300", "bg-error-50");
+      copyTimers.delete(card);
+    }, 1200);
+    copyTimers.set(card, timer);
+  });
+</script>

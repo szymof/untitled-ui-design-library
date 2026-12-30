@@ -9,7 +9,9 @@ export interface Props {
   align?: "leading" | "trailing";
   size?: "md" | "lg";
   href?: string;
+  type?: "button" | "submit" | "reset";
   class?: string;
+  [key: string]: unknown;
 }
 
 const {
@@ -19,16 +21,19 @@ const {
   align = "leading",
   size = "md",
   href,
+  type,
   class: className = "",
+  ...rest
 } = Astro.props;
 
-const Tag = href ? "a" : "div";
+const Tag = href ? "a" : type ? "button" : "div";
 const groupThemeClass = theme === "modern" ? "badge-group-modern" : `badge-group-${color}`;
 const innerVariant = theme === "modern" ? "badge" : "pill";
 ---
 
 <Tag
   href={href}
+  type={href ? undefined : type}
   class:list={[
     "badge-group",
     `badge-group-${size}`,
@@ -36,20 +41,28 @@ const innerVariant = theme === "modern" ? "badge" : "pill";
     align === "trailing" && "badge-group-trailing",
     className,
   ]}
+  {...rest}
 >
   {align === "leading" && (
     <Badge variant={innerVariant} color={color} size="sm" dot={theme === "modern"}>
       {addonText}
     </Badge>
   )}
-  <span>
+  <span class="min-w-0">
     <slot />
   </span>
   {align === "leading" && (
-    <Icon name="arrows/arrow-right" size="sm" class="shrink-0" />
+    <Icon name="arrows/arrow-right" size={16} class="shrink-0" />
   )}
   {align === "trailing" && (
-    <Badge variant={innerVariant} color={color} size="sm" dot={theme === "modern"} trailingIcon="arrows/arrow-right">
+    <Badge
+      variant={innerVariant}
+      color={color}
+      size="sm"
+      dot={theme === "modern"}
+      trailingIcon="arrows/arrow-right"
+      trailingIconSize={16}
+    >
       {addonText}
     </Badge>
   )}

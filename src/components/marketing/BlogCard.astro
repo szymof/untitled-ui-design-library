@@ -1,6 +1,5 @@
 ---
 import Badge from "@/components/base/Badge.astro";
-import BadgeGroup from "@/components/base/BadgeGroup.astro";
 import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
 import Icon from "@/components/foundations/Icon.astro";
 
@@ -11,16 +10,22 @@ export interface Props {
   excerpt: string;
   category: string;
   coverSrc: string;
+  coverHeight?: string;
   authorName: string;
   authorAvatar: string;
   date: string;
+  datetime?: string;
   readTime?: string;
+  href?: string;
   bordered?: boolean;
   variant?: "badge-group" | "category" | "author-tags" | "overlay";
+  showOverlay?: boolean;
   orientation?: "vertical" | "horizontal";
-  tags?: string[];
-  tagColors?: TagBadgeColor[];
+  headingLevel?: "h3" | "h4";
+  tags?: readonly string[];
+  tagColors?: readonly TagBadgeColor[];
   class?: string;
+  [key: string]: unknown;
 }
 
 const {
@@ -28,40 +33,68 @@ const {
   excerpt,
   category,
   coverSrc,
+  coverHeight,
   authorName,
   authorAvatar,
   date,
+  datetime,
   readTime = "8 min read",
+  href,
   bordered = false,
   variant = "badge-group",
+  showOverlay = false,
   orientation = "vertical",
+  headingLevel = "h3",
   tags = [],
   tagColors = ["brand", "indigo", "pink"],
   class: className = "",
+  ...rest
 } = Astro.props;
 
 const isHorizontal = orientation === "horizontal" && !bordered;
+const hasImageOverlay = variant === "overlay" || showOverlay;
+const Heading = headingLevel;
+const resolvedCoverHeight =
+  coverHeight ?? (bordered ? "h-56" : isHorizontal ? "h-48" : "h-64");
+const slug = title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
+const postHref = href ?? `#post-${slug || "article"}`;
+const excerptClamp = variant === "overlay" ? "line-clamp-2" : "line-clamp-3";
+
+function resolveDatetime(rawDate: string, explicit?: string): string | undefined {
+  if (explicit) return explicit;
+  const parsed = Date.parse(rawDate);
+  if (Number.isNaN(parsed)) return undefined;
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
+const resolvedDatetime = resolveDatetime(date, datetime);
 ---
 
 <article
   class:list={[
-    "group",
+    "group min-w-0",
     isHorizontal
       ? "grid gap-5 sm:grid-cols-[240px_1fr] items-start"
       : "flex flex-col justify-between",
     bordered ? "overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs" : "",
     className,
   ]}
+  {...rest}
 >
-  <div class:list={[isHorizontal ? "contents" : "flex flex-col flex-1"]}>
-    <div
+  <div class:list={[isHorizontal ? "contents" : "flex min-w-0 flex-1 flex-col"]}>
+    <a
+      href={postHref}
+      aria-label={`Read ${title}`}
       class:list={[
-        "relative overflow-hidden bg-neutral-100",
+        "relative block min-w-0 overflow-hidden bg-neutral-100 focus-visible:outline-none focus-visible:focus-ring",
         bordered
-          ? "h-56 w-full border-b border-neutral-200"
+          ? `${resolvedCoverHeight} w-full border-b border-neutral-200`
           : isHorizontal
-            ? "h-48 w-full rounded-2xl border border-black/10"
-            : "h-60 w-full rounded-2xl border border-black/10",
+            ? `${resolvedCoverHeight} w-full rounded-2xl border border-black/10`
+            : `${resolvedCoverHeight} w-full rounded-2xl border border-black/10`,
       ]}
     >
       <img
@@ -71,46 +104,49 @@ const isHorizontal = orientation === "horizontal" && !bordered;
         decoding="async"
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
       />
-      {variant === "overlay" && (
-        <div class="absolute inset-x-0 bottom-0 flex items-start justify-between border-t border-white/30 bg-black/35 p-4 text-white backdrop-blur-md">
-          <div class="body-xs">
-            <p class="font-semibold">{authorName}</p>
-            <time class="text-white/90">{date}</time>
+      {hasImageOverlay && (
+        <div class="absolute inset-x-0 bottom-0 flex items-start justify-between gap-3 border-t border-white/30 bg-black/30 p-4 text-white backdrop-blur-md">
+          <div class="min-w-0 body-xs">
+            <p class="truncate font-semibold">{authorName}</p>
+            <time datetime={resolvedDatetime} class="text-white/90">{date}</time>
           </div>
-          <span class="body-xs font-semibold">{category}</span>
+          <span class="shrink-0 body-xs font-semibold">{category}</span>
         </div>
       )}
-    </div>
+    </a>
 
     <div
       class:list={[
-        "flex flex-1 flex-col justify-between gap-5",
+        "flex min-w-0 flex-1 flex-col justify-between gap-5",
         bordered ? "p-6" : isHorizontal ? "" : "pt-5",
       ]}
     >
-      <div class="space-y-3">
+      <div class="min-w-0 space-y-3">
         {variant === "badge-group" && (
-          <BadgeGroup addonText={category} color="brand" theme="modern" size="md">
-            {readTime}
-          </BadgeGroup>
+          <div class="badge-group badge-group-md badge-group-brand self-start max-w-full min-w-0">
+            <Badge variant="modern" color="gray" size="sm" class="badge-pill shrink-0">
+              {category}
+            </Badge>
+            <span class="truncate">{readTime}</span>
+          </div>
         )}
         {variant === "category" && (
           <span class="block body-sm font-semibold text-brand-700">{category}</span>
         )}
         {variant === "author-tags" && (
           <p class="body-sm font-semibold text-brand-700">
-            {authorName} • <time>{date}</time>
+            {authorName} • <time datetime={resolvedDatetime}>{date}</time>
           </p>
         )}
 
         <div class="space-y-1.5">
           <a
-            href="#post"
+            href={postHref}
             class="flex items-start justify-between gap-3 rounded focus-visible:outline-none focus-visible:focus-ring"
           >
-            <h3 class="body-lg font-semibold text-neutral-900 transition-colors group-hover:text-brand-700">
+            <Heading class="body-lg font-semibold text-neutral-900 transition-colors group-hover:text-brand-700">
               {title}
-            </h3>
+            </Heading>
             {variant !== "overlay" && (
               <Icon
                 name="arrows/arrows-32"
@@ -119,7 +155,7 @@ const isHorizontal = orientation === "horizontal" && !bordered;
               />
             )}
           </a>
-          <p class="body-md text-neutral-600 line-clamp-2">{excerpt}</p>
+          <p class:list={["body-md text-neutral-600", excerptClamp]}>{excerpt}</p>
         </div>
       </div>
 
@@ -134,7 +170,7 @@ const isHorizontal = orientation === "horizontal" && !bordered;
           </div>
         )
       ) : variant === "overlay" ? (
-        <a href="#post" class="btn btn-link-color btn-md self-start">
+        <a href={postHref} class="btn btn-link-color btn-link-md self-start focus-visible:outline-none focus-visible:focus-ring">
           <span>Read post</span>
           <Icon name="arrows/arrows-32" size="sm" />
         </a>

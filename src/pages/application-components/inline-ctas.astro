@@ -2,47 +2,356 @@
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
 import InlineCTA from "@/components/application/InlineCTA.astro";
+import InlineCTADemo from "@/components/application/InlineCTADemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "inline-ctas")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "inline-ctas"
+)!;
+
+const planFeatures = [
+  { title: "10 users", description: "Add up to 10 team members." },
+  { title: "20 GB data", description: "Up to 20 GB individual data." },
+  { title: "All features", description: "Access to advanced features and analytics." },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Karty Inline CTA: powiadomienia, zapis e-mail, zmiana planu oraz faktura.">
-    <div class="space-y-4">
-      <InlineCTA
-        variant="announcement"
-        title="We’ve just released a new update!"
-        description="Check out the all new dashboard view. Pages and exports now load faster."
-        primaryLabel="View update"
-        secondaryLabel="Dismiss"
-      />
-      <InlineCTA
-        variant="upgrade"
-        title="You’ve almost reached your limit"
-        description="You have used 80% of your available spots. Upgrade plan to add more."
-        primaryLabel="Upgrade plan"
-        secondaryLabel="Dismiss"
-      />
-      <InlineCTA
-        variant="email"
-        title="Stay up to date with product updates"
-        description="Get notified when new components ship."
-        primaryLabel="Subscribe"
-      />
-      <InlineCTA
-        variant="payment"
-        title="Payment method"
-        description="Change how you pay for your plan."
-        primaryLabel="Edit"
-      />
-      <InlineCTA
-        variant="invoice"
-        title="Invoice #007 — Dec 2026"
-        description="Paid on Dec 15, 2026 • $20.00"
-        primaryLabel="Download"
-        secondaryLabel="View"
-      />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Inline CTAs are useful for grabbing user attention and leading them towards a desired action."
+  >
+    <div class="space-y-14 min-w-0">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a
+          href="#inline-ctas-announcements"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Announcements &amp; updates
+        </a>
+        <a
+          href="#inline-ctas-plans"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Plans &amp; upgrades
+        </a>
+        <a
+          href="#inline-ctas-billing"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Billing &amp; receipts
+        </a>
+        <a
+          href="#inline-ctas-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      <!-- 1. Announcements & updates -->
+      <section id="inline-ctas-announcements" class="w-full max-w-[1160px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Announcements &amp; updates</h2>
+          <p class="text-base text-neutral-600">
+            Inline update cards with optional thumbnail media, action buttons, and email
+            subscription forms in Desktop (<code>768px</code>) and Mobile (<code>320px</code>)
+            layouts.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-8 min-w-0">
+          <!-- Variant 1: With image -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                With image — Desktop
+              </span>
+              <InlineCTA
+                variant="announcement"
+                layout="desktop"
+                title="We’ve just released a new update!"
+                description="Check out the all new dashboard view. Pages and now load faster."
+                secondaryLabel="Dismiss"
+                primaryLabel="Changelog"
+                primaryHref="#changelog"
+                thumbnailSrc="/assets/avatars-users/Image-1.jpg"
+                thumbnailAlt="Team member smiling in office"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                With image — Mobile
+              </span>
+              <InlineCTA
+                variant="announcement"
+                layout="mobile"
+                title="We’ve just released a new update!"
+                description="Check out the all new dashboard view. Pages and now load faster."
+                secondaryLabel="Dismiss"
+                primaryLabel="Changelog"
+                primaryHref="#changelog"
+                thumbnailSrc="/assets/avatars-users/Image-1.jpg"
+                thumbnailAlt="Team member smiling in office"
+              />
+            </div>
+          </div>
+
+          <!-- Variant 2: Simple -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Simple — Desktop
+              </span>
+              <InlineCTA
+                variant="announcement-simple"
+                layout="desktop"
+                title="We’ve just released a new update!"
+                description="Check out the all new dashboard view. Pages and now load faster."
+                secondaryLabel="Dismiss"
+                primaryLabel="Changelog"
+                primaryHref="#changelog"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Simple — Mobile
+              </span>
+              <InlineCTA
+                variant="announcement-simple"
+                layout="mobile"
+                title="We’ve just released a new update!"
+                description="Check out the all new dashboard view. Pages and now load faster."
+                secondaryLabel="Dismiss"
+                primaryLabel="Changelog"
+                primaryHref="#changelog"
+              />
+            </div>
+          </div>
+
+          <!-- Variant 3: Email subscribe -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Email subscribe — Desktop
+              </span>
+              <InlineCTA
+                variant="email"
+                layout="desktop"
+                inputId="cta-subscribe-desktop"
+                title="We’ve just released a new update!"
+                description="Check out the all new dashboard view. Pages and now load faster."
+                emailLabel="Subscribe to updates"
+                emailPlaceholder="you@untitledui.com"
+                primaryLabel="Subscribe"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Email subscribe — Mobile
+              </span>
+              <InlineCTA
+                variant="email"
+                layout="mobile"
+                inputId="cta-subscribe-mobile"
+                title="We’ve just released a new update!"
+                description="Check out the all new dashboard view. Pages and now load faster."
+                emailLabel="Subscribe to updates"
+                emailPlaceholder="you@untitledui.com"
+                primaryLabel="Subscribe"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Plans & upgrades -->
+      <section id="inline-ctas-plans" class="w-full max-w-[1160px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Plans &amp; upgrades</h2>
+          <p class="text-base text-neutral-600">
+            Subscription plan summary and feature checklist upgrade prompts across Desktop and
+            Mobile widths.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-8 min-w-0">
+          <!-- Variant 4: Plan card -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Plan card — Desktop
+              </span>
+              <InlineCTA
+                variant="upgrade"
+                layout="desktop"
+                title="Change your plan"
+                description="Flexible pricing that grows with you."
+                planName="Basic plan"
+                planPrice="$10"
+                planPeriod="per month"
+                planDescription="Includes up to 10 users, 20 GB individual data and access to all features."
+                planIcon="shapes/shapes-01"
+                secondaryLabel="Learn more"
+                secondaryHref="#learn-more"
+                primaryLabel="Upgrade plan"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Plan card — Mobile
+              </span>
+              <InlineCTA
+                variant="upgrade"
+                layout="mobile"
+                title="Change your plan"
+                description="Flexible pricing that grows with you."
+                planName="Basic plan"
+                planPrice="$10"
+                planPeriod="per month"
+                planDescription="Includes up to 10 users, 20 GB individual data and access to all features."
+                planIcon="shapes/shapes-01"
+                secondaryLabel="Learn more"
+                secondaryHref="#learn-more"
+                primaryLabel="Upgrade plan"
+              />
+            </div>
+          </div>
+
+          <!-- Variant 5: Feature list -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Feature list — Desktop
+              </span>
+              <InlineCTA
+                variant="features"
+                layout="desktop"
+                title="Upgrade your plan"
+                description="Need more space? Upgrade your plan today."
+                features={planFeatures}
+                secondaryLabel="All plans"
+                secondaryHref="#all-plans"
+                primaryLabel="Upgrade plan"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Feature list — Mobile
+              </span>
+              <InlineCTA
+                variant="features"
+                layout="mobile"
+                title="Upgrade your plan"
+                description="Need more space? Upgrade your plan today."
+                features={planFeatures}
+                secondaryLabel="All plans"
+                secondaryHref="#all-plans"
+                primaryLabel="Upgrade plan"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Billing & receipts -->
+      <section id="inline-ctas-billing" class="w-full max-w-[1160px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Billing &amp; receipts</h2>
+          <p class="text-base text-neutral-600">
+            Payment method summary and downloadable PDF receipt cards for Desktop and Mobile
+            layouts.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-8 min-w-0">
+          <!-- Variant 6: Payment method -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Payment method — Desktop
+              </span>
+              <InlineCTA
+                variant="payment"
+                layout="desktop"
+                title="Payment method"
+                description="Change how you pay for your plan."
+                cardLogoSrc="/assets/misc-icons/payment-method-icons/visa.svg"
+                cardLogoAlt="Visa"
+                cardTitle="Visa ending in 1234"
+                cardExpiry="Expiry 06/2028"
+                billingEmail="billing@untitledui.com"
+                primaryLabel="Edit"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Payment method — Mobile
+              </span>
+              <InlineCTA
+                variant="payment"
+                layout="mobile"
+                title="Payment method"
+                description="Change how you pay for your plan."
+                cardLogoSrc="/assets/misc-icons/payment-method-icons/visa.svg"
+                cardLogoAlt="Visa"
+                cardTitle="Visa ending in 1234"
+                cardExpiry="Expiry 06/2028"
+                billingEmail="billing@untitledui.com"
+                primaryLabel="Edit"
+              />
+            </div>
+          </div>
+
+          <!-- Variant 7: Latest receipt -->
+          <div class="flex flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,768px)_320px] 2xl:gap-10 items-start min-w-0">
+            <div class="w-full max-w-[768px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Latest receipt — Desktop
+              </span>
+              <InlineCTA
+                variant="invoice"
+                layout="desktop"
+                title="Your latest receipt is available"
+                description="Download receipt for January 2027."
+                fileName="Receipt_January_2027.pdf"
+                fileSize="200 KB"
+                secondaryLabel="Download"
+                primaryLabel="View"
+              />
+            </div>
+            <div class="w-full max-w-[320px] min-w-0 flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Latest receipt — Mobile
+              </span>
+              <InlineCTA
+                variant="invoice"
+                layout="mobile"
+                title="Your latest receipt is available"
+                description="Download receipt for January 2027."
+                fileName="Receipt_January_2027.pdf"
+                fileSize="200 KB"
+                secondaryLabel="Download"
+                primaryLabel="View"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Working example -->
+      <section id="inline-ctas-demo" class="w-full max-w-[1160px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Interactive inline CTAs: dismiss and restore announcement banners, validate email
+            subscriptions, and switch or edit payment methods.
+          </p>
+        </div>
+
+        <InlineCTADemo client:load />
+      </section>
     </div>
   </PageTemplate>
 </DocsLayout>

@@ -1,32 +1,301 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Toggle from "@/components/base/Toggle.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "toggles")!;
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find(
+  (i) => i.id === "toggles"
+)!;
+
+const sizes = ["sm", "md"] as const;
+
+const stateRows = [
+  { id: "default", label: "Default", stateClass: "", disabled: false },
+  { id: "hover", label: "Hover", stateClass: "is-hover", disabled: false },
+  { id: "focused", label: "Focused", stateClass: "is-focused", disabled: false },
+  { id: "disabled", label: "Disabled", stateClass: "", disabled: true },
+] as const;
+
+const combineClasses = (...parts: (string | false | undefined)[]) =>
+  parts.filter(Boolean).join(" ");
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Przełączniki (input type='checkbox' role='switch') w rozmiarach sm i md."
->
-  <ComponentPreview title="Toggle Switches">
-    <div class="grid gap-6 sm:grid-cols-2">
-      <div class="space-y-4">
-        <Toggle size="sm" label="Remember me (sm)" description="Save my login details for next time." />
-        <Toggle size="sm" checked label="Notifications enabled" />
-        <Toggle size="sm" disabled label="Disabled off" />
-      </div>
-      <div class="space-y-4">
-        <Toggle size="md" label="Dark mode (md)" description="Use system appearance preference." />
-        <Toggle size="md" checked label="Auto-save enabled" />
-        <Toggle size="md" disabled checked label="Disabled on" />
-      </div>
+    title={item.label}
+    group="Base components"
+    description="Toggles (also known as “switches”) is a UI control that has two mutually-exclusive states, such as ON and OFF. The design and functionality of this component is based on a physical switch that allows users to turn things ON or OFF. Toggles are a great visual cue for settings, especially on mobile, because they take less screen estate (in comparison with two radio buttons)."
+  >
+    <div class="flex flex-col gap-6 w-full max-w-[1440px] min-w-0">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Toggle variants</h2>
+
+      <!-- 1. Toggle (base) -->
+      <section
+        id="group-toggle-base"
+        aria-labelledby="heading-toggle-base"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+      >
+        <h3 id="heading-toggle-base" class="text-lg font-semibold text-neutral-900">
+          Toggle (base)
+        </h3>
+
+        <div class="overflow-x-auto min-w-0">
+          <div class="flex flex-col min-w-[320px]">
+            <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 px-1.5 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm (36×20px)
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md (44×24px)
+              </span>
+            </div>
+
+            {stateRows.map((row, idx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 py-3.5 px-1.5",
+                  idx < stateRows.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex items-center gap-5">
+                    <Toggle
+                      size={size}
+                      disabled={row.disabled}
+                      ariaLabel={`Toggle ${size} ${row.label} off`}
+                      inputClass={row.stateClass}
+                    />
+                    <Toggle
+                      size={size}
+                      checked
+                      disabled={row.disabled}
+                      ariaLabel={`Toggle ${size} ${row.label} on`}
+                      inputClass={combineClasses("is-checked", row.stateClass)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="demo-toggle-base"
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 min-w-0"
+        >
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">Click or Tab to switch states</span>
+            </div>
+            <p
+              id="status-toggle-base"
+              role="status"
+              aria-live="polite"
+              class="text-xs font-medium text-neutral-600"
+            >
+              Status: Switch 1 OFF · Switch 2 ON
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-5">
+            <Toggle
+              id="demo-tgl-base-off"
+              size="md"
+              ariaLabel="Demo toggle off"
+            />
+            <Toggle
+              id="demo-tgl-base-on"
+              size="md"
+              checked
+              ariaLabel="Demo toggle on"
+            />
+            <Toggle
+              size="md"
+              disabled
+              ariaLabel="Demo toggle disabled"
+            />
+            <button
+              type="button"
+              id="reset-toggle-base"
+              class="btn btn-secondary btn-sm whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Toggle with text -->
+      <section
+        id="group-toggle-text"
+        aria-labelledby="heading-toggle-text"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+      >
+        <h3 id="heading-toggle-text" class="text-lg font-semibold text-neutral-900">
+          Toggle with text
+        </h3>
+
+        <div class="overflow-x-auto min-w-0">
+          <div class="flex flex-col min-w-[520px]">
+            <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 px-1.5 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md
+              </span>
+            </div>
+
+            {stateRows.map((row, idx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-start gap-4 sm:gap-6 py-3.5 px-1.5",
+                  idx < stateRows.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500 pt-1">{row.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex flex-col gap-3 min-w-0">
+                    <Toggle
+                      size={size}
+                      disabled={row.disabled}
+                      label="Remember me"
+                      description="Save my login details for next time."
+                      inputClass={row.stateClass}
+                    />
+                    <Toggle
+                      size={size}
+                      checked
+                      disabled={row.disabled}
+                      label="Remember me"
+                      description="Save my login details for next time."
+                      inputClass={combineClasses("is-checked", row.stateClass)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="demo-toggle-text"
+          class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 min-w-0"
+        >
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">
+                Interactive switch with label &amp; supporting text
+              </span>
+            </div>
+            <p
+              id="status-toggle-text"
+              role="status"
+              aria-live="polite"
+              class="text-xs font-medium text-neutral-600"
+            >
+              Status: Email alerts OFF · Remember me ON
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-6">
+            <Toggle
+              id="demo-tgl-text-off"
+              size="md"
+              label="Email alerts"
+              description="Receive weekly summary updates."
+            />
+            <Toggle
+              id="demo-tgl-text-on"
+              size="md"
+              checked
+              label="Remember me"
+              description="Save my login details for next time."
+            />
+            <Toggle
+              size="md"
+              disabled
+              label="Disabled option"
+              description="Cannot be changed."
+            />
+            <button
+              type="button"
+              id="reset-toggle-text"
+              class="btn btn-secondary btn-sm whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  const syncToggleState = (el: HTMLInputElement, checked: boolean) => {
+    el.checked = checked;
+    el.setAttribute("aria-checked", String(checked));
+    el.classList.toggle("is-checked", checked);
+  };
+
+  // Keep aria-checked and preview .is-checked class in sync on all toggle switches
+  document.querySelectorAll<HTMLInputElement>("input.toggle-input").forEach((el) => {
+    el.addEventListener("change", () => {
+      el.setAttribute("aria-checked", String(el.checked));
+      el.classList.toggle("is-checked", el.checked);
+    });
+  });
+
+  // 1. Working example: Toggle (base)
+  const tglBaseOff = document.getElementById("demo-tgl-base-off") as HTMLInputElement | null;
+  const tglBaseOn = document.getElementById("demo-tgl-base-on") as HTMLInputElement | null;
+  const tglBaseStatus = document.getElementById("status-toggle-base");
+  const tglBaseReset = document.getElementById("reset-toggle-base");
+
+  if (tglBaseOff && tglBaseOn && tglBaseStatus) {
+    const updateBaseStatus = () => {
+      tglBaseStatus.textContent = `Status: Switch 1 ${tglBaseOff.checked ? "ON" : "OFF"} · Switch 2 ${tglBaseOn.checked ? "ON" : "OFF"}`;
+    };
+    tglBaseOff.addEventListener("change", updateBaseStatus);
+    tglBaseOn.addEventListener("change", updateBaseStatus);
+    tglBaseReset?.addEventListener("click", () => {
+      syncToggleState(tglBaseOff, false);
+      syncToggleState(tglBaseOn, true);
+      updateBaseStatus();
+    });
+    updateBaseStatus();
+  }
+
+  // 2. Working example: Toggle with text
+  const tglTextOff = document.getElementById("demo-tgl-text-off") as HTMLInputElement | null;
+  const tglTextOn = document.getElementById("demo-tgl-text-on") as HTMLInputElement | null;
+  const tglTextStatus = document.getElementById("status-toggle-text");
+  const tglTextReset = document.getElementById("reset-toggle-text");
+
+  if (tglTextOff && tglTextOn && tglTextStatus) {
+    const updateTextStatus = () => {
+      tglTextStatus.textContent = `Status: Email alerts ${tglTextOff.checked ? "ON" : "OFF"} · Remember me ${tglTextOn.checked ? "ON" : "OFF"}`;
+    };
+    tglTextOff.addEventListener("change", updateTextStatus);
+    tglTextOn.addEventListener("change", updateTextStatus);
+    tglTextReset?.addEventListener("click", () => {
+      syncToggleState(tglTextOff, false);
+      syncToggleState(tglTextOn, true);
+      updateTextStatus();
+    });
+    updateTextStatus();
+  }
+</script>

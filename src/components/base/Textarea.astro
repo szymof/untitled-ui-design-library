@@ -3,6 +3,7 @@ export interface Props {
   id?: string;
   name?: string;
   label?: string;
+  ariaLabel?: string;
   placeholder?: string;
   value?: string;
   hint?: string;
@@ -10,13 +11,18 @@ export interface Props {
   rows?: number;
   disabled?: boolean;
   required?: boolean;
+  focused?: boolean;
   class?: string;
 }
 
+const g = globalThis as { __untiltedTextareaSeq?: number };
+const nextTextareaId = () => `txt-${(g.__untiltedTextareaSeq = (g.__untiltedTextareaSeq ?? 0) + 1)}`;
+
 const {
-  id = `txt-${Math.random().toString(36).slice(2, 8)}`,
+  id,
   name,
   label,
+  ariaLabel,
   placeholder,
   value,
   hint,
@@ -24,34 +30,38 @@ const {
   rows = 4,
   disabled = false,
   required = false,
+  focused = false,
   class: className = "",
 } = Astro.props;
 
-const msgId = error || hint ? `${id}-msg` : undefined;
+const resolvedId = id ?? nextTextareaId();
+const msgId = error || hint ? `${resolvedId}-msg` : undefined;
 ---
 
 <div class:list={["input-field", className]}>
   {label && (
-    <label for={id} class="input-label">
+    <label for={resolvedId} class="input-label">
       {label}
       {required && <span class="text-brand-600" aria-hidden="true"> *</span>}
     </label>
   )}
-  <div class:list={["textarea-control", error && "is-error", disabled && "is-disabled"]}>
+  <div class:list={["textarea-control", focused && "is-focused", error && "is-error", disabled && "is-disabled"]}>
+    <slot name="header" />
     <textarea
-      id={id}
+      id={resolvedId}
       name={name}
       rows={rows}
       placeholder={placeholder}
       disabled={disabled}
       required={required}
+      aria-label={ariaLabel}
       aria-invalid={error ? "true" : undefined}
       aria-describedby={msgId}
       class="input-native resize-none flex-1 w-full"
     >{value}</textarea>
   </div>
   {error ? (
-    <p id={msgId} role="alert" class="input-hint text-error-600">
+    <p id={msgId} role="alert" class="input-hint-error">
       {error}
     </p>
   ) : hint ? (

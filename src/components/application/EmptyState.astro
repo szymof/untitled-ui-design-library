@@ -1,68 +1,264 @@
 ---
+import { randomUUID } from "node:crypto";
 import Icon from "@/components/foundations/Icon.astro";
 import Button from "@/components/base/Button.astro";
-import BackgroundPattern from "@/components/shared/BackgroundPattern.astro";
+
+export interface EmptyStateAction {
+  label: string;
+  href?: string;
+  icon?: string;
+}
 
 export interface Props {
   variant?: "modern" | "rings" | "folder";
+  style?: "modern" | "rings" | "folder";
+  size?: "sm" | "md" | "lg";
   title: string;
   description?: string;
   icon?: string;
   primaryLabel?: string;
   secondaryLabel?: string;
-  size?: "sm" | "md" | "lg";
+  primaryAction?: string | EmptyStateAction;
+  secondaryAction?: string | EmptyStateAction;
+  id?: string;
   class?: string;
 }
 
 const {
-  variant = "modern",
+  variant,
+  style,
+  size = "md",
   title,
   description,
   icon = "general/search-lg",
-  primaryLabel = "New project",
-  secondaryLabel = "Clear search",
-  size = "md",
+  primaryLabel,
+  secondaryLabel,
+  primaryAction,
+  secondaryAction,
+  id,
   class: className = "",
 } = Astro.props;
 
-const titleClass = size === "sm" ? "text-base font-semibold text-neutral-900" : size === "lg" ? "text-xl font-semibold text-neutral-900" : "text-lg font-semibold text-neutral-900";
-const btnSize = size === "sm" ? "sm" : size === "lg" ? "lg" : "md";
-const iconBoxClass = size === "sm" ? "size-12 rounded-[10px]" : "size-14 rounded-xl";
+const resolvedStyle = style ?? variant ?? "modern";
+const rawUid = id ? id.replace(/[^a-zA-Z0-9_-]/g, "") : randomUUID().slice(0, 8);
+const ringsGradId = `empty-rings-fade-${rawUid}`;
+const folderBackGradId = `empty-folder-back-${rawUid}`;
+const folderFrontGradId = `empty-folder-front-${rawUid}`;
+
+const resolveAction = (
+  action: string | EmptyStateAction | undefined,
+  fallbackLabel: string | undefined,
+  defaultLabel: string,
+  defaultIcon?: string
+): EmptyStateAction | null => {
+  if (action !== undefined) {
+    if (typeof action === "string") {
+      return action ? { label: action, icon: defaultIcon } : null;
+    }
+    return action.label ? { ...action, icon: action.icon ?? defaultIcon } : null;
+  }
+  if (fallbackLabel !== undefined) {
+    return fallbackLabel ? { label: fallbackLabel, icon: defaultIcon } : null;
+  }
+  return { label: defaultLabel, icon: defaultIcon };
+};
+
+const resolvedPrimary = resolveAction(primaryAction, primaryLabel, "New project", "general/plus");
+const resolvedSecondary = resolveAction(secondaryAction, secondaryLabel, "Clear search");
+
+const isSm = size === "sm";
+const isLg = size === "lg";
+const btnSize = size;
+
+const outerGapClass = isSm ? "gap-6" : "gap-8";
+const outerPadClass = resolvedStyle === "rings" ? "py-8" : "py-4";
+const innerGapClass =
+  resolvedStyle === "folder" ? "gap-3" : isSm ? "gap-4" : "gap-5";
+const textGapClass = isSm ? "gap-1" : "gap-2";
+const titleClass = isSm
+  ? "text-base font-semibold text-neutral-900 leading-6"
+  : isLg
+    ? "text-xl font-semibold text-neutral-900 leading-8"
+    : "text-lg font-semibold text-neutral-900 leading-7";
+const descClass = isLg
+  ? "text-base font-normal text-neutral-600 leading-6"
+  : "text-sm font-normal text-neutral-600 leading-5";
+
+const modernBoxClass = isLg
+  ? "size-14 rounded-xl"
+  : "size-12 rounded-[10px]";
+const folderSvgClass = isSm
+  ? "size-20"
+  : isLg
+    ? "size-28"
+    : "size-24";
 ---
 
-<section
+<div
   class:list={[
-    "relative flex flex-col items-center justify-center overflow-hidden text-center",
-    size === "sm" ? "px-6 py-10" : size === "lg" ? "px-8 py-20" : "px-6 py-14",
+    "relative w-full max-w-80 min-w-0 flex flex-col items-center",
+    outerGapClass,
+    outerPadClass,
     className,
   ]}
 >
-  {variant === "rings" && (
-    <BackgroundPattern name="circles-md" class="absolute inset-0 m-auto opacity-50" />
+  {resolvedStyle === "rings" && (
+    <svg
+      class="pointer-events-none absolute left-1/2 top-[84px] -translate-x-1/2 -translate-y-1/2 size-[360px]"
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={ringsGradId} cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#e5e7eb" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#e5e7eb" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="180" cy="180" r="48" stroke={`url(#${ringsGradId})`} />
+      <circle cx="180" cy="180" r="76" stroke={`url(#${ringsGradId})`} />
+      <circle cx="180" cy="180" r="104" stroke={`url(#${ringsGradId})`} />
+      <circle cx="180" cy="180" r="132" stroke={`url(#${ringsGradId})`} />
+      <circle cx="180" cy="180" r="160" stroke={`url(#${ringsGradId})`} />
+    </svg>
   )}
-  <div class="relative z-10 max-w-md space-y-5">
-    {variant === "folder" ? (
-      <div class="mx-auto inline-flex flex-col items-center justify-center rounded-2xl bg-neutral-100 px-6 py-5 border border-neutral-200">
-        <Icon name="files/files-37" size="xl" class="text-neutral-400" />
-        <span class="mt-1.5 text-xs font-medium text-neutral-500">0 results</span>
-      </div>
-    ) : variant === "rings" ? (
-      <div class:list={["mx-auto flex items-center justify-center rounded-full bg-brand-100 border-8 border-brand-50 text-brand-600", iconBoxClass]}>
-        <Icon name={icon === "general/search-lg" ? "files/files-01" : icon} size="md" />
+
+  <div class:list={["relative z-10 flex flex-col items-center", innerGapClass]}>
+    {resolvedStyle === "folder" ? (
+      <svg
+        class:list={[folderSvgClass, "shrink-0"]}
+        viewBox="0 0 96 96"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient
+            id={folderBackGradId}
+            x1="48"
+            y1="14"
+            x2="48"
+            y2="82"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#D5D7DA" />
+            <stop offset="1" stop-color="#A4A7AE" />
+          </linearGradient>
+          <linearGradient
+            id={folderFrontGradId}
+            x1="48"
+            y1="30"
+            x2="48"
+            y2="82"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#A4A7AE" stop-opacity="0.82" />
+            <stop offset="1" stop-color="#717680" stop-opacity="0.9" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M8 22C8 17.5817 11.5817 14 16 14H33.3726C35.4943 14 37.5291 14.8429 39.0294 16.3431L43.6863 21H80C84.4183 21 88 24.5817 88 29V74C88 78.4183 84.4183 82 80 82H16C11.5817 82 8 78.4183 8 74V22Z"
+          fill={`url(#${folderBackGradId})`}
+        />
+        <rect x="14" y="24" width="68" height="44" rx="6" fill="#FFFFFF" />
+        <rect x="22" y="34" width="52" height="3" rx="1.5" fill="#181D27" fill-opacity="0.35" />
+        <rect x="22" y="42" width="34" height="2" rx="1" fill="#181D27" fill-opacity="0.3" />
+        <rect x="22" y="48" width="46" height="2" rx="1" fill="#181D27" fill-opacity="0.25" />
+        <rect
+          x="8"
+          y="30"
+          width="80"
+          height="52"
+          rx="8"
+          fill={`url(#${folderFrontGradId})`}
+          stroke="#FFFFFF"
+          stroke-opacity="0.35"
+        />
+        <text
+          x="16"
+          y="46"
+          fill="#FFFFFF"
+          font-family="Inter, sans-serif"
+          font-size="9.5"
+          font-weight="700"
+        >
+          0 <tspan fill-opacity="0.72" font-weight="600">results</tspan>
+        </text>
+        <circle cx="19" cy="68" r="3" fill="#FFFFFF" />
+        <text
+          x="26"
+          y="71"
+          fill="#FFFFFF"
+          font-family="Inter, sans-serif"
+          font-size="9.5"
+          font-weight="700"
+        >
+          UUI <tspan fill-opacity="0.72" font-weight="600">Projects™</tspan>
+        </text>
+      </svg>
+    ) : resolvedStyle === "rings" ? (
+      <div
+        class="size-24 p-7 bg-gradient-to-b from-neutral-50 to-neutral-200 rounded-full inline-flex items-center justify-center shadow-xs"
+        aria-hidden="true"
+      >
+        <svg class="size-10 shrink-0 drop-shadow-xs" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path
+            d="M8 4H24L32 12V34C32 35.1046 31.1046 36 30 36H8C6.89543 36 6 35.1046 6 34V6C6 4.89543 6.89543 4 8 4Z"
+            fill="#7F56D9"
+          />
+          <path
+            d="M24 4L32 12H26C24.8954 12 24 11.1046 24 10V4Z"
+            fill="#FFFFFF"
+            fill-opacity="0.3"
+          />
+          <path
+            d="M25.6667 24.6667C25.6667 25.0203 25.5262 25.3594 25.2761 25.6095C25.0261 25.8595 24.687 26 24.3333 26H13.6667C13.313 26 12.9739 25.8595 12.7239 25.6095C12.4738 25.3594 12.3333 25.0203 12.3333 24.6667V17.3333C12.3333 16.9797 12.4738 16.6406 12.7239 16.3905C12.9739 16.1405 13.313 16 13.6667 16H17L18.3333 18H24.3333C24.687 18 25.0261 18.1405 25.2761 18.3905C25.5262 18.6406 25.6667 18.9797 25.6667 19.3333V24.6667Z"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </div>
     ) : (
-      <div class:list={["mx-auto flex items-center justify-center border border-neutral-200 bg-white shadow-xs-skeuomorphic", iconBoxClass]}>
-        <Icon name={icon} size="md" class="text-neutral-700" />
+      <div
+        class:list={[
+          "bg-white border border-neutral-300 shadow-xs-skeuomorphic inline-flex items-center justify-center",
+          modernBoxClass,
+        ]}
+        aria-hidden="true"
+      >
+        <Icon name={icon} size={isLg ? 28 : 24} class="text-neutral-700" />
       </div>
     )}
 
-    <div class="space-y-1.5">
+    <div class:list={["flex flex-col items-center text-center", textGapClass]}>
       <h3 class={titleClass}>{title}</h3>
-      {description && <p class="body-sm text-neutral-600">{description}</p>}
-    </div>
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-      {secondaryLabel && <Button variant="secondary" size={btnSize}>{secondaryLabel}</Button>}
-      {primaryLabel && <Button variant="primary" size={btnSize} leadingIcon="general/plus">{primaryLabel}</Button>}
+      {description && <p class={descClass}>{description}</p>}
     </div>
   </div>
-</section>
+
+  {(resolvedSecondary || resolvedPrimary) && (
+    <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-3">
+      {resolvedSecondary && (
+        <Button
+          variant="secondary"
+          size={btnSize}
+          href={resolvedSecondary.href}
+          leadingIcon={resolvedSecondary.icon}
+        >
+          {resolvedSecondary.label}
+        </Button>
+      )}
+      {resolvedPrimary && (
+        <Button
+          variant="primary"
+          size={btnSize}
+          href={resolvedPrimary.href}
+          leadingIcon={resolvedPrimary.icon}
+        >
+          {resolvedPrimary.label}
+        </Button>
+      )}
+    </div>
+  )}
+</div>

@@ -5,57 +5,83 @@ export interface Props {
   value: string;
   label?: string;
   description?: string;
+  ariaLabel?: string;
   size?: "sm" | "md";
   checked?: boolean;
   disabled?: boolean;
   class?: string;
+  inputClass?: string;
 }
 
+const g = globalThis as { __untiltedRadioSeq?: number };
+const nextRadioId = () => `rad-${(g.__untiltedRadioSeq = (g.__untiltedRadioSeq ?? 0) + 1)}`;
+
 const {
-  id = `rad-${Math.random().toString(36).slice(2, 8)}`,
+  id,
   name,
   value,
   label,
   description,
+  ariaLabel,
   size = "sm",
   checked = false,
   disabled = false,
   class: className = "",
+  inputClass = "",
 } = Astro.props;
 
-const descId = description ? `${id}-desc` : undefined;
+const inputId = id ?? nextRadioId();
+const descId = description ? `${inputId}-desc` : undefined;
+const hasText = Boolean(label || description);
 ---
 
-<div class:list={["flex items-start gap-2.5", className]}>
+{hasText ? (
+  <label class:list={["check-label-group", className]}>
+    <input
+      id={inputId}
+      type="radio"
+      name={name}
+      value={value}
+      checked={checked}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      aria-describedby={descId}
+      class:list={["radio-input mt-0.5", `radio-${size}`, inputClass]}
+    />
+    <span class="flex min-w-0 flex-col">
+      {label && (
+        <span
+          class:list={[
+            "font-medium select-none",
+            size === "sm" ? "text-sm leading-5" : "text-md leading-6",
+            disabled ? "text-neutral-400" : "text-neutral-700",
+          ]}
+        >
+          {label}
+        </span>
+      )}
+      {description && (
+        <span
+          id={descId}
+          class:list={[
+            size === "sm" ? "text-sm leading-5" : "text-md leading-6",
+            disabled ? "text-neutral-400" : "text-neutral-500",
+          ]}
+        >
+          {description}
+        </span>
+      )}
+    </span>
+  </label>
+) : (
   <input
-    id={id}
+    id={inputId}
     type="radio"
     name={name}
     value={value}
     checked={checked}
     disabled={disabled}
-    aria-describedby={descId}
-    class:list={["radio-input mt-0.5", `radio-${size}`]}
+    aria-label={ariaLabel}
+    class:list={["radio-input", `radio-${size}`, inputClass, className]}
   />
-  {(label || description) && (
-    <div class="min-w-0">
-      {label && (
-        <label
-          for={id}
-          class:list={[
-            "block font-medium text-neutral-700 select-none",
-            size === "sm" ? "body-sm" : "body-md",
-            disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
-          ]}
-        >
-          {label}
-        </label>
-      )}
-      {description && (
-        <p id={descId} class:list={[size === "sm" ? "body-sm" : "body-md", "text-neutral-500"]}>
-          {description}
-        </p>
-      )}
-    </div>
-  )}
-</div>
+)}

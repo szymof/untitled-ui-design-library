@@ -4,14 +4,19 @@ import ScreenMockup from "./ScreenMockup.astro";
 export interface Props {
   device?: "macbook" | "iphone";
   theme?: "light" | "dark";
+  alt?: string;
   class?: string;
 }
 
 const {
   device = "macbook",
   theme = "light",
+  alt,
   class: className = "",
 } = Astro.props;
+
+const resolvedAlt =
+  alt ?? `${device === "macbook" ? "MacBook Pro" : "iPhone"} ${theme} mode dashboard`;
 ---
 
 {device === "macbook" ? (
@@ -21,7 +26,10 @@ const {
       <ScreenMockup
         theme={theme}
         device="desktop"
-        class={theme === "dark" ? "!border !border-neutral-800 !rounded-lg !shadow-none !aspect-[8/5]" : "!border-0 !rounded-lg !shadow-none !aspect-[8/5]"}
+        variant="embedded"
+        aspect="8/5"
+        radiusClass="rounded-lg"
+        alt={resolvedAlt}
       />
     </div>
     <div class="w-full h-3.5 rounded-b-xl bg-linear-to-b from-neutral-300 to-neutral-400 shadow-md flex justify-center">
@@ -29,11 +37,14 @@ const {
     </div>
   </div>
 ) : (
-  <div class:list={["mx-auto w-72 rounded-[2.5rem] bg-neutral-900 p-3 shadow-2xl border-2 border-neutral-700", className]}>
+  <div class:list={["mx-auto w-full max-w-72 rounded-[2.5rem] bg-neutral-900 p-3 shadow-2xl border-2 border-neutral-700", className]}>
     <ScreenMockup
       theme={theme}
       device="mobile"
-      class={theme === "dark" ? "!border !border-neutral-800 !rounded-[2rem] !shadow-none !aspect-[375/812]" : "!border-0 !rounded-[2rem] !shadow-none !aspect-[375/812]"}
+      variant="embedded"
+      aspect="375/812"
+      radiusClass="rounded-[2rem]"
+      alt={resolvedAlt}
     />
   </div>
 )}

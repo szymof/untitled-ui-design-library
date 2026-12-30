@@ -1,32 +1,180 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Alert from "@/components/application/Alert.astro";
+import AlertsDemo from "@/components/application/AlertsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "alerts")!;
-const variants = ["default", "brand", "gray", "error", "warning", "success"] as const;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "alerts"
+)!;
+
+type AlertVariant = "default" | "brand" | "gray" | "error" | "warning" | "success";
+
+interface AlertItem {
+  variant: AlertVariant;
+  title: string;
+}
+
+const allVariants: AlertItem[] = [
+  { variant: "default", title: "We’ve just released a new feature" },
+  { variant: "brand", title: "We’ve just released a new feature" },
+  { variant: "gray", title: "We’ve just released a new feature" },
+  { variant: "error", title: "There was a problem with that action" },
+  { variant: "warning", title: "Just to let you know this might be a problem" },
+  { variant: "success", title: "Successfully updated profile" },
+];
+
+const fullWidthMobileVariants: AlertItem[] = [
+  { variant: "default", title: "We’ve just released a new feature" },
+  { variant: "error", title: "There was a problem with that action" },
+  { variant: "warning", title: "Just to let you know this might be a problem" },
+  { variant: "success", title: "Successfully updated profile" },
+];
+
+const floatingDescription =
+  "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum dolor.";
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Alerty i powiadomienia z semantyką role='status' i role='alert'.">
-  <ComponentPreview title="Alert Variants">
-    <div class="space-y-4">
-      {variants.map((v) => (
-        <Alert
-          variant={v}
-          title={`Alert (${v})`}
-          description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum similique veniam."
-        />
-      ))}
-    </div>
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Alerts are an important method of communicating with users and providing feedback. They use role='alert' for errors and role='status' for informational, warning, and success messages."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#alerts-floating"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Floating card alerts
+      </a>
+      <a
+        href="#alerts-fullwidth"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Full-width alerts
+      </a>
+      <a
+        href="#alerts-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Floating Card Alerts (Desktop & Mobile) -->
+    <section id="alerts-floating" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Floating card alerts</h2>
+        <p class="text-base text-neutral-600">
+          Elevated card alerts with modern or concentric-ring status icons, inline action links, and dismiss controls across Desktop and Mobile widths.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_360px] gap-8 2xl:gap-10 items-start min-w-0">
+        <!-- Desktop Floating Alerts -->
+        <div class="flex flex-col gap-4 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Desktop</span>
+          {allVariants.map(({ variant, title }) => (
+            <Alert
+              variant={variant}
+              layout="floating"
+              title={title}
+              description={floatingDescription}
+              secondaryAction="Dismiss"
+              primaryAction="View changes"
+              primaryHref="#view-changes"
+            />
+          ))}
+        </div>
+
+        <!-- Mobile Floating Alerts -->
+        <div class="flex flex-col gap-4 w-full max-w-[360px] min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Mobile (360px)</span>
+          {allVariants.map(({ variant, title }) => (
+            <Alert
+              variant={variant}
+              layout="floating"
+              mobile
+              title={title}
+              description={floatingDescription}
+              secondaryAction="Dismiss"
+              primaryAction="View changes"
+              primaryHref="#view-changes"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Full-width Alerts (Desktop & Mobile) -->
+    <section id="alerts-fullwidth" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Full-width alerts</h2>
+        <p class="text-base text-neutral-600">
+          Edge-to-edge notification bars with inline copy, primary/secondary CTA buttons or text links, and mobile stacked layouts.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_360px] gap-8 2xl:gap-10 items-start min-w-0">
+        <!-- Desktop Full-width Alerts -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Desktop</span>
+          {allVariants.map(({ variant, title }) => {
+            const isStatus = variant === "error" || variant === "warning" || variant === "success";
+            return (
+              <Alert
+                variant={variant}
+                layout="full-width"
+                title={title}
+                secondaryAction="Dismiss"
+                primaryAction={isStatus ? "Learn more" : "View changes"}
+                primaryHref={isStatus ? "#learn-more" : "#view-changes"}
+              >
+                <Fragment slot="description">
+                  Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+                </Fragment>
+              </Alert>
+            );
+          })}
+        </div>
+
+        <!-- Mobile Full-width Alerts -->
+        <div class="flex flex-col gap-6 w-full max-w-[360px] min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Mobile (360px)</span>
+          {fullWidthMobileVariants.map(({ variant, title }) => {
+            const isStatus = variant === "error" || variant === "warning" || variant === "success";
+            return (
+              <Alert
+                variant={variant}
+                layout="full-width"
+                mobile
+                title={title}
+                secondaryAction="Dismiss"
+                primaryAction={isStatus ? "Learn more" : "View changes"}
+                primaryHref={isStatus ? "#learn-more" : "#view-changes"}
+              >
+                <Fragment slot="description">
+                  Lorem ipsum dolor sit amet <span class="underline">consectetur</span>.
+                </Fragment>
+              </Alert>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="alerts-demo" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Dismiss the alert using the close button or action links, switch variants or layouts, and restore it with live status feedback.
+        </p>
+      </div>
+
+      <AlertsDemo client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>
-
-<script>
-  document.querySelectorAll<HTMLElement>("[data-alert-root]").forEach((el) => {
-    el.querySelector("[data-alert-close]")?.addEventListener("click", () => el.remove());
-  });
-</script>

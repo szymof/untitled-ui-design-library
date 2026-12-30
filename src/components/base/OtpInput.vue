@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 
 export interface Props {
   length?: 4 | 6;
   size?: "sm" | "md" | "lg";
   label?: string;
+  hint?: string;
+  error?: string;
+  disabled?: boolean;
   modelValue?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   length: 4,
   size: "md",
-  label: "Kod weryfikacyjny",
+  label: "Secure code",
+  hint: undefined,
+  error: undefined,
+  disabled: false,
   modelValue: "",
 });
 
@@ -19,6 +25,9 @@ const emit = defineEmits<{
   "update:modelValue": [value: string];
   complete: [value: string];
 }>();
+
+const msgId = useId();
+const hasMessage = computed(() => Boolean(props.error || props.hint));
 
 const digits = ref<string[]>(
   Array.from({ length: props.length }, (_, i) => props.modelValue[i] ?? "")
@@ -30,9 +39,9 @@ function setInputRef(el: unknown, idx: number) {
 }
 
 watch(
-  () => props.modelValue,
-  (val) => {
-    digits.value = Array.from({ length: props.length }, (_, i) => val[i] ?? "");
+  () => [props.modelValue, props.length] as const,
+  ([val, len]) => {
+    digits.value = Array.from({ length: len }, (_, i) => val[i] ?? "");
   }
 );
 
@@ -49,11 +58,11 @@ function onInput(idx: number, e: Event) {
   const clean = target.value.replace(/[^0-9a-zA-Z]/g, "");
   if (!clean) {
     digits.value[idx] = "";
+    target.value = "";
     syncAndEmit();
     return;
   }
 
-  // Handle fast typing or multi-character input
   for (let i = 0; i < clean.length && idx + i < props.length; i++) {
     digits.value[idx + i] = clean[i];
   }
@@ -75,11 +84,17 @@ function onKeydown(idx: number, e: KeyboardEvent) {
   } else if (e.key === "ArrowRight" && idx < props.length - 1) {
     e.preventDefault();
     inputs.value[idx + 1]?.focus();
+  } else if (e.key === "Home") {
+    e.preventDefault();
+    inputs.value[0]?.focus();
+  } else if (e.key === "End") {
+    e.preventDefault();
+    inputs.value[props.length - 1]?.focus();
   }
 }
 
 function onPaste(e: ClipboardEvent) {
-  const pasted = e.clipboardData?.getData("text")?.replace(/\s+/g, "") ?? "";
+  const pasted = e.clipboardData?.getData("text")?.replace(/[^0-9a-zA-Z]/g, "") ?? "";
   if (!pasted) return;
   e.preventDefault();
   for (let i = 0; i < props.length; i++) {
@@ -92,18 +107,22 @@ function onPaste(e: ClipboardEvent) {
 </script>
 
 <template>
-  <fieldset class="inline-flex flex-col gap-2">
-    <legend class="body-sm font-medium text-neutral-700 mb-1.5">{{ label }}</legend>
+  <fieldset class="inline-flex min-w-0 max-w-full flex-col border-0 p-0 m-0">
+    <legend v-if="label" class="input-label mb-1.5">{{ label }}</legend>
     <div class="flex flex-wrap items-center gap-2">
       <template v-for="(_, idx) in length" :key="idx">
         <input
           :ref="(el) => setInputRef(el, idx)"
           type="text"
           inputmode="numeric"
+          :autocomplete="idx === 0 ? 'one-time-code' : 'off'"
           placeholder="0"
           :value="digits[idx]"
-          :aria-label="`Cyfra ${idx + 1} z ${length}`"
-          :class="['otp-box', `otp-${size}`]"
+          :disabled="disabled"
+          :aria-label="`Digit ${idx + 1} of ${length}`"
+          :aria-invalid="error ? 'true' : undefined"
+          :aria-describedby="hasMessage ? msgId : undefined"
+          :class="['otp-box', `otp-${size}`, error && 'is-error']"
           @input="onInput(idx, $event)"
           @keydown="onKeydown(idx, $event)"
           @paste="onPaste"
@@ -115,5 +134,11 @@ function onPaste(e: ClipboardEvent) {
         >-</span>
       </template>
     </div>
+    <p v-if="error" :id="msgId" role="alert" class="input-hint-error mt-1.5">
+      {{ error }}
+    </p>
+    <p v-else-if="hint" :id="msgId" class="input-hint mt-1.5">
+      {{ hint }}
+    </p>
   </fieldset>
 </template>

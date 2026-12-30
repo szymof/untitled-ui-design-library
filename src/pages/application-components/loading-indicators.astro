@@ -1,22 +1,116 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import LoadingIndicator from "@/components/application/LoadingIndicator.astro";
+import LoadingIndicatorsDemo from "@/components/application/LoadingIndicatorsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "loading-indicators")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "loading-indicators"
+)!;
+
+const variants = [
+  { id: "line", label: "Line simple" },
+  { id: "circle", label: "Circle" },
+  { id: "dots", label: "Dot circle" },
+] as const;
+
+const sizes = [
+  { id: "sm", label: "sm (32px)" },
+  { id: "md", label: "md (48px)" },
+  { id: "lg", label: "lg (56px)" },
+  { id: "xl", label: "xl (64px)" },
+] as const;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Wskaźniki ładowania z obsługą prefers-reduced-motion i role='status'.">
-  <ComponentPreview title="Loading Indicators">
-    <div class="flex flex-wrap items-center gap-12 py-4">
-      <LoadingIndicator variant="line" size="sm" label="Submitting..." />
-      <LoadingIndicator variant="circle" size="md" label="Loading data..." />
-      <LoadingIndicator variant="dots" size="lg" label="Syncing..." />
-      <LoadingIndicator variant="circle" size="xl" label="Processing..." />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Loading indicators are a helpful way to indicate to the user that content is on the way. These should be used sparingly, and only in cases where the loading time is very short."
+  >
+    <div class="space-y-12 min-w-0">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a
+          href="#loading-variants"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Loading indicator variants
+        </a>
+        <a
+          href="#loading-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      <!-- 1. Loading Indicator Variants Matrix -->
+      <section id="loading-variants" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Loading indicator variants</h2>
+          <p class="text-base text-neutral-600">
+            Three spinner styles across four sizes (sm, md, lg, xl) with optional status labels. For
+            longer load times, we suggest using a{" "}
+            <a
+              href="/base-components/progress-indicators/"
+              class="underline text-neutral-700 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded-xs"
+            >
+              progress bar
+            </a>{" "}
+            or similar to give the user a more realistic indication of how long the process will
+            take.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-neutral-200 bg-white overflow-x-auto max-w-full min-w-0">
+          <div class="p-4 sm:p-6 min-w-[684px] sm:min-w-[716px] flex flex-col">
+            <div class="grid grid-cols-[140px_repeat(4,minmax(120px,1fr))] items-center gap-4 sm:gap-6 pb-3 border-b border-neutral-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Variant
+              </div>
+              {sizes.map((size) => (
+                <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">
+                  {size.label}
+                </div>
+              ))}
+            </div>
+
+            {variants.map((variant, rowIdx) => (
+              <div
+                class:list={[
+                  "grid grid-cols-[140px_repeat(4,minmax(120px,1fr))] items-center gap-4 sm:gap-6 py-8",
+                  rowIdx < variants.length - 1 && "border-b border-neutral-100",
+                ]}
+              >
+                <span class="text-xs font-medium text-neutral-500">{variant.label}</span>
+                {sizes.map((size) => (
+                  <div class="flex flex-col items-center">
+                    <LoadingIndicator
+                      variant={variant.id}
+                      size={size.id}
+                      label="Submitting..."
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Working Example -->
+      <section id="loading-demo" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Switch spinner variant and size, toggle label visibility, or simulate a short
+            asynchronous request.
+          </p>
+        </div>
+
+        <LoadingIndicatorsDemo client:load />
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

@@ -1,19 +1,320 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Messaging from "@/components/application/Messaging.vue";
+import {
+  MESSAGING_AVATAR_SRC,
+  MESSAGING_INCOMING_SENDER,
+  MESSAGING_INCOMING_TEXT,
+  MESSAGING_OUTGOING_SENDER,
+  MESSAGING_OUTGOING_TEXT,
+} from "@/data/messaging";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "messaging")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "messaging"
+)!;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Komponent wiadomości z dymkami, reakcjami emoji i wysyłaniem nowych wpisów.">
-  <ComponentPreview title="Messaging (Interactive)">
-    <div class="max-w-xl">
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Messaging features are useful for facilitating collaboration and keeping users on the one platform. Most users are very familiar with popular messaging behaviors, such as iOS and WhatsApp, so it’s best practice not to stray too far from these when designing messaging experiences."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#messaging-variants"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Message variants
+      </a>
+      <a
+        href="#messaging-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Message variants -->
+    <section id="messaging-variants" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="w-full min-w-0 flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Message variants</h2>
+        <p class="text-base text-neutral-600">
+          Incoming and outgoing message bubbles supporting plain text, emoji reactions, file attachments, and typing indicators.
+        </p>
+      </div>
+
+      <article class="w-full min-w-0 p-4 sm:p-6 lg:p-8 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="hidden md:grid md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-center border-b border-neutral-200 pb-3 min-w-0">
+          <span class="min-w-0 text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="min-w-0 text-xs font-semibold uppercase tracking-wider text-neutral-400">Incoming (Phoenix Baker)</span>
+          <span class="min-w-0 text-xs font-semibold uppercase tracking-wider text-neutral-400">Outgoing (You)</span>
+        </div>
+
+        <!-- Row 1: Text message -->
+        <div class="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-start border-b border-neutral-100 pb-6 min-w-0">
+          <span class="text-xs font-medium text-neutral-500 md:pt-2">Text message</span>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Incoming (Phoenix Baker)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start gap-3">
+              <div class="avatar avatar-md shrink-0">
+                <img src={MESSAGING_AVATAR_SRC} alt={MESSAGING_INCOMING_SENDER} class="avatar-img" />
+                <span class="avatar-status avatar-status-md avatar-status-online" role="img" aria-label="Online"></span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_INCOMING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-neutral-50 rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200">
+                  <p class="text-base font-normal text-neutral-900 leading-6 text-left break-words">{MESSAGING_INCOMING_TEXT}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Outgoing (You)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start justify-end gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_OUTGOING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-white rounded-tl-lg rounded-bl-lg rounded-br-lg border border-neutral-200">
+                  <p class="text-base font-normal text-neutral-900 leading-6 text-left break-words">{MESSAGING_OUTGOING_TEXT}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Text with reactions -->
+        <div class="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-start border-b border-neutral-100 pb-6 min-w-0">
+          <span class="text-xs font-medium text-neutral-500 md:pt-2">With reactions</span>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Incoming (Phoenix Baker)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start gap-3">
+              <div class="avatar avatar-md shrink-0">
+                <img src={MESSAGING_AVATAR_SRC} alt={MESSAGING_INCOMING_SENDER} class="avatar-img" />
+                <span class="avatar-status avatar-status-md avatar-status-online" role="img" aria-label="Online"></span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_INCOMING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-neutral-50 rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200">
+                  <p class="text-base font-normal text-neutral-900 leading-6 text-left break-words">{MESSAGING_INCOMING_TEXT}</p>
+                </div>
+                <div class="flex items-center justify-end gap-1">
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-xs">
+                    <span role="img" aria-label="Heart reaction">❤️</span>
+                  </span>
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-sm font-medium text-neutral-700 leading-5">
+                    <span role="img" aria-label="Okay reaction">👌</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Outgoing (You)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start justify-end gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_OUTGOING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-white rounded-tl-lg rounded-bl-lg rounded-br-lg border border-neutral-200">
+                  <p class="text-base font-normal text-neutral-900 leading-6 text-left break-words">{MESSAGING_OUTGOING_TEXT}</p>
+                </div>
+                <div class="flex items-center justify-end gap-1">
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-xs">
+                    <span role="img" aria-label="Heart reaction">❤️</span>
+                  </span>
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-sm font-medium text-neutral-700 leading-5">
+                    <span role="img" aria-label="Okay reaction">👌</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: File attachment -->
+        <div class="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-start border-b border-neutral-100 pb-6 min-w-0">
+          <span class="text-xs font-medium text-neutral-500 md:pt-2">File attachment</span>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Incoming (Phoenix Baker)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start gap-3">
+              <div class="avatar avatar-md shrink-0">
+                <img src={MESSAGING_AVATAR_SRC} alt={MESSAGING_INCOMING_SENDER} class="avatar-img" />
+                <span class="avatar-status avatar-status-md avatar-status-online" role="img" aria-label="Online"></span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_INCOMING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 flex items-start gap-3 min-w-0">
+                  <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5" />
+                    <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5" />
+                    <rect x="1" y="18" width="26" height="16" rx="2" fill="#7F56D9" />
+                    <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">JPG</text>
+                  </svg>
+                  <div class="flex-1 min-w-0 flex flex-col">
+                    <span class="text-sm font-medium text-neutral-700 leading-5 truncate">Latest design screenshot.jpg</span>
+                    <span class="text-sm font-normal text-neutral-600 leading-5">1.2 MB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Outgoing (You)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start justify-end gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_OUTGOING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-white rounded-tl-lg rounded-bl-lg rounded-br-lg border border-neutral-200 flex items-start gap-3 min-w-0">
+                  <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5" />
+                    <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5" />
+                    <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20" />
+                    <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                  </svg>
+                  <div class="flex-1 min-w-0 flex flex-col">
+                    <span class="text-sm font-medium text-neutral-700 leading-5 truncate">Tech design requirements.pdf</span>
+                    <span class="text-sm font-normal text-neutral-600 leading-5">200 KB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: File with reactions -->
+        <div class="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-start border-b border-neutral-100 pb-6 min-w-0">
+          <span class="text-xs font-medium text-neutral-500 md:pt-2">File + reactions</span>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Incoming (Phoenix Baker)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start gap-3">
+              <div class="avatar avatar-md shrink-0">
+                <img src={MESSAGING_AVATAR_SRC} alt={MESSAGING_INCOMING_SENDER} class="avatar-img" />
+                <span class="avatar-status avatar-status-md avatar-status-online" role="img" aria-label="Online"></span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_INCOMING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 flex items-start gap-3 min-w-0">
+                  <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5" />
+                    <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5" />
+                    <rect x="1" y="18" width="26" height="16" rx="2" fill="#7F56D9" />
+                    <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">JPG</text>
+                  </svg>
+                  <div class="flex-1 min-w-0 flex flex-col">
+                    <span class="text-sm font-medium text-neutral-700 leading-5 truncate">Latest design screenshot.jpg</span>
+                    <span class="text-sm font-normal text-neutral-600 leading-5">1.2 MB</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-1">
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-xs">
+                    <span role="img" aria-label="Heart reaction">❤️</span>
+                  </span>
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-sm font-medium text-neutral-700 leading-5">
+                    <span role="img" aria-label="Okay reaction">👌</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Outgoing (You)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start justify-end gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex-1 text-sm font-medium text-neutral-700 leading-5 truncate">{MESSAGING_OUTGOING_SENDER}</span>
+                  <time class="text-xs font-normal text-neutral-600 leading-4 shrink-0">Friday 2:20pm</time>
+                </div>
+                <div class="px-3 py-2 bg-white rounded-tl-lg rounded-bl-lg rounded-br-lg border border-neutral-200 flex items-start gap-3 min-w-0">
+                  <svg class="size-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M7.75 4A3.25 3.25 0 0 1 11 .75h16.51a3.25 3.25 0 0 1 2.298.952l6.49 6.49a3.25 3.25 0 0 1 .952 2.298V36A3.25 3.25 0 0 1 34 39.25H11A3.25 3.25 0 0 1 7.75 36V4Z" fill="#fff" stroke="#D5D7DA" stroke-width="1.5" />
+                    <path d="M27.25 1.25V8a2 2 0 0 0 2 2h6.75" stroke="#D5D7DA" stroke-width="1.5" />
+                    <rect x="1" y="18" width="26" height="16" rx="2" fill="#D92D20" />
+                    <text x="14" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                  </svg>
+                  <div class="flex-1 min-w-0 flex flex-col">
+                    <span class="text-sm font-medium text-neutral-700 leading-5 truncate">Tech design requirements.pdf</span>
+                    <span class="text-sm font-normal text-neutral-600 leading-5">200 KB</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-1">
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-xs">
+                    <span role="img" aria-label="Heart reaction">❤️</span>
+                  </span>
+                  <span class="h-6 px-2 py-0.5 bg-neutral-50 rounded-2xl border border-neutral-200 inline-flex items-center justify-center gap-1 text-sm font-medium text-neutral-700 leading-5">
+                    <span role="img" aria-label="Okay reaction">👌</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: Typing indicator -->
+        <div class="grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-start min-w-0">
+          <span class="text-xs font-medium text-neutral-500 md:pt-2">Typing indicator</span>
+
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Incoming (Phoenix Baker)</span>
+            <div class="w-full max-w-96 min-w-0 flex items-start gap-3">
+              <div class="avatar avatar-md shrink-0">
+                <img src={MESSAGING_AVATAR_SRC} alt={MESSAGING_INCOMING_SENDER} class="avatar-img" />
+                <span class="avatar-status avatar-status-md avatar-status-online" role="img" aria-label="Online"></span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1.5 items-start">
+                <span class="text-sm font-medium text-neutral-700 leading-5">{MESSAGING_INCOMING_SENDER}</span>
+                <div
+                  class="p-2.5 bg-neutral-50 rounded-tr-lg rounded-bl-lg rounded-br-lg border border-neutral-200 inline-flex items-center gap-1"
+                  role="status"
+                  aria-label="Phoenix Baker is typing"
+                >
+                  <span class="size-1.5 bg-neutral-600 rounded-full animate-bounce motion-reduce:animate-none" aria-hidden="true"></span>
+                  <span class="size-1.5 bg-neutral-400 rounded-full animate-bounce [animation-delay:150ms] motion-reduce:animate-none" aria-hidden="true"></span>
+                  <span class="size-1.5 bg-neutral-600 rounded-full animate-bounce [animation-delay:300ms] motion-reduce:animate-none" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-neutral-400 italic md:pt-2">Incoming-only state</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. Interactive Working Example -->
+    <section id="messaging-demo" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
       <Messaging client:load />
-    </div>
-  </ComponentPreview>
+    </section>
   </PageTemplate>
 </DocsLayout>

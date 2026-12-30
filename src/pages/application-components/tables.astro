@@ -1,37 +1,683 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import LegacyNotes from "@/components/docs/LegacyNotes.astro";
 import Table from "@/components/application/Table.vue";
-import EmptyState from "@/components/application/EmptyState.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import Badge from "@/components/base/Badge.astro";
-import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
 import ProgressBar from "@/components/base/ProgressBar.astro";
 import { NAV_GROUPS } from "@/data/navigation";
+import {
+  TEAM_SHOWCASE_ROWS,
+  CUSTOMERS_SHOWCASE_ROWS,
+  INVOICES_SHOWCASE_ROWS,
+  FILES_SHOWCASE_ROWS,
+} from "@/data/tables";
 
 const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "tables")!;
+
+const invoiceStatusColor: Record<"Paid" | "Refunded" | "Cancelled", "success" | "gray" | "error"> = {
+  Paid: "success",
+  Refunded: "gray",
+  Cancelled: "error",
+};
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Tabele danych z filtrowaniem, sortowaniem, zaznaczaniem wierszy, komórkami oraz dokumentacją." tabs={item.tabs}>
-  <div id="panel-tables" role="tabpanel" aria-labelledby="tab-tables">
-    <Table client:load />
-  </div>
-  <div id="panel-cells" role="tabpanel" aria-labelledby="tab-cells" hidden>
-    <ComponentPreview title="Table Cell Primitives">
-      <div class="flex flex-wrap items-center gap-8">
-        <AvatarLabelGroup name="Olivia Rhye" subtitle="olivia@untitledui.com" src="/assets/avatars-users/Image-1.jpg" size="md" />
-        <Badge variant="pill" color="success" size="sm" dot>Active</Badge>
-        <div class="w-40"><ProgressBar value={72} labelPosition="right" /></div>
+  <PageTemplate
+    title={item.label}
+    group="Application Components"
+    description="Data tables display information in a grid-like format of rows and columns. They organize information in a way that’s easy to scan so that users can look for patterns and develop insights from data."
+    tabs={item.tabs}
+    tablistLabel="Table views"
+  >
+    <!-- Tab 1: Tables -->
+    <div id="panel-tables" role="tabpanel" aria-labelledby="tab-tables" class="space-y-12 min-w-0">
+      <nav aria-label="Table page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#tables-team" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Team members</a>
+        <a href="#tables-customers" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Customers</a>
+        <a href="#tables-invoices" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Invoices</a>
+        <a href="#tables-files" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Files uploaded</a>
+        <a href="#tables-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+
+      <!-- 1. Team Members Table -->
+      <section id="tables-team" class="w-full min-w-0 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Team members</h2>
+          <p class="text-sm text-neutral-600">User directory table with bulk selection, avatars, status dot badges, multi-tag groups, row actions, and pagination.</p>
+        </div>
+
+        <article class="w-full min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+          <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2 min-w-0">
+              <h3 class="text-lg font-semibold text-neutral-900">Team members</h3>
+              <Badge variant="pill" color="brand" size="sm">100 users</Badge>
+            </div>
+            <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm shrink-0">
+              <Icon name="general/dots-vertical" size="md" />
+            </button>
+          </div>
+
+          <div class="overflow-x-auto w-full min-w-0">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+                <tr>
+                  <th scope="col" class="py-3 pl-6 pr-3 w-10">
+                    <input type="checkbox" aria-label="Select all team members" class="checkbox-input checkbox-sm" />
+                  </th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Name</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Status</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Role</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Email address</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Teams</th>
+                  <th scope="col" class="py-3 pr-6 pl-4 text-right whitespace-nowrap"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600">
+                {TEAM_SHOWCASE_ROWS.map((member) => (
+                  <tr class="hover:bg-neutral-50/70">
+                    <td class="py-4 pl-6 pr-3">
+                      <input type="checkbox" aria-label={`Select ${member.name}`} class="checkbox-input checkbox-sm" />
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="flex items-center gap-3">
+                        <div class="avatar avatar-md shrink-0">
+                          <img src={member.avatarSrc} alt={member.name} class="avatar-img" />
+                        </div>
+                        <div>
+                          <p class="font-medium text-neutral-900">{member.name}</p>
+                          <p class="text-neutral-500">{member.handle}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <Badge variant="pill" color="success" size="sm" dot>{member.status}</Badge>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">{member.role}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">{member.email}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="flex items-center gap-1">
+                        <Badge variant="pill" color="brand" size="sm">Design</Badge>
+                        <Badge variant="pill" color="blue" size="sm">Product</Badge>
+                        <Badge variant="pill" color="indigo" size="sm">Marketing</Badge>
+                        <Badge variant="pill" color="gray" size="sm">+4</Badge>
+                      </div>
+                    </td>
+                    <td class="py-4 pr-6 pl-4 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" aria-label={`Delete ${member.name}`} class="btn btn-sm btn-tertiary btn-icon-sm">
+                          <Icon name="general/trash-01" size="sm" />
+                        </button>
+                        <button type="button" aria-label={`Edit ${member.name}`} class="btn btn-sm btn-tertiary btn-icon-sm">
+                          <Icon name="general/edit-01" size="sm" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-6 py-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" class="btn btn-sm btn-secondary">Previous</button>
+            <nav aria-label="Team members pagination" class="flex items-center gap-1 text-sm font-medium text-neutral-600">
+              <button type="button" aria-current="page" class="size-9 rounded-lg bg-neutral-100 text-neutral-900">1</button>
+              <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">2</button>
+              <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">3</button>
+              <span class="px-2" aria-hidden="true">...</span>
+              <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">8</button>
+              <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">9</button>
+              <button type="button" class="size-9 rounded-lg hover:bg-neutral-50">10</button>
+            </nav>
+            <button type="button" class="btn btn-sm btn-secondary">Next</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Customers Table -->
+      <section id="tables-customers" class="w-full min-w-0 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Customers</h2>
+          <p class="text-sm text-neutral-600">Alternating-fill customer table with company avatars, status badges, multi-line descriptions, stacked user avatars, and license usage progress bars.</p>
+        </div>
+
+        <article class="w-full min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+          <div class="px-6 py-5 border-b border-neutral-200 flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h3 class="text-lg font-semibold text-neutral-900">Customers</h3>
+              <p class="text-sm text-neutral-600">These companies have purchased in the last 12 months.</p>
+            </div>
+            <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm shrink-0">
+              <Icon name="general/dots-vertical" size="md" />
+            </button>
+          </div>
+
+          <div class="overflow-x-auto w-full min-w-0">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-white border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+                <tr>
+                  <th scope="col" class="py-3 pl-6 pr-3 w-10">
+                    <input type="checkbox" aria-label="Select all customers" class="checkbox-input checkbox-sm" />
+                  </th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Company</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Status</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">About</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Users</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">License use</th>
+                  <th scope="col" class="py-3 pr-6 pl-4 text-right whitespace-nowrap"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="text-sm text-neutral-600">
+                {CUSTOMERS_SHOWCASE_ROWS.map((customer, idx) => (
+                  <tr class={idx % 2 === 0 ? "bg-neutral-50" : "bg-white"}>
+                    <td class="py-4 pl-6 pr-3">
+                      <input type="checkbox" aria-label={`Select ${customer.name}`} class="checkbox-input checkbox-sm" />
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="flex items-center gap-3">
+                        <div class={`size-10 rounded-full ${customer.initialsBg} text-white text-xs font-bold inline-flex items-center justify-center shrink-0`}>
+                          {customer.initials}
+                        </div>
+                        <div>
+                          <p class="font-medium text-neutral-900">{customer.name}</p>
+                          <p class="text-neutral-500">{customer.domain}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <Badge
+                        variant="pill"
+                        color={customer.status === "Customer" ? "success" : "gray"}
+                        size="sm"
+                        dot
+                      >
+                        {customer.status}
+                      </Badge>
+                    </td>
+                    <td class="py-4 px-4">
+                      <p class="font-medium text-neutral-900 whitespace-nowrap">{customer.aboutTitle}</p>
+                      <p class="text-neutral-500 whitespace-nowrap">{customer.aboutDesc}</p>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="avatar-group avatar-group-xs">
+                        {customer.avatars.map((src, avatarIdx) => (
+                          <div class="avatar avatar-xs">
+                            <img src={src} alt={`${customer.name} user ${avatarIdx + 1}`} class="avatar-img" />
+                          </div>
+                        ))}
+                        <span class="avatar avatar-xs bg-neutral-100 text-[10px] font-semibold text-neutral-600">{customer.extraUsers}</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="w-36">
+                        <ProgressBar
+                          value={customer.licenseUse}
+                          labelPosition="right"
+                          label={`${customer.name} license use: ${customer.licenseUse}%`}
+                        />
+                      </div>
+                    </td>
+                    <td class="py-4 pr-6 pl-4 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" aria-label={`Delete ${customer.name}`} class="btn btn-sm btn-tertiary btn-icon-sm">
+                          <Icon name="general/trash-01" size="sm" />
+                        </button>
+                        <button type="button" aria-label={`Edit ${customer.name}`} class="btn btn-sm btn-tertiary btn-icon-sm">
+                          <Icon name="general/edit-01" size="sm" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Invoices Table -->
+      <section id="tables-invoices" class="w-full min-w-0 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Invoices</h2>
+          <p class="text-sm text-neutral-600">Compact billing history table with invoice IDs, status pills (<code>Paid</code>, <code>Refunded</code>, <code>Cancelled</code>), customer avatars, and text action links.</p>
+        </div>
+
+        <article class="w-full min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto w-full min-w-0">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+                <tr>
+                  <th scope="col" class="py-3 pl-6 pr-3 w-10">
+                    <input type="checkbox" aria-label="Select all invoices" class="checkbox-input checkbox-sm" />
+                  </th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Invoice</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Date</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Status</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Customer</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Purchase</th>
+                  <th scope="col" class="py-3 pr-6 pl-4 text-right whitespace-nowrap"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600">
+                {INVOICES_SHOWCASE_ROWS.map((inv) => (
+                  <tr>
+                    <td class="py-4 pl-6 pr-3">
+                      <input type="checkbox" aria-label={`Select ${inv.id}`} class="checkbox-input checkbox-sm" />
+                    </td>
+                    <td class="py-4 px-4 font-medium text-neutral-900 whitespace-nowrap">{inv.id}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">{inv.date}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <Badge variant="pill" color={invoiceStatusColor[inv.status]} size="sm">{inv.status}</Badge>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="flex items-center gap-3">
+                        <div class="avatar avatar-sm shrink-0">
+                          <img src={inv.avatarSrc} alt={inv.customerName} class="avatar-img" />
+                        </div>
+                        <div>
+                          <p class="font-medium text-neutral-900">{inv.customerName}</p>
+                          <p class="text-xs text-neutral-500">{inv.customerEmail}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">{inv.purchase}</td>
+                    <td class="py-4 pr-6 pl-4 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-3">
+                        <button type="button" class="btn btn-link-gray btn-link-sm">Delete</button>
+                        <button type="button" class="btn btn-link-color btn-link-sm">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Files Uploaded Table -->
+      <section id="tables-files" class="w-full min-w-0 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Files uploaded</h2>
+          <p class="text-sm text-neutral-600">File management table with header action buttons (<code>Download all</code> / <code>Upload</code>), file-type badges, metadata columns, and row kebab menus.</p>
+        </div>
+
+        <article class="w-full min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden">
+          <div class="px-6 py-5 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+            <h3 class="text-lg font-semibold text-neutral-900">Files uploaded</h3>
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Download all</button>
+              <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-2">
+                <Icon name="general/upload-cloud-02" size="sm" />
+                <span>Upload</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto w-full min-w-0">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500">
+                <tr>
+                  <th scope="col" class="py-3 pl-6 pr-3 w-10">
+                    <input type="checkbox" aria-label="Select all files" class="checkbox-input checkbox-sm" />
+                  </th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">File name</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">File size</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Date uploaded</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Last updated</th>
+                  <th scope="col" class="py-3 px-4 whitespace-nowrap">Uploaded by</th>
+                  <th scope="col" class="py-3 pr-6 pl-4 text-right whitespace-nowrap"><span class="sr-only">Menu</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 text-sm text-neutral-600">
+                {FILES_SHOWCASE_ROWS.map((file) => (
+                  <tr>
+                    <td class="py-4 pl-6 pr-3">
+                      <input type="checkbox" aria-label={`Select ${file.name}`} class="checkbox-input checkbox-sm" />
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                      <div class="flex items-center gap-3">
+                        <span class={`px-1.5 py-1 rounded ${file.badgeBg} text-white text-[10px] font-bold shrink-0`}>{file.badge}</span>
+                        <div>
+                          <p class="font-medium text-neutral-900">{file.name}</p>
+                          <p class="text-xs text-neutral-500">{file.size}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">{file.size}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">{file.dateUploaded}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">{file.lastUpdated}</td>
+                    <td class="py-4 px-4 whitespace-nowrap">{file.uploadedBy}</td>
+                    <td class="py-4 pr-6 pl-4 text-right whitespace-nowrap">
+                      <button type="button" aria-label={`Options for ${file.name}`} class="btn btn-sm btn-tertiary btn-icon-sm">
+                        <Icon name="general/dots-vertical" size="sm" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. Working Example -->
+      <section id="tables-demo" class="w-full min-w-0 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-600">Interactive data table with live search, status filter, column sorting, select-all checkboxes with indeterminate state, bulk delete, and reset.</p>
+        </div>
+
+        <Table client:load />
+      </section>
+    </div>
+
+    <!-- Tab 2: Table cells (12 primitive cards) -->
+    <div id="panel-cells" role="tabpanel" aria-labelledby="tab-cells" class="space-y-6 min-w-0" hidden>
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Header &amp; data cell variants</h2>
+        <p class="text-sm text-neutral-600">Modular table cell primitives in default and alternating/hover states.</p>
       </div>
-    </ComponentPreview>
-  </div>
-  <div id="panel-empty" role="tabpanel" aria-labelledby="tab-empty" hidden>
-    <EmptyState title="No vendors found" description="Your search did not match any vendors. Please try again." />
-  </div>
-  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
-    <LegacyNotes file="application-components/tables.notes.html" />
-  </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 min-w-0">
+        <!-- 1. Header cell -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Header cell</span>
+          <div class="bg-neutral-50 border-b border-neutral-200 px-4 py-3 flex items-center gap-3 text-xs font-semibold text-neutral-500">
+            <input type="checkbox" aria-label="Select column" class="checkbox-input checkbox-sm" />
+            <span>Company</span>
+            <span aria-hidden="true">↓</span>
+          </div>
+        </article>
+
+        <!-- 2. Lead text -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Lead text</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex items-center gap-3 min-w-0">
+            <input type="checkbox" aria-label="Select row" class="checkbox-input checkbox-sm shrink-0" />
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</p>
+              <p class="text-sm text-neutral-500 truncate">olivia@untitledui.com</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Avatar & text -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Avatar &amp; text</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex items-center gap-3 min-w-0">
+            <input type="checkbox" aria-label="Select Olivia Rhye" class="checkbox-input checkbox-sm shrink-0" />
+            <div class="avatar avatar-md shrink-0">
+              <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-neutral-900 truncate">Olivia Rhye</p>
+              <p class="text-sm text-neutral-500 truncate">olivia@untitledui.com</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. File attachment -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">File attachment</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex items-center gap-3 min-w-0">
+            <input type="checkbox" aria-label="Select file" class="checkbox-input checkbox-sm shrink-0" />
+            <span class="px-1.5 py-1 rounded bg-error-600 text-white text-[10px] font-bold shrink-0">PDF</span>
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-neutral-900 truncate">Tech requirements.pdf</p>
+              <p class="text-xs text-neutral-500">200 KB</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Payment method -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Payment method</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex items-center gap-3 min-w-0">
+            <input type="checkbox" aria-label="Select Visa card" class="checkbox-input checkbox-sm shrink-0" />
+            <span class="px-2 py-1 rounded border border-neutral-200 text-xs font-bold text-indigo-800 shrink-0">VISA</span>
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-neutral-900 truncate">Visa ending in 1234</p>
+              <p class="text-xs text-neutral-500">Expiry 06/2028</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Status badge -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Status badge</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex flex-wrap items-center gap-3">
+            <Badge variant="pill" color="success" size="sm" dot>Active</Badge>
+            <Badge variant="pill" color="gray" size="sm" dot>Inactive</Badge>
+          </div>
+        </article>
+
+        <!-- 7. Tag / label group -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Tag / label group</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex flex-wrap items-center gap-1.5">
+            <Badge variant="pill" color="brand" size="sm">Label</Badge>
+            <Badge variant="pill" color="blue" size="sm">Label</Badge>
+            <Badge variant="pill" color="indigo" size="sm">Label</Badge>
+            <Badge variant="pill" color="gray" size="sm">+4</Badge>
+          </div>
+        </article>
+
+        <!-- 8. Currency & trend -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Currency &amp; trend</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-medium text-neutral-900">$1,800</span>
+              <Badge variant="pill" color="success" size="sm">↑ 20%</Badge>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-medium text-neutral-900">$1,800</span>
+              <Badge variant="pill" color="error" size="sm">↓ 20%</Badge>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Avatar group -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Avatar group</span>
+          <div class="px-4 py-3 border border-neutral-200 rounded-lg flex flex-wrap items-center gap-3">
+            <span class="text-sm text-neutral-600">10 users</span>
+            <div class="avatar-group avatar-group-xs">
+              <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image.jpg" alt="User 1" class="avatar-img" /></div>
+              <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-1.jpg" alt="User 2" class="avatar-img" /></div>
+              <div class="avatar avatar-xs"><img src="/assets/avatars-users/Image-2.jpg" alt="User 3" class="avatar-img" /></div>
+              <span class="avatar avatar-xs bg-neutral-100 text-[10px] font-semibold text-neutral-600">+5</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Progress bar -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Progress bar</span>
+          <div class="px-4 py-4 border border-neutral-200 rounded-lg flex items-center">
+            <ProgressBar value={60} labelPosition="right" label="Completion progress: 60%" />
+          </div>
+        </article>
+
+        <!-- 11. Inline select & rating -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Inline select &amp; rating</span>
+          <div class="px-4 py-2.5 border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-3">
+            <Badge variant="pill" color="success" size="sm" dot>In progress</Badge>
+            <div class="text-amber-400 text-sm tracking-tight" role="img" aria-label="4 out of 5 stars">
+              <span aria-hidden="true">★★★★</span><span class="text-neutral-300" aria-hidden="true">★</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12. Row actions -->
+        <article class="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Row actions</span>
+          <div class="px-4 py-2.5 border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" class="btn btn-link-gray btn-link-sm">Delete</button>
+              <button type="button" class="btn btn-link-color btn-link-sm">Edit</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" aria-label="Copy row" class="btn btn-sm btn-tertiary btn-icon-sm">
+                <Icon name="general/copy-01" size="sm" />
+              </button>
+              <button type="button" aria-label="Download row" class="btn btn-sm btn-tertiary btn-icon-sm">
+                <Icon name="general/download-01" size="sm" />
+              </button>
+              <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm">
+                <Icon name="general/dots-vertical" size="sm" />
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Tab 3: Empty states (3 two-column sections) -->
+    <div id="panel-empty" role="tabpanel" aria-labelledby="tab-empty" class="space-y-12 min-w-0" hidden>
+      <!-- 1. Search or filter empty states -->
+      <section class="w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-12 items-start">
+        <article class="lg:col-span-7 min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-6 py-5 border-b border-neutral-200 flex flex-wrap items-start justify-between gap-4 min-w-0">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-semibold text-neutral-900">Vendor movements</h3>
+                <Badge variant="modern" color="gray" size="sm">240 vendors</Badge>
+              </div>
+              <p class="text-sm text-neutral-600 mt-1">Keep track of vendor and their security ratings.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 max-w-full">
+              <button type="button" class="btn btn-sm btn-secondary">Import</button>
+              <button type="button" class="btn btn-sm btn-primary inline-flex items-center gap-1.5">
+                <Icon name="general/plus" size="sm" />
+                <span>Add vendor</span>
+              </button>
+            </div>
+          </div>
+          <div class="px-6 py-3 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3 min-w-0">
+            <div class="btn-group btn-group-sm max-w-full overflow-x-auto" role="group" aria-label="Vendor filter">
+              <button type="button" class="btn-group-item is-active" aria-pressed="true">View all</button>
+              <button type="button" class="btn-group-item" aria-pressed="false">Monitored</button>
+              <button type="button" class="btn-group-item" aria-pressed="false">Unmonitored</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+              <div class="input-control input-sm px-2.5 gap-2 w-48 max-w-full min-w-0">
+                <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+                <input type="search" value="Stripe" aria-label="Search vendors" class="input-native text-sm min-w-0 flex-1" readonly />
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary inline-flex items-center gap-1.5 shrink-0">
+                <Icon name="general/filter-lines" size="sm" />
+                <span>Filters</span>
+              </button>
+            </div>
+          </div>
+          <div class="px-6 py-16 flex flex-col items-center text-center gap-4 min-w-0">
+            <div class="size-12 rounded-xl bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700">
+              <Icon name="general/search-lg" size="lg" />
+            </div>
+            <div class="max-w-96 flex flex-col gap-1">
+              <h4 class="text-base font-semibold text-neutral-900">No vendors found</h4>
+              <p class="text-sm text-neutral-600">Your search “Stripe” did not match any vendors. Please try again or create a new vendor.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button type="button" class="btn btn-md btn-secondary">Clear search</button>
+              <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-1.5">
+                <Icon name="general/plus" size="sm" />
+                <span>Add vendor</span>
+              </button>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3 text-sm text-neutral-600 min-w-0">
+            <span>Page 1 of 10</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="btn btn-sm btn-secondary">Previous</button>
+              <button type="button" class="btn btn-sm btn-secondary">Next</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
+          <h2 class="text-xl font-semibold text-neutral-900">Search or filter empty states</h2>
+          <p class="text-base text-neutral-600 leading-6">A good empty state should clearly state why there is no data to be displayed, and provide constructive guidance about next steps and clear actions that the user can take. With just enough guidance, empty states ensure a smoothness of experience, especially when things aren’t working as expected.</p>
+          <p class="text-base text-neutral-600 leading-6">Search or filter empty states are the most common. They should offer a clear explanation of what has gone wrong, as well as a quick way for the user to clear their search with the “Clear search” button.</p>
+        </div>
+      </section>
+
+      <!-- 2. Data empty states -->
+      <section class="w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-12 items-start">
+        <article class="lg:col-span-7 min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-6 py-5 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <h3 class="text-lg font-semibold text-neutral-900">Files uploaded</h3>
+            <button type="button" class="btn btn-sm btn-primary inline-flex items-center gap-1.5 shrink-0">
+              <Icon name="general/upload-cloud-02" size="sm" />
+              <span>Upload</span>
+            </button>
+          </div>
+          <div class="px-6 py-16 flex flex-col items-center text-center gap-4 min-w-0">
+            <div class="size-12 rounded-xl bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700">
+              <Icon name="general/upload-cloud-02" size="lg" />
+            </div>
+            <div class="max-w-96 flex flex-col gap-1">
+              <h4 class="text-base font-semibold text-neutral-900">Start by uploading a file</h4>
+              <p class="text-sm text-neutral-600">Any assets used in projects will live here. Start creating by uploading your files.</p>
+            </div>
+            <button type="button" class="btn btn-md btn-primary inline-flex items-center gap-1.5">
+              <Icon name="general/plus" size="sm" />
+              <span>New project</span>
+            </button>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
+          <h2 class="text-xl font-semibold text-neutral-900">Data empty states</h2>
+          <p class="text-base text-neutral-600 leading-6">For apps and websites with a lot of user-generated content, it’s common that data empty states are a user’s first interaction. In these cases, these should be as useful and explanatory as possible.</p>
+          <p class="text-base text-neutral-600 leading-6">A good start is to include an icon or illustration to grab attention, explain what will be in the space once it is populated with data, and to provide clear guidance for the next step the user can take to get started.</p>
+          <p class="text-base text-neutral-600 leading-6">If there is an obvious next step, make it as easy as possible for the user to do whatever action needs to be undertaken to complete this next step.</p>
+        </div>
+      </section>
+
+      <!-- 3. Error empty states -->
+      <section class="w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-12 items-start">
+        <article class="lg:col-span-7 min-w-0 bg-white rounded-xl border border-neutral-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-6 py-5 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-4 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h3 class="text-lg font-semibold text-neutral-900">Team members</h3>
+              <Badge variant="modern" color="gray" size="sm">100 users</Badge>
+            </div>
+            <button type="button" aria-label="More options" class="btn btn-sm btn-tertiary btn-icon-sm shrink-0">
+              <Icon name="general/dots-vertical" size="md" />
+            </button>
+          </div>
+          <div class="px-6 py-16 flex flex-col items-center text-center gap-4 min-w-0">
+            <div class="size-12 rounded-full bg-error-100 border-8 border-error-50 inline-flex items-center justify-center text-error-600">
+              <Icon name="general/info-circle" size="lg" />
+            </div>
+            <div class="max-w-96 flex flex-col gap-1">
+              <h4 class="text-base font-semibold text-neutral-900">Something went wrong...</h4>
+              <p class="text-sm text-neutral-600">We had some trouble loading this page. Please refresh the page or get in touch for support.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button type="button" class="btn btn-md btn-secondary">Refresh</button>
+              <button type="button" class="btn btn-md btn-primary">Contact support</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
+          <h2 class="text-xl font-semibold text-neutral-900">Error empty states</h2>
+          <p class="text-base text-neutral-600 leading-6">Things go wrong. When they do, it can be a frustrating experience for the user. Similar to data empty states, if there is no data as the result of an error, we should make this as clear as possible, while offering as much help as possible.</p>
+          <p class="text-base text-neutral-600 leading-6">In this example, refreshing the page will probably fix the problem, so make it as easy as possible. If not, the next escalation step would be to contact support—this should be as easy as possible.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 4: Notes -->
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <LegacyNotes file="application-components/tables.notes.html" />
+    </div>
   </PageTemplate>
 </DocsLayout>

@@ -1,30 +1,84 @@
 ---
 export interface Props {
   value: number;
+  max?: number;
   size?: "xxs" | "xs" | "sm" | "md" | "lg";
   shape?: "circle" | "half";
   label?: string;
   class?: string;
+  demo?: boolean;
 }
 
 const {
   value,
+  max = 100,
   size = "md",
   shape = "circle",
   label,
   class: className = "",
+  demo = false,
 } = Astro.props;
 
-const pct = Math.max(0, Math.min(100, Math.round(value)));
-const dims: Record<string, number> = { xxs: 64, xs: 128, sm: 160, md: 192, lg: 224 };
-const strokeMap: Record<string, number> = { xxs: 6, xs: 12, sm: 14, md: 16, lg: 18 };
-const px = dims[size] ?? 192;
-const stroke = strokeMap[size] ?? 16;
+const safeMax = max > 0 ? max : 100;
+const pct = Math.max(0, Math.min(100, Math.round((value / safeMax) * 100)));
+
+const sizeConfig = {
+  xxs: {
+    px: 64,
+    stroke: 6,
+    valueClass: "text-xs font-semibold",
+    labelClass: "text-xs font-medium",
+    externalLabel: true,
+    halfBottomClass: "bottom-0",
+  },
+  xs: {
+    px: 128,
+    stroke: 12,
+    valueClass: "text-2xl font-semibold leading-none",
+    labelClass: "text-xs font-medium leading-tight",
+    externalLabel: false,
+    halfBottomClass: "bottom-0.5",
+  },
+  sm: {
+    px: 160,
+    stroke: 14,
+    valueClass: "text-3xl font-semibold leading-none",
+    labelClass: "text-xs font-medium leading-tight",
+    externalLabel: false,
+    halfBottomClass: "bottom-1",
+  },
+  md: {
+    px: 192,
+    stroke: 16,
+    valueClass: "text-display-sm font-semibold leading-tight",
+    labelClass: "text-sm font-medium",
+    externalLabel: false,
+    halfBottomClass: "bottom-1",
+  },
+  lg: {
+    px: 224,
+    stroke: 18,
+    valueClass: "text-display-md font-semibold leading-tight",
+    labelClass: "text-sm font-medium",
+    externalLabel: false,
+    halfBottomClass: "bottom-1",
+  },
+} as const;
+
+const cfg = sizeConfig[size] ?? sizeConfig.md;
+const px = cfg.px;
+const stroke = cfg.stroke;
+const halfStroke = stroke / 2;
+const center = px / 2;
 const r = (px - stroke) / 2;
 const circ = 2 * Math.PI * r;
 const isHalf = shape === "half";
+const height = isHalf ? center + halfStroke : px;
 const arcLen = isHalf ? circ / 2 : circ;
-const dashOffset = arcLen - (pct / 100) * arcLen;
+const arcLenStr = arcLen.toFixed(2);
+const dashOffset = (arcLen * (1 - pct / 100)).toFixed(2);
+const halfArcPath = `M ${halfStroke.toFixed(1)} ${center.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(px - halfStroke).toFixed(1)} ${center.toFixed(1)}`;
+const ariaLabel = label ?? `Progress: ${pct}%`;
 ---
 
 <div
@@ -32,43 +86,74 @@ const dashOffset = arcLen - (pct / 100) * arcLen;
   aria-valuenow={pct}
   aria-valuemin={0}
   aria-valuemax={100}
-  aria-label={label ?? `Postęp: ${pct}%`}
-  class:list={["relative inline-flex items-center justify-center", className]}
-  style={`width:${px}px;height:${isHalf ? px / 2 + stroke : px}px;`}
+  aria-label={ariaLabel}
+  data-demo-label-prefix={demo ? (label ?? "Progress") : undefined}
+  class:list={["inline-flex flex-col items-center", className]}
 >
-  <svg
-    width={px}
-    height={isHalf ? px / 2 + stroke : px}
-    viewBox={`0 0 ${px} ${isHalf ? px / 2 + stroke : px}`}
-    class={isHalf ? "" : "-rotate-90"}
-    aria-hidden="true"
+  <div
+    class:list={[
+      "relative inline-flex justify-center",
+      isHalf ? "items-end" : "items-center",
+    ]}
+    style={`width:${px}px;height:${height}px;`}
   >
-    <circle
-      cx={px / 2}
-      cy={px / 2}
-      r={r}
-      fill="none"
-      stroke="var(--color-neutral-200)"
-      stroke-width={stroke}
-      stroke-linecap="round"
-      stroke-dasharray={isHalf ? `${arcLen} ${circ}` : undefined}
-      transform={isHalf ? `rotate(180 ${px / 2} ${px / 2})` : undefined}
-    />
-    <circle
-      cx={px / 2}
-      cy={px / 2}
-      r={r}
-      fill="none"
-      stroke="var(--color-brand-600)"
-      stroke-width={stroke}
-      stroke-linecap="round"
-      stroke-dasharray={`${arcLen} ${circ}`}
-      stroke-dashoffset={dashOffset}
-      transform={isHalf ? `rotate(180 ${px / 2} ${px / 2})` : undefined}
-    />
-  </svg>
-  <div class:list={["absolute flex flex-col items-center justify-center text-center", isHalf ? "bottom-1" : "inset-0"]}>
-    <span class="heading-xs text-neutral-900 tabular-nums">{pct}%</span>
-    {label && <span class="body-xs text-neutral-600">{label}</span>}
+    <svg
+      width={px}
+      height={height}
+      viewBox={`0 0 ${px} ${height}`}
+      class={isHalf ? undefined : "-rotate-90"}
+      aria-hidden="true"
+    >
+      {isHalf ? (
+        <>
+          <path d={halfArcPath} stroke-width={stroke} class="progress-circle-track" />
+          <path
+            d={halfArcPath}
+            stroke-width={stroke}
+            stroke-dasharray={arcLenStr}
+            stroke-dashoffset={dashOffset}
+            class="progress-circle-fill"
+            data-arc-length={arcLenStr}
+            data-demo-circle-fill={demo ? "" : undefined}
+          />
+        </>
+      ) : (
+        <>
+          <circle cx={center} cy={center} r={r} stroke-width={stroke} class="progress-circle-track" />
+          <circle
+            cx={center}
+            cy={center}
+            r={r}
+            stroke-width={stroke}
+            stroke-dasharray={arcLenStr}
+            stroke-dashoffset={dashOffset}
+            class="progress-circle-fill"
+            data-arc-length={arcLenStr}
+            data-demo-circle-fill={demo ? "" : undefined}
+          />
+        </>
+      )}
+    </svg>
+
+    <div
+      class:list={[
+        "absolute flex flex-col items-center text-center",
+        isHalf ? `inset-x-0 ${cfg.halfBottomClass}` : "inset-0 justify-center",
+      ]}
+    >
+      {label && !cfg.externalLabel && (
+        <span class:list={[cfg.labelClass, "text-neutral-500"]}>{label}</span>
+      )}
+      <span
+        class:list={[cfg.valueClass, "text-neutral-900 tabular-nums"]}
+        data-demo-progress-label={demo ? "" : undefined}
+      >
+        {pct}%
+      </span>
+    </div>
   </div>
+
+  {label && cfg.externalLabel && (
+    <span class:list={[cfg.labelClass, "text-neutral-500 mt-1"]}>{label}</span>
+  )}
 </div>

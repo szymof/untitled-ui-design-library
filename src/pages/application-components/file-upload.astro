@@ -1,17 +1,152 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import FileUpload from "@/components/application/FileUpload.vue";
+import {
+  FILE_UPLOAD_DEFAULT_ITEMS,
+  FILE_UPLOAD_STATIC_QUEUE_ITEMS,
+} from "@/data/fileUpload";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "file-upload")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "file-upload"
+)!;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Komponent przesyłania plików z obsługą drag-and-drop oraz kolejki plików.">
-  <ComponentPreview title="File Upload (Interactive)">
-    <FileUpload client:load />
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="File uploaders allow users to upload content of their own. A file uploader is most commonly found in forms, but can also live as a standalone element or in modals. File upload components should be drag-and-drop for the best experience, with the option to click to upload."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#file-upload-wide"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Desktop / Wide (512px)
+      </a>
+      <a
+        href="#file-upload-compact"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Compact (320px)
+      </a>
+      <a
+        href="#file-upload-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Desktop / Wide (512px) & Compact (320px) showcase -->
+    <section id="file-upload-wide" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">
+          Dropzone &amp; upload queue
+        </h2>
+        <p class="text-base text-neutral-600">
+          Standard wide (<code class="code-sm">512px</code>) and compact (<code class="code-sm">320px</code>) drag-and-drop uploaders shown empty and with active upload queue items (<code class="code-sm">Complete</code> and <code class="code-sm">Uploading</code> states).
+        </p>
+      </div>
+
+      <div class="@container w-full min-w-0 border border-neutral-200 rounded-xl p-5 sm:p-8 lg:p-10 bg-white">
+        <div class="grid grid-cols-1 @4xl:grid-cols-[minmax(0,512px)_minmax(0,320px)] gap-8 xl:gap-12 items-start min-w-0">
+          <!-- Column 1: Wide (512px) -->
+          <div class="w-full max-w-[512px] min-w-0 flex flex-col gap-10">
+            <div class="flex flex-col gap-3 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Wide (512px) · Empty
+              </span>
+              <FileUpload
+                id="file-upload-static-wide-empty"
+                initialItems={[]}
+                initialWidth="wide"
+                showToolbar={false}
+                showStatus={false}
+                interactive={false}
+                helperText="SVG, PNG, JPG or GIF (max. 800x400px)"
+              />
+            </div>
+
+            <div class="flex flex-col gap-3 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Wide (512px) · With queue
+              </span>
+              <FileUpload
+                id="file-upload-static-wide-queue"
+                initialItems={FILE_UPLOAD_STATIC_QUEUE_ITEMS}
+                initialWidth="wide"
+                showToolbar={false}
+                showStatus={false}
+                interactive={false}
+                helperText="SVG, PNG, JPG or GIF (max. 800x400px)"
+                queueAriaLabel="Wide upload queue"
+                metaSize="sm"
+              />
+            </div>
+          </div>
+
+          <!-- Column 2: Compact (320px) -->
+          <div id="file-upload-compact" class="w-full max-w-80 min-w-0 flex flex-col gap-10 scroll-mt-8">
+            <div class="flex flex-col gap-3 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Compact (320px) · Empty
+              </span>
+              <FileUpload
+                id="file-upload-static-compact-empty"
+                initialItems={[]}
+                initialWidth="compact"
+                showToolbar={false}
+                showStatus={false}
+                interactive={false}
+                helperText="SVG, PNG, JPG or GIF (max. 800x400px)"
+              />
+            </div>
+
+            <div class="flex flex-col gap-3 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Compact (320px) · With queue
+              </span>
+              <FileUpload
+                id="file-upload-static-compact-queue"
+                initialItems={FILE_UPLOAD_STATIC_QUEUE_ITEMS}
+                initialWidth="compact"
+                showToolbar={false}
+                showStatus={false}
+                interactive={false}
+                helperText="SVG, PNG, JPG or GIF (max. 800x400px)"
+                queueAriaLabel="Compact upload queue"
+                metaSize="xs"
+                compactMetaGap={true}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="file-upload-demo" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Drop real files from your computer, pick files via the native file dialog, or simulate uploads with live progress and queue management.
+        </p>
+      </div>
+
+      <FileUpload
+        client:load
+        id="demo-file-upload-input"
+        initialItems={FILE_UPLOAD_DEFAULT_ITEMS}
+        initialWidth="wide"
+        showToolbar={true}
+        showStatus={true}
+        interactive={true}
+        helperText="Any file type (SVG, PNG, PDF, MP4, FIG, etc.)"
+        queueAriaLabel="Uploaded files queue"
+      />
+    </section>
   </PageTemplate>
 </DocsLayout>

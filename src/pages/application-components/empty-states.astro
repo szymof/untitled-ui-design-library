@@ -1,42 +1,176 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import LegacyNotes from "@/components/docs/LegacyNotes.astro";
 import EmptyState from "@/components/application/EmptyState.astro";
+import EmptyStatesDemo from "@/components/application/EmptyStatesDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "empty-states")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "empty-states"
+)!;
+
+const sizes: Array<"sm" | "md" | "lg"> = ["sm", "md", "lg"];
+const defaultTitle = "No projects found";
+const defaultDesc =
+  "Your search “Landing page design” did not match any projects. Please try again.";
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Stany puste w rozmiarach sm–lg oraz wytyczne UX w zakładce Notes." tabs={item.tabs}>
-  <div id="panel-empty-states" role="tabpanel" aria-labelledby="tab-empty-states">
-    <ComponentPreview title="Empty States">
-      <div class="space-y-8 divide-y divide-neutral-200">
-        <EmptyState
-          variant="modern"
-          title="No projects found"
-          description="Your search “Landing page” did not match any projects. Please try again."
-          size="md"
-        />
-        <EmptyState
-          variant="rings"
-          title="Start by uploading a file"
-          description="Any assets used in projects will live here. Start creating by uploading your files."
-          size="md"
-        />
-        <EmptyState
-          variant="folder"
-          title="No files yet"
-          description="Upload your first file to get started with this folder."
-          size="sm"
-        />
-      </div>
-    </ComponentPreview>
-  </div>
-  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
-    <LegacyNotes file="application-components/empty-states.notes.html" />
-  </div>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Empty states are moments in an app where there is no data to display to the user, or if a search query returns zero results."
+    tabs={item.tabs}
+  >
+    <div id="panel-empty-states" role="tabpanel" aria-labelledby="tab-empty-states" class="space-y-12">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a
+          href="#empty-modern"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Modern icon
+        </a>
+        <a
+          href="#empty-rings"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Concentric rings
+        </a>
+        <a
+          href="#empty-folder"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Folder illustration
+        </a>
+        <a
+          href="#empty-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      <!-- 1. Modern icon -->
+      <section id="empty-modern" class="w-full max-w-[1640px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Modern icon</h2>
+          <p class="text-base text-neutral-600">
+            Compact empty state with a skeuomorphic featured icon container across
+            <code>sm</code>, <code>md</code>, and <code>lg</code> sizes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-8 lg:gap-10 border border-neutral-200 rounded-xl p-6 sm:p-10 bg-white min-w-0">
+          {sizes.map((size) => (
+            <article class="flex flex-col items-center gap-4 min-w-0">
+              <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Size {size}
+              </span>
+              <EmptyState
+                id={`modern-${size}`}
+                style="modern"
+                size={size}
+                title={defaultTitle}
+                description={defaultDesc}
+              />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. Concentric rings -->
+      <section id="empty-rings" class="w-full max-w-[1640px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Concentric rings</h2>
+          <p class="text-base text-neutral-600">
+            Empty state featuring a radial concentric-ring backdrop and a solid brand folder badge
+            across <code>sm</code>, <code>md</code>, and <code>lg</code> sizes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-8 lg:gap-10 border border-neutral-200 rounded-xl p-6 sm:p-10 bg-white min-w-0 overflow-hidden">
+          {sizes.map((size) => (
+            <article class="flex flex-col items-center gap-4 min-w-0 overflow-hidden">
+              <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Size {size}
+              </span>
+              <EmptyState
+                id={`rings-${size}`}
+                style="rings"
+                size={size}
+                title={defaultTitle}
+                description={defaultDesc}
+              />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. Folder illustration -->
+      <section id="empty-folder" class="w-full max-w-[1640px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Folder illustration</h2>
+          <p class="text-base text-neutral-600">
+            Empty state with a translucent folder illustration and <code>0 results</code> status
+            label across <code>sm</code>, <code>md</code>, and <code>lg</code> sizes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-8 lg:gap-10 border border-neutral-200 rounded-xl p-6 sm:p-10 bg-white min-w-0">
+          {sizes.map((size) => (
+            <article class="flex flex-col items-center gap-4 min-w-0">
+              <span class="self-start text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                Size {size}
+              </span>
+              <EmptyState
+                id={`folder-${size}`}
+                style="folder"
+                size={size}
+                title={defaultTitle}
+                description={defaultDesc}
+              />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 4. Working Example -->
+      <section id="empty-demo" class="w-full max-w-[1640px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Filter projects in real time, switch between empty-state visual styles and sizes, clear
+            the search, or create a new project.
+          </p>
+        </div>
+
+        <EmptyStatesDemo client:load />
+      </section>
+    </div>
+
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" class="min-w-0" hidden>
+      <LegacyNotes file="application-components/empty-states.notes.html" />
+    </div>
   </PageTemplate>
 </DocsLayout>
+
+<style>
+  #panel-notes :global(.legacy-notes-content) {
+    min-width: 0;
+  }
+
+  #panel-notes :global(.legacy-notes-content .bg-neutral-50.rounded-3xl) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  #panel-notes :global(.legacy-notes-content .max-w-\(--container-paragraph\)) {
+    max-width: 100%;
+  }
+
+  #panel-notes :global(.legacy-notes-content img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

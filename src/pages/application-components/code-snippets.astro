@@ -1,22 +1,165 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import CodeSnippet from "@/components/application/CodeSnippet.astro";
+import CodeSnippet, { type CodeToken } from "@/components/application/CodeSnippet.astro";
+import CodeSnippetDemo from "@/components/application/CodeSnippetDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "code-snippets")!;
-const sampleCode = `import Button from "@/components/base/Button.astro";
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "code-snippets"
+)!;
 
-export function renderAction() {
-  return <Button variant="primary" size="md">Save changes</Button>;
-}`;
+const mongooseCode = `// Imports
+import mongoose, { Schema } from 'untitled'
+
+// Collection name
+export const collection = 'Design'
+
+// Schema
+const schema = new Schema({
+  name: {
+    type: String,
+    required: true
+  },
+
+  description: {
+    type: String
+  }
+}, {timestamps: true})
+
+// Model
+export default untitled.model(collection, schema, collection)`;
+
+const mongooseTokens: CodeToken[][] = [
+  [{ type: "comment", text: "// Imports" }],
+  [
+    { type: "keyword", text: "import" },
+    { type: "plain", text: " " },
+    { type: "identifier", text: "mongoose" },
+    { type: "plain", text: ", { " },
+    { type: "identifier", text: "Schema" },
+    { type: "plain", text: " } " },
+    { type: "keyword", text: "from" },
+    { type: "plain", text: " 'untitled'" },
+  ],
+  [],
+  [{ type: "comment", text: "// Collection name" }],
+  [
+    { type: "keyword", text: "export const" },
+    { type: "plain", text: " " },
+    { type: "identifier", text: "collection" },
+    { type: "plain", text: " = 'Design'" },
+  ],
+  [],
+  [{ type: "comment", text: "// Schema" }],
+  [
+    { type: "keyword", text: "const" },
+    { type: "plain", text: " " },
+    { type: "identifier", text: "schema" },
+    { type: "plain", text: " = " },
+    { type: "keyword", text: "new" },
+    { type: "plain", text: " Schema({" },
+  ],
+  [
+    { type: "plain", text: "  " },
+    { type: "identifier", text: "name" },
+    { type: "plain", text: ": {" },
+  ],
+  [
+    { type: "plain", text: "    " },
+    { type: "identifier", text: "type" },
+    { type: "plain", text: ": String," },
+  ],
+  [
+    { type: "plain", text: "    " },
+    { type: "identifier", text: "required" },
+    { type: "plain", text: ": true" },
+  ],
+  [{ type: "plain", text: "  }," }],
+  [],
+  [
+    { type: "plain", text: "  " },
+    { type: "identifier", text: "description" },
+    { type: "plain", text: ": {" },
+  ],
+  [
+    { type: "plain", text: "    " },
+    { type: "identifier", text: "type" },
+    { type: "plain", text: ": String" },
+  ],
+  [{ type: "plain", text: "  }" }],
+  [
+    { type: "plain", text: "}, {" },
+    { type: "identifier", text: "timestamps" },
+    { type: "plain", text: ": true})" },
+  ],
+  [],
+  [{ type: "comment", text: "// Model" }],
+  [
+    { type: "keyword", text: "export default" },
+    { type: "plain", text: " untitled.model(" },
+    { type: "identifier", text: "collection" },
+    { type: "plain", text: ", " },
+    { type: "identifier", text: "schema" },
+    { type: "plain", text: ", " },
+    { type: "identifier", text: "collection" },
+    { type: "plain", text: ")" },
+  ],
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Bloki kodu z numeracją linii i kopiowaniem do schowka.">
-  <ComponentPreview title="Code Snippet">
-    <CodeSnippet code={sampleCode} language="Astro / TypeScript" />
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Markdown code snippets are useful for mocking up editors or sharing examples of code."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#code-snippet-example"
+        class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Code snippet
+      </a>
+      <a
+        href="#code-snippet-demo"
+        class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Primary Code Snippet -->
+    <section id="code-snippet-example" class="flex w-full min-w-0 max-w-[1200px] flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Code snippet</h2>
+        <p class="text-base text-neutral-600">
+          Syntax-highlighted code block with a numbered gutter, expand toggle, and copy-to-clipboard action.
+        </p>
+      </div>
+
+      <CodeSnippet
+        id="code-snippet-primary"
+        code={mongooseCode}
+        tokens={mongooseTokens}
+        language="Mongoose"
+        copyLabel="Copy code"
+      />
+    </section>
+
+    <!-- 2. Working Example -->
+    <section
+      id="code-snippet-demo"
+      class="flex w-full min-w-0 max-w-[1200px] flex-col gap-4 border-t border-neutral-200 pt-8"
+    >
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-sm text-neutral-600">
+          Switch between snippets, toggle line numbers, expand width, or copy the active code block.
+        </p>
+      </div>
+
+      <CodeSnippetDemo client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>

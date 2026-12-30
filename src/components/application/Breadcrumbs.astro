@@ -6,6 +6,8 @@ export interface BreadcrumbItem {
   href?: string;
   icon?: string;
   current?: boolean;
+  ariaLabel?: string;
+  asButton?: boolean;
 }
 
 export interface Props {
@@ -13,6 +15,7 @@ export interface Props {
   variant?: "text" | "button";
   separator?: "chevron" | "slash";
   density?: "default" | "compact";
+  ariaLabel?: string;
   class?: string;
 }
 
@@ -21,43 +24,113 @@ const {
   variant = "text",
   separator = "chevron",
   density = "default",
+  ariaLabel = "Breadcrumb",
   class: className = "",
 } = Astro.props;
+
+const listGapClass =
+  variant === "button"
+    ? density === "compact"
+      ? "gap-0.5"
+      : "gap-1"
+    : density === "compact"
+      ? "gap-1.5"
+      : "gap-2";
 ---
 
-<nav aria-label="Ścieżka okruszków" class={className}>
-  <ol class:list={["flex flex-wrap items-center", density === "compact" ? "gap-1.5" : "gap-2"]}>
-    {items.map((item, idx) => (
-      <li class:list={["inline-flex items-center", density === "compact" ? "gap-1.5" : "gap-2"]}>
-        {idx > 0 && (
-          separator === "slash" ? (
-            <span class="px-1 body-sm text-neutral-300" aria-hidden="true">/</span>
-          ) : (
-            <Icon name="arrows/chevron-right" size="sm" class="text-neutral-300" />
-          )
-        )}
-        {item.current || !item.href ? (
-          <span
-            aria-current={item.current ? "page" : undefined}
-            class:list={[
-              "breadcrumb-current",
-              variant === "button" && "breadcrumb-current-button",
-            ]}
-          >
-            {item.icon && <Icon name={item.icon} size="md" />}
-            <span>{item.label}</span>
-          </span>
-        ) : (
-          <a
-            href={item.href}
-            aria-label={!item.label && item.icon ? "Home" : undefined}
-            class:list={["breadcrumb-link", variant === "text" && "breadcrumb-link-text"]}
-          >
-            {item.icon && <Icon name={item.icon} size="md" />}
-            {item.label && <span>{item.label}</span>}
-          </a>
-        )}
-      </li>
-    ))}
+<nav aria-label={ariaLabel} class={className}>
+  <ol class:list={["inline-flex flex-wrap items-center", listGapClass]}>
+    {items.map((item, idx) => {
+      const isIconOnly = !item.label && Boolean(item.icon);
+      const isButton = Boolean(item.asButton) || (!item.href && !item.current && item.label === "...");
+      const resolvedAriaLabel =
+        item.ariaLabel ??
+        (isIconOnly ? "Home" : isButton && item.label === "..." ? "More pages" : undefined);
+
+      return (
+        <>
+          {idx > 0 && (
+            <li
+              aria-hidden="true"
+              class:list={[
+                "inline-flex items-center text-neutral-300 text-sm font-medium leading-5 select-none",
+                separator === "slash" && variant === "button" && "px-0.5",
+              ]}
+            >
+              {separator === "slash" ? (
+                "/"
+              ) : (
+                <Icon name="arrows/chevron-right" size="sm" class="text-neutral-300" />
+              )}
+            </li>
+          )}
+          <li class="inline-flex items-center">
+            {item.current ? (
+              <span
+                aria-current="page"
+                aria-label={isIconOnly ? resolvedAriaLabel : undefined}
+                class:list={[
+                  "breadcrumb-current",
+                  variant === "button"
+                    ? isIconOnly
+                      ? "breadcrumb-current-button rounded-md p-1"
+                      : "breadcrumb-current-button rounded-md"
+                    : "px-0 py-0",
+                ]}
+              >
+                {item.icon && <Icon name={item.icon} size="md" />}
+                {item.label && <span>{item.label}</span>}
+              </span>
+            ) : item.href ? (
+              <a
+                href={item.href}
+                aria-label={resolvedAriaLabel}
+                class:list={[
+                  "breadcrumb-link whitespace-nowrap focus-visible:outline-none focus-visible:focus-ring",
+                  variant === "text"
+                    ? "breadcrumb-link-text"
+                    : isIconOnly
+                      ? "rounded-md p-1"
+                      : "rounded-md",
+                  isIconOnly && "text-neutral-400 hover:text-neutral-600",
+                ]}
+              >
+                {item.icon && <Icon name={item.icon} size="md" />}
+                {item.label && <span>{item.label}</span>}
+              </a>
+            ) : isButton ? (
+              <button
+                type="button"
+                aria-label={resolvedAriaLabel}
+                class:list={[
+                  "breadcrumb-link cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:focus-ring",
+                  variant === "text"
+                    ? "breadcrumb-link-text"
+                    : isIconOnly
+                      ? "rounded-md p-1"
+                      : "rounded-md",
+                  isIconOnly && "text-neutral-400 hover:text-neutral-600",
+                ]}
+              >
+                {item.icon && <Icon name={item.icon} size="md" />}
+                {item.label && <span>{item.label}</span>}
+              </button>
+            ) : (
+              <span
+                aria-label={isIconOnly ? resolvedAriaLabel : undefined}
+                class:list={[
+                  "inline-flex items-center gap-1.5 text-sm font-semibold leading-5 text-neutral-500",
+                  variant === "button" && (isIconOnly ? "p-1" : "px-2 py-1"),
+                  isIconOnly && "text-neutral-400",
+                ]}
+              >
+                {item.icon && <Icon name={item.icon} size="md" />}
+                {item.label && <span>{item.label}</span>}
+              </span>
+            )}
+          </li>
+        </>
+      );
+    })}
   </ol>
 </nav>

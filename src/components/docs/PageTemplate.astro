@@ -1,6 +1,7 @@
 ---
 import type { BreadcrumbItem } from "@/components/application/Breadcrumbs.astro";
 import Badge from "@/components/base/Badge.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import type { NavTab } from "@/data/navigation";
 
 export interface Props {
@@ -10,6 +11,7 @@ export interface Props {
   description?: string;
   tabs?: NavTab[];
   activeTab?: string;
+  tablistLabel?: string;
   tabCounts?: Record<string, number | string>;
   breadcrumbs?: BreadcrumbItem[];
   class?: string;
@@ -17,18 +19,68 @@ export interface Props {
 
 const {
   title,
+  group,
+  groupHref,
   description,
   tabs = [],
   activeTab = tabs[0]?.id,
+  tablistLabel = "Zakładki sekcji",
   tabCounts = {},
+  breadcrumbs,
   class: className = "",
 } = Astro.props;
+
+const resolvedBreadcrumbs: BreadcrumbItem[] =
+  breadcrumbs && breadcrumbs.length > 0
+    ? breadcrumbs
+    : group
+      ? [
+          { label: group, ...(groupHref ? { href: groupHref } : {}) },
+          { label: title, current: true },
+        ]
+      : [];
 ---
 
 <div class:list={["space-y-8", className]}>
   <!-- Page Header + Underline Tabs -->
   <header class:list={["space-y-6", tabs.length === 0 && "border-b border-neutral-200 pb-6"]}>
     <div class="space-y-2.5">
+      {resolvedBreadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="min-w-0">
+          <ol class="flex flex-wrap items-center gap-1.5 text-sm font-medium leading-5 text-neutral-600">
+            {resolvedBreadcrumbs.map((crumb, index) => {
+              const isLast = index === resolvedBreadcrumbs.length - 1;
+              const isCurrent = Boolean(crumb.current) || isLast;
+              return (
+                <>
+                  {index > 0 && (
+                    <li aria-hidden="true" class="inline-flex shrink-0 items-center text-neutral-500">
+                      <Icon name="arrows/arrow-right" size="sm" class="text-neutral-500" />
+                    </li>
+                  )}
+                  <li class="inline-flex min-w-0 items-center">
+                    {isCurrent ? (
+                      <span aria-current="page" class="text-neutral-900">
+                        {crumb.label}
+                      </span>
+                    ) : crumb.href ? (
+                      <a
+                        href={crumb.href}
+                        class="rounded-xs text-neutral-600 transition hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+                      >
+                        {crumb.label}
+                      </a>
+                    ) : (
+                      <span class="text-neutral-600">{crumb.label}</span>
+                    )}
+                  </li>
+                </>
+              );
+            })}
+          </ol>
+        </nav>
+      )}
+
       <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div class="min-w-0 space-y-1.5">
           <h1 class="heading-sm text-neutral-900">{title}</h1>
@@ -46,7 +98,7 @@ const {
     {tabs.length > 0 && (
       <div
         role="tablist"
-        aria-label="Zakładki sekcji"
+        aria-label={tablistLabel}
         data-docs-tablist
         class="tabs-tablist tabs-tablist-underline flex-nowrap overflow-x-auto overflow-y-hidden gap-6"
       >

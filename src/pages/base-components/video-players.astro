@@ -1,7 +1,7 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import VideoPlayer from "@/components/base/VideoPlayer.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
@@ -10,14 +10,290 @@ const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) 
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Interaktywny odtwarzacz wideo (VideoPlayer.vue) z osią czasu, wyciszeniem i zmianą prędkości."
->
-  <ComponentPreview title="Video Player (Interactive)">
-    <div class="w-full max-w-2xl">
-      <VideoPlayer client:load title="Untitled UI — Design System Overview" size="md" />
+    title={item.label}
+    group="Base components"
+    description="These video player components are useful for mocking up video previews in your designs."
+  >
+    <div class="flex min-w-0 flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Video player variants</h2>
+
+      <section class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Sizes &amp; playback states (sm, md, lg)</h3>
+
+        <!-- Sub-table 1: sm & md -->
+        <div class="flex min-w-0 flex-col">
+          <div class="hidden border-b border-neutral-200 pb-2 md:grid md:grid-cols-[112px_216px_1fr] md:items-center md:gap-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">sm</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">md</span>
+          </div>
+
+          <!-- Paused (sm, md) -->
+          <div class="grid grid-cols-1 gap-5 border-b border-neutral-100 py-5 md:grid-cols-[112px_216px_1fr] md:items-center md:gap-6">
+            <span class="text-xs font-medium text-neutral-500">Paused</span>
+
+            <!-- sm paused -->
+            <div class="flex min-w-0 flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">sm</span>
+              <div class="video-player max-w-[260px] md:max-w-none">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Small video preview" class="video-player-img" />
+                <button type="button" aria-label="Play video" class="video-overlay-play size-10">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
+                  </svg>
+                </button>
+                <div class="video-controls justify-between px-3">
+                  <div class="flex items-center gap-1">
+                    <button type="button" aria-label="Play" class="video-ctrl-btn">
+                      <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
+                      </svg>
+                    </button>
+                    <button type="button" aria-label="Mute" class="video-ctrl-btn">
+                      <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M9 5L5.5 8H3V12H5.5L9 15V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M12.5 7.5C13.3 8.3 13.8 9.1 13.8 10C13.8 10.9 13.3 11.7 12.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button type="button" aria-label="Fullscreen" class="video-ctrl-btn">
+                    <Icon name="arrows/arrows-68" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- md paused -->
+            <div class="flex min-w-0 flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">md</span>
+              <div class="video-player">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Medium video preview" class="video-player-img" />
+                <button type="button" aria-label="Play video" class="video-overlay-play size-12">
+                  <svg class="size-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
+                  </svg>
+                </button>
+                <div class="video-controls gap-2 px-3 sm:gap-3 sm:px-4">
+                  <button type="button" aria-label="Play" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Mute" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M9 5L5.5 8H3V12H5.5L9 15V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M12.5 7.5C13.3 8.3 13.8 9.1 13.8 10C13.8 10.9 13.3 11.7 12.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <span class="shrink-0 text-xs font-medium tabular-nums whitespace-nowrap">00:00</span>
+                  <div class="video-scrubber min-w-6" aria-hidden="true">
+                    <div class="video-scrubber-fill" style="width:0%"></div>
+                  </div>
+                  <span class="shrink-0 text-xs font-medium tabular-nums whitespace-nowrap">-08:24</span>
+                  <button type="button" aria-label="Fullscreen" class="video-ctrl-btn shrink-0">
+                    <Icon name="arrows/arrows-68" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playing (scrubbed) (sm, md) -->
+          <div class="grid grid-cols-1 gap-5 border-b border-neutral-200 py-5 md:grid-cols-[112px_216px_1fr] md:items-center md:gap-6">
+            <span class="text-xs font-medium text-neutral-500">Playing (scrubbed)</span>
+
+            <!-- sm playing -->
+            <div class="flex min-w-0 flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">sm</span>
+              <div class="video-player max-w-[260px] md:max-w-none">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Small video preview playing" class="video-player-img" />
+                <div class="video-controls justify-between px-3">
+                  <div class="flex items-center gap-1">
+                    <button type="button" aria-label="Pause" class="video-ctrl-btn">
+                      <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <rect x="5.5" y="4.5" width="3" height="11" rx="0.8" />
+                        <rect x="11.5" y="4.5" width="3" height="11" rx="0.8" />
+                      </svg>
+                    </button>
+                    <button type="button" aria-label="Mute" class="video-ctrl-btn">
+                      <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M9 5L5.5 8H3V12H5.5L9 15V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M12.5 7.5C13.3 8.3 13.8 9.1 13.8 10C13.8 10.9 13.3 11.7 12.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button type="button" aria-label="Fullscreen" class="video-ctrl-btn">
+                    <Icon name="arrows/arrows-68" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- md playing (scrubbed) -->
+            <div class="flex min-w-0 flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">md</span>
+              <div class="video-player">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Medium video preview playing" class="video-player-img" />
+                <div class="video-preview-thumb" style="left:65%">
+                  <img
+                    src="/assets/avatars-users/Image-1.jpg"
+                    alt=""
+                    class="h-12 w-20 rounded-md border border-white/80 object-cover shadow-md sm:h-14 sm:w-24"
+                  />
+                  <span class="rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-white tabular-nums whitespace-nowrap">
+                    06:48 / 08:24
+                  </span>
+                </div>
+                <div class="video-controls gap-2 px-3 sm:gap-3 sm:px-4">
+                  <button type="button" aria-label="Pause" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <rect x="5.5" y="4.5" width="3" height="11" rx="0.8" />
+                      <rect x="11.5" y="4.5" width="3" height="11" rx="0.8" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Mute" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M9 5L5.5 8H3V12H5.5L9 15V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M12.5 7.5C13.3 8.3 13.8 9.1 13.8 10C13.8 10.9 13.3 11.7 12.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <span class="shrink-0 text-xs font-medium tabular-nums whitespace-nowrap">02:08</span>
+                  <div class="video-scrubber min-w-6" aria-hidden="true">
+                    <div class="video-scrubber-fill" style="width:25%"></div>
+                  </div>
+                  <span class="shrink-0 text-xs font-medium tabular-nums whitespace-nowrap">-06:18</span>
+                  <button type="button" aria-label="Fullscreen" class="video-ctrl-btn shrink-0">
+                    <Icon name="arrows/arrows-68" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-table 2: lg -->
+        <div class="flex min-w-0 flex-col">
+          <div class="hidden border-b border-neutral-200 pb-2 md:grid md:grid-cols-[112px_1fr] md:items-center md:gap-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">lg</span>
+          </div>
+
+          <!-- Paused (lg) -->
+          <div class="grid grid-cols-1 gap-5 border-b border-neutral-100 py-5 md:grid-cols-[112px_1fr] md:items-center md:gap-6">
+            <span class="text-xs font-medium text-neutral-500">Paused</span>
+
+            <div class="flex min-w-0 max-w-xl flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">lg</span>
+              <div class="video-player">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Large video preview" class="video-player-img" />
+                <button type="button" aria-label="Play video" class="video-overlay-play size-14">
+                  <svg class="size-7" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
+                  </svg>
+                </button>
+                <div class="video-controls gap-1 px-2.5 sm:gap-3 sm:px-4">
+                  <button type="button" aria-label="Play" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Mute" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M9 5L5.5 8H3V12H5.5L9 15V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M12.5 7.5C13.3 8.3 13.8 9.1 13.8 10C13.8 10.9 13.3 11.7 12.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <span class="shrink-0 text-[11px] font-medium tabular-nums whitespace-nowrap sm:text-xs">00:00</span>
+                  <div class="video-scrubber min-w-6" aria-hidden="true">
+                    <div class="video-scrubber-fill" style="width:0%"></div>
+                  </div>
+                  <span class="shrink-0 text-[11px] font-medium tabular-nums whitespace-nowrap sm:text-xs">-08:24</span>
+                  <span class="shrink-0 px-1 text-[11px] font-semibold tabular-nums whitespace-nowrap sm:text-xs">1x</span>
+                  <button type="button" aria-label="Picture in picture" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                      <rect x="10" y="9.5" width="5.5" height="4" rx="1" fill="currentColor" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Fullscreen" class="video-ctrl-btn shrink-0">
+                    <Icon name="arrows/arrows-68" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playing (scrubbed) (lg) -->
+          <div class="grid grid-cols-1 gap-5 py-5 md:grid-cols-[112px_1fr] md:items-center md:gap-6">
+            <span class="text-xs font-medium text-neutral-500">Playing (scrubbed)</span>
+
+            <div class="flex min-w-0 max-w-xl flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">lg</span>
+              <div class="video-player">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Large video preview playing" class="video-player-img" />
+                <div class="video-preview-thumb" style="left:65%">
+                  <img
+                    src="/assets/avatars-users/Image-1.jpg"
+                    alt=""
+                    class="h-12 w-20 rounded-md border border-white/80 object-cover shadow-md sm:h-14 sm:w-24"
+                  />
+                  <span class="rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-white tabular-nums whitespace-nowrap">
+                    06:48 / 08:24
+                  </span>
+                </div>
+                <div class="video-controls gap-1 px-2.5 sm:gap-3 sm:px-4">
+                  <button type="button" aria-label="Pause" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <rect x="5.5" y="4.5" width="3" height="11" rx="0.8" />
+                      <rect x="11.5" y="4.5" width="3" height="11" rx="0.8" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Mute" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M9 5L5.5 8H3V12H5.5L9 15V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M12.5 7.5C13.3 8.3 13.8 9.1 13.8 10C13.8 10.9 13.3 11.7 12.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <span class="shrink-0 text-[11px] font-medium tabular-nums whitespace-nowrap sm:text-xs">02:08</span>
+                  <div class="video-scrubber min-w-6" aria-hidden="true">
+                    <div class="video-scrubber-fill" style="width:25%"></div>
+                  </div>
+                  <span class="shrink-0 text-[11px] font-medium tabular-nums whitespace-nowrap sm:text-xs">-06:18</span>
+                  <span class="shrink-0 px-1 text-[11px] font-semibold tabular-nums whitespace-nowrap sm:text-xs">1x</span>
+                  <button type="button" aria-label="Picture in picture" class="video-ctrl-btn shrink-0">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                      <rect x="10" y="9.5" width="5.5" height="4" rx="1" fill="currentColor" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Fullscreen" class="video-ctrl-btn shrink-0">
+                    <Icon name="arrows/arrows-68" size="sm" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Example -->
+        <div class="mt-2 flex min-w-0 flex-col gap-4 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4 sm:px-6 sm:py-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">
+              Click Play/Pause, drag or use arrow keys on the timeline, toggle Mute, playback speed (1x), Picture-in-Picture, or Fullscreen
+            </span>
+          </div>
+          <div class="w-full max-w-(--container-paragraph)">
+            <VideoPlayer
+              client:load
+              src="/assets/video-players/sample.mp4"
+              poster="/assets/avatars-users/Image-1.jpg"
+              title="Untitled UI — Design System Overview"
+              size="lg"
+            />
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

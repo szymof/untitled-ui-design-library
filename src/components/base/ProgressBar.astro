@@ -5,6 +5,7 @@ export interface Props {
   labelPosition?: "none" | "right" | "bottom";
   label?: string;
   class?: string;
+  demo?: boolean;
 }
 
 const {
@@ -13,29 +14,61 @@ const {
   labelPosition = "right",
   label,
   class: className = "",
+  demo = false,
 } = Astro.props;
 
-const pct = Math.max(0, Math.min(100, Math.round((value / max) * 100)));
+const safeMax = max > 0 ? max : 100;
+const pct = Math.max(0, Math.min(100, Math.round((value / safeMax) * 100)));
+const ariaLabel = label ?? `Progress: ${pct}%`;
 ---
 
-<div
-  class:list={[
-    "w-full",
-    labelPosition === "right" ? "flex items-center gap-3" : "flex flex-col gap-1.5",
-    className,
-  ]}
->
+{labelPosition === "none" ? (
   <div
     role="progressbar"
     aria-valuenow={pct}
     aria-valuemin={0}
     aria-valuemax={100}
-    aria-label={label ?? `Postęp: ${pct}%`}
-    class:list={["progress-track", labelPosition === "right" && "flex-1"]}
+    aria-label={ariaLabel}
+    data-demo-label-prefix={demo && !label ? "Progress" : undefined}
+    class:list={["progress-track", className]}
   >
-    <div class="progress-fill" style={`width:${pct}%;`}></div>
+    <div
+      class="progress-fill"
+      style={`width: ${pct}%`}
+      data-demo-progress-fill={demo ? "" : undefined}
+    />
   </div>
-  {labelPosition !== "none" && (
-    <span class:list={["body-sm font-medium text-neutral-700 tabular-nums", labelPosition === "bottom" ? "self-end" : "w-10 text-right"]}>{pct}%</span>
-  )}
-</div>
+) : (
+  <div
+    class:list={[
+      "w-full",
+      labelPosition === "right" ? "flex items-center gap-3" : "flex flex-col gap-1.5",
+      className,
+    ]}
+  >
+    <div
+      role="progressbar"
+      aria-valuenow={pct}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={ariaLabel}
+      data-demo-label-prefix={demo && !label ? "Progress" : undefined}
+      class:list={["progress-track", labelPosition === "right" && "flex-1"]}
+    >
+      <div
+        class="progress-fill"
+        style={`width: ${pct}%`}
+        data-demo-progress-fill={demo ? "" : undefined}
+      />
+    </div>
+    <span
+      class:list={[
+        "text-sm font-medium text-neutral-700 tabular-nums",
+        labelPosition === "bottom" ? "self-end" : "w-10 shrink-0 text-right",
+      ]}
+      data-demo-progress-label={demo ? "" : undefined}
+    >
+      {pct}%
+    </span>
+  </div>
+)}

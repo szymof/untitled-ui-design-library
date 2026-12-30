@@ -1,31 +1,159 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Tooltip from "@/components/base/Tooltip.astro";
+import Tooltip, { type TooltipArrow, type TooltipPlacement } from "@/components/base/Tooltip.astro";
+import Button from "@/components/base/Button.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "tooltips")!;
+
+const tooltipTitle = "This is a tooltip";
+const richDescription =
+  "Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand meaning, function or alt-text.";
+
+const arrowRows: Array<{ label: string; arrow: TooltipArrow }> = [
+  { label: "None", arrow: "none" },
+  { label: "Bottom center", arrow: "bottom" },
+  { label: "Bottom left", arrow: "bottom-left" },
+  { label: "Bottom right", arrow: "bottom-right" },
+  { label: "Top center", arrow: "top" },
+  { label: "Left", arrow: "left" },
+  { label: "Right", arrow: "right" },
+];
+
+const workingExamples: Array<{ label: string; placement: TooltipPlacement }> = [
+  { label: "Top", placement: "top" },
+  { label: "Bottom", placement: "bottom" },
+  { label: "Left", placement: "left" },
+  { label: "Right", placement: "right" },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Podpowiedzi Simple i Rich z obsługą fokusu oraz najechania."
->
-  <ComponentPreview title="Simple & Rich Tooltips">
-    <div class="flex flex-wrap items-center gap-10 py-10">
-      <Tooltip title="This is a tooltip" placement="top" />
-      <Tooltip
-        title="This is a rich tooltip"
-        description="Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand the meaning."
-        placement="bottom"
-        rich
-      />
-      <Tooltip title="Left tooltip" placement="left" />
-      <Tooltip title="Right tooltip" placement="right" />
+    title={item.label}
+    group="Base components"
+    description="Tooltips are used to describe or identify an element. In most scenarios, tooltips help the user understand the meaning or function of an icon, or display the alt text of an image."
+  >
+    <div class="flex flex-col gap-8 w-full">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Tooltip variants</h2>
+
+      <!-- Simple tooltips -->
+      <section class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Simple tooltips</h3>
+
+        <div class="flex flex-col">
+          <div class="hidden lg:grid lg:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 xl:gap-5 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Arrow</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Tooltip</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">With trigger</span>
+          </div>
+
+          {arrowRows.map((row) => (
+            <div class="grid grid-cols-1 lg:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-start lg:items-center gap-4 xl:gap-5 py-4 border-b border-neutral-100 last:border-b-0">
+              <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+              <div class="min-w-0">
+                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 lg:hidden">
+                  Tooltip
+                </span>
+                <Tooltip title={tooltipTitle} arrow={row.arrow} open showTrigger={false} />
+              </div>
+              <div class="min-w-0">
+                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 lg:hidden">
+                  With trigger
+                </span>
+                <Tooltip title={tooltipTitle} arrow={row.arrow} open showTrigger />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="bg-neutral-50 rounded-lg px-4 sm:px-6 pt-4 pb-6 border border-neutral-200/80 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Hover or Tab onto a button to reveal its tooltip. Press Escape to dismiss.</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center py-10">
+            {workingExamples.map((example) => (
+              <div class="flex justify-center">
+                <Tooltip title={tooltipTitle} placement={example.placement}>
+                  <Button variant="secondary" size="sm" leadingIcon="general/help-circle">
+                    {example.label}
+                  </Button>
+                </Tooltip>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Rich tooltips (with supporting text) -->
+      <section class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Rich tooltips (with supporting text)</h3>
+
+        <div class="flex flex-col">
+          <div class="hidden lg:grid lg:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 xl:gap-5 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Arrow</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Tooltip</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">With trigger</span>
+          </div>
+
+          {arrowRows.map((row) => (
+            <div class="grid grid-cols-1 lg:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-start lg:items-center gap-4 xl:gap-5 py-4 border-b border-neutral-100 last:border-b-0">
+              <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+              <div class="min-w-0">
+                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 lg:hidden">
+                  Tooltip
+                </span>
+                <Tooltip
+                  title={tooltipTitle}
+                  description={richDescription}
+                  arrow={row.arrow}
+                  rich
+                  open
+                  showTrigger={false}
+                />
+              </div>
+              <div class="min-w-0">
+                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 lg:hidden">
+                  With trigger
+                </span>
+                <Tooltip
+                  title={tooltipTitle}
+                  description={richDescription}
+                  arrow={row.arrow}
+                  rich
+                  open
+                  showTrigger
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="bg-neutral-50 rounded-lg px-4 sm:px-6 pt-4 pb-6 border border-neutral-200/80 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Hover or Tab onto a button to reveal its tooltip. Press Escape to dismiss.</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center py-24">
+            {workingExamples.map((example) => (
+              <div class="flex justify-center">
+                <Tooltip
+                  title={tooltipTitle}
+                  description={richDescription}
+                  placement={example.placement}
+                  rich
+                >
+                  <Button variant="secondary" size="sm" leadingIcon="general/help-circle">
+                    {example.label}
+                  </Button>
+                </Tooltip>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

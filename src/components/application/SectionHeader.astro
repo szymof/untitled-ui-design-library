@@ -1,7 +1,14 @@
 ---
 import Button from "@/components/base/Button.astro";
 import ButtonGroup from "@/components/base/ButtonGroup.astro";
-import Input from "@/components/base/Input.astro";
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface SectionHeaderTab {
+  id: string;
+  label: string;
+  count?: number | string;
+  active?: boolean;
+}
 
 export interface Props {
   title: string;
@@ -10,6 +17,14 @@ export interface Props {
   secondaryAction?: string;
   showSearch?: boolean;
   showTimeframe?: boolean;
+  showMoreMenu?: boolean;
+  mobile?: boolean;
+  tabs?: SectionHeaderTab[];
+  searchPlaceholder?: string;
+  searchAriaLabel?: string;
+  moreAriaLabel?: string;
+  timeframeAriaLabel?: string;
+  tabsAriaLabel?: string;
   class?: string;
 }
 
@@ -20,21 +35,65 @@ const {
   secondaryAction,
   showSearch = false,
   showTimeframe = false,
+  showMoreMenu,
+  mobile = false,
+  tabs = [],
+  searchPlaceholder = "Search",
+  searchAriaLabel = `Search ${title.toLowerCase()}`,
+  moreAriaLabel = "Section options",
+  timeframeAriaLabel = "Timeframe",
+  tabsAriaLabel = "Section tabs",
   class: className = "",
 } = Astro.props;
+
+const shouldShowMore = showMoreMenu ?? !showSearch;
+const hasActions = Boolean(secondaryAction || primaryAction);
+const hasRightControls = showSearch || showTimeframe || hasActions || shouldShowMore;
+const activeTabIndex = Math.max(
+  0,
+  tabs.findIndex((t) => t.active)
+);
+const activeTab = tabs[activeTabIndex];
 ---
 
-<div class:list={["space-y-4 border-b border-neutral-200 pb-5", className]}>
-  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <div>
-      <h3 class="text-base font-semibold text-neutral-900">{title}</h3>
-      {description && <p class="mt-1 body-sm text-neutral-600">{description}</p>}
-    </div>
-    <div class="flex flex-wrap items-center gap-3">
-      {showSearch && <Input type="search" size="sm" placeholder="Search ⌘K" leadingIcon="general/search-lg" class="w-56" />}
+<div data-section-header class:list={["w-full min-w-0 flex flex-col gap-5", className]}>
+  {mobile ? (
+    <div class="flex flex-col gap-4 min-w-0">
+      <div class="flex items-start justify-between gap-2 min-w-0">
+        <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+          <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+          {description && (
+            <p class="text-sm font-normal text-neutral-600 leading-5">{description}</p>
+          )}
+        </div>
+        {shouldShowMore && (
+          <button
+            type="button"
+            class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring transition shrink-0 cursor-pointer"
+            aria-label={moreAriaLabel}
+          >
+            <Icon name="general/dots-vertical" size="md" />
+          </button>
+        )}
+      </div>
+
+      {showSearch && (
+        <div class="input-control input-md px-3 gap-2">
+          <Icon name="general/search-sm" size="md" class="text-neutral-400 shrink-0" />
+          <input
+            type="search"
+            class="input-native"
+            placeholder={searchPlaceholder}
+            aria-label={searchAriaLabel}
+          />
+        </div>
+      )}
+
       {showTimeframe && (
         <ButtonGroup
           size="sm"
+          ariaLabel={timeframeAriaLabel}
+          class="self-start max-w-full"
           items={[
             { id: "12m", label: "12 months", active: true },
             { id: "30d", label: "30 days" },
@@ -42,10 +101,186 @@ const {
           ]}
         />
       )}
-      {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
-      {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
-      <Button variant="utility" size="sm" iconOnly leadingIcon="general/dots-vertical" ariaLabel="Opcje sekcji" />
+
+      {hasActions && (
+        <div class="flex flex-wrap items-center gap-3">
+          {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
+          {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+        </div>
+      )}
     </div>
-  </div>
+  ) : (
+    <div class="flex flex-wrap items-start justify-between gap-4 min-w-0">
+      <div class="flex-1 min-w-[200px] flex flex-col gap-0.5">
+        <h3 class="text-base font-semibold text-neutral-900 leading-6">{title}</h3>
+        {description && (
+          <p class="text-sm font-normal text-neutral-600 leading-5 line-clamp-1">{description}</p>
+        )}
+      </div>
+
+      {hasRightControls && (
+        <div class="flex flex-wrap items-center gap-4 min-w-0 max-w-full shrink-0">
+          {showSearch && (
+            <div class="w-full sm:w-72 shrink-0 min-w-0">
+              <div class="input-control input-sm px-3 gap-2">
+                <Icon name="general/search-sm" size="sm" class="text-neutral-400 shrink-0" />
+                <input
+                  type="search"
+                  class="input-native"
+                  placeholder={searchPlaceholder}
+                  aria-label={searchAriaLabel}
+                />
+                <kbd class="px-1 py-px rounded-sm border border-neutral-200 text-xs font-medium text-neutral-500 leading-4 shrink-0">
+                  ⌘K
+                </kbd>
+              </div>
+            </div>
+          )}
+
+          {showTimeframe && (
+            <ButtonGroup
+              size="sm"
+              ariaLabel={timeframeAriaLabel}
+              class="shrink-0 max-w-full"
+              items={[
+                { id: "12m", label: "12 months", active: true },
+                { id: "30d", label: "30 days" },
+                { id: "7d", label: "7 days" },
+              ]}
+            />
+          )}
+
+          {hasActions && (
+            <div class="flex items-center gap-3 shrink-0">
+              {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
+              {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+            </div>
+          )}
+
+          {shouldShowMore && (
+            <button
+              type="button"
+              class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:focus-ring transition shrink-0 cursor-pointer"
+              aria-label={moreAriaLabel}
+            >
+              <Icon name="general/dots-vertical" size="md" />
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )}
+
+  {tabs.length > 0 && (
+    mobile ? (
+      <div class="relative w-full min-w-0" data-sh-mobile-select>
+        <button
+          type="button"
+          class="select-trigger min-h-9 py-2 px-3 text-sm font-medium focus-visible:outline-none focus-visible:focus-ring"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-label="Select section tab"
+          data-sh-select-trigger
+        >
+          <span class="inline-flex items-center gap-1.5 truncate" data-sh-select-label>
+            <span>{activeTab?.label}</span>
+            {activeTab?.count !== undefined && (
+              <span class="badge badge-square badge-sm badge-modern">{activeTab.count}</span>
+            )}
+          </span>
+          <svg
+            class="size-4 text-neutral-400 shrink-0 transition-transform"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 7.5L10 12.5L15 7.5"
+              stroke="currentColor"
+              stroke-width="1.67"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <ul
+          role="listbox"
+          aria-label={tabsAriaLabel}
+          class="select-menu hidden absolute left-0 right-0 top-full mt-1.5 z-20 max-h-60 overflow-y-auto"
+          data-sh-select-menu
+        >
+          {tabs.map((tab, index) => {
+            const isSelected = index === activeTabIndex;
+            return (
+              <li role="none">
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected ? "true" : "false"}
+                  data-sh-select-option={tab.label}
+                  data-sh-select-count={tab.count !== undefined ? String(tab.count) : undefined}
+                  class:list={["select-option", isSelected && "is-selected"]}
+                >
+                  <span class="inline-flex items-center gap-1.5 truncate">
+                    <span>{tab.label}</span>
+                    {tab.count !== undefined && (
+                      <span class="badge badge-square badge-sm badge-modern">{tab.count}</span>
+                    )}
+                  </span>
+                  <svg
+                    class="select-check size-4 shrink-0"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M16.6666 5L7.49998 14.1667L3.33331 10"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ) : (
+      <nav
+        aria-label={tabsAriaLabel}
+        data-sh-tabs
+        class="p-1 bg-neutral-50 rounded-[10px] border border-neutral-200 flex flex-nowrap items-center gap-1 overflow-x-auto max-w-full min-w-0"
+      >
+        {tabs.map((tab, index) => {
+          const isActive = index === activeTabIndex;
+          return (
+            <button
+              type="button"
+              data-sh-tab={tab.label}
+              aria-current={isActive ? "page" : undefined}
+              class:list={[
+                "cursor-pointer shrink-0 whitespace-nowrap h-9 px-3 py-2 rounded-md text-sm font-semibold leading-5 focus-visible:outline-none focus-visible:focus-ring transition",
+                tab.count !== undefined && "inline-flex items-center gap-1.5",
+                isActive
+                  ? "bg-white shadow-xs text-neutral-700"
+                  : "text-neutral-500 hover:bg-white/70 hover:text-neutral-700 hover:shadow-xs",
+              ]}
+            >
+              <span>{tab.label}</span>
+              {tab.count !== undefined && (
+                <span class="badge badge-square badge-sm badge-modern">{tab.count}</span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+    )
+  )}
+
   <slot name="tabs" />
+
+  <div class="h-px bg-neutral-200" aria-hidden="true"></div>
 </div>

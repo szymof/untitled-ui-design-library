@@ -8,19 +8,55 @@ import { NAV_GROUPS } from "@/data/navigation";
 const item = NAV_GROUPS.find((g) => g.id === "foundations")!.items.find((i) => i.id === "typography")!;
 
 const weights = [
-  { label: "Regular", weight: "400", cls: "!font-normal" },
-  { label: "Medium", weight: "500", cls: "!font-medium" },
-  { label: "Semibold", weight: "600", cls: "!font-semibold" },
-  { label: "Bold", weight: "700", cls: "!font-bold" },
+  { label: "Regular", weight: "400", cls: "font-normal!" },
+  { label: "Medium", weight: "500", cls: "font-medium!" },
+  { label: "Semibold", weight: "600", cls: "font-semibold!" },
+  { label: "Bold", weight: "700", cls: "font-bold!" },
 ];
 
 const displayStyles = [
-  { name: "Display 2xl", cls: "heading-2xl", spec: "Font size: 72px / 4.5rem | Line height: 90px / 5.625rem | Letter spacing: -2%" },
-  { name: "Display xl", cls: "heading-xl", spec: "Font size: 60px / 3.75rem | Line height: 72px / 4.5rem | Letter spacing: -2%" },
-  { name: "Display lg", cls: "heading-lg", spec: "Font size: 48px / 3rem | Line height: 60px / 3.75rem | Letter spacing: -2%" },
-  { name: "Display md", cls: "heading-md", spec: "Font size: 36px / 2.25rem | Line height: 44px / 2.75rem | Letter spacing: -2%" },
-  { name: "Display sm", cls: "heading-sm", spec: "Font size: 30px / 1.875rem | Line height: 38px / 2.375rem" },
-  { name: "Display xs", cls: "heading-xs", spec: "Font size: 24px / 1.5rem | Line height: 32px / 2rem" },
+  {
+    name: "Display 2xl",
+    cls: "heading-2xl",
+    previewCls: "text-[2.5rem] leading-[3rem] tracking-[-0.02em] sm:text-display-2xl sm:leading-[5.625rem]",
+    gridCls: "grid-cols-1 xl:grid-cols-2",
+    spec: "Font size: 72px / 4.5rem | Line height: 90px / 5.625rem | Letter spacing: -2%",
+  },
+  {
+    name: "Display xl",
+    cls: "heading-xl",
+    previewCls: "text-display-md sm:text-display-xl",
+    gridCls: "grid-cols-1 xl:grid-cols-2",
+    spec: "Font size: 60px / 3.75rem | Line height: 72px / 4.5rem | Letter spacing: -2%",
+  },
+  {
+    name: "Display lg",
+    cls: "heading-lg",
+    previewCls: "text-[2rem] leading-[2.5rem] tracking-[-0.02em] sm:text-display-lg sm:leading-[3.75rem]",
+    gridCls: "grid-cols-1 md:grid-cols-2 2xl:grid-cols-4",
+    spec: "Font size: 48px / 3rem | Line height: 60px / 3.75rem | Letter spacing: -2%",
+  },
+  {
+    name: "Display md",
+    cls: "heading-md",
+    previewCls: "text-display-sm sm:text-display-md",
+    gridCls: "grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4",
+    spec: "Font size: 36px / 2.25rem | Line height: 44px / 2.75rem | Letter spacing: -2%",
+  },
+  {
+    name: "Display sm",
+    cls: "heading-sm",
+    previewCls: "text-display-xs sm:text-display-sm",
+    gridCls: "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4",
+    spec: "Font size: 30px / 1.875rem | Line height: 38px / 2.375rem",
+  },
+  {
+    name: "Display xs",
+    cls: "heading-xs",
+    previewCls: "",
+    gridCls: "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4",
+    spec: "Font size: 24px / 1.5rem | Line height: 32px / 2rem",
+  },
 ];
 
 const bodyStyles = [
@@ -41,30 +77,30 @@ const monoStyles = [
   <PageTemplate
     title={item.label}
     group="Foundations"
-    description="Skala typograficzna Inter (Regular 400, Medium 500, Semibold 600, Bold 700) oraz klasy kompozytowe z src/styles/foundations/typography.css."
+    description="Skala typograficzna Inter (Regular 400, Medium 500, Semibold 600, Bold 700), font techniczny Roboto Mono oraz klasy kompozytowe z src/styles/foundations/typography.css."
     tabs={item.tabs}
   >
     <div id="panel-typography" role="tabpanel" aria-labelledby="tab-typography" class="space-y-8">
       <!-- Typeface Specimen Card -->
-      <div class="rounded-xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8">
-        <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div class="space-y-8">
+      <div class="overflow-hidden rounded-xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-col justify-between gap-8 xl:flex-row xl:items-end">
+          <div class="min-w-0 flex-1 space-y-8">
             <div class="space-y-2">
-              <div class="heading-md !font-normal text-neutral-900">Inter</div>
-              <div class="text-7xl font-normal leading-none tracking-tight text-neutral-900 sm:text-8xl">Ag</div>
+              <div class="heading-md font-normal! text-neutral-900">Inter</div>
+              <div class="text-7xl leading-none font-normal tracking-tight text-neutral-900 sm:text-8xl">Ag</div>
             </div>
-            <div class="space-y-1 heading-xs !font-normal text-neutral-900 sm:heading-sm sm:!font-normal">
+            <div class="min-w-0 space-y-1 overflow-hidden font-sans text-[13px] leading-5 font-normal! tracking-normal text-neutral-900 break-all sm:text-display-sm sm:leading-[2.375rem] sm:font-normal! sm:break-words">
               <div>ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
               <div>abcdefghijklmnopqrstuvwxyz</div>
               <div>0123456789 !@#$%^&amp;*()</div>
             </div>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2 lg:w-96 lg:grid-cols-1">
+          <div class="grid gap-4 sm:grid-cols-2 xl:w-80 xl:shrink-0 xl:grid-cols-1">
             {weights.map((w) => (
               <div class="flex items-center gap-4 rounded-xl border border-neutral-100 bg-neutral-50/60 px-4 py-3">
-                <span class:list={["heading-lg text-neutral-900", w.cls]}>Aa</span>
-                <div>
+                <span class:list={["heading-lg shrink-0 text-neutral-900", w.cls]}>Aa</span>
+                <div class="min-w-0">
                   <div class="body-md font-semibold text-neutral-900">{w.label}</div>
                   <div class="body-sm text-neutral-600">Font weight: {w.weight}</div>
                 </div>
@@ -76,7 +112,7 @@ const monoStyles = [
 
       <div class="divide-y divide-neutral-200">
         <ComponentPreview title="Display scale (.heading-*)" description="Skala nagłówków Display 2xl – Display xs w czterech grubościach (Regular, Medium, Semibold, Bold).">
-          <div class="space-y-10 rounded-xl border border-neutral-200 bg-white p-6 shadow-xs">
+          <div class="space-y-10 overflow-hidden rounded-xl border border-neutral-200 bg-white p-6 shadow-xs">
             {displayStyles.map((style) => (
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
@@ -86,9 +122,9 @@ const monoStyles = [
                   </div>
                   <span class="body-sm text-neutral-500">{style.spec}</span>
                 </div>
-                <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+                <div class:list={["grid gap-6", style.gridCls]}>
                   {weights.map((w) => (
-                    <div class:list={[style.cls, w.cls, "text-neutral-900 break-words"]}>
+                    <div class:list={[style.cls, style.previewCls, w.cls, "min-w-0 text-neutral-900 break-words"]}>
                       {style.name}<br />{w.label}
                     </div>
                   ))}
@@ -98,8 +134,8 @@ const monoStyles = [
           </div>
         </ComponentPreview>
 
-        <ComponentPreview title="Text scale (.body-*)" description="Skala tekstu interfejsu i akapitów Text xl – Text xs w czterech grubościach.">
-          <div class="space-y-10 rounded-xl border border-neutral-200 bg-white p-6 shadow-xs">
+        <ComponentPreview title="Text scale (.body-*)" description="Skala tekstu interfejsu i akapitów Text xl – Text xs w czterech grubościach (Regular, Medium, Semibold, Bold).">
+          <div class="space-y-10 overflow-hidden rounded-xl border border-neutral-200 bg-white p-6 shadow-xs">
             {bodyStyles.map((style) => (
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
@@ -111,7 +147,7 @@ const monoStyles = [
                 </div>
                 <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
                   {weights.map((w) => (
-                    <div class:list={[style.cls, w.cls, "text-neutral-900"]}>
+                    <div class:list={[style.cls, w.cls, "min-w-0 text-neutral-900"]}>
                       {style.name}<br />{w.label}
                     </div>
                   ))}
@@ -121,18 +157,18 @@ const monoStyles = [
           </div>
         </ComponentPreview>
 
-        <ComponentPreview title="Monospace (.code-*)" description="Klasy kodu źródłowego i tokenów technicznych.">
-          <div class="divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white p-6 shadow-xs">
+        <ComponentPreview title="Monospace (.code-*)" description="Skala kodu źródłowego i tokenów technicznych Code md – Code sm (Roboto Mono).">
+          <div class="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white p-6 shadow-xs">
             {monoStyles.map((style) => (
               <div class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 lg:flex-row lg:items-baseline lg:justify-between">
-                <div class="space-y-0.5">
+                <div class="min-w-0 space-y-0.5">
                   <div class="flex items-center gap-2">
                     <span class="body-sm font-semibold text-neutral-900">{style.name}</span>
                     <code class="code-sm text-xs text-brand-700">.{style.cls}</code>
                   </div>
                   <div class="body-xs text-neutral-500">{style.spec}</div>
                 </div>
-                <code class:list={[style.cls, "rounded-md bg-neutral-100 px-3 py-1.5 text-neutral-900"]}>
+                <code class:list={[style.cls, "block max-w-full overflow-x-auto rounded-md bg-neutral-100 px-3 py-1.5 text-neutral-900"]}>
                   const tokens = useDesignSystem("UNTILTED_HTML");
                 </code>
               </div>

@@ -8,6 +8,7 @@ export interface Props {
   max?: number;
   overflowCount?: number;
   showAddButton?: boolean;
+  addLabel?: string;
   class?: string;
 }
 
@@ -17,6 +18,7 @@ const {
   max = 5,
   overflowCount,
   showAddButton = false,
+  addLabel = "Add user",
   class: className = "",
 } = Astro.props;
 
@@ -29,12 +31,17 @@ const extra = overflowCount ?? Math.max(0, items.length - max);
     <Avatar {...item} size={size} />
   ))}
   {extra > 0 && (
-    <span class:list={["avatar", `avatar-${size}`, "bg-neutral-100 text-neutral-600 text-xs font-semibold"]}>+{extra}</span>
+    <span
+      data-avatar-group-count
+      class:list={["avatar", `avatar-${size}`, "bg-neutral-100 text-neutral-600 text-xs font-semibold"]}
+    >
+      +{extra}
+    </span>
   )}
   {showAddButton && (
     <button
       type="button"
-      aria-label="Dodaj użytkownika"
+      aria-label={addLabel}
       class:list={["avatar-add-btn", `avatar-${size}`, "ml-2"]}
     >
       <Icon name="general/plus" size="sm" />

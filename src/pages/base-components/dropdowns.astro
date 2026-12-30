@@ -1,53 +1,299 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Dropdown from "@/components/base/Dropdown.vue";
+import Avatar from "@/components/base/Avatar.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import Dropdown, { type DropdownMenuItem } from "@/components/base/Dropdown.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "dropdowns")!;
 
-const menuItems = [
-  { id: "profile", label: "View profile", icon: "users/users-08", shortcut: "⌘K→P" },
-  { id: "settings", label: "Settings", icon: "general/settings-01", shortcut: "⌘S" },
-  { id: "shortcuts", label: "Keyboard shortcuts", icon: "development/development-10", shortcut: "?" },
-  { id: "team", label: "Team", icon: "users/users-01", dividerBefore: true },
-  { id: "logout", label: "Log out", icon: "general/log-out-01", shortcut: "⌥⇧Q", dividerBefore: true },
+const accountMenuSections: DropdownMenuItem[][] = [
+  [
+    { id: "profile", label: "View profile", icon: "users/users-08", shortcut: "⌘K→P" },
+    { id: "settings", label: "Settings", icon: "general/settings-01", shortcut: "⌘S" },
+    { id: "shortcuts", label: "Keyboard shortcuts", icon: "general/zap", shortcut: "?" },
+  ],
+  [
+    { id: "company", label: "Company profile", icon: "general/home-02", shortcut: "⌘K→C", dividerBefore: true },
+    { id: "team", label: "Team", icon: "users/users-14", shortcut: "⌘K→T" },
+    { id: "invite", label: "Invite colleagues", icon: "general/plus", shortcut: "⌘I" },
+  ],
+  [
+    { id: "changelog", label: "Changelog", icon: "shapes/shapes-01", dividerBefore: true },
+    { id: "slack", label: "Slack Community", icon: "users/users-14" },
+    { id: "support", label: "Support", icon: "general/help-circle" },
+    { id: "api", label: "API", icon: "development/development-10" },
+  ],
+  [
+    { id: "sign-out", label: "Sign out", icon: "general/log-out-01", shortcut: "⌥⇧Q", dividerBefore: true },
+  ],
+];
+
+const accountMenuItems: DropdownMenuItem[] = accountMenuSections.flat();
+
+const stateMenuSections: DropdownMenuItem[][] = [
+  [
+    { id: "edit", label: "Edit details", icon: "general/edit-01", shortcut: "E" },
+    { id: "duplicate", label: "Duplicate", icon: "general/copy-01", shortcut: "⌘D" },
+    { id: "archive", label: "Archive (unavailable)", icon: "shapes/shapes-01", disabled: true },
+  ],
+  [
+    { id: "delete", label: "Delete account", icon: "general/trash-01", shortcut: "⌫", destructive: true, dividerBefore: true },
+  ],
+];
+
+const stateMenuItems: DropdownMenuItem[] = stateMenuSections.flat();
+
+const triggerCards = [
+  {
+    id: "button-trigger",
+    title: "Button trigger",
+    variant: "button" as const,
+    triggerLabel: "Account",
+    closedAriaLabel: undefined,
+  },
+  {
+    id: "icon-trigger",
+    title: "Icon trigger",
+    variant: "icon" as const,
+    triggerLabel: "More options",
+    closedAriaLabel: "More options",
+  },
+  {
+    id: "avatar-trigger",
+    title: "Avatar trigger",
+    variant: "avatar" as const,
+    triggerLabel: "Olivia Rhye account menu",
+    closedAriaLabel: "Olivia Rhye account menu",
+  },
 ];
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Interaktywne menu rozwijane (Dropdown.vue) z obsługą klawiatury i trzema wariantami wyzwalacza."
->
-  <ComponentPreview title="Dropdown Triggers (Button, Icon, Avatar)" description="Kliknij lub użyj Enter / strzałek na klawiaturze.">
-    <div class="flex min-h-72 flex-wrap items-start gap-8">
-      <Dropdown
-        client:load
-        triggerVariant="button"
-        triggerLabel="Account"
-        headerName="Olivia Rhye"
-        headerEmail="olivia@untitledui.com"
-        items={menuItems}
-      />
-      <Dropdown
-        client:load
-        triggerVariant="icon"
-        triggerLabel="Więcej opcji"
-        items={menuItems}
-      />
-      <Dropdown
-        client:load
-        triggerVariant="avatar"
-        triggerLabel="Menu użytkownika"
-        avatarSrc="/assets/avatars-users/Image-1.jpg"
-        headerName="Olivia Rhye"
-        headerEmail="olivia@untitledui.com"
-        items={menuItems}
-      />
+    title="Dropdown menus"
+    group="Base components"
+    description="Dropdown menus provide a clean way to group related actions inside a compact subview. They help reduce visual clutter, keep interfaces tidy, and are ideal when you have multiple actions with limited space."
+  >
+    <div class="flex min-w-0 flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Dropdown trigger variants</h2>
+
+      <div class="flex min-w-0 flex-col gap-8">
+        {triggerCards.map((card) => (
+          <section
+            id={card.id}
+            class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+          >
+            <h3 class="text-lg font-semibold text-neutral-900">{card.title}</h3>
+
+            <div class="flex min-w-0 flex-col">
+              <div class="hidden grid-cols-[120px_1fr] items-center gap-6 border-b border-neutral-200 pb-2 sm:grid">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Closed</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Open (focused trigger)</span>
+              </div>
+
+              <div class="flex min-w-0 flex-col gap-6 py-4 sm:grid sm:grid-cols-[120px_1fr] sm:items-start">
+                <div class="flex flex-col gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">Closed</span>
+                  <div>
+                    {card.variant === "button" && (
+                      <button type="button" class="btn btn-md btn-secondary">
+                        <span>Account</span>
+                        <Icon name="arrows/arrows-50" size="sm" class="text-neutral-500" />
+                      </button>
+                    )}
+                    {card.variant === "icon" && (
+                      <button type="button" aria-label={card.closedAriaLabel} class="btn-utility">
+                        <Icon name="general/dots-vertical" size="md" />
+                      </button>
+                    )}
+                    {card.variant === "avatar" && (
+                      <button
+                        type="button"
+                        aria-label={card.closedAriaLabel}
+                        class="avatar avatar-md avatar-trigger focus-visible:outline-none focus-visible:focus-ring"
+                      >
+                        <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div class="flex min-w-0 flex-col items-start gap-2 sm:items-end">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    Open (focused trigger)
+                  </span>
+                  {card.variant === "button" && (
+                    <button type="button" class="btn btn-md btn-secondary is-focused">
+                      <span>Account</span>
+                      <Icon name="arrows/arrows-50" size="sm" class="text-neutral-500" />
+                    </button>
+                  )}
+                  {card.variant === "icon" && (
+                    <button type="button" aria-label={card.closedAriaLabel} class="btn-utility is-focused">
+                      <Icon name="general/dots-vertical" size="md" />
+                    </button>
+                  )}
+                  {card.variant === "avatar" && (
+                    <button
+                      type="button"
+                      aria-label={card.closedAriaLabel}
+                      class="avatar avatar-md avatar-trigger focus-ring focus-visible:outline-none focus-visible:focus-ring"
+                    >
+                      <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                    </button>
+                  )}
+
+                  <div class="dropdown-menu max-w-full" role="menu" aria-label={`${card.title} preview menu`}>
+                    <div class="dropdown-header">
+                      <div class="avatar-label-group w-full min-w-0">
+                        <Avatar
+                          src="/assets/avatars-users/Image.jpg"
+                          alt="Olivia Rhye"
+                          size="md"
+                          status="online"
+                        />
+                        <div class="flex min-w-0 flex-col">
+                          <span class="truncate text-sm font-semibold leading-5 text-neutral-900">Olivia Rhye</span>
+                          <span class="truncate text-xs leading-4 text-neutral-500">olivia@untitledui.com</span>
+                        </div>
+                      </div>
+                    </div>
+                    {accountMenuSections.map((section, sIdx) => (
+                      <>
+                        {sIdx > 0 && <div class="dropdown-divider" role="separator" />}
+                        <div class="dropdown-section">
+                          {section.map((entry) => (
+                            <button type="button" class="dropdown-item" role="menuitem">
+                              <span class="inline-flex min-w-0 items-center gap-2">
+                                {entry.icon && (
+                                  <Icon name={entry.icon} size="sm" class="text-neutral-500" />
+                                )}
+                                <span class="truncate">{entry.label}</span>
+                              </span>
+                              {entry.shortcut && (
+                                <span class="dropdown-shortcut shrink-0">{entry.shortcut}</span>
+                              )}
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-3.5">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                    Working example
+                  </span>
+                  <span class="text-xs text-neutral-400">
+                    Click trigger or press Enter / ArrowDown; Escape closes and restores focus
+                  </span>
+                </div>
+                <div class="self-end sm:self-auto">
+                  <Dropdown
+                    client:load
+                    triggerVariant={card.variant}
+                    triggerLabel={card.triggerLabel}
+                    avatarSrc={card.variant === "avatar" ? "/assets/avatars-users/Image.jpg" : undefined}
+                    headerName="Olivia Rhye"
+                    headerEmail="olivia@untitledui.com"
+                    headerAvatarSrc="/assets/avatars-users/Image.jpg"
+                    headerAvatarAlt="Olivia Rhye"
+                    headerStatus="online"
+                    align="right"
+                    items={accountMenuItems}
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        ))}
+
+        <section
+          id="item-states"
+          class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+        >
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg font-semibold text-neutral-900">Item states (disabled &amp; destructive)</h3>
+            <p class="body-sm text-neutral-600">
+              Disabled items are skipped during keyboard navigation. Destructive actions use error colors, hover tint, and an error focus ring.
+            </p>
+          </div>
+
+          <div class="flex min-w-0 flex-col items-start gap-2">
+            <div class="dropdown-menu max-w-full" role="menu" aria-label="Item states preview menu">
+              {stateMenuSections.map((section, sIdx) => (
+                <>
+                  {sIdx > 0 && <div class="dropdown-divider" role="separator" />}
+                  <div class="dropdown-section">
+                    {section.map((entry) => (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        disabled={entry.disabled}
+                        class:list={[
+                          "dropdown-item",
+                          entry.destructive &&
+                            !entry.disabled &&
+                            "text-error-600 hover:bg-error-50 hover:text-error-700 focus-visible:bg-error-50 focus-visible:focus-ring-error",
+                        ]}
+                      >
+                        <span class="inline-flex min-w-0 items-center gap-2">
+                          {entry.icon && (
+                            <Icon
+                              name={entry.icon}
+                              size="sm"
+                              class={
+                                entry.disabled
+                                  ? "text-neutral-400"
+                                  : entry.destructive
+                                    ? "text-error-600"
+                                    : "text-neutral-500"
+                              }
+                            />
+                          )}
+                          <span class="truncate">{entry.label}</span>
+                        </span>
+                        {entry.shortcut && (
+                          <span class="dropdown-shortcut shrink-0">{entry.shortcut}</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ))}
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-3.5">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                  Working example
+                </span>
+                <span class="text-xs text-neutral-400">
+                  Use ArrowDown / ArrowUp to verify disabled items are skipped
+                </span>
+              </div>
+              <div class="self-end sm:self-auto">
+                <Dropdown
+                  client:load
+                  triggerVariant="button"
+                  triggerLabel="Actions"
+                  align="right"
+                  items={stateMenuItems}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

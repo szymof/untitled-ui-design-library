@@ -1,104 +1,494 @@
 ---
 import Icon from "@/components/foundations/Icon.astro";
 
+export type StepIconKey = "user" | "building" | "user-plus" | "sparkles";
+
 export interface StepItem {
   title: string;
   description?: string;
   status: "complete" | "current" | "upcoming";
+  icon?: string;
+  iconKey?: StepIconKey;
 }
 
 export interface Props {
   steps: StepItem[];
   orientation?: "horizontal" | "vertical";
+  variant?: "dot" | "featured" | "minimal-text" | "minimal-connected" | "lines";
+  size?: "sm" | "md";
+  ariaLabel?: string;
   class?: string;
 }
 
 const {
   steps,
   orientation = "horizontal",
+  variant = "dot",
+  size,
+  ariaLabel = "Progress steps",
   class: className = "",
 } = Astro.props;
+
+const resolvedSize = size ?? (variant === "featured" && orientation === "horizontal" ? "md" : "sm");
+
+const desktopColsMap: Record<number, string> = {
+  1: "sm:grid-cols-1",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "sm:grid-cols-4",
+  5: "sm:grid-cols-5",
+  6: "sm:grid-cols-6",
+};
+
+const horizontalColsClass =
+  desktopColsMap[steps.length] ?? "sm:grid-cols-[repeat(var(--step-count),minmax(0,1fr))]";
+const dynamicColsStyle =
+  steps.length > 6 ? `--step-count: ${Math.max(1, steps.length)}` : undefined;
+
+const currentIndex = steps.findIndex((step) => step.status === "current");
+const completedCount = steps.filter((step) => step.status === "complete").length;
+const displayStepNumber =
+  currentIndex >= 0 ? currentIndex + 1 : Math.min(steps.length, Math.max(1, completedCount));
+
+const defaultIconKeys: StepIconKey[] = ["user", "building", "user-plus", "sparkles"];
+
+function getStepIconKey(step: StepItem, idx: number): StepIconKey {
+  return step.iconKey ?? defaultIconKeys[idx % defaultIconKeys.length];
+}
+
+const isFeaturedHorizontalMd = variant === "featured" && orientation === "horizontal" && resolvedSize === "md";
+const featuredBoxSizeClass = isFeaturedHorizontalMd ? "size-10" : "size-8";
+const featuredIconSizePx = isFeaturedHorizontalMd ? 20 : 16;
+const featuredIconSizeClass = isFeaturedHorizontalMd ? "size-5" : "size-4";
+const featuredConnectorMinH = orientation === "vertical" && resolvedSize === "sm" ? "min-h-7" : "min-h-8";
+const featuredVerticalPb = resolvedSize === "sm" ? "pb-5" : "pb-6";
+
+const minimalTextDotSizeClass = resolvedSize === "md" ? "size-7" : "size-5";
+const minimalTextCheckPx = resolvedSize === "md" ? 16 : 12;
+const minimalTextInnerDotClass = resolvedSize === "md" ? "size-2" : "size-1.5";
+
+const minimalConnWidthClass = resolvedSize === "md" ? "max-w-96" : "max-w-80";
+const minimalConnDotSizeClass = resolvedSize === "md" ? "size-8" : "size-6";
+const minimalConnCheckPx = resolvedSize === "md" ? 16 : 14;
+const minimalConnInnerDotClass = resolvedSize === "md" ? "size-2.5" : "size-2";
 ---
 
-<nav aria-label="Kroki postępu" class={className}>
-  <ol
-    class:list={[
-      orientation === "horizontal"
-        ? "grid gap-0 sm:grid-cols-4"
-        : "flex flex-col",
-    ]}
-  >
-    {steps.map((step, idx) => {
-      const isLast = idx === steps.length - 1;
-      const lineActive = step.status === "complete";
-      return (
-        <li
-          aria-current={step.status === "current" ? "step" : undefined}
-          class:list={[
-            "relative flex",
-            orientation === "horizontal" ? "flex-col items-center text-center gap-3 px-2" : "items-start gap-3",
-          ]}
-        >
-          {orientation === "horizontal" && !isLast && (
-            <span
-              aria-hidden="true"
-              class:list={[
-                "hidden sm:block absolute top-3 left-1/2 w-full h-0.5 -z-0",
-                lineActive ? "bg-brand-600" : "bg-neutral-200",
-              ]}
-            />
-          )}
-
-          <div class:list={["flex flex-col items-center", orientation === "vertical" && "self-stretch"]}>
+<nav aria-label={ariaLabel} class={className}>
+  {variant === "minimal-text" ? (
+    <div class:list={["flex flex-wrap items-center", resolvedSize === "md" ? "gap-4" : "gap-3"]}>
+      <span
+        class:list={[
+          "font-medium text-neutral-700 whitespace-nowrap",
+          resolvedSize === "md" ? "text-base" : "text-sm",
+        ]}
+      >
+        Step {displayStepNumber} of {steps.length}
+      </span>
+      <ol class:list={["flex items-center", resolvedSize === "md" ? "gap-2.5" : "gap-2"]}>
+        {steps.map((step) => (
+          <li aria-current={step.status === "current" ? "step" : undefined} class="flex items-center">
             <span
               class:list={[
-                "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-                step.status === "complete" && "border-brand-600 bg-brand-600 text-white",
-                step.status === "current" && "border-brand-600 bg-brand-600 ring-4 ring-brand-100",
-                step.status === "upcoming" && "border-neutral-200 bg-white",
+                "rounded-full inline-flex items-center justify-center shrink-0",
+                minimalTextDotSizeClass,
+                step.status === "complete" && "bg-brand-600 text-white",
+                step.status === "current" && "bg-brand-600 ring-4 ring-brand-100",
+                step.status === "upcoming" && "bg-white border-2 border-neutral-200",
               ]}
             >
               {step.status === "complete" ? (
-                <Icon name="general/check" size="xs" />
+                <Icon name="general/check" size={minimalTextCheckPx} />
               ) : step.status === "current" ? (
-                <span class="size-2 rounded-full bg-white" />
+                <span class:list={[minimalTextInnerDotClass, "rounded-full bg-white"]} aria-hidden="true" />
               ) : (
-                <span class="size-2 rounded-full bg-neutral-200" />
+                <span class:list={[minimalTextInnerDotClass, "rounded-full bg-neutral-300"]} aria-hidden="true" />
               )}
             </span>
-            {orientation === "vertical" && !isLast && (
-              <span
+            <span class="sr-only">
+              {step.title} ({step.status})
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : variant === "minimal-connected" ? (
+    <ol class:list={["w-full flex items-center", minimalConnWidthClass]}>
+      {steps.map((step, idx) => {
+        const isLast = idx === steps.length - 1;
+        const lineAfterActive = step.status === "complete";
+        return (
+          <li
+            aria-current={step.status === "current" ? "step" : undefined}
+            class:list={["flex items-center", !isLast ? "flex-1" : "shrink-0"]}
+          >
+            <span
+              class:list={[
+                "rounded-full inline-flex items-center justify-center shrink-0",
+                minimalConnDotSizeClass,
+                step.status === "complete" && "bg-brand-600 text-white",
+                step.status === "current" && "bg-brand-600 ring-4 ring-brand-100",
+                step.status === "upcoming" && "bg-white border-2 border-neutral-200",
+              ]}
+            >
+              {step.status === "complete" ? (
+                <Icon name="general/check" size={minimalConnCheckPx} />
+              ) : step.status === "current" ? (
+                <span class:list={[minimalConnInnerDotClass, "rounded-full bg-white"]} aria-hidden="true" />
+              ) : (
+                <span class:list={[minimalConnInnerDotClass, "rounded-full bg-neutral-300"]} aria-hidden="true" />
+              )}
+            </span>
+            <span class="sr-only">
+              {step.title} ({step.status})
+            </span>
+            {!isLast && (
+              <div
                 aria-hidden="true"
-                class:list={[
-                  "w-0.5 flex-1 min-h-8 my-1",
-                  lineActive ? "bg-brand-600" : "bg-neutral-200",
-                ]}
+                class:list={["flex-1 h-0.5", lineAfterActive ? "bg-brand-600" : "bg-neutral-200"]}
               />
             )}
-          </div>
-
-          <div class:list={[orientation === "vertical" && !isLast && "pb-6"]}>
-            <div
+          </li>
+        );
+      })}
+    </ol>
+  ) : variant === "lines" ? (
+    <ol
+      class:list={[
+        orientation === "horizontal"
+          ? `grid grid-cols-1 gap-4 ${horizontalColsClass}`
+          : "flex flex-col gap-4",
+      ]}
+      style={orientation === "horizontal" ? dynamicColsStyle : undefined}
+    >
+      {steps.map((step) => {
+        const activeOrDone = step.status === "complete" || step.status === "current";
+        return (
+          <li
+            aria-current={step.status === "current" ? "step" : undefined}
+            class:list={[
+              "flex flex-col gap-0.5 min-w-0",
+              orientation === "horizontal" ? "pt-3 border-t-4" : "pl-3 border-l-4",
+              activeOrDone ? "border-brand-600" : "border-neutral-200",
+            ]}
+          >
+            <span
               class:list={[
-                "body-sm font-semibold",
+                "text-sm font-semibold",
                 step.status === "current" ? "text-brand-700" : "text-neutral-700",
               ]}
             >
               {step.title}
-            </div>
+            </span>
             {step.description && (
-              <p
+              <span
                 class:list={[
-                  "mt-0.5 body-sm",
+                  "text-sm",
                   step.status === "current" ? "text-brand-600" : "text-neutral-600",
                 ]}
               >
                 {step.description}
-              </p>
+              </span>
             )}
-          </div>
-        </li>
-      );
-    })}
-  </ol>
+          </li>
+        );
+      })}
+    </ol>
+  ) : orientation === "horizontal" ? (
+    <ol
+      class:list={["grid grid-cols-1 gap-6 sm:gap-0 items-start", horizontalColsClass]}
+      style={dynamicColsStyle}
+    >
+      {steps.map((step, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === steps.length - 1;
+        const leftLineActive = !isFirst && (steps[idx - 1].status === "complete" || step.status === "current");
+        const rightLineActive = !isLast && step.status === "complete";
+        const lineActiveColor = variant === "featured" ? "bg-neutral-900" : "bg-brand-600";
+        const iconKey = getStepIconKey(step, idx);
+
+        return (
+          <li
+            aria-current={step.status === "current" ? "step" : undefined}
+            class="flex flex-col items-center text-center gap-3 min-w-0"
+          >
+            <div class="w-full flex items-center justify-center">
+              {isFirst ? (
+                <div class="hidden sm:block flex-1" aria-hidden="true" />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  class:list={["hidden sm:block flex-1 h-0.5", leftLineActive ? lineActiveColor : "bg-neutral-200"]}
+                />
+              )}
+
+              {variant === "featured" ? (
+                <span
+                  class:list={[
+                    featuredBoxSizeClass,
+                    "rounded-lg bg-white shadow-xs inline-flex items-center justify-center shrink-0",
+                    step.status === "complete" && "border border-neutral-300 text-neutral-700",
+                    step.status === "current" && "border-2 border-neutral-900 text-neutral-900",
+                    step.status === "upcoming" && "border border-neutral-200 text-neutral-400",
+                  ]}
+                >
+                  {step.icon ? (
+                    <Icon name={step.icon} size={featuredIconSizePx} />
+                  ) : iconKey === "building" ? (
+                    <Icon name="general/building-05" size={featuredIconSizePx} />
+                  ) : iconKey === "user" ? (
+                    <svg
+                      class={featuredIconSizeClass}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  ) : iconKey === "user-plus" ? (
+                    <svg
+                      class={featuredIconSizeClass}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <line x1="19" y1="8" x2="19" y2="14" />
+                      <line x1="22" y1="11" x2="16" y2="11" />
+                    </svg>
+                  ) : (
+                    <svg
+                      class={featuredIconSizeClass}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                    </svg>
+                  )}
+                </span>
+              ) : (
+                <span
+                  class:list={[
+                    "size-6 rounded-full inline-flex items-center justify-center shrink-0",
+                    step.status === "complete" && "bg-brand-600 text-white",
+                    step.status === "current" && "bg-brand-600 ring-4 ring-brand-100",
+                    step.status === "upcoming" && "bg-white border-2 border-neutral-200",
+                  ]}
+                >
+                  {step.status === "complete" ? (
+                    <Icon name="general/check" size="xs" />
+                  ) : step.status === "current" ? (
+                    <span class="size-2 rounded-full bg-white" aria-hidden="true" />
+                  ) : (
+                    <span class="size-2 rounded-full bg-neutral-300" aria-hidden="true" />
+                  )}
+                </span>
+              )}
+
+              {isLast ? (
+                <div class="hidden sm:block flex-1" aria-hidden="true" />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  class:list={["hidden sm:block flex-1 h-0.5", rightLineActive ? lineActiveColor : "bg-neutral-200"]}
+                />
+              )}
+            </div>
+
+            <div class="px-2 flex flex-col gap-0.5 min-w-0">
+              <span
+                class:list={[
+                  "font-semibold",
+                  isFeaturedHorizontalMd ? "text-base" : "text-sm",
+                  variant === "featured"
+                    ? step.status === "current"
+                      ? "text-neutral-900"
+                      : step.status === "upcoming"
+                        ? "text-neutral-500"
+                        : "text-neutral-700"
+                    : step.status === "current"
+                      ? "text-brand-700"
+                      : "text-neutral-700",
+                ]}
+              >
+                {step.title}
+              </span>
+              {step.description && (
+                <span
+                  class:list={[
+                    isFeaturedHorizontalMd ? "text-base" : "text-sm",
+                    variant === "featured"
+                      ? step.status === "upcoming"
+                        ? "text-neutral-500"
+                        : "text-neutral-600"
+                      : step.status === "current"
+                        ? "text-brand-600"
+                        : "text-neutral-600",
+                  ]}
+                >
+                  {step.description}
+                </span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  ) : (
+    <ol class="flex flex-col">
+      {steps.map((step, idx) => {
+        const isLast = idx === steps.length - 1;
+        const lineActive = step.status === "complete";
+        const lineActiveColor = variant === "featured" ? "bg-neutral-900" : "bg-brand-600";
+        const iconKey = getStepIconKey(step, idx);
+
+        return (
+          <li
+            aria-current={step.status === "current" ? "step" : undefined}
+            class="flex gap-3 min-w-0"
+          >
+            <div class="flex flex-col items-center">
+              {variant === "featured" ? (
+                <span
+                  class:list={[
+                    featuredBoxSizeClass,
+                    "rounded-lg bg-white shadow-xs inline-flex items-center justify-center shrink-0",
+                    step.status === "complete" && "border border-neutral-300 text-neutral-700",
+                    step.status === "current" && "border-2 border-neutral-900 text-neutral-900",
+                    step.status === "upcoming" && "border border-neutral-200 text-neutral-400",
+                  ]}
+                >
+                  {step.icon ? (
+                    <Icon name={step.icon} size={featuredIconSizePx} />
+                  ) : iconKey === "building" ? (
+                    <Icon name="general/building-05" size={featuredIconSizePx} />
+                  ) : iconKey === "user" ? (
+                    <svg
+                      class={featuredIconSizeClass}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  ) : iconKey === "user-plus" ? (
+                    <svg
+                      class={featuredIconSizeClass}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <line x1="19" y1="8" x2="19" y2="14" />
+                      <line x1="22" y1="11" x2="16" y2="11" />
+                    </svg>
+                  ) : (
+                    <svg
+                      class={featuredIconSizeClass}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                    </svg>
+                  )}
+                </span>
+              ) : (
+                <span
+                  class:list={[
+                    "size-6 rounded-full inline-flex items-center justify-center shrink-0",
+                    step.status === "complete" && "bg-brand-600 text-white",
+                    step.status === "current" && "bg-brand-600 ring-4 ring-brand-100",
+                    step.status === "upcoming" && "bg-white border-2 border-neutral-200",
+                  ]}
+                >
+                  {step.status === "complete" ? (
+                    <Icon name="general/check" size="xs" />
+                  ) : step.status === "current" ? (
+                    <span class="size-2 rounded-full bg-white" aria-hidden="true" />
+                  ) : (
+                    <span class="size-2 rounded-full bg-neutral-300" aria-hidden="true" />
+                  )}
+                </span>
+              )}
+
+              {!isLast && (
+                <div
+                  aria-hidden="true"
+                  class:list={[
+                    "w-0.5 flex-1 my-1",
+                    variant === "featured" ? featuredConnectorMinH : "min-h-8",
+                    lineActive ? lineActiveColor : "bg-neutral-200",
+                  ]}
+                />
+              )}
+            </div>
+
+            <div class:list={["flex flex-col min-w-0", !isLast && (variant === "featured" ? featuredVerticalPb : "pb-6")]}>
+              <span
+                class:list={[
+                  "text-sm font-semibold",
+                  variant === "featured"
+                    ? step.status === "current"
+                      ? "text-neutral-900"
+                      : step.status === "upcoming"
+                        ? "text-neutral-500"
+                        : "text-neutral-700"
+                    : step.status === "current"
+                      ? "text-brand-700"
+                      : "text-neutral-700",
+                ]}
+              >
+                {step.title}
+              </span>
+              {step.description && (
+                <span
+                  class:list={[
+                    "text-sm",
+                    variant === "featured"
+                      ? step.status === "upcoming"
+                        ? "text-neutral-500"
+                        : "text-neutral-600"
+                      : step.status === "current"
+                        ? "text-brand-600"
+                        : "text-neutral-600",
+                  ]}
+                >
+                  {step.description}
+                </span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  )}
 </nav>

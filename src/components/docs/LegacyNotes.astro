@@ -18,27 +18,63 @@ html = html.replace(
   ""
 );
 
-// 2. Remove fixed outer artboard width wrapper (e.g. w-[1600px]) and redundant legacy paddings / bg-white / nested <main>
-html = html.replace(/class="([^"]*)\bw-\[\d+px\]([^"]*)"/g, 'class="$1w-full$2"');
-html = html.replace(/^(\s*<div\b[^>]*?)class="([^"]*)\binline-flex\b([^"]*)"/i, (_m, prefix: string, before: string, after: string) => {
-  const cls = `${before}flex w-full${after}`.replace(/\bsize-\s*/g, "");
-  return `${prefix}class="${cls}"`;
+const dedupeClasses = (cls: string): string =>
+  Array.from(new Set(cls.trim().split(/\s+/).filter(Boolean))).join(" ");
+
+// 2. Replace fixed outer artboard width wrapper ONLY (N >= 1200, e.g. w-[1600px], w-[2400px])
+//    so absolutely positioned diagram overlays (e.g. w-[592px] left-[64px]) stay intact.
+html = html.replace(
+  /class="([^"]*)\bw-\[(\d+)px\]([^"]*)"/g,
+  (match, before: string, num: string, after: string) => {
+    if (Number(num) >= 1200) {
+      return `class="${dedupeClasses(`${before} w-full ${after}`)}"`;
+    }
+    return match;
+  }
+);
+
+// Convert outer artboard wrapper inline-flex -> flex w-full without duplicating w-full
+html = html.replace(
+  /^(\s*<div\b[^>]*?)class="([^"]*)\binline-flex\b([^"]*)"/i,
+  (_m, prefix: string, before: string, after: string) => {
+    return `${prefix}class="${dedupeClasses(`${before} flex w-full ${after}`)}"`;
+  }
+);
+
+// Ensure parent wrappers of fixed-width relative diagrams (e.g. w-[720px] ... relative) scroll safely on narrow viewports
+html = html.replace(
+  /(<div\b[^>]*?class=")([^"]*)("[^>]*>\s*<div\b[^>]*?class="[^"]*\bw-\[720px\][^"]*\brelative\b)/gi,
+  (_m, p1: string, cls: string, p3: string) =>
+    `${p1}${dedupeClasses(`${cls} max-w-full overflow-x-auto`)}${p3}`
+);
+
+// Make non-absolute, non-relative w-[720px] wrapper blocks responsive (and scroll safely if heavily padded)
+html = html.replace(
+  /<div\b([^>]*?)class="([^"]*\bw-\[720px\][^"]*)"([^>]*)>/gi,
+  (match, a: string, cls: string, b: string) => {
+    if (/\babsolute\b|\brelative\b/.test(cls)) return match;
+    const extra = /\bp-16\b/.test(cls) ? "max-w-full overflow-x-auto" : "max-w-full";
+    return `<div${a}class="${dedupeClasses(`${cls} ${extra}`)}"${b}>`;
+  }
+);
+
+html = html.replace(/^\s*<div\b([^>]*?)class="([^"]*)\bbg-white\b([^"]*)"/i, (_m, a: string, b: string, c: string) => {
+  return `<div${a}class="${dedupeClasses(`${b} ${c}`)}"`;
 });
-html = html.replace(/^\s*<div\b([^>]*?)class="([^"]*)\bbg-white\b([^"]*)"/i, '<div$1class="$2$3"');
 html = html.replace(/<(header|div)\b([^>]*?)class="([^"]*?)\bp-8\b([^"]*?)"([^>]*)>/gi, (_m, tag: string, a: string, b: string, c: string, d: string) => {
-  const cls = `${b}pb-6${c}`.replace(/\bbg-white\b/g, "");
+  const cls = dedupeClasses(`${b} pb-6 ${c}`.replace(/\bbg-white\b/g, ""));
   const outTag = tag.toLowerCase() === "header" ? "div" : tag;
   return `<${outTag}${a}class="${cls}"${d}>`;
 });
 html = html.replace(/<\/header>/gi, '</div>');
 html = html.replace(/<(main|div)\b([^>]*?)class="([^"]*?)\bp-20\b([^"]*?)"([^>]*)>/gi, (_m, tag: string, a: string, b: string, c: string, d: string) => {
-  const cls = `${b}pt-6${c}`.replace(/\bbg-white\b/g, "");
+  const cls = dedupeClasses(`${b} pt-6 ${c}`.replace(/\bbg-white\b/g, ""));
   const outTag = tag.toLowerCase() === "main" ? "div" : tag;
   return `<${outTag}${a}class="${cls}"${d}>`;
 });
 html = html.replace(/<\/main>/gi, '</div>');
 html = html.replace(/<div\b([^>]*?)class="([^"]*max-w-\(--container-paragraph\)[^"]*)"([^>]*)>/gi, (_m, a: string, cls: string, b: string) => {
-  return `<div${a}class="${cls.replace(/\bbg-white\b/g, "")}"${b}>`;
+  return `<div${a}class="${dedupeClasses(cls.replace(/\bbg-white\b/g, ""))}"${b}>`;
 });
 
 // 2b. Remove redundant legacy breadcrumb/url row inside notes header
@@ -47,10 +83,44 @@ html = html.replace(
   ""
 );
 
-// 3. Hydrate data-icon="..." placeholders at build time
+// 2c. Demote injected <h1> to <h2> (preserving visual classes) so pages using PageTemplate keep one <h1>
+html = html.replace(/<h1(\b[^>]*)>/gi, "<h2$1>").replace(/<\/h1>/gi, "</h2>");
+
+// 2d. Rewrite legacy SPA hash links to Astro routes
+html = html
+  .replace(/href="#\/buttons"/g, 'href="/base-components/buttons/"')
+  .replace(/href="#\/misc-icons"/g, 'href="/foundations/misc-icons/"');
+
+// 2e. Clean broken standalone "size-" Figma artifacts globally across all elements
+html = html.replace(/class="([^"]*)"/g, (_m, cls: string) => {
+  const cleaned = dedupeClasses(cls.replace(/(^|\s)size-(?=\s|$)/g, "$1"));
+  return `class="${cleaned}"`;
+});
+
+// 2f. Clean conflicting image classes so notes images keep natural aspect ratio and fit responsively
+html = html.replace(/<img\b([^>]*?)class="([^"]*)"([^>]*)>/gi, (_m, before: string, cls: string, after: string) => {
+  let cleaned = cls
+    .replace(/\bmax-w-none\b/g, "")
+    .replace(/\bh-\[\d+px\]/g, "")
+    .replace(/\bobject-cover\b/g, "")
+    .replace(/\bobject-(center|top|bottom|left|right)\b/g, "")
+    .replace(/\bw-\[720px\]/g, "w-full max-w-[720px]");
+  // If fixed height (e.g. h-80) accompanied object-cover on a non-square screenshot, let natural aspect ratio win
+  if (/\bobject-cover\b/.test(cls)) {
+    cleaned = cleaned.replace(/\bh-\d+\b/g, "");
+  }
+  const hasMaxW = /\bmax-w-/.test(cleaned);
+  cleaned = dedupeClasses(`${cleaned} ${hasMaxW ? "" : "max-w-full"} h-auto`);
+  return `<img${before}class="${cleaned}"${after}>`;
+});
+
+// 3. Hydrate data-icon="..." placeholders at build time (and replace/strip dangling data-icon="Dot")
 html = html.replace(
   /<span([^>]*?)data-icon="([^"]+)"([^>]*)><\/span>/g,
   (_match, before: string, iconName: string, after: string) => {
+    if (iconName === "Dot") {
+      return `<span class="inline-block size-2 rounded-full bg-neutral-400 shrink-0" aria-hidden="true"></span>`;
+    }
     const svg = readIconSvg(iconName, "foundations");
     if (!svg) return `<span${before}data-icon="${iconName}"${after}></span>`;
     return svg.replace(
@@ -59,6 +129,8 @@ html = html.replace(
     );
   }
 );
+// Strip leftover Figma component prop data-icon="Dot" on wrapper elements (e.g. Badge modern divs that already render their dot)
+html = html.replace(/\s+data-icon="Dot"/g, "");
 ---
 
 <div>

@@ -2,7 +2,7 @@
 import Breadcrumbs, { type BreadcrumbItem } from "./Breadcrumbs.astro";
 import Avatar from "@/components/base/Avatar.astro";
 import Button from "@/components/base/Button.astro";
-import Input from "@/components/base/Input.astro";
+import Icon from "@/components/foundations/Icon.astro";
 
 export interface Props {
   title: string;
@@ -14,6 +14,17 @@ export interface Props {
   showSearch?: boolean;
   primaryActionLabel?: string;
   secondaryActionLabel?: string;
+  extraSecondaryActionLabel?: string;
+  layout?: "desktop" | "mobile";
+  verifiedBadge?: boolean;
+  backHref?: string;
+  backLabel?: string;
+  showBackLink?: boolean;
+  searchPlaceholder?: string;
+  searchAriaLabel?: string;
+  showSearchShortcut?: boolean;
+  searchWidthClass?: string;
+  headingTag?: "h2" | "h3" | "h4";
   class?: string;
 }
 
@@ -27,40 +38,524 @@ const {
   showSearch = false,
   primaryActionLabel = "Save",
   secondaryActionLabel = "Cancel",
+  extraSecondaryActionLabel,
+  layout = "desktop",
+  verifiedBadge,
+  backHref = "#back",
+  backLabel = "Back",
+  showBackLink,
+  searchPlaceholder = "Search",
+  searchAriaLabel,
+  showSearchShortcut,
+  searchWidthClass,
+  headingTag = "h3",
   class: className = "",
 } = Astro.props;
+
+const isMobile = layout === "mobile";
+const isBanner = bannerGradient;
+const hasAvatar = Boolean(avatarSrc);
+const hasOverlappingAvatar = isBanner && hasAvatar;
+const showVerified = verifiedBadge ?? hasOverlappingAvatar;
+const showShortcut = showSearchShortcut ?? !isMobile;
+const shouldShowBackLink = showBackLink ?? !(isMobile && hasOverlappingAvatar && centered);
+const resolvedSearchAriaLabel =
+  searchAriaLabel ?? (isMobile ? `Search ${title} mobile` : `Search ${title}`);
+const resolvedSearchWidth = isMobile
+  ? "w-full"
+  : (searchWidthClass ?? (isBanner && !centered ? "w-full sm:w-56" : "w-full sm:w-64"));
+
+const HeadingTag = headingTag;
+
+const secondaryLabels = [extraSecondaryActionLabel, secondaryActionLabel].filter(
+  (label): label is string => Boolean(label)
+);
+const hasActions = secondaryLabels.length > 0 || Boolean(primaryActionLabel);
+const hasBreadcrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0);
 ---
 
-<header class:list={["space-y-4 pb-5 border-b border-neutral-200", className]}>
-  {bannerGradient && (
-    <div class="h-44 w-full rounded-xl bg-linear-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"></div>
-  )}
+{isMobile ? (
+  <header
+    class:list={[
+      "w-full max-w-[360px] rounded-xl border border-neutral-200 bg-white flex flex-col",
+      isBanner ? "overflow-hidden" : "p-4 gap-4",
+      className,
+    ]}
+  >
+    {isBanner && (
+      <div
+        class="h-28 w-full shrink-0 bg-linear-to-tr from-sky-200 via-indigo-200 to-pink-200"
+        aria-hidden="true"
+      />
+    )}
 
-  {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    {isBanner && hasAvatar && centered ? (
+      <div class="px-4 pb-4 flex flex-col items-center text-center gap-3 -mt-10">
+        <div class="relative shrink-0">
+          <img
+            src={avatarSrc}
+            alt={title}
+            class="size-20 rounded-full object-cover border-4 border-white shadow-md bg-neutral-100"
+            loading="lazy"
+            decoding="async"
+          />
+          {showVerified && (
+            <span
+              class="absolute right-0.5 bottom-0.5 size-5 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white"
+              aria-label="Verified"
+            >
+              <Icon name="general/check" size={12} />
+            </span>
+          )}
+        </div>
 
-  <div class:list={["flex flex-col gap-4", centered ? "items-center text-center" : "sm:flex-row sm:items-center sm:justify-between"]}>
-    <div class:list={["flex gap-4", centered ? "flex-col items-center" : "items-center"]}>
-      {avatarSrc && (
-        <Avatar
-          src={avatarSrc}
-          alt={title}
-          size="3xl"
-          status="verified"
-          class={bannerGradient ? "-mt-12 size-36 border-4 border-white shadow-lg" : ""}
-        />
-      )}
-      <div>
-        <h2 class="heading-sm text-neutral-900">{title}</h2>
-        {subtitle && <p class="mt-0.5 body-md text-neutral-600">{subtitle}</p>}
+        <div class="flex flex-col">
+          <HeadingTag class="text-lg font-semibold text-neutral-900 leading-7">{title}</HeadingTag>
+          {subtitle && <p class="text-sm text-neutral-600 leading-5">{subtitle}</p>}
+        </div>
+
+        {hasActions && (
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            {secondaryLabels.map((label) => (
+              <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                {label}
+              </Button>
+            ))}
+            {primaryActionLabel && (
+              <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                {primaryActionLabel}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showSearch && (
+          <div class="input-control input-sm px-3 gap-2 w-full">
+            <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+            <input
+              type="search"
+              class="input-native min-w-0 flex-1"
+              placeholder={searchPlaceholder}
+              aria-label={resolvedSearchAriaLabel}
+            />
+          </div>
+        )}
       </div>
-    </div>
+    ) : isBanner && hasAvatar ? (
+      <div class="px-4 pb-4 flex flex-col gap-3">
+        <div class="flex items-end justify-between -mt-10">
+          <div class="relative shrink-0">
+            <img
+              src={avatarSrc}
+              alt={title}
+              class="size-20 rounded-full object-cover border-4 border-white shadow-md bg-neutral-100"
+              loading="lazy"
+              decoding="async"
+            />
+            {showVerified && (
+              <span
+                class="absolute right-0.5 bottom-0.5 size-5 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white"
+                aria-label="Verified"
+              >
+                <Icon name="general/check" size={12} />
+              </span>
+            )}
+          </div>
+          {shouldShowBackLink && (
+            <a
+              href={backHref}
+              class="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+            >
+              <Icon name="arrows/arrow-right" size="sm" class="rotate-180" />
+              <span>{backLabel}</span>
+            </a>
+          )}
+        </div>
 
-    <div class="flex flex-wrap items-center gap-3">
-      {showSearch && (
-        <Input type="search" size="sm" placeholder="Search ⌘K" leadingIcon="general/search-lg" class="w-60" />
-      )}
-      {secondaryActionLabel && <Button variant="secondary" size="sm">{secondaryActionLabel}</Button>}
-      {primaryActionLabel && <Button variant="primary" size="sm">{primaryActionLabel}</Button>}
-    </div>
-  </div>
-</header>
+        <div class="flex flex-col">
+          <HeadingTag class="text-lg font-semibold text-neutral-900 leading-7">{title}</HeadingTag>
+          {subtitle && <p class="text-sm text-neutral-600 leading-5">{subtitle}</p>}
+        </div>
+
+        {hasActions && (
+          <div class="flex items-center gap-2 flex-wrap">
+            {secondaryLabels.map((label) => (
+              <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                {label}
+              </Button>
+            ))}
+            {primaryActionLabel && (
+              <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                {primaryActionLabel}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showSearch && (
+          <div class="input-control input-sm px-3 gap-2 w-full">
+            <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+            <input
+              type="search"
+              class="input-native min-w-0 flex-1"
+              placeholder={searchPlaceholder}
+              aria-label={resolvedSearchAriaLabel}
+            />
+          </div>
+        )}
+      </div>
+    ) : isBanner && centered ? (
+      <div class="p-4 flex flex-col items-center text-center gap-3">
+        {shouldShowBackLink && (
+          <a
+            href={backHref}
+            class="self-start inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+          >
+            <Icon name="arrows/arrow-right" size="sm" class="rotate-180" />
+            <span>{backLabel}</span>
+          </a>
+        )}
+
+        <div class="flex flex-col">
+          <HeadingTag class="text-lg font-semibold text-neutral-900 leading-7">{title}</HeadingTag>
+          {subtitle && <p class="text-sm text-neutral-600 leading-5">{subtitle}</p>}
+        </div>
+
+        {hasActions && (
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            {secondaryLabels.map((label) => (
+              <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                {label}
+              </Button>
+            ))}
+            {primaryActionLabel && (
+              <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                {primaryActionLabel}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showSearch && (
+          <div class="input-control input-sm px-3 gap-2 w-full">
+            <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+            <input
+              type="search"
+              class="input-native min-w-0 flex-1"
+              placeholder={searchPlaceholder}
+              aria-label={resolvedSearchAriaLabel}
+            />
+          </div>
+        )}
+      </div>
+    ) : (
+      <div class:list={["flex flex-col gap-4", isBanner && "p-4"]}>
+        {shouldShowBackLink && (
+          <a
+            href={backHref}
+            class="inline-flex items-center gap-1.5 w-fit rounded-sm text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+          >
+            <Icon name="arrows/arrow-right" size="sm" class="rotate-180" />
+            <span>{backLabel}</span>
+          </a>
+        )}
+
+        {hasAvatar ? (
+          <div class="flex items-center gap-3 min-w-0">
+            <Avatar
+              src={avatarSrc}
+              alt={title}
+              size="lg"
+              status={showVerified ? "verified" : undefined}
+            />
+            <div class="flex flex-col min-w-0">
+              <HeadingTag class="text-lg font-semibold text-neutral-900 leading-7">{title}</HeadingTag>
+              {subtitle && <p class="text-sm text-neutral-600 leading-5 truncate">{subtitle}</p>}
+            </div>
+          </div>
+        ) : (
+          <div class="flex flex-col gap-1">
+            <HeadingTag class="text-lg font-semibold text-neutral-900 leading-7">{title}</HeadingTag>
+            {subtitle && <p class="text-sm text-neutral-600 leading-5">{subtitle}</p>}
+          </div>
+        )}
+
+        {hasActions && (
+          <div class:list={["flex items-center flex-wrap", isBanner ? "gap-2" : "gap-2.5"]}>
+            {secondaryLabels.map((label) => (
+              <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                {label}
+              </Button>
+            ))}
+            {primaryActionLabel && (
+              <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                {primaryActionLabel}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showSearch && (
+          <div class="input-control input-sm px-3 gap-2 w-full">
+            <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+            <input
+              type="search"
+              class="input-native min-w-0 flex-1"
+              placeholder={searchPlaceholder}
+              aria-label={resolvedSearchAriaLabel}
+            />
+          </div>
+        )}
+      </div>
+    )}
+  </header>
+) : (
+  <header
+    class:list={[
+      "flex w-full min-w-0 flex-col",
+      !isBanner && "gap-4 pb-5 border-b border-neutral-200",
+      className,
+    ]}
+  >
+    {isBanner && (
+      <div
+        class="h-44 w-full shrink-0 rounded-xl bg-linear-to-tr from-sky-200 via-indigo-200 to-pink-200 border border-black/5"
+        aria-hidden="true"
+      />
+    )}
+
+    {isBanner && hasAvatar && centered ? (
+      <div class="px-6 pb-5 border-b border-neutral-200 flex min-w-0 flex-col items-center text-center gap-4 -mt-16">
+        <div class="relative shrink-0">
+          <img
+            src={avatarSrc}
+            alt={title}
+            class="size-36 rounded-full object-cover border-4 border-white shadow-lg bg-neutral-100"
+            loading="lazy"
+            decoding="async"
+          />
+          {showVerified && (
+            <span
+              class="absolute right-2 bottom-2 size-7 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white"
+              aria-label="Verified"
+            >
+              <Icon name="general/check" size="sm" />
+            </span>
+          )}
+        </div>
+
+        <div class="flex flex-col items-center">
+          <HeadingTag class="text-xl font-semibold text-neutral-900 leading-8">{title}</HeadingTag>
+          {subtitle && <p class="text-base text-neutral-600 leading-6">{subtitle}</p>}
+        </div>
+
+        {hasActions && (
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            {secondaryLabels.map((label) => (
+              <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                {label}
+              </Button>
+            ))}
+            {primaryActionLabel && (
+              <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                {primaryActionLabel}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showSearch && (
+          <div class:list={["input-control input-sm px-3 gap-2 max-w-full", resolvedSearchWidth]}>
+            <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+            <input
+              type="search"
+              class="input-native min-w-0 flex-1"
+              placeholder={searchPlaceholder}
+              aria-label={resolvedSearchAriaLabel}
+            />
+            {showShortcut && (
+              <kbd class="shrink-0 px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">
+                ⌘K
+              </kbd>
+            )}
+          </div>
+        )}
+      </div>
+    ) : isBanner && hasAvatar ? (
+      <div class="px-6 pb-5 border-b border-neutral-200 flex min-w-0 flex-col items-start gap-4 -mt-12 sm:flex-row sm:items-start sm:gap-5">
+        <div class="relative shrink-0">
+          <img
+            src={avatarSrc}
+            alt={title}
+            class="size-36 rounded-full object-cover border-4 border-white shadow-lg bg-neutral-100"
+            loading="lazy"
+            decoding="async"
+          />
+          {showVerified && (
+            <span
+              class="absolute right-2 bottom-2 size-7 rounded-full bg-blue-500 border-2 border-white inline-flex items-center justify-center text-white"
+              aria-label="Verified"
+            >
+              <Icon name="general/check" size="sm" />
+            </span>
+          )}
+        </div>
+
+        <div class="flex flex-1 w-full min-w-0 flex-col gap-3 sm:pt-14">
+          {hasBreadcrumbs && <Breadcrumbs items={breadcrumbs!} variant="button" />}
+
+          <div class="flex min-w-0 flex-wrap items-center justify-between gap-4">
+            <div class="flex min-w-0 flex-col">
+              <HeadingTag class="text-xl font-semibold text-neutral-900 leading-8">{title}</HeadingTag>
+              {subtitle && <p class="text-base text-neutral-600 leading-6">{subtitle}</p>}
+            </div>
+
+            {(hasActions || showSearch) && (
+              <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+                {hasActions && (
+                  <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+                    {secondaryLabels.map((label) => (
+                      <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                        {label}
+                      </Button>
+                    ))}
+                    {primaryActionLabel && (
+                      <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                        {primaryActionLabel}
+                      </Button>
+                    )}
+                  </div>
+                )}
+
+                {showSearch && (
+                  <div class:list={["input-control input-sm px-3 gap-2 max-w-full", resolvedSearchWidth]}>
+                    <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+                    <input
+                      type="search"
+                      class="input-native min-w-0 flex-1"
+                      placeholder={searchPlaceholder}
+                      aria-label={resolvedSearchAriaLabel}
+                    />
+                    {showShortcut && (
+                      <kbd class="shrink-0 px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">
+                        ⌘K
+                      </kbd>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    ) : isBanner && centered ? (
+      <div class="px-6 pt-6 pb-5 border-b border-neutral-200 flex min-w-0 flex-col items-center text-center gap-4">
+        {hasBreadcrumbs && <Breadcrumbs items={breadcrumbs!} variant="button" />}
+
+        <div class="flex flex-col items-center">
+          <HeadingTag class="text-xl font-semibold text-neutral-900 leading-8">{title}</HeadingTag>
+          {subtitle && <p class="text-base text-neutral-600 leading-6">{subtitle}</p>}
+        </div>
+
+        {hasActions && (
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            {secondaryLabels.map((label) => (
+              <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                {label}
+              </Button>
+            ))}
+            {primaryActionLabel && (
+              <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                {primaryActionLabel}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showSearch && (
+          <div class:list={["input-control input-sm px-3 gap-2 max-w-full", resolvedSearchWidth]}>
+            <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+            <input
+              type="search"
+              class="input-native min-w-0 flex-1"
+              placeholder={searchPlaceholder}
+              aria-label={resolvedSearchAriaLabel}
+            />
+            {showShortcut && (
+              <kbd class="shrink-0 px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">
+                ⌘K
+              </kbd>
+            )}
+          </div>
+        )}
+      </div>
+    ) : (
+      <div class:list={["flex min-w-0 flex-col gap-4", isBanner && "px-6 pt-5 pb-5 border-b border-neutral-200"]}>
+        {hasBreadcrumbs && <Breadcrumbs items={breadcrumbs!} variant="button" />}
+
+        <div
+          class:list={[
+            "flex flex-wrap justify-between gap-4",
+            hasAvatar ? "items-center" : "items-start",
+          ]}
+        >
+          {hasAvatar ? (
+            <div class="flex min-w-0 items-center gap-4">
+              <Avatar
+                src={avatarSrc}
+                alt={title}
+                size="xl"
+                status={showVerified ? "verified" : undefined}
+              />
+              <div class="flex min-w-0 flex-col">
+                <HeadingTag class="text-xl font-semibold text-neutral-900 leading-8">{title}</HeadingTag>
+                {subtitle && <p class="text-base text-neutral-600 leading-6">{subtitle}</p>}
+              </div>
+            </div>
+          ) : (
+            <div class="min-w-0 flex-1 basis-56 flex flex-col gap-0.5">
+              <HeadingTag class="text-xl font-semibold text-neutral-900 leading-8">{title}</HeadingTag>
+              {subtitle && <p class="text-base text-neutral-600 leading-6">{subtitle}</p>}
+            </div>
+          )}
+
+          {(hasActions || showSearch) && (
+            <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+              {hasActions && (
+                <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+                  {secondaryLabels.map((label) => (
+                    <Button variant="secondary" size="sm" class="whitespace-nowrap shrink-0">
+                      {label}
+                    </Button>
+                  ))}
+                  {primaryActionLabel && (
+                    <Button variant="primary" size="sm" class="whitespace-nowrap shrink-0">
+                      {primaryActionLabel}
+                    </Button>
+                  )}
+                </div>
+              )}
+
+              {showSearch && (
+                <div class:list={["input-control input-sm px-3 gap-2 max-w-full", resolvedSearchWidth]}>
+                  <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+                  <input
+                    type="search"
+                    class="input-native min-w-0 flex-1"
+                    placeholder={searchPlaceholder}
+                    aria-label={resolvedSearchAriaLabel}
+                  />
+                  {showShortcut && (
+                    <kbd class="shrink-0 px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-white">
+                      ⌘K
+                    </kbd>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+  </header>
+)}

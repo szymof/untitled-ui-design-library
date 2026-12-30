@@ -62,17 +62,17 @@ const semanticSpacings = [
 ];
 
 const widths = [
-  { name: "width-xxs", rem: "20rem", px: "320px", pct: "16.67%" },
-  { name: "width-xs", rem: "24rem", px: "384px", pct: "20%" },
-  { name: "width-sm", rem: "30rem", px: "480px", pct: "25%" },
-  { name: "width-md", rem: "35rem", px: "560px", pct: "29.17%" },
-  { name: "width-lg", rem: "40rem", px: "640px", pct: "33.33%" },
-  { name: "width-xl", rem: "48rem", px: "768px", pct: "40%" },
-  { name: "width-2xl", rem: "64rem", px: "1,024px", pct: "53.33%" },
-  { name: "width-3xl", rem: "80rem", px: "1,280px", pct: "66.67%" },
-  { name: "width-4xl", rem: "90rem", px: "1,440px", pct: "75%" },
-  { name: "width-5xl", rem: "100rem", px: "1,600px", pct: "83.33%" },
-  { name: "width-6xl", rem: "120rem", px: "1,920px", pct: "100%" },
+  { name: "width-xxs", token: "--container-xs", rem: "20rem", px: "320px", pct: "16.67%" },
+  { name: "width-xs", token: "--container-sm", rem: "24rem", px: "384px", pct: "20%" },
+  { name: "width-sm", token: "—", rem: "30rem", px: "480px", pct: "25%" },
+  { name: "width-md", token: "—", rem: "35rem", px: "560px", pct: "29.17%" },
+  { name: "width-lg", token: "—", rem: "40rem", px: "640px", pct: "33.33%" },
+  { name: "width-xl", token: "--container-3xl", rem: "48rem", px: "768px", pct: "40%" },
+  { name: "width-2xl", token: "--container-5xl (--container-header)", rem: "64rem", px: "1,024px", pct: "53.33%" },
+  { name: "width-3xl", token: "--container-7xl (--container-desktop)", rem: "80rem", px: "1,280px", pct: "66.67%" },
+  { name: "width-4xl", token: "—", rem: "90rem", px: "1,440px", pct: "75%" },
+  { name: "width-5xl", token: "—", rem: "100rem", px: "1,600px", pct: "83.33%" },
+  { name: "width-6xl", token: "—", rem: "120rem", px: "1,920px", pct: "100%" },
 ];
 
 const containers = [
@@ -113,7 +113,7 @@ const radii = [
         Domyślna skala prymitywów liczbowych, w której 1 jednostka odpowiada <code class="code-sm text-brand-700">0.25rem</code> (<code class="code-sm text-brand-700">4px</code>).
       </p>
       <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
-        <table class="w-full border-collapse text-left">
+        <table class="w-full border-collapse text-left" aria-label="Primitive spacing scale">
           <thead>
             <tr class="border-b border-neutral-200 bg-neutral-50">
               <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Name</th>
@@ -158,7 +158,7 @@ const radii = [
       </div>
 
       <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
-        <table class="w-full border-collapse text-left">
+        <table class="w-full border-collapse text-left" aria-label="Border radius tokens">
           <thead>
             <tr class="border-b border-neutral-200 bg-neutral-50">
               <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Name</th>
@@ -193,7 +193,7 @@ const radii = [
           description="Semantyczne tokeny odstępów (--spacing-none do --spacing-11xl) wyprowadzone ze skali bazowej."
         >
           <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
-            <table class="w-full border-collapse text-left">
+            <table class="w-full border-collapse text-left" aria-label="Semantic spacing tokens">
               <thead>
                 <tr class="border-b border-neutral-200 bg-neutral-50">
                   <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-44">Name</th>
@@ -209,7 +209,9 @@ const radii = [
                     <td class="px-4 py-2.5 body-sm text-neutral-600">{sp.rem}</td>
                     <td class="px-4 py-2.5 body-sm text-neutral-600">{sp.px}</td>
                     <td class="px-4 py-2.5">
-                      <div class="h-4 rounded-xxs bg-brand-600" style={`width:${sp.w};`}></div>
+                      <div class="w-full overflow-hidden">
+                        <div class="h-4 rounded-xxs bg-brand-600" style={`width: min(100%, ${sp.w});`}></div>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -220,13 +222,13 @@ const radii = [
 
         <ComponentPreview
           title="Widths"
-          description="Predefiniowane maksymalne szerokości sekcji i bloków treści (width-xxs do width-6xl)."
+          description="Predefiniowane maksymalne szerokości sekcji i bloków treści (width-xxs do width-6xl) z powiązaniem do tokenów --container-* z theme.css."
         >
           <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
-            <table class="w-full border-collapse text-left">
+            <table class="w-full border-collapse text-left" aria-label="Width tokens and CSS container equivalents">
               <thead>
                 <tr class="border-b border-neutral-200 bg-neutral-50">
-                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-44">Name</th>
+                  <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-64">Name</th>
                   <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-36">Size (16px base)</th>
                   <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-28">Pixels</th>
                   <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600">Scale</th>
@@ -235,7 +237,14 @@ const radii = [
               <tbody class="divide-y divide-neutral-200">
                 {widths.map((w) => (
                   <tr>
-                    <td class="px-4 py-2.5"><code class="code-sm text-brand-700">{w.name}</code></td>
+                    <td class="px-4 py-2.5">
+                      <div class="body-sm font-semibold text-neutral-900">{w.name}</div>
+                      {w.token !== "—" ? (
+                        <code class="code-sm text-xs text-brand-700">{w.token}</code>
+                      ) : (
+                        <span class="body-xs text-neutral-500">Brak odpowiednika --container-*</span>
+                      )}
+                    </td>
                     <td class="px-4 py-2.5 body-sm text-neutral-600">{w.rem}</td>
                     <td class="px-4 py-2.5 body-sm text-neutral-600">{w.px}</td>
                     <td class="px-4 py-2.5">
@@ -250,10 +259,10 @@ const radii = [
 
         <ComponentPreview
           title="Containers"
-          description="Domyślne marginesy boczne oraz maksymalna szerokość głównego kontenera Desktop (1280px)."
+          description="Domyślne marginesy boczne oraz maksymalna szerokość głównego kontenera Desktop (1,280px)."
         >
           <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
-            <table class="w-full border-collapse text-left">
+            <table class="w-full border-collapse text-left" aria-label="Container padding and max-width tokens">
               <thead>
                 <tr class="border-b border-neutral-200 bg-neutral-50">
                   <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-64">Name</th>
@@ -286,7 +295,7 @@ const radii = [
           description="Optymalna szerokość łamu tekstu dla czytelności dłuższych akapitów."
         >
           <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs">
-            <table class="w-full border-collapse text-left">
+            <table class="w-full border-collapse text-left" aria-label="Paragraph max-width tokens">
               <thead>
                 <tr class="border-b border-neutral-200 bg-neutral-50">
                   <th scope="col" class="px-4 py-3 body-xs font-semibold text-neutral-600 w-64">Name</th>
@@ -321,7 +330,7 @@ const radii = [
       <div class="divide-y divide-neutral-200">
         <ComponentPreview
           title="Grid layouts"
-          description="Desktop 1280px (12 kolumn, gutter 32px), Tablet 768px (6 kolumn, gutter 32px) oraz Mobile 375px (4 kolumny, gutter 16px)."
+          description="Desktop 1,280px (12 kolumn, gutter 32px), Tablet 768px (6 kolumn, gutter 32px) oraz Mobile 375px (4 kolumny, gutter 16px)."
         >
           <div class="space-y-8">
             <div class="grid grid-cols-4 gap-3 rounded-xl border border-neutral-200 bg-white p-4 sm:grid-cols-6 lg:grid-cols-12">
@@ -350,7 +359,7 @@ const radii = [
                 />
                 <img
                   src="/assets/spacing-radius-grids/grid-layouts/Mobile.png"
-                  alt="iPhone 375px 4-column grid layout with 16px gutters and 343px container width"
+                  alt="Mobile 375px 4-column grid layout with 16px gutters and 343px container width"
                   loading="lazy"
                   decoding="async"
                   class="block h-auto max-w-full rounded-lg"

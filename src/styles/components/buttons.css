@@ -27,6 +27,16 @@
     cursor: not-allowed;
   }
 
+  .btn[aria-busy="true"],
+  .btn[data-loading-active="true"] {
+    cursor: wait;
+  }
+
+  .btn[aria-busy="true"]:active,
+  .btn[data-loading-active="true"]:active {
+    transform: none;
+  }
+
   /* Standard button sizes */
   .btn-sm {
     padding: 0.5rem 0.75rem;
@@ -151,7 +161,8 @@
   }
 
   .btn-secondary:focus-visible,
-  .btn-secondary.is-focused {
+  .btn-secondary.is-focused,
+  .btn-secondary[aria-expanded="true"] {
     outline: none;
     box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500), var(--shadow-xs-skeuomorphic);
   }
@@ -191,11 +202,13 @@
     border: 1px solid var(--color-brand-200);
     box-shadow: var(--shadow-xs);
   }
-  .btn-secondary-color:hover:not(:disabled) {
+  .btn-secondary-color:hover:not(:disabled),
+  .btn-secondary-color.is-hover {
     background-color: var(--color-brand-100);
     color: var(--color-brand-800);
   }
-  .btn-secondary-color:focus-visible {
+  .btn-secondary-color:focus-visible,
+  .btn-secondary-color.is-focused {
     outline: none;
     box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500), var(--shadow-xs);
   }
@@ -209,11 +222,13 @@
     background-color: transparent;
     color: var(--color-brand-700);
   }
-  .btn-tertiary-color:hover:not(:disabled) {
+  .btn-tertiary-color:hover:not(:disabled),
+  .btn-tertiary-color.is-hover {
     background-color: var(--color-brand-50);
     color: var(--color-brand-800);
   }
-  .btn-tertiary-color:focus-visible {
+  .btn-tertiary-color:focus-visible,
+  .btn-tertiary-color.is-focused {
     outline: none;
     box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px var(--color-brand-500);
   }
@@ -395,9 +410,18 @@
     color: rgba(255, 255, 255, 0.7);
   }
 
-  .btn-close-x-dark:hover:not(:disabled) {
+  .btn-close-x-dark:hover:not(:disabled),
+  .btn-close-x-dark.is-hover {
     background-color: rgba(255, 255, 255, 0.1);
     color: #ffffff;
+  }
+
+  .btn-close-x-dark:focus-visible,
+  .btn-close-x-dark.is-focused {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    box-shadow: 0px 0px 0px 2px #171717, 0px 0px 0px 4px var(--color-brand-500);
   }
 
   .btn-utility {
@@ -429,6 +453,12 @@
   .btn-utility:disabled {
     color: #d4d4d4;
     cursor: not-allowed;
+  }
+
+  .tooltip-wrap[data-copied="true"] .tooltip-popup {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   /* ==========================================================================
@@ -625,6 +655,12 @@
   .btn-group-item.is-active {
     background-color: var(--color-neutral-100);
     color: #171717;
+  }
+
+  .btn-group-item:disabled {
+    color: var(--color-neutral-400);
+    background-color: #fafafa;
+    cursor: not-allowed;
   }
 
   .btn-group-sm .btn-group-item {

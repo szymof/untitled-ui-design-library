@@ -1,36 +1,333 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import PageHeader from "@/components/application/PageHeader.astro";
+import PageHeadersDemo from "@/components/application/PageHeadersDemo.vue";
+import type { BreadcrumbItem } from "@/components/application/Breadcrumbs.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "page-headers")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "page-headers"
+)!;
+
+const defaultBreadcrumbs: BreadcrumbItem[] = [
+  { label: "", icon: "general/home-line", href: "#home", ariaLabel: "Home" },
+  { label: "Settings", href: "#settings" },
+  { label: "..." },
+  { label: "Team", current: true },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Nagłówki stron z banerem gradientowym, okruszkami, awatarem i wyszukiwarką.">
-  <ComponentPreview title="Page Headers">
-    <div class="space-y-10">
-      <PageHeader
-        title="Team settings"
-        subtitle="Manage your team members and their account permissions here."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Settings", href: "#" },
-          { label: "Team", current: true },
-        ]}
-        showSearch
-      />
-      <PageHeader
-        title="Olivia Rhye"
-        subtitle="olivia@untitledui.com"
-        avatarSrc="/assets/avatars-users/Image-1.jpg"
-        bannerGradient
-        primaryActionLabel="Follow"
-        secondaryActionLabel="Share"
-      />
-    </div>
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Page headers provide content and actions related to the current screen."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#page-headers-simple"
+        class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Simple
+      </a>
+      <a
+        href="#page-headers-avatar"
+        class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        With avatar
+      </a>
+      <a
+        href="#page-headers-banner"
+        class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        With banner
+      </a>
+      <a
+        href="#page-headers-demo"
+        class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Simple -->
+    <section id="page-headers-simple" class="flex w-full min-w-0 flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Simple</h2>
+        <p class="text-base text-neutral-600">
+          Standard page header with breadcrumbs (or back link on mobile), title, supporting
+          description, action buttons, and optional search input.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex min-w-0 flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-8 2xl:items-start">
+        <div class="flex w-full min-w-0 flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <PageHeader
+            layout="desktop"
+            title="Team members"
+            subtitle="Manage your team members and their account permissions here."
+            breadcrumbs={defaultBreadcrumbs}
+            extraSecondaryActionLabel="Secondary"
+            secondaryActionLabel="Secondary"
+            primaryActionLabel="Primary"
+            showSearch
+            searchAriaLabel="Search team members"
+          />
+        </div>
+
+        <div class="flex w-full max-w-[360px] flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+          <PageHeader
+            layout="mobile"
+            title="Team members"
+            subtitle="Manage your team members and their account permissions here."
+            extraSecondaryActionLabel="Secondary"
+            secondaryActionLabel="Secondary"
+            primaryActionLabel="Primary"
+            showSearch
+            searchAriaLabel="Search team members mobile"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. With avatar -->
+    <section id="page-headers-avatar" class="flex w-full min-w-0 flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">With avatar</h2>
+        <p class="text-base text-neutral-600">
+          Profile-oriented page header featuring user avatar, full name, email address, and action
+          controls.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex min-w-0 flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-8 2xl:items-start">
+        <div class="flex w-full min-w-0 flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+          <PageHeader
+            layout="desktop"
+            title="Olivia Rhye"
+            subtitle="olivia@untitledui.com"
+            breadcrumbs={defaultBreadcrumbs}
+            avatarSrc="/assets/avatars-users/Image-1.jpg"
+            extraSecondaryActionLabel="Secondary"
+            secondaryActionLabel="Secondary"
+            primaryActionLabel="Primary"
+            showSearch
+            searchAriaLabel="Search profile"
+          />
+        </div>
+
+        <div class="flex w-full max-w-[360px] flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+          <PageHeader
+            layout="mobile"
+            title="Olivia Rhye"
+            subtitle="olivia@untitledui.com"
+            avatarSrc="/assets/avatars-users/Image-1.jpg"
+            extraSecondaryActionLabel="Secondary"
+            secondaryActionLabel="Secondary"
+            primaryActionLabel="Primary"
+            showSearch
+            searchAriaLabel="Search profile mobile"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. With banner -->
+    <section id="page-headers-banner" class="flex w-full min-w-0 flex-col gap-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">With banner</h2>
+        <p class="text-base text-neutral-600">
+          Banner-backed headers in four layouts: simple, overlapping avatar, centered, and centered
+          with overlapping avatar.
+        </p>
+      </div>
+
+      <!-- 3A. Banner Simple -->
+      <div class="flex min-w-0 flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+          3A. Simple banner
+        </p>
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex min-w-0 flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-8 2xl:items-start">
+          <div class="flex w-full min-w-0 flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+            <PageHeader
+              layout="desktop"
+              title="Team members"
+              subtitle="Manage your team members and their account permissions here."
+              breadcrumbs={defaultBreadcrumbs}
+              bannerGradient
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchWidthClass="w-full sm:w-56"
+              searchAriaLabel="Search banner simple"
+            />
+          </div>
+
+          <div class="flex w-full max-w-[360px] flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+            <PageHeader
+              layout="mobile"
+              title="Team members"
+              subtitle="Manage your team members and their account permissions here."
+              bannerGradient
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchAriaLabel="Search banner simple mobile"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B. Banner With Overlapping Avatar -->
+      <div class="flex min-w-0 flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+          3B. Overlapping avatar
+        </p>
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex min-w-0 flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-8 2xl:items-start">
+          <div class="flex w-full min-w-0 flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+            <PageHeader
+              layout="desktop"
+              title="Olivia Rhye"
+              subtitle="olivia@untitledui.com"
+              breadcrumbs={defaultBreadcrumbs}
+              avatarSrc="/assets/avatars-users/Image-1.jpg"
+              bannerGradient
+              verifiedBadge
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchWidthClass="w-full sm:w-56"
+              searchAriaLabel="Search banner avatar"
+            />
+          </div>
+
+          <div class="flex w-full max-w-[360px] flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+            <PageHeader
+              layout="mobile"
+              title="Olivia Rhye"
+              subtitle="olivia@untitledui.com"
+              avatarSrc="/assets/avatars-users/Image-1.jpg"
+              bannerGradient
+              verifiedBadge
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchAriaLabel="Search banner avatar mobile"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C. Banner Centered -->
+      <div class="flex min-w-0 flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+          3C. Centered banner
+        </p>
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex min-w-0 flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-8 2xl:items-start">
+          <div class="flex w-full min-w-0 flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+            <PageHeader
+              layout="desktop"
+              title="Olivia Rhye"
+              subtitle="olivia@untitledui.com"
+              breadcrumbs={defaultBreadcrumbs}
+              bannerGradient
+              centered
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchAriaLabel="Search centered banner"
+            />
+          </div>
+
+          <div class="flex w-full max-w-[360px] flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+            <PageHeader
+              layout="mobile"
+              title="Olivia Rhye"
+              subtitle="olivia@untitledui.com"
+              bannerGradient
+              centered
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchAriaLabel="Search centered banner mobile"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D. Banner Centered With Overlapping Avatar -->
+      <div class="flex min-w-0 flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+          3D. Centered with overlapping avatar
+        </p>
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex min-w-0 flex-col gap-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-8 2xl:items-start">
+          <div class="flex w-full min-w-0 flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop</span>
+            <PageHeader
+              layout="desktop"
+              title="Olivia Rhye"
+              subtitle="olivia@untitledui.com"
+              avatarSrc="/assets/avatars-users/Image-1.jpg"
+              bannerGradient
+              centered
+              verifiedBadge
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchAriaLabel="Search centered avatar banner"
+            />
+          </div>
+
+          <div class="flex w-full max-w-[360px] flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile</span>
+            <PageHeader
+              layout="mobile"
+              title="Olivia Rhye"
+              subtitle="olivia@untitledui.com"
+              avatarSrc="/assets/avatars-users/Image-1.jpg"
+              bannerGradient
+              centered
+              verifiedBadge
+              showBackLink={false}
+              extraSecondaryActionLabel="Secondary"
+              secondaryActionLabel="Secondary"
+              primaryActionLabel="Primary"
+              showSearch
+              searchAriaLabel="Search centered avatar mobile"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Working Example -->
+    <section id="page-headers-demo" class="flex w-full min-w-0 flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Switch layout variants, toggle breadcrumbs or search, and test interactive header actions.
+        </p>
+      </div>
+
+      <PageHeadersDemo client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>

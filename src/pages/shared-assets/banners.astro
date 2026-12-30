@@ -1,8 +1,8 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Banner from "@/components/shared/Banner.astro";
+import Button from "@/components/base/Button.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "banners")!;
@@ -10,53 +10,463 @@ const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) =>
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Shared Assets"
-  description="Banery informacyjne, zapis do newslettera i zgody cookie w wersjach Default i Brand."
->
-  <ComponentPreview title="Announcement & Cookie Banners">
-    <div class="space-y-4">
-      <Banner
-        variant="announcement"
-        theme="default"
-        title="We’ve just launched a new feature!"
-        description="Check out the all-new dashboard view. Pages now load faster."
-        primaryLabel="View changes"
-        secondaryLabel="Dismiss"
-      />
-      <Banner
-        variant="announcement"
-        theme="brand"
-        title="We’ve just launched a new feature!"
-        description="Check out the all-new dashboard view. Pages now load faster."
-        primaryLabel="View changes"
-        secondaryLabel="Dismiss"
-      />
-      <Banner
-        variant="email-capture"
-        theme="default"
-        icon="communication/communication-12"
-        title="Stay up to date with the latest news and updates"
-        description="Subscribe to our newsletter for weekly tips."
-        primaryLabel="Subscribe"
-      />
-      <Banner
-        variant="slim"
-        theme="brand"
-        title="New: Design System v4.1 is now available for Astro + Vue."
-        primaryLabel="Learn more"
-        secondaryLabel=""
-      />
-    </div>
-  </ComponentPreview>
+    title={item.label}
+    group="Shared Assets"
+    description="A banner displays a brief, important message or announcement within an application or web app, and provides actions for users to respond or dismiss it. Banners can appear at the top or bottom of the interface or website, and only one banner should be shown at a time."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2 -mt-2">
+      <a href="#email-capture-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition">Email capture</a>
+      <a href="#announcement-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition">Announcement</a>
+      <a href="#cookie-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition">Cookie consent</a>
+      <a href="#slim-banners" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition">Slim announcement</a>
+    </nav>
+
+    <!-- 1. Email capture banners -->
+    <section id="email-capture-banners" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Email capture banners</h2>
+      <div class="flex flex-col">
+        <div class="hidden 2xl:grid 2xl:grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="flex flex-col gap-4 py-6 border-b border-neutral-100 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Default</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="email-capture"
+              theme="default"
+              layout="desktop"
+              title="Stay up to date with the latest news and updates"
+              description="Be the first to hear about new components, updates, and design resources."
+              primaryLabel="Subscribe"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="email-capture"
+              theme="default"
+              layout="mobile"
+              title="Stay up to date with the latest news"
+              description="Be the first to hear about new components, updates, and design resources."
+              primaryLabel="Subscribe"
+            />
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="flex flex-col gap-4 py-6 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Brand</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="email-capture"
+              theme="brand"
+              layout="desktop"
+              title="Stay up to date with the latest news and updates"
+              description="Be the first to hear about new components, updates, and design resources."
+              primaryLabel="Subscribe"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="email-capture"
+              theme="brand"
+              layout="mobile"
+              title="Stay up to date with the latest news"
+              description="Be the first to hear about new components, updates, and design resources."
+              primaryLabel="Subscribe"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-4 sm:px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Enter an email and subscribe, or dismiss the banner</span>
+          </div>
+          <Button type="button" variant="tertiary" size="sm" class="hidden whitespace-nowrap" data-demo-banner-reset>
+            Restore banner
+          </Button>
+        </div>
+        <Banner
+          variant="email-capture"
+          theme="default"
+          layout="desktop"
+          as="aside"
+          ariaLabel="Interactive email capture banner example"
+          interactive
+          title="Stay up to date with the latest news and updates"
+          description="Be the first to hear about new components, updates, and design resources."
+          primaryLabel="Subscribe"
+          class="rounded-lg border border-neutral-200 overflow-hidden"
+        />
+        <p role="status" aria-live="polite" class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+
+    <!-- 2. Announcement banners -->
+    <section id="announcement-banners" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Announcement banners</h2>
+      <div class="flex flex-col">
+        <div class="hidden 2xl:grid 2xl:grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="flex flex-col gap-4 py-6 border-b border-neutral-100 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Default</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="announcement"
+              theme="default"
+              layout="desktop"
+              title="We’ve just announced our Series A!"
+              description="Read about it from our CEO."
+              primaryLabel="Read update"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="announcement"
+              theme="default"
+              layout="mobile"
+              title="We’ve just announced our Series A!"
+              description="Read about it from our CEO."
+              primaryLabel="Read update"
+            />
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="flex flex-col gap-4 py-6 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Brand</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="announcement"
+              theme="brand"
+              layout="desktop"
+              title="We’ve just announced our Series A!"
+              description="Read about it from our CEO."
+              primaryLabel="Read update"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="announcement"
+              theme="brand"
+              layout="mobile"
+              title="We’ve just announced our Series A!"
+              description="Read about it from our CEO."
+              primaryLabel="Read update"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-4 sm:px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Click the action button or dismiss the announcement banner</span>
+          </div>
+          <Button type="button" variant="tertiary" size="sm" class="hidden whitespace-nowrap" data-demo-banner-reset>
+            Restore banner
+          </Button>
+        </div>
+        <Banner
+          variant="announcement"
+          theme="brand"
+          layout="desktop"
+          as="aside"
+          ariaLabel="Interactive announcement banner example"
+          interactive
+          title="We’ve just announced our Series A!"
+          description="Read about it from our CEO."
+          primaryLabel="Read update"
+          primaryActionMessage="Opening Series A announcement..."
+          class="rounded-lg overflow-hidden"
+        />
+        <p role="status" aria-live="polite" class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+
+    <!-- 3. Cookie consent banners -->
+    <section id="cookie-banners" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Cookie consent banners</h2>
+      <div class="flex flex-col">
+        <div class="hidden 2xl:grid 2xl:grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="flex flex-col gap-4 py-6 border-b border-neutral-100 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Default</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="cookie"
+              theme="default"
+              layout="desktop"
+              title="We use third-party cookies in order to personalize your experience"
+              linkPrefix="Read our"
+              linkLabel="Cookie Policy"
+              linkHref="#cookie-policy"
+              secondaryLabel="Decline"
+              primaryLabel="Allow"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="cookie"
+              theme="default"
+              layout="mobile"
+              title="We use third-party cookies in order to personalize your experience"
+              linkPrefix="Read our"
+              linkLabel="Cookie Policy"
+              linkHref="#cookie-policy"
+              secondaryLabel="Decline"
+              primaryLabel="Allow"
+            />
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="flex flex-col gap-4 py-6 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Brand</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="cookie"
+              theme="brand"
+              layout="desktop"
+              title="We use third-party cookies in order to personalize your experience"
+              linkPrefix="Read our"
+              linkLabel="Cookie Policy"
+              linkHref="#cookie-policy"
+              secondaryLabel="Decline"
+              primaryLabel="Allow"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="cookie"
+              theme="brand"
+              layout="mobile"
+              title="We use third-party cookies in order to personalize your experience"
+              linkPrefix="Read our"
+              linkLabel="Cookie Policy"
+              linkHref="#cookie-policy"
+              secondaryLabel="Decline"
+              primaryLabel="Allow"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-4 sm:px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Accept, decline, or dismiss cookie preferences</span>
+          </div>
+          <Button type="button" variant="tertiary" size="sm" class="hidden whitespace-nowrap" data-demo-banner-reset>
+            Restore banner
+          </Button>
+        </div>
+        <Banner
+          variant="cookie"
+          theme="default"
+          layout="desktop"
+          as="aside"
+          ariaLabel="Interactive cookie consent banner example"
+          interactive
+          closeOnAction
+          title="We use third-party cookies in order to personalize your experience"
+          linkPrefix="Read our"
+          linkLabel="Cookie Policy"
+          linkHref="#cookie-policy"
+          secondaryLabel="Decline"
+          secondaryActionMessage="Preferences saved: Cookies declined."
+          primaryLabel="Allow"
+          primaryActionMessage="Preferences saved: Cookies allowed."
+          class="rounded-lg border border-neutral-200 overflow-hidden"
+        />
+        <p role="status" aria-live="polite" class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
+
+    <!-- 4. Slim announcement banners -->
+    <section id="slim-banners" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Slim announcement banners</h2>
+      <div class="flex flex-col">
+        <div class="hidden 2xl:grid 2xl:grid-cols-[110px_1fr_384px] items-center gap-8 pb-2 border-b border-neutral-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (full-width)</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (stacked)</span>
+        </div>
+
+        <!-- Default -->
+        <div class="flex flex-col gap-4 py-6 border-b border-neutral-100 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Default</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="slim"
+              theme="default"
+              layout="desktop"
+              title="We’ve just launched a new feature!"
+              linkPrefix="Check out the"
+              linkLabel="new dashboard"
+              linkHref="#new-dashboard"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="slim"
+              theme="default"
+              layout="mobile"
+              title="We’ve just launched a new feature!"
+              linkPrefix="Check out the"
+              linkLabel="new dashboard"
+              linkHref="#new-dashboard"
+            />
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="flex flex-col gap-4 py-6 2xl:grid 2xl:grid-cols-[110px_1fr_384px] 2xl:items-start 2xl:gap-8">
+          <span class="text-xs font-medium text-neutral-500 2xl:pt-3">Brand</span>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Desktop (full-width)</span>
+            <Banner
+              variant="slim"
+              theme="brand"
+              layout="desktop"
+              title="We’ve just launched a new feature!"
+              linkPrefix="Check out the"
+              linkLabel="new dashboard"
+              linkHref="#new-dashboard"
+            />
+          </div>
+          <div class="min-w-0 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">Mobile (stacked)</span>
+            <Banner
+              variant="slim"
+              theme="brand"
+              layout="mobile"
+              title="We’ve just launched a new feature!"
+              linkPrefix="Check out the"
+              linkLabel="new dashboard"
+              linkHref="#new-dashboard"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Working example -->
+      <div class="bg-neutral-50 rounded-lg px-4 sm:px-6 py-4 border border-neutral-200/80 flex flex-col gap-4" data-demo-banner-scope>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Dismiss and restore the slim announcement banner</span>
+          </div>
+          <Button type="button" variant="tertiary" size="sm" class="hidden whitespace-nowrap" data-demo-banner-reset>
+            Restore banner
+          </Button>
+        </div>
+        <Banner
+          variant="slim"
+          theme="brand"
+          layout="desktop"
+          as="aside"
+          ariaLabel="Interactive slim announcement banner example"
+          interactive
+          title="We’ve just launched a new feature!"
+          linkPrefix="Check out the"
+          linkLabel="new dashboard"
+          linkHref="#new-dashboard"
+          linkAction="Navigating to the new dashboard..."
+          class="rounded-lg overflow-hidden"
+        />
+        <p role="status" aria-live="polite" class="text-sm text-neutral-600 hidden" data-demo-banner-status></p>
+      </div>
+    </section>
   </PageTemplate>
 </DocsLayout>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-banner-root]").forEach((banner) => {
-    const closeBtn = banner.querySelector<HTMLButtonElement>("[data-banner-close]");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => banner.remove());
-    }
+  document.querySelectorAll<HTMLElement>("[data-demo-banner-scope]").forEach((scope) => {
+    const banner = scope.querySelector<HTMLElement>("[data-demo-banner]");
+    const resetBtn = scope.querySelector<HTMLButtonElement>("[data-demo-banner-reset]");
+    const status = scope.querySelector<HTMLElement>("[data-demo-banner-status]");
+    const form = scope.querySelector<HTMLFormElement>("[data-demo-banner-form]");
+    const dismissBtn = scope.querySelector<HTMLButtonElement>("[data-demo-banner-dismiss]");
+
+    const setStatus = (message: string) => {
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle("hidden", !message);
+    };
+
+    const hideBanner = (message: string) => {
+      if (banner) banner.classList.add("hidden");
+      if (resetBtn) {
+        resetBtn.classList.remove("hidden");
+        resetBtn.focus();
+      }
+      setStatus(message);
+    };
+
+    const restoreBanner = () => {
+      if (banner) banner.classList.remove("hidden");
+      if (resetBtn) resetBtn.classList.add("hidden");
+      setStatus("");
+    };
+
+    dismissBtn?.addEventListener("click", () => hideBanner("Banner dismissed."));
+    resetBtn?.addEventListener("click", restoreBanner);
+
+    scope.querySelectorAll<HTMLElement>("[data-demo-banner-action]").forEach((actionEl) => {
+      actionEl.addEventListener("click", (event) => {
+        event.preventDefault();
+        const message = actionEl.dataset.demoBannerAction ?? "";
+        if (actionEl.hasAttribute("data-demo-banner-close-on-action")) {
+          hideBanner(message);
+        } else {
+          setStatus(message);
+        }
+      });
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!input) return;
+      const email = input.value.trim();
+      setStatus(email ? `Subscribed: ${email}` : "");
+      input.value = "";
+    });
   });
 </script>

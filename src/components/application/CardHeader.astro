@@ -2,7 +2,7 @@
 import Avatar from "@/components/base/Avatar.astro";
 import Badge from "@/components/base/Badge.astro";
 import Button from "@/components/base/Button.astro";
-import Dropdown from "@/components/base/Dropdown.vue";
+import Dropdown, { type DropdownMenuItem } from "@/components/base/Dropdown.vue";
 
 export interface Props {
   title: string;
@@ -11,8 +11,16 @@ export interface Props {
   avatarSrc?: string;
   primaryAction?: string;
   secondaryAction?: string;
+  layout?: "desktop" | "mobile";
+  triggerLabel?: string;
+  menuItems?: DropdownMenuItem[];
   class?: string;
 }
+
+const defaultMenuItems: DropdownMenuItem[] = [
+  { id: "edit", label: "Edit", icon: "general/edit-01" },
+  { id: "export", label: "Export CSV", icon: "general/download-01" },
+];
 
 const {
   title,
@@ -21,35 +29,81 @@ const {
   avatarSrc,
   primaryAction = "Primary",
   secondaryAction = "Secondary",
+  layout = "desktop",
+  triggerLabel = "Card options",
+  menuItems = defaultMenuItems,
   class: className = "",
 } = Astro.props;
+
+const isMobile = layout === "mobile";
 ---
 
-<header class:list={["flex flex-wrap items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5", className]}>
-  <div class="flex items-start gap-3 min-w-0">
-    {avatarSrc && <Avatar src={avatarSrc} alt={title} size="lg" />}
-    <div class="min-w-0">
-      <div class="flex flex-wrap items-center gap-2">
-        <h3 class="text-base font-semibold text-neutral-900">{title}</h3>
-        {badgeText && <Badge variant="modern" color="gray" size="sm">{badgeText}</Badge>}
+{isMobile ? (
+  <header
+    class:list={[
+      "flex min-w-0 flex-col gap-4 border-b border-neutral-200 px-4 py-5",
+      className,
+    ]}
+  >
+    <div class="flex min-w-0 items-start justify-between gap-2">
+      <div class="flex flex-1 min-w-0 items-start gap-3">
+        {avatarSrc && <Avatar src={avatarSrc} alt={title} size="lg" />}
+        <div class:list={["flex flex-1 min-w-0 flex-col", !avatarSrc && "gap-0.5"]}>
+          <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+            <h3 class="text-base font-semibold leading-6 text-neutral-900">{title}</h3>
+            {badgeText && <Badge variant="modern" color="gray" size="sm">{badgeText}</Badge>}
+          </div>
+          {description && <p class="min-w-0 break-words text-sm font-normal leading-5 text-neutral-600">{description}</p>}
+        </div>
       </div>
-      {description && <p class="mt-0.5 body-sm text-neutral-600">{description}</p>}
+      <Dropdown
+        client:load
+        triggerVariant="icon"
+        triggerLabel={triggerLabel}
+        align="right"
+        items={menuItems}
+        class="shrink-0 [&>.btn-utility]:rounded-md [&>.btn-utility]:p-1 [&>.btn-utility]:text-neutral-400 [&>.btn-utility:hover:not(:disabled)]:bg-neutral-50 [&>.btn-utility:hover:not(:disabled)]:text-neutral-600"
+      />
     </div>
-  </div>
-  <div class="flex items-center gap-4">
-    <div class="flex items-center gap-3">
-      {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
-      {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+    {(secondaryAction || primaryAction) && (
+      <div class="flex flex-wrap items-center gap-3">
+        {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
+        {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+      </div>
+    )}
+  </header>
+) : (
+  <header
+    class:list={[
+      "flex min-w-0 flex-col gap-4 border-b border-neutral-200 px-6 py-5 sm:flex-row sm:items-start sm:justify-between",
+      className,
+    ]}
+  >
+    <div class="flex flex-1 min-w-0 items-start gap-3">
+      {avatarSrc && <Avatar src={avatarSrc} alt={title} size="lg" />}
+      <div class:list={["flex flex-1 min-w-0 flex-col", !avatarSrc && "gap-0.5"]}>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+          <h3 class="text-base font-semibold leading-6 text-neutral-900">{title}</h3>
+          {badgeText && <Badge variant="modern" color="gray" size="sm">{badgeText}</Badge>}
+        </div>
+        {description && <p class="min-w-0 line-clamp-1 text-sm font-normal leading-5 text-neutral-600">{description}</p>}
+      </div>
     </div>
-    <Dropdown
-      client:load
-      triggerVariant="icon"
-      triggerLabel="Opcje karty"
-      align="right"
-      items={[
-        { id: "edit", label: "Edit", icon: "general/edit-01" },
-        { id: "export", label: "Export CSV", icon: "general/download-01" },
-      ]}
-    />
-  </div>
-</header>
+    <div class="flex shrink-0 items-center gap-4">
+      {(secondaryAction || primaryAction) && (
+        <div class="flex items-center gap-3">
+          {secondaryAction && <Button variant="secondary" size="sm">{secondaryAction}</Button>}
+          {primaryAction && <Button variant="primary" size="sm">{primaryAction}</Button>}
+        </div>
+      )}
+      <Dropdown
+        client:load
+        triggerVariant="icon"
+        triggerLabel={triggerLabel}
+        align="right"
+        items={menuItems}
+        class="shrink-0 [&>.btn-utility]:rounded-md [&>.btn-utility]:p-1 [&>.btn-utility]:text-neutral-400 [&>.btn-utility:hover:not(:disabled)]:bg-neutral-50 [&>.btn-utility:hover:not(:disabled)]:text-neutral-600"
+      />
+    </div>
+  </header>
+)}

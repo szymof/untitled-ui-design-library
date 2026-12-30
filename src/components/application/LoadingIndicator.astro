@@ -3,6 +3,8 @@ export interface Props {
   variant?: "line" | "circle" | "dots";
   size?: "sm" | "md" | "lg" | "xl";
   label?: string;
+  paused?: boolean;
+  live?: boolean;
   class?: string;
 }
 
@@ -10,76 +12,125 @@ const {
   variant = "circle",
   size = "md",
   label = "Loading...",
+  paused = false,
+  live = false,
   class: className = "",
 } = Astro.props;
 
-const dims: Record<string, number> = { sm: 32, md: 48, lg: 56, xl: 64 };
-const strokeMap: Record<string, number> = { sm: 4, md: 6, lg: 6, xl: 8 };
-const px = dims[size] ?? 48;
-const strokeWidth = strokeMap[size] ?? 6;
-const labelClass = size === "lg" || size === "xl" ? "text-lg font-medium text-neutral-700" : "text-sm font-medium text-neutral-700";
-const dotAngles = Array.from({ length: 12 }, (_, i) => i);
+const SIZE_SPECS = {
+  sm: {
+    sizeCls: "size-8",
+    box: 32,
+    r: 14,
+    stroke: 4,
+    textCls: "text-sm font-medium text-neutral-700 leading-5",
+    gapCls: "gap-4",
+  },
+  md: {
+    sizeCls: "size-12",
+    box: 48,
+    r: 21,
+    stroke: 6,
+    textCls: "text-sm font-medium text-neutral-700 leading-5",
+    gapCls: "gap-4",
+  },
+  lg: {
+    sizeCls: "size-14",
+    box: 56,
+    r: 25,
+    stroke: 6,
+    textCls: "text-lg font-medium text-neutral-700 leading-7",
+    gapCls: "gap-4",
+  },
+  xl: {
+    sizeCls: "size-16",
+    box: 64,
+    r: 28,
+    stroke: 8,
+    textCls: "text-lg font-medium text-neutral-700 leading-7",
+    gapCls: "gap-5",
+  },
+} as const;
+
+const DOT_POSITIONS: ReadonlyArray<readonly [number, number]> = [
+  [32, 6],
+  [45, 9.48],
+  [54.52, 19],
+  [58, 32],
+  [54.52, 45],
+  [45, 54.52],
+  [32, 58],
+  [19, 54.52],
+  [9.48, 45],
+  [6, 32],
+  [9.48, 19],
+  [19, 9.48],
+];
+
+const spec = SIZE_SPECS[size] ?? SIZE_SPECS.md;
+const center = spec.box / 2;
 ---
 
-<div role="status" aria-live="polite" class:list={["inline-flex flex-col items-center gap-3", className]}>
+<div
+  role={live ? "status" : undefined}
+  aria-live={live ? "polite" : undefined}
+  aria-hidden={live ? undefined : "true"}
+  class:list={["inline-flex flex-col items-center", spec.gapCls, className]}
+>
   {variant === "dots" ? (
-    <svg width={px} height={px} viewBox="0 0 48 48" fill="none" class="loading-dots-pulse" aria-hidden="true">
-      {dotAngles.map((i) => {
-        const angle = (i * 30 * Math.PI) / 180;
-        const cx = 24 + 18 * Math.cos(angle);
-        const cy = 24 + 18 * Math.sin(angle);
-        return (
-          <circle
-            cx={cx.toFixed(2)}
-            cy={cy.toFixed(2)}
-            r="3"
-            fill="var(--color-brand-600)"
-            style={`--i:${i};`}
-          />
-        );
-      })}
+    <svg
+      class:list={[spec.sizeCls, "loading-dots-pulse", paused && "is-paused", "text-brand-600"]}
+      viewBox="0 0 64 64"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      {DOT_POSITIONS.map(([cx, cy], idx) => (
+        <circle cx={cx} cy={cy} r="4" style={`--i:${11 - idx}`} />
+      ))}
     </svg>
   ) : variant === "line" ? (
     <svg
-      width={px}
-      height={px}
-      viewBox="0 0 48 48"
+      class:list={[spec.sizeCls, "loading-spinner", paused && "is-paused"]}
+      viewBox={`0 0 ${spec.box} ${spec.box}`}
       fill="none"
-      class="loading-spinner"
       aria-hidden="true"
     >
-      <circle cx="24" cy="24" r="20" stroke="var(--color-neutral-100)" stroke-width={strokeWidth} />
       <circle
-        cx="24"
-        cy="24"
-        r="20"
-        stroke="var(--color-brand-600)"
-        stroke-width={strokeWidth}
-        stroke-linecap="round"
+        cx={center}
+        cy={center}
+        r={spec.r}
+        stroke-width={spec.stroke}
+        class="stroke-neutral-100"
+      />
+      <circle
+        cx={center}
+        cy={center}
+        r={spec.r}
+        stroke-width={spec.stroke}
         pathLength="100"
         stroke-dasharray="26 74"
+        stroke-linecap="round"
+        class="stroke-brand-600 origin-center -rotate-90"
       />
     </svg>
   ) : (
     <svg
-      width={px}
-      height={px}
-      viewBox="0 0 48 48"
+      class:list={[spec.sizeCls, "loading-spinner", paused && "is-paused"]}
+      viewBox={`0 0 ${spec.box} ${spec.box}`}
       fill="none"
-      class="loading-spinner"
       aria-hidden="true"
     >
       <circle
-        cx="24"
-        cy="24"
-        r="20"
-        stroke="var(--color-brand-600)"
-        stroke-width={strokeWidth}
-        stroke-linecap="round"
+        cx={center}
+        cy={center}
+        r={spec.r}
+        stroke-width={spec.stroke}
         pathLength="100"
         stroke-dasharray="72 28"
+        stroke-linecap="round"
+        class="stroke-brand-600 origin-center -rotate-90"
       />
     </svg>
   )}
-  {label && <span class={labelClass}>{label}</span>}
+  {label && <span class={spec.textCls}>{label}</span>}
 </div>

@@ -6,44 +6,76 @@ export interface Props {
   name?: string;
   type?: "text" | "email" | "password" | "search" | "tel" | "url" | "number";
   label?: string;
+  ariaLabel?: string;
   placeholder?: string;
   value?: string;
+  autocomplete?: string;
+  minlength?: number;
+  inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search";
   hint?: string;
   error?: string;
   leadingIcon?: string;
   trailingIcon?: string;
   prefix?: string;
+  inlinePrefix?: string;
+  suffix?: string;
+  shortcut?: string;
   size?: "sm" | "md";
   disabled?: boolean;
   required?: boolean;
+  readonly?: boolean;
+  tabindex?: number;
+  focused?: boolean;
+  controlClass?: string;
   class?: string;
 }
 
+const g = globalThis as { __untiltedInputSeq?: number };
+const nextInputId = () => `inp-${(g.__untiltedInputSeq = (g.__untiltedInputSeq ?? 0) + 1)}`;
+
 const {
-  id = `inp-${Math.random().toString(36).slice(2, 8)}`,
+  id,
   name,
   type = "text",
   label,
+  ariaLabel,
   placeholder,
   value,
+  autocomplete,
+  minlength,
+  inputmode,
   hint,
   error,
   leadingIcon,
   trailingIcon,
   prefix,
+  inlinePrefix,
+  suffix,
+  shortcut,
   size = "md",
   disabled = false,
   required = false,
+  readonly = false,
+  tabindex,
+  focused = false,
+  controlClass = "",
   class: className = "",
 } = Astro.props;
 
-const msgId = error || hint ? `${id}-msg` : undefined;
-const controlPadClass = prefix ? (size === "sm" ? "pr-3" : "pr-3.5") : size === "sm" ? "px-3" : "px-3.5";
+const resolvedId = id ?? nextInputId();
+const msgId = error || hint ? `${resolvedId}-msg` : undefined;
+
+const hasLeadingAddon = Boolean(prefix) || Astro.slots.has("leading-addon");
+const hasTrailingAddon = Boolean(suffix) || Astro.slots.has("trailing-addon");
+const padSm = hasLeadingAddon && hasTrailingAddon ? "" : hasLeadingAddon ? "pr-3" : hasTrailingAddon ? "pl-3" : "px-3";
+const padMd = hasLeadingAddon && hasTrailingAddon ? "" : hasLeadingAddon ? "pr-3.5" : hasTrailingAddon ? "pl-3.5" : "px-3.5";
+const controlPadClass = size === "sm" ? padSm : padMd;
+const isErrorIcon = Boolean(error) || trailingIcon === "alerts-feedback/alerts-feedback-01";
 ---
 
 <div class:list={["input-field", className]}>
   {label && (
-    <label for={id} class="input-label">
+    <label for={resolvedId} class="input-label">
       {label}
       {required && <span class="text-brand-600" aria-hidden="true"> *</span>}
     </label>
@@ -53,28 +85,51 @@ const controlPadClass = prefix ? (size === "sm" ? "pr-3" : "pr-3.5") : size === 
       "input-control gap-2",
       `input-${size}`,
       controlPadClass,
+      focused && "is-focused",
       error && "is-error",
       disabled && "is-disabled",
+      controlClass,
     ]}
   >
-    {prefix && <span class="input-addon shrink-0">{prefix}</span>}
-    {leadingIcon && <Icon name={leadingIcon} size="sm" class="shrink-0 text-neutral-500" />}
+    <slot name="leading-addon">
+      {prefix && <span class="input-addon shrink-0">{prefix}</span>}
+    </slot>
+    {inlinePrefix && <span class="shrink-0 font-medium text-neutral-500" aria-hidden="true">{inlinePrefix}</span>}
+    {leadingIcon && <Icon name={leadingIcon} size="md" class="shrink-0 text-neutral-500" />}
+    <slot name="leading" />
     <input
-      id={id}
+      id={resolvedId}
       name={name}
       type={type}
       value={value}
       placeholder={placeholder}
+      autocomplete={autocomplete}
+      minlength={minlength}
+      inputmode={inputmode}
       disabled={disabled}
       required={required}
+      readonly={readonly}
+      tabindex={tabindex}
+      aria-label={ariaLabel}
       aria-invalid={error ? "true" : undefined}
       aria-describedby={msgId}
       class="input-native min-w-0 flex-1"
     />
-    {trailingIcon && <Icon name={trailingIcon} size="sm" class="shrink-0 text-neutral-400" />}
+    {trailingIcon && (
+      <Icon
+        name={trailingIcon}
+        size="sm"
+        class:list={["shrink-0", isErrorIcon ? "text-error-500" : "text-neutral-400"]}
+      />
+    )}
+    {shortcut && <kbd class="command-kbd shrink-0">{shortcut}</kbd>}
+    <slot name="trailing" />
+    <slot name="trailing-addon">
+      {suffix && <span class="input-addon input-addon-trailing shrink-0">{suffix}</span>}
+    </slot>
   </div>
   {error ? (
-    <p id={msgId} role="alert" class="input-hint text-error-600">
+    <p id={msgId} role="alert" class="input-hint-error">
       {error}
     </p>
   ) : hint ? (

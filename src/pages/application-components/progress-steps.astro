@@ -1,26 +1,209 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import ProgressSteps from "@/components/application/ProgressSteps.astro";
+import ProgressSteps, { type StepItem } from "@/components/application/ProgressSteps.astro";
+import ProgressStepsDemo from "@/components/application/ProgressStepsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "progress-steps")!;
-const steps = [
-  { title: "Your details", description: "Please provide your name and email", status: "complete" as const },
-  { title: "Company details", description: "A few details about your company", status: "current" as const },
-  { title: "Invite your team", description: "Start collaborating with your team", status: "upcoming" as const },
-  { title: "Add your socials", description: "Share posts to your social accounts", status: "upcoming" as const },
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "progress-steps"
+)!;
+
+const horizontalSteps: StepItem[] = [
+  { title: "Your details", description: "Name and email", status: "complete", iconKey: "user" },
+  { title: "Company details", description: "Website and location", status: "current", iconKey: "building" },
+  { title: "Invite your team", description: "Start collaborating", status: "upcoming", iconKey: "user-plus" },
+  { title: "Add your socials", description: "Automatic sharing", status: "upcoming", iconKey: "sparkles" },
+];
+
+const verticalSteps: StepItem[] = [
+  { title: "Your details", description: "Please provide your name and email", status: "complete", iconKey: "user" },
+  { title: "Company details", description: "A few details about your company", status: "current", iconKey: "building" },
+  { title: "Invite your team", description: "Start collaborating with your team", status: "upcoming", iconKey: "user-plus" },
+  { title: "Add your socials", description: "Share posts to your social accounts", status: "upcoming", iconKey: "sparkles" },
+];
+
+const minimalSteps: StepItem[] = [
+  { title: "Your details", status: "complete" },
+  { title: "Company details", status: "complete" },
+  { title: "Invite your team", status: "current" },
+  { title: "Add your socials", status: "upcoming" },
 ];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Kroki postępu w układzie poziomym i pionowym z aria-current='step'.">
-  <ComponentPreview title="Horizontal & Vertical Progress Steps">
-    <div class="space-y-10">
-      <ProgressSteps steps={steps} orientation="horizontal" />
-      <ProgressSteps steps={steps} orientation="vertical" />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Progress steps indicate where the user is in a step-by-step process. These are useful for sign up pages and checkout forms where the user needs to enter data across multiple steps."
+  >
+    <div class="space-y-12 min-w-0">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a
+          href="#progress-icons-horizontal"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Icons · Horizontal
+        </a>
+        <a
+          href="#progress-icons-vertical"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Icons · Vertical
+        </a>
+        <a
+          href="#progress-minimal"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Minimal
+        </a>
+        <a
+          href="#progress-lines"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Text with lines
+        </a>
+        <a
+          href="#progress-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      <!-- 1. Icons · Horizontal -->
+      <section id="progress-icons-horizontal" class="w-full max-w-[1400px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Icons · Horizontal</h2>
+          <p class="text-base text-neutral-600">
+            Horizontal step indicators with dot badges or featured icons in <code>sm</code> and <code>md</code> sizes.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-10 min-w-0">
+          <div class="flex flex-col gap-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Dot · sm</span>
+            <ProgressSteps
+              steps={horizontalSteps}
+              orientation="horizontal"
+              variant="dot"
+              size="sm"
+              ariaLabel="Progress steps dot horizontal"
+            />
+          </div>
+
+          <div class="flex flex-col gap-2 pt-6 border-t border-neutral-100 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Featured icon · md</span>
+            <ProgressSteps
+              steps={horizontalSteps}
+              orientation="horizontal"
+              variant="featured"
+              size="md"
+              ariaLabel="Progress steps featured icon horizontal"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Icons · Vertical -->
+      <section id="progress-icons-vertical" class="w-full max-w-[1400px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Icons · Vertical</h2>
+          <p class="text-base text-neutral-600">
+            Vertical steppers for onboarding sidebars and multi-step forms.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 min-w-0">
+          <ProgressSteps
+            steps={verticalSteps}
+            orientation="vertical"
+            variant="dot"
+            ariaLabel="Progress steps dot vertical"
+          />
+
+          <ProgressSteps
+            steps={verticalSteps}
+            orientation="vertical"
+            variant="featured"
+            size="sm"
+            ariaLabel="Progress steps featured icon vertical"
+          />
+        </div>
+      </section>
+
+      <!-- 3. Minimal -->
+      <section id="progress-minimal" class="w-full max-w-[1400px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Minimal</h2>
+          <p class="text-base text-neutral-600">
+            Compact step indicators with inline text or connected dots in <code>sm</code> and <code>md</code> sizes.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white grid grid-cols-1 md:grid-cols-2 gap-10 items-center min-w-0">
+          <div class="flex flex-col gap-5 min-w-0">
+            <ProgressSteps
+              steps={minimalSteps}
+              variant="minimal-text"
+              size="sm"
+              ariaLabel="Minimal progress steps with text small"
+            />
+            <ProgressSteps
+              steps={minimalSteps}
+              variant="minimal-text"
+              size="md"
+              ariaLabel="Minimal progress steps with text medium"
+            />
+          </div>
+
+          <div class="flex flex-col gap-6 min-w-0">
+            <ProgressSteps
+              steps={minimalSteps}
+              variant="minimal-connected"
+              size="sm"
+              ariaLabel="Minimal connected progress steps small"
+            />
+            <ProgressSteps
+              steps={minimalSteps}
+              variant="minimal-connected"
+              size="md"
+              ariaLabel="Minimal connected progress steps medium"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Text with lines -->
+      <section id="progress-lines" class="w-full max-w-[1400px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Text with lines</h2>
+          <p class="text-base text-neutral-600">
+            Top-bordered progress bars in horizontal and vertical layouts.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-8 min-w-0">
+          <ProgressSteps
+            steps={verticalSteps}
+            orientation="horizontal"
+            variant="lines"
+            ariaLabel="Progress steps text with lines"
+          />
+        </div>
+      </section>
+
+      <!-- 5. Working Example -->
+      <section id="progress-demo" class="w-full max-w-[1400px] min-w-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Click any step or use the navigation buttons to advance through the 4-step flow and switch visual styles.
+          </p>
+        </div>
+
+        <ProgressStepsDemo client:load />
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

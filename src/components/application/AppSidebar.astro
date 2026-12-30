@@ -1,93 +1,672 @@
 ---
-import Logo from "@/components/foundations/Logo.astro";
-import Input from "@/components/base/Input.astro";
 import ProgressBar from "@/components/base/ProgressBar.astro";
-import AvatarLabelGroup from "@/components/base/AvatarLabelGroup.astro";
+import ProgressCircle from "@/components/base/ProgressCircle.astro";
 import Badge from "@/components/base/Badge.astro";
+import Avatar from "@/components/base/Avatar.astro";
+import Button from "@/components/base/Button.astro";
 import Icon from "@/components/foundations/Icon.astro";
 
 export interface Props {
+  variant?:
+    | "usage-bar"
+    | "account-popover"
+    | "mobile-closed"
+    | "mobile-drawer"
+    | "dual-panel"
+    | "slim-rail"
+    | "folders"
+    | "teams";
+  avatarSrc?: string;
+  secondaryAvatarSrc?: string;
+  ariaLabel?: string;
   class?: string;
 }
 
-const { class: className = "" } = Astro.props;
+const {
+  variant = "usage-bar",
+  avatarSrc = "/assets/avatars-users/Image.jpg",
+  secondaryAvatarSrc = "/assets/avatars-users/Image-1.jpg",
+  ariaLabel,
+  class: className = "",
+} = Astro.props;
 
-const links = [
-  { label: "Home", icon: "general/home-line", active: false },
-  { label: "Dashboard", icon: "charts/charts-01", active: true, badge: "10" },
-  { label: "Projects", icon: "layout/layout-01", active: false },
-  { label: "Tasks", icon: "general/check-done-01", active: false },
-  { label: "Users", icon: "users/users-01", active: false },
+const mainLinks = [
+  { label: "Home", href: "#home", icon: "general/home-line", active: false },
+  { label: "Dashboard", href: "#dashboard", icon: "charts/charts-01", active: true },
+  { label: "Projects", href: "#projects", icon: "files/files-01", active: false },
+  { label: "Tasks", href: "#tasks", icon: "general/check-square", active: false, badge: "8" },
+  { label: "Reporting", href: "#reporting", icon: "charts/charts-03", active: false },
+  { label: "Users", href: "#users", icon: "users/users-01", active: false },
+];
+
+const subPanelLinks = [
+  { label: "Overview", href: "#overview", icon: "charts/charts-01", active: true },
+  { label: "Notifications", href: "#notifications", icon: "general/check-square", active: false, badge: "10" },
+  { label: "Analytics", href: "#analytics", icon: "charts/charts-03", active: false },
+  { label: "Saved reports", href: "#saved", icon: "general/bookmark", active: false },
+  { label: "Scheduled reports", href: "#scheduled", icon: "files/files-01", active: false },
+  { label: "User reports", href: "#user-reports", icon: "users/users-01", active: false },
+];
+
+const folderItems = [
+  { label: "View all", href: "#view-all", count: "18" },
+  { label: "Recent", href: "#recent", count: "8" },
+  { label: "Favorites", href: "#favorites", count: "6" },
+  { label: "Shared", href: "#shared", count: "4" },
+];
+
+const teams = [
+  { name: "Catalog", href: "#catalog", letter: "C", shortcut: "⌘1", bg: "bg-indigo-600" },
+  { name: "Warpspeed", href: "#warpspeed", letter: "W", shortcut: "⌘2", bg: "bg-neutral-900" },
+  { name: "Boltshift", href: "#boltshift", letter: "B", shortcut: "⌘3", bg: "bg-blue-600" },
+  { name: "Sisyphus", href: "#sisyphus", letter: "S", shortcut: "⌘4", bg: "bg-emerald-600" },
 ];
 ---
 
-<aside class:list={["flex w-[296px] flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 shadow-xs", className]}>
-  <div class="space-y-4">
-    <Logo name="company-01" class="h-8 w-auto px-2" />
-    <Input type="search" size="sm" placeholder="Search ⌘K" leadingIcon="general/search-lg" />
-    <nav aria-label="Menu boczne aplikacji" class="space-y-1">
-      {links.map((link) => (
+{variant === "usage-bar" && (
+  <aside
+    aria-label={ariaLabel ?? "Sidebar with usage bar"}
+    class:list={["w-full max-w-[296px] bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6 min-h-[700px]", className]}
+  >
+    <div class="flex flex-col gap-4">
+      <a href="#home" class="inline-flex items-center gap-2.5 px-2 focus-visible:outline-none focus-visible:focus-ring rounded-md w-fit">
+        <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#7F56D9" />
+          <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+          <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+        </svg>
+        <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+      </a>
+
+      <div class="input-control input-sm px-3 gap-2">
+        <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+        <input
+          type="search"
+          class="input-native text-sm"
+          placeholder="Search"
+          aria-label="Search sidebar"
+        />
+        <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 bg-neutral-50 border border-neutral-200 rounded shrink-0">⌘K</kbd>
+      </div>
+
+      <nav aria-label="Usage bar primary navigation" class="flex flex-col gap-1">
+        {mainLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={link.active ? "page" : undefined}
+            class:list={[
+              "px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold transition focus-visible:outline-none focus-visible:focus-ring",
+              link.active
+                ? "bg-neutral-50 text-neutral-900"
+                : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+            ]}
+          >
+            <span class="flex items-center gap-3">
+              <Icon name={link.icon} size="md" class={link.active ? "text-neutral-700" : "text-neutral-500"} />
+              <span>{link.label}</span>
+            </span>
+            <span class="flex items-center gap-2 shrink-0">
+              {link.badge && <Badge variant="pill" color="gray" size="sm">{link.badge}</Badge>}
+              <svg class="size-4 text-neutral-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <a href="#settings" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="general/settings-01" size="md" class="text-neutral-500" />
+          <span>Settings</span>
+        </a>
+        <a href="#support" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <span class="flex items-center gap-3">
+            <Icon name="general/life-buoy-01" size="md" class="text-neutral-500" />
+            <span>Support</span>
+          </span>
+          <Badge variant="pill" color="gray" size="sm" class="badge-modern">
+            <span class="badge-dot !bg-success-500" aria-hidden="true"></span>
+            Online
+          </Badge>
+        </a>
+        <a href="#browser" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <span class="flex items-center gap-3">
+            <Icon name="general/zap" size="md" class="text-neutral-500" />
+            <span>Open in browser</span>
+          </span>
+          <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-sm font-semibold text-neutral-900">Used space</p>
+          <button
+            type="button"
+            class="btn-close-x btn-close-x-sm -mt-1 -mr-1 focus-visible:outline-none focus-visible:focus-ring"
+            aria-label="Dismiss used space notice"
+          >
+            <Icon name="general/x-close" size="sm" />
+          </button>
+        </div>
+        <p class="text-sm text-neutral-600 leading-5">Your team has used 80% of your available space. Need more?</p>
+        <ProgressBar value={80} labelPosition="none" label="Used space" />
+        <div class="flex items-center gap-3 pt-1">
+          <button type="button" class="btn btn-link-sm btn-link-gray focus-visible:outline-none focus-visible:focus-ring">Dismiss</button>
+          <a href="#upgrade" class="btn btn-link-sm btn-link-color focus-visible:outline-none focus-visible:focus-ring">Upgrade plan</a>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl border border-neutral-200 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" status="online" class="shrink-0" />
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+            <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+          </div>
+        </div>
+        <button type="button" class="p-1 rounded-md text-neutral-400 hover:text-neutral-600 focus-visible:outline-none focus-visible:focus-ring shrink-0" aria-label="Switch account">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7 13 3 3 3-3M7 7l3-3 3 3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+)}
+
+{variant === "account-popover" && (
+  <div class:list={["dropdown-menu w-full max-w-[296px]", className]} role="region" aria-label={ariaLabel ?? "Account switcher popover"}>
+    <div class="py-1.5 border-b border-neutral-100">
+      <a href="#profile" class="dropdown-item flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <Icon name="users/users-01" size="sm" class="text-neutral-500" />
+          <span>View profile</span>
+        </span>
+        <kbd class="text-xs text-neutral-400">⌘K→P</kbd>
+      </a>
+      <a href="#account-settings" class="dropdown-item flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <Icon name="general/settings-01" size="sm" class="text-neutral-500" />
+          <span>Account settings</span>
+        </span>
+        <kbd class="text-xs text-neutral-400">⌘S</kbd>
+      </a>
+      <a href="#docs" class="dropdown-item flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <Icon name="files/files-01" size="sm" class="text-neutral-500" />
+          <span>Documentation</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="px-3.5 pt-2.5 pb-1">
+      <span class="text-xs font-semibold text-neutral-500">Switch account</span>
+    </div>
+
+    <div class="px-2 pb-2 flex flex-col gap-1">
+      <div class="px-2 py-2 rounded-lg bg-neutral-50 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <Avatar src={avatarSrc} alt="Olivia Rhye" size="sm" status="online" class="shrink-0" />
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+            <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+          </div>
+        </div>
+        <span class="size-4 rounded-full bg-brand-600 inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="size-1.5 rounded-full bg-white"></span>
+        </span>
+      </div>
+
+      <div class="px-2 py-2 rounded-lg hover:bg-neutral-50 flex items-center justify-between gap-2 transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <Avatar src={secondaryAvatarSrc} alt="Sienna Hewitt" size="sm" status="online" class="shrink-0" />
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm font-semibold text-neutral-900 truncate">Sienna Hewitt</span>
+            <span class="text-xs text-neutral-500 truncate">sienna@untitledui.com</span>
+          </div>
+        </div>
+        <span class="size-4 rounded-full border border-neutral-300 shrink-0" aria-hidden="true"></span>
+      </div>
+
+      <Button variant="secondary" size="sm" leadingIcon="general/plus" class="w-full mt-1">
+        Add account
+      </Button>
+    </div>
+
+    <div class="py-1.5 border-t border-neutral-100">
+      <button type="button" class="dropdown-item w-full flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <Icon name="general/log-out-01" size="sm" class="text-neutral-500" />
+          <span>Sign out</span>
+        </span>
+        <kbd class="text-xs text-neutral-400">⌥⇧Q</kbd>
+      </button>
+    </div>
+  </div>
+)}
+
+{variant === "mobile-closed" && (
+  <div class:list={["w-full rounded-xl border border-neutral-200 bg-white overflow-hidden shadow-xs", className]}>
+    <div class="px-4 h-16 border-b border-neutral-200 flex items-center justify-between">
+      <a href="#home" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:focus-ring rounded-md">
+        <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#7F56D9" />
+          <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+          <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+        </svg>
+        <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+      </a>
+      <Button
+        variant="tertiary"
+        size="sm"
+        iconOnly
+        leadingIcon="general/menu-01"
+        ariaLabel="Open sidebar navigation menu"
+        class="text-neutral-700"
+      />
+    </div>
+    <div class="h-44 bg-neutral-50/40" aria-hidden="true"></div>
+  </div>
+)}
+
+{variant === "mobile-drawer" && (
+  <div class:list={["w-full rounded-xl border border-neutral-200 overflow-hidden shadow-sm bg-neutral-900/70 flex justify-between", className]}>
+    <aside aria-label={ariaLabel ?? "Sidebar mobile drawer"} class="w-full max-w-[304px] bg-white p-4 flex flex-col justify-between gap-6 border-r border-neutral-200">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 px-1">
+          <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7F56D9" />
+            <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+            <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+          </svg>
+          <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+        </div>
+
+        <div class="input-control input-sm px-3 gap-2">
+          <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+          <input
+            type="search"
+            class="input-native text-sm"
+            placeholder="Search"
+            aria-label="Search mobile drawer"
+          />
+        </div>
+
+        <nav aria-label="Mobile sidebar drawer links" class="flex flex-col gap-1">
+          {mainLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={link.active ? "page" : undefined}
+              class:list={[
+                "px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold transition focus-visible:outline-none focus-visible:focus-ring",
+                link.active
+                  ? "bg-neutral-50 text-neutral-900"
+                  : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+              ]}
+            >
+              <span class="flex items-center gap-3">
+                <Icon name={link.icon} size="md" class={link.active ? "text-neutral-700" : "text-neutral-500"} />
+                <span>{link.label}</span>
+              </span>
+              {link.badge && <Badge variant="pill" color="gray" size="sm">{link.badge}</Badge>}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="p-3 rounded-xl border border-neutral-200 flex items-center gap-2.5">
+        <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" status="online" class="shrink-0" />
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+          <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="p-3 shrink-0">
+      <button type="button" class="btn-close-x btn-close-x-sm text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:focus-ring" aria-label="Close drawer">
+        <Icon name="general/x-close" size="md" />
+      </button>
+    </div>
+  </div>
+)}
+
+{variant === "dual-panel" && (
+  <div class:list={["w-full max-w-[552px] bg-white rounded-xl border border-neutral-200 shadow-xs flex flex-col sm:flex-row overflow-hidden min-h-[600px]", className]}>
+    <aside aria-label={ariaLabel ?? "Primary dual sidebar"} class="w-full sm:w-[296px] p-4 border-b sm:border-b-0 sm:border-r border-neutral-200 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-4">
+        <a href="#home" class="inline-flex items-center gap-2.5 px-2 focus-visible:outline-none focus-visible:focus-ring rounded-md w-fit">
+          <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7F56D9" />
+            <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+            <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+          </svg>
+          <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+        </a>
+
+        <div class="input-control input-sm px-3 gap-2">
+          <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+          <input
+            type="search"
+            class="input-native text-sm"
+            placeholder="Search"
+            aria-label="Search dual sidebar"
+          />
+        </div>
+
+        <nav aria-label="Dual sidebar primary navigation" class="flex flex-col gap-1">
+          {mainLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={link.active ? "page" : undefined}
+              class:list={[
+                "px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold transition focus-visible:outline-none focus-visible:focus-ring",
+                link.active
+                  ? "bg-neutral-50 text-neutral-900"
+                  : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+              ]}
+            >
+              <span class="flex items-center gap-3">
+                <Icon name={link.icon} size="md" class={link.active ? "text-neutral-700" : "text-neutral-500"} />
+                <span>{link.label}</span>
+              </span>
+              {link.badge && <Badge variant="pill" color="gray" size="sm">{link.badge}</Badge>}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <ProgressCircle value={80} size="xxs" />
+            <button
+              type="button"
+              class="btn-close-x btn-close-x-sm focus-visible:outline-none focus-visible:focus-ring"
+              aria-label="Dismiss circular usage card"
+            >
+              <Icon name="general/x-close" size="sm" />
+            </button>
+          </div>
+          <p class="text-sm font-semibold text-neutral-900">Used space</p>
+          <p class="text-sm text-neutral-600 leading-5">Your team has used 80% of your available space. Need more?</p>
+          <div class="flex items-center gap-3">
+            <button type="button" class="btn btn-link-sm btn-link-gray focus-visible:outline-none focus-visible:focus-ring">Dismiss</button>
+            <a href="#upgrade" class="btn btn-link-sm btn-link-color focus-visible:outline-none focus-visible:focus-ring">Upgrade plan</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 px-2">
+          <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" class="shrink-0" />
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+            <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <aside aria-label="Secondary sub-navigation panel" class="w-full sm:w-64 p-4 bg-white flex flex-col gap-1">
+      {subPanelLinks.map((link) => (
         <a
-          href="#"
+          href={link.href}
           aria-current={link.active ? "page" : undefined}
           class:list={[
-            "nav-item px-3",
-            link.active && "is-active",
+            "px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold transition focus-visible:outline-none focus-visible:focus-ring",
+            link.active
+              ? "bg-neutral-50 text-neutral-900"
+              : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
           ]}
         >
           <span class="flex items-center gap-3">
-            <Icon name={link.icon} size="md" class="text-neutral-500" />
+            <Icon name={link.icon} size="md" class={link.active ? "text-neutral-700" : "text-neutral-500"} />
             <span>{link.label}</span>
           </span>
           {link.badge && <Badge variant="pill" color="gray" size="sm">{link.badge}</Badge>}
         </a>
       ))}
-    </nav>
+    </aside>
   </div>
+)}
 
-  <div class="mt-6 space-y-4">
-    <nav aria-label="Pomoc i ustawienia" class="space-y-1">
-      <a href="#" class="nav-item px-3">
-        <span class="flex items-center gap-3">
-          <Icon name="general/life-buoy-01" size="md" class="text-neutral-500" />
-          <span>Support</span>
-        </span>
-        <Badge variant="pill" color="success" size="sm" dot>Online</Badge>
-      </a>
-      <a href="#" class="nav-item px-3">
-        <span class="flex items-center gap-3">
-          <Icon name="general/settings-01" size="md" class="text-neutral-500" />
-          <span>Settings</span>
-        </span>
-      </a>
+{variant === "slim-rail" && (
+  <div class:list={["w-full max-w-[320px] bg-white rounded-xl border border-neutral-200 shadow-xs flex overflow-hidden min-h-[540px]", className]}>
+    <nav aria-label={ariaLabel ?? "Slim icon rail"} class="w-16 shrink-0 py-4 px-2 border-r border-neutral-200 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-2">
+        <a href="#home" class="mb-2 focus-visible:outline-none focus-visible:focus-ring rounded-lg" aria-label="Untitled UI Home">
+          <svg class="size-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7F56D9" />
+            <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+            <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+          </svg>
+        </a>
+        {mainLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={link.active ? "page" : undefined}
+            aria-label={link.label}
+            class:list={[
+              "p-2.5 rounded-md transition focus-visible:outline-none focus-visible:focus-ring",
+              link.active
+                ? "bg-neutral-100 text-neutral-900"
+                : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900",
+            ]}
+          >
+            <Icon name={link.icon} size="md" />
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <a href="#support" aria-label="Support" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="general/life-buoy-01" size="md" />
+        </a>
+        <a href="#settings" aria-label="Settings" class="p-2.5 rounded-md text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="general/settings-01" size="md" />
+        </a>
+        <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" status="online" class="mt-2 shrink-0" />
+      </div>
     </nav>
 
-    <div class="rounded-xl bg-neutral-50 p-4 space-y-3 border border-neutral-200">
-      <div class="flex items-start justify-between gap-2">
-        <div class="body-sm font-semibold text-neutral-900">Used space</div>
-        <button type="button" class="text-neutral-400 hover:text-neutral-600" aria-label="Zamknij">
-          <Icon name="general/x-close" size="sm" />
-        </button>
+    <aside aria-label="Dashboard sub-navigation" class="flex-1 min-w-0 max-w-64 p-4 flex flex-col justify-between gap-4">
+      <div class="flex flex-col gap-3">
+        <h3 class="px-3 text-base font-semibold text-neutral-900">Dashboard</h3>
+        <nav aria-label="Slim rail expanded links" class="flex flex-col gap-1">
+          {subPanelLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={link.active ? "page" : undefined}
+              class:list={[
+                "px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold transition focus-visible:outline-none focus-visible:focus-ring",
+                link.active
+                  ? "bg-neutral-50 text-neutral-900"
+                  : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+              ]}
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <Icon name={link.icon} size="md" class={link.active ? "text-neutral-700" : "text-neutral-500"} />
+                <span class="truncate">{link.label}</span>
+              </span>
+              {link.badge && <Badge variant="pill" color="gray" size="sm">{link.badge}</Badge>}
+            </a>
+          ))}
+        </nav>
       </div>
-      <p class="body-xs text-neutral-600">Your team has used 80% of your available space.</p>
-      <ProgressBar value={80} labelPosition="none" />
-      <div class="flex items-center gap-3 pt-1">
-        <button type="button" class="body-xs font-semibold text-neutral-600 hover:text-neutral-900">Dismiss</button>
-        <a href="#" class="body-xs font-semibold text-brand-700 hover:text-brand-800">Upgrade plan</a>
+
+      <div class="pt-3 border-t border-neutral-200 flex items-center justify-between gap-2">
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+          <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+        </div>
+        <Button variant="tertiary" size="sm" iconOnly leadingIcon="general/settings-01" ariaLabel="Account options" class="text-neutral-500 shrink-0" />
       </div>
+    </aside>
+  </div>
+)}
+
+{variant === "folders" && (
+  <aside
+    aria-label={ariaLabel ?? "Folder tree sidebar"}
+    class:list={["w-full max-w-[296px] bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6 min-h-[560px]", className]}
+  >
+    <div class="flex flex-col gap-4">
+      <a href="#home" class="inline-flex items-center gap-2.5 px-2 focus-visible:outline-none focus-visible:focus-ring rounded-md w-fit">
+        <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#7F56D9" />
+          <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+          <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+        </svg>
+        <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+      </a>
+
+      <div class="input-control input-sm px-3 gap-2">
+        <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+        <input
+          type="search"
+          class="input-native text-sm"
+          placeholder="Search"
+          aria-label="Search folders"
+        />
+      </div>
+
+      <nav aria-label="Folder tree links" class="flex flex-col gap-1">
+        <a href="#home" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="general/home-line" size="md" class="text-neutral-500" />
+          <span>Home</span>
+        </a>
+        <a href="#dashboard" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="charts/charts-01" size="md" class="text-neutral-500" />
+          <span>Dashboard</span>
+        </a>
+        <a href="#projects" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="files/files-01" size="md" class="text-neutral-500" />
+          <span>Projects</span>
+        </a>
+
+        <div class="flex flex-col gap-1">
+          <div class="px-3 py-2 rounded-md bg-neutral-50 flex items-center justify-between text-sm font-semibold text-neutral-900">
+            <span class="flex items-center gap-3">
+              <Icon name="files/files-02" size="md" class="text-neutral-700" />
+              <span>Folders</span>
+            </span>
+            <svg class="size-4 text-neutral-500 rotate-180 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 7.5 5 5 5-5" />
+            </svg>
+          </div>
+          <div class="pl-11 pr-3 flex flex-col gap-1">
+            {folderItems.map((item) => (
+              <a
+                href={item.href}
+                class="py-1.5 flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-neutral-900 rounded focus-visible:outline-none focus-visible:focus-ring"
+              >
+                <span>{item.label}</span>
+                <Badge variant="pill" color="gray" size="sm">{item.count}</Badge>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <a href="#reporting" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="charts/charts-03" size="md" class="text-neutral-500" />
+          <span>Reporting</span>
+        </a>
+      </nav>
     </div>
 
-    <div class="flex items-center justify-between gap-2 rounded-xl border border-neutral-200 p-3">
-      <AvatarLabelGroup
-        name="Olivia Rhye"
-        subtitle="olivia@untitledui.com"
-        src="/assets/avatars-users/Image-1.jpg"
-        size="md"
-        status="online"
-      />
-      <button type="button" class="p-1 text-neutral-400 hover:text-neutral-600" aria-label="Przełącz konto">
-        <Icon name="arrows/arrows-50" size="sm" />
-      </button>
+    <div class="pt-3 border-t border-neutral-200 flex items-center gap-2.5 px-2">
+      <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" status="online" class="shrink-0" />
+      <div class="flex flex-col min-w-0">
+        <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+      </div>
     </div>
-  </div>
-</aside>
+  </aside>
+)}
+
+{variant === "teams" && (
+  <aside
+    aria-label={ariaLabel ?? "Grouped teams sidebar"}
+    class:list={["w-full max-w-[296px] bg-white rounded-xl border border-neutral-200 shadow-xs p-4 flex flex-col justify-between gap-6 min-h-[560px]", className]}
+  >
+    <div class="flex flex-col gap-5">
+      <div class="flex items-center justify-between px-2">
+        <a href="#home" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:focus-ring rounded-md">
+          <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7F56D9" />
+            <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+            <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+          </svg>
+          <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+        </a>
+        <Button variant="tertiary" size="sm" iconOnly leadingIcon="general/search-lg" ariaLabel="Search teams" class="text-neutral-500" />
+      </div>
+
+      <nav aria-label="General links" class="flex flex-col gap-1">
+        <span class="px-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">General</span>
+        <a href="#dashboard" aria-current="page" class="px-3 py-2 rounded-md bg-neutral-50 flex items-center gap-3 text-sm font-semibold text-neutral-900 focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="charts/charts-01" size="md" class="text-neutral-700" />
+          <span>Dashboard</span>
+        </a>
+        <a href="#projects" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="files/files-01" size="md" class="text-neutral-500" />
+          <span>Projects</span>
+        </a>
+        <a href="#documents" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="files/files-02" size="md" class="text-neutral-500" />
+          <span>Documents</span>
+        </a>
+      </nav>
+
+      <nav aria-label="Untitled UI links" class="flex flex-col gap-1">
+        <span class="px-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Untitled UI</span>
+        <a href="#reporting" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="charts/charts-03" size="md" class="text-neutral-500" />
+          <span>Reporting</span>
+        </a>
+        <a href="#tasks" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <span class="flex items-center gap-3">
+            <Icon name="general/check-square" size="md" class="text-neutral-500" />
+            <span>Tasks</span>
+          </span>
+          <Badge variant="pill" color="gray" size="sm">8</Badge>
+        </a>
+        <a href="#users" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+          <Icon name="users/users-01" size="md" class="text-neutral-500" />
+          <span>Users</span>
+        </a>
+      </nav>
+
+      <nav aria-label="Your teams shortcuts" class="flex flex-col gap-1">
+        <span class="px-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Your teams</span>
+        {teams.map((team) => (
+          <a
+            href={team.href}
+            class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring"
+          >
+            <span class="flex items-center gap-2.5">
+              <span class:list={["size-5 rounded-full text-white text-[10px] font-bold inline-flex items-center justify-center shrink-0", team.bg]}>
+                {team.letter}
+              </span>
+              <span>{team.name}</span>
+            </span>
+            <kbd class="text-xs text-neutral-400">{team.shortcut}</kbd>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="pt-3 border-t border-neutral-200 flex items-center gap-2.5 px-2">
+      <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" status="online" class="shrink-0" />
+      <div class="flex flex-col min-w-0">
+        <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+        <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+      </div>
+    </div>
+  </aside>
+)}

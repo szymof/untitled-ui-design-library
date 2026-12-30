@@ -1,7 +1,6 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import LegacyNotes from "@/components/docs/LegacyNotes.astro";
 import Button from "@/components/base/Button.astro";
 import CloseButton from "@/components/base/CloseButton.astro";
@@ -11,18 +10,92 @@ import Icon from "@/components/foundations/Icon.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "buttons")!;
-const sizes = ["sm", "md", "lg", "xl", "2xl"] as const;
-const variants = ["primary", "secondary", "secondary-color", "tertiary", "tertiary-color", "link-gray", "link-color"] as const;
-const destructive = ["destructive-primary", "destructive-secondary", "destructive-tertiary", "destructive-link"] as const;
+
+const allSizes = ["sm", "md", "lg", "xl", "2xl"] as const;
+const compactSizes = ["sm", "md", "lg"] as const;
+const largeSizes = ["xl", "2xl"] as const;
+const closeSizes = ["sm", "md", "lg"] as const;
+
+const stateRows = [
+  { id: "default", label: "Default", className: "", disabled: false, loading: false },
+  { id: "hover", label: "Hover", className: "is-hover", disabled: false, loading: false },
+  { id: "focused", label: "Focused", className: "is-focused", disabled: false, loading: false },
+  { id: "disabled", label: "Disabled", className: "", disabled: true, loading: false },
+  { id: "loading", label: "Loading", className: "", disabled: false, loading: true },
+] as const;
+
+const closeStateRows = [
+  { id: "default", label: "Default", className: "" },
+  { id: "hover", label: "Hover", className: "is-hover" },
+  { id: "focused", label: "Focused", className: "is-focused" },
+] as const;
+
+const utilityStateRows = [
+  { id: "default", label: "Default", className: "", disabled: false, showTooltip: true },
+  { id: "hover", label: "Hover", className: "is-hover", disabled: false, showTooltip: false },
+  { id: "focused", label: "Focused", className: "is-focused", disabled: false, showTooltip: false },
+  { id: "disabled", label: "Disabled", className: "", disabled: true, showTooltip: false },
+] as const;
+
+const utilityActions = [
+  { id: "copy", label: "Copy", icon: "general/copy-01" },
+  { id: "download", label: "Download", icon: "general/download-01" },
+] as const;
+
+const standardButtonGroups = [
+  { id: "primary", title: "Primary", variant: "primary", isLink: false },
+  { id: "secondary", title: "Secondary", variant: "secondary", isLink: false },
+  { id: "tertiary", title: "Tertiary", variant: "tertiary", isLink: false },
+  { id: "link-color", title: "Link color", variant: "link-color", isLink: true },
+  { id: "link-gray", title: "Link gray", variant: "link-gray", isLink: true },
+] as const;
+
+const destructiveButtonGroups = [
+  { id: "destructive-primary", title: "Primary destructive", variant: "destructive-primary", isLink: false },
+  { id: "destructive-secondary", title: "Secondary destructive", variant: "destructive-secondary", isLink: false },
+  { id: "destructive-tertiary", title: "Tertiary destructive", variant: "destructive-tertiary", isLink: false },
+  { id: "destructive-link", title: "Link destructive", variant: "destructive-link", isLink: true },
+] as const;
+
+const socialPlatforms = [
+  { id: "google", name: "Google" },
+  { id: "facebook", name: "Facebook" },
+  { id: "apple", name: "Apple" },
+  { id: "twitter", name: "X" },
+  { id: "figma", name: "Figma" },
+  { id: "dribbble", name: "Dribbble" },
+] as const;
+
+const socialThemes = [
+  { id: "brand", label: "Brand" },
+  { id: "outline", label: "White" },
+  { id: "gray", label: "Gray" },
+] as const;
+
+const socialGroupProviders = ["google", "facebook", "apple"] as const;
+
+const appStores = [
+  { id: "google-play", label: "Google Play" },
+  { id: "app-store", label: "App Store" },
+  { id: "mac-app-store", label: "Mac App Store" },
+  { id: "galaxy-store", label: "Galaxy Store" },
+  { id: "app-gallery", label: "AppGallery" },
+] as const;
+
+const appStoreSizeGroups = [
+  { id: "md", title: "Medium (md)" },
+  { id: "lg", title: "Large (lg)" },
+] as const;
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
     title={item.label}
     group="Base Components"
-    description="Przyciski standardowe, destrukcyjne, ikony, przyciski społecznościowe oraz sklepy mobilne."
+    description="Buttons communicate actions that users can take. Standard, destructive, close, utility, social, and mobile app store button variants."
+    tablistLabel="Section tabs"
     tabs={item.tabs}
-    tabCounts={{ buttons: 4, social: 6, "mobile-app-stores": 5 }}
+    tabCounts={{ buttons: 11, social: 6, "mobile-app-stores": 5 }}
   >
     <div
       id="buttons-status-banner"
@@ -36,9 +109,9 @@ const destructive = ["destructive-primary", "destructive-secondary", "destructiv
             <Icon name="general/zap" size="sm" />
           </span>
           <div class="min-w-0 max-w-(--container-paragraph)">
-            <h2 class="body-md font-semibold text-neutral-900">Specyfikacja i notatki projektowe</h2>
+            <h2 class="body-md font-semibold text-neutral-900">Design specifications and notes</h2>
             <p class="mt-0.5 body-sm text-neutral-600">
-              Wszystkie warianty korzystają z tokenów <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">src/styles/theme.css</code> oraz klas <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">.btn-*</code>.
+              All variants use tokens from <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">src/styles/theme.css</code> and <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">.btn-*</code> classes. Backward-compatible <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">secondary-color</code> and <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">tertiary-color</code> variants remain supported in <code class="code-sm rounded bg-neutral-100 px-1.5 py-0.5 border border-neutral-200">&lt;Button&gt;</code>.
             </p>
           </div>
         </div>
@@ -49,140 +122,805 @@ const destructive = ["destructive-primary", "destructive-secondary", "destructiv
       </div>
     </div>
 
-    <!-- Tab 1: Buttons -->
-    <div id="panel-buttons" role="tabpanel" aria-labelledby="tab-buttons">
-      <div class="divide-y divide-neutral-200">
-        <ComponentPreview
-          title="Standard Variants & Sizes"
-          badge="7 wariantów"
-        >
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left">
-              <thead>
-                <tr class="border-b border-neutral-200">
-                  <th scope="col" class="py-2.5 pr-4 body-xs font-semibold uppercase tracking-wider text-neutral-500">
-                    Variant
-                  </th>
-                  {sizes.map((size) => (
-                    <th scope="col" class="px-3 py-2.5 body-xs font-semibold uppercase tracking-wider text-neutral-500">
-                      {size}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-neutral-200">
-                {variants.map((variant) => (
-                  <tr>
-                    <th scope="row" class="py-3.5 pr-4 align-middle body-xs font-semibold text-neutral-700 whitespace-nowrap">
-                      {variant}
-                    </th>
-                    {sizes.map((size) => (
-                      <td class="px-3 py-3.5 align-middle whitespace-nowrap">
-                        <Button variant={variant} size={size} leadingIcon="general/placeholder">
-                          Button {size}
-                        </Button>
-                      </td>
+    <!-- Tab 1: Buttons (11 groups matching base-components/buttons.html) -->
+    <div id="panel-buttons" role="tabpanel" aria-labelledby="tab-buttons" class="space-y-12">
+      <!-- Standard buttons (Groups 1-5) -->
+      <div class="space-y-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Standard buttons</h2>
+
+        {standardButtonGroups.map((group) => (
+          <section
+            id={`group-${group.id}`}
+            aria-label={group.title}
+            class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6"
+          >
+            <h3 class="text-lg font-semibold text-neutral-900">{group.title}</h3>
+
+            <div class="flex flex-col gap-6">
+              <!-- Sub-table 1: sm / md / lg -->
+              <div class="overflow-x-auto">
+                <div class="min-w-[580px]">
+                  <div class="grid grid-cols-[64px_repeat(3,minmax(0,1fr))] items-center gap-4 border-b border-neutral-200 pb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+                    {compactSizes.map((size) => (
+                      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size}</span>
                     ))}
-                  </tr>
+                  </div>
+                  <div class="divide-y divide-neutral-100">
+                    {stateRows.map((state) => (
+                      <div class="grid grid-cols-[64px_repeat(3,minmax(0,1fr))] items-center gap-4 py-3">
+                        <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                        {compactSizes.map((size) => (
+                          <div class="flex items-center">
+                            {state.loading ? (
+                              <Button variant={group.variant} size={size} loading>
+                                Submitting...
+                              </Button>
+                            ) : (
+                              <Button
+                                variant={group.variant}
+                                size={size}
+                                disabled={state.disabled}
+                                leadingIcon="shapes/shapes-01"
+                                trailingIcon="shapes/shapes-01"
+                                class={state.className}
+                              >
+                                Button CTA
+                              </Button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-table 2: xl / 2xl -->
+              <div class="overflow-x-auto">
+                <div class="min-w-[490px]">
+                  <div class="grid grid-cols-[64px_minmax(180px,1fr)_minmax(215px,1fr)] items-center gap-4 border-b border-neutral-200 pb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+                    {largeSizes.map((size) => (
+                      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size}</span>
+                    ))}
+                  </div>
+                  <div class="divide-y divide-neutral-100">
+                    {stateRows.map((state) => (
+                      <div class="grid grid-cols-[64px_minmax(180px,1fr)_minmax(215px,1fr)] items-center gap-4 py-3">
+                        <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                        {largeSizes.map((size) => (
+                          <div class="flex items-center">
+                            {state.loading ? (
+                              <Button variant={group.variant} size={size} loading>
+                                Submitting...
+                              </Button>
+                            ) : (
+                              <Button
+                                variant={group.variant}
+                                size={size}
+                                disabled={state.disabled}
+                                leadingIcon="shapes/shapes-01"
+                                trailingIcon="shapes/shapes-01"
+                                class={state.className}
+                              >
+                                Button CTA
+                              </Button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-table 3: Icon-only (sm-2xl) -->
+              {!group.isLink && (
+                <div class="overflow-x-auto">
+                  <div class="min-w-[380px]">
+                    <div class="grid grid-cols-[64px_repeat(5,minmax(56px,1fr))] items-center gap-4 border-b border-neutral-200 pb-2">
+                      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Icon</span>
+                      {allSizes.map((size) => (
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size}</span>
+                      ))}
+                    </div>
+                    <div class="divide-y divide-neutral-100">
+                      {stateRows.map((state) => (
+                        <div class="grid grid-cols-[64px_repeat(5,minmax(56px,1fr))] items-center gap-4 py-2.5">
+                          <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                          {allSizes.map((size) => (
+                            <div class="flex items-center">
+                              <Button
+                                variant={group.variant}
+                                size={size}
+                                iconOnly
+                                disabled={state.disabled}
+                                loading={state.loading}
+                                leadingIcon="shapes/shapes-01"
+                                ariaLabel={`${group.title} ${size} ${state.label} icon button`}
+                                class={state.className}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <!-- Working Example Strip -->
+            <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                  <span class="text-xs text-neutral-400">Hover, Tab to focus, or click to test loading</span>
+                </div>
+                <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-brand-700"></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <Button
+                  variant={group.variant}
+                  size="md"
+                  leadingIcon="shapes/shapes-01"
+                  trailingIcon="shapes/shapes-01"
+                  data-demo-announce={`${group.title} CTA clicked`}
+                >
+                  Interactive CTA
+                </Button>
+                <Button
+                  variant={group.variant}
+                  size="md"
+                  leadingIcon="shapes/shapes-01"
+                  trailingIcon="shapes/shapes-01"
+                  data-demo-loading="text"
+                >
+                  Click to submit
+                </Button>
+                <Button
+                  variant={group.variant}
+                  size="md"
+                  disabled
+                  leadingIcon="shapes/shapes-01"
+                  trailingIcon="shapes/shapes-01"
+                >
+                  Disabled CTA
+                </Button>
+                {!group.isLink && (
+                  <>
+                    <Button
+                      variant={group.variant}
+                      size="md"
+                      iconOnly
+                      leadingIcon="shapes/shapes-01"
+                      ariaLabel={`${group.title} add action`}
+                      data-demo-announce={`${group.title} icon action triggered`}
+                    />
+                    <Button
+                      variant={group.variant}
+                      size="md"
+                      iconOnly
+                      leadingIcon="shapes/shapes-01"
+                      ariaLabel={`${group.title} loading icon button`}
+                      data-demo-loading="icon"
+                    />
+                  </>
+                )}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- Destructive buttons (Groups 6-9) -->
+      <div class="space-y-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Destructive buttons</h2>
+
+        {destructiveButtonGroups.map((group) => (
+          <section
+            id={`group-${group.id}`}
+            aria-label={group.title}
+            class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6"
+          >
+            <h3 class="text-lg font-semibold text-neutral-900">{group.title}</h3>
+
+            <div class="flex flex-col gap-6">
+              <!-- Sub-table 1: sm / md / lg -->
+              <div class="overflow-x-auto">
+                <div class="min-w-[580px]">
+                  <div class="grid grid-cols-[64px_repeat(3,minmax(0,1fr))] items-center gap-4 border-b border-neutral-200 pb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+                    {compactSizes.map((size) => (
+                      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size}</span>
+                    ))}
+                  </div>
+                  <div class="divide-y divide-neutral-100">
+                    {stateRows.map((state) => (
+                      <div class="grid grid-cols-[64px_repeat(3,minmax(0,1fr))] items-center gap-4 py-3">
+                        <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                        {compactSizes.map((size) => (
+                          <div class="flex items-center">
+                            {state.loading ? (
+                              <Button variant={group.variant} size={size} loading>
+                                Submitting...
+                              </Button>
+                            ) : (
+                              <Button
+                                variant={group.variant}
+                                size={size}
+                                disabled={state.disabled}
+                                leadingIcon="shapes/shapes-01"
+                                trailingIcon="shapes/shapes-01"
+                                class={state.className}
+                              >
+                                Button CTA
+                              </Button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-table 2: xl / 2xl -->
+              <div class="overflow-x-auto">
+                <div class="min-w-[490px]">
+                  <div class="grid grid-cols-[64px_minmax(180px,1fr)_minmax(215px,1fr)] items-center gap-4 border-b border-neutral-200 pb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+                    {largeSizes.map((size) => (
+                      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size}</span>
+                    ))}
+                  </div>
+                  <div class="divide-y divide-neutral-100">
+                    {stateRows.map((state) => (
+                      <div class="grid grid-cols-[64px_minmax(180px,1fr)_minmax(215px,1fr)] items-center gap-4 py-3">
+                        <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                        {largeSizes.map((size) => (
+                          <div class="flex items-center">
+                            {state.loading ? (
+                              <Button variant={group.variant} size={size} loading>
+                                Submitting...
+                              </Button>
+                            ) : (
+                              <Button
+                                variant={group.variant}
+                                size={size}
+                                disabled={state.disabled}
+                                leadingIcon="shapes/shapes-01"
+                                trailingIcon="shapes/shapes-01"
+                                class={state.className}
+                              >
+                                Button CTA
+                              </Button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-table 3: Icon-only (sm-2xl) -->
+              {!group.isLink && (
+                <div class="overflow-x-auto">
+                  <div class="min-w-[380px]">
+                    <div class="grid grid-cols-[64px_repeat(5,minmax(56px,1fr))] items-center gap-4 border-b border-neutral-200 pb-2">
+                      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Icon</span>
+                      {allSizes.map((size) => (
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size}</span>
+                      ))}
+                    </div>
+                    <div class="divide-y divide-neutral-100">
+                      {stateRows.map((state) => (
+                        <div class="grid grid-cols-[64px_repeat(5,minmax(56px,1fr))] items-center gap-4 py-2.5">
+                          <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                          {allSizes.map((size) => (
+                            <div class="flex items-center">
+                              <Button
+                                variant={group.variant}
+                                size={size}
+                                iconOnly
+                                disabled={state.disabled}
+                                loading={state.loading}
+                                leadingIcon="shapes/shapes-01"
+                                ariaLabel={`${group.title} ${size} ${state.label} icon button`}
+                                class={state.className}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <!-- Working Example Strip -->
+            <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                  <span class="text-xs text-neutral-400">Hover, Tab to focus, or click to test loading</span>
+                </div>
+                <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-error-700"></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <Button
+                  variant={group.variant}
+                  size="md"
+                  leadingIcon="shapes/shapes-01"
+                  trailingIcon="shapes/shapes-01"
+                  data-demo-announce={`${group.title} action triggered`}
+                >
+                  Interactive CTA
+                </Button>
+                <Button
+                  variant={group.variant}
+                  size="md"
+                  leadingIcon="shapes/shapes-01"
+                  trailingIcon="shapes/shapes-01"
+                  data-demo-loading="text"
+                >
+                  Click to submit
+                </Button>
+                <Button
+                  variant={group.variant}
+                  size="md"
+                  disabled
+                  leadingIcon="shapes/shapes-01"
+                  trailingIcon="shapes/shapes-01"
+                >
+                  Disabled CTA
+                </Button>
+                {!group.isLink && (
+                  <>
+                    <Button
+                      variant={group.variant}
+                      size="md"
+                      iconOnly
+                      leadingIcon="shapes/shapes-01"
+                      ariaLabel={`${group.title} delete action`}
+                      data-demo-announce={`${group.title} icon action triggered`}
+                    />
+                    <Button
+                      variant={group.variant}
+                      size="md"
+                      iconOnly
+                      leadingIcon="shapes/shapes-01"
+                      ariaLabel={`${group.title} loading icon button`}
+                      data-demo-loading="icon"
+                    />
+                  </>
+                )}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- Close X & Utility buttons (Groups 10-11) -->
+      <div class="space-y-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Close &amp; utility buttons</h2>
+
+        <!-- Group 10: Close X buttons -->
+        <section
+          id="group-close-x"
+          aria-label="Close X buttons"
+          class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6"
+        >
+          <h3 class="text-lg font-semibold text-neutral-900">Close X buttons</h3>
+
+          <div class="flex flex-wrap items-start gap-8">
+            <!-- Light theme matrix -->
+            <div class="min-w-[260px]">
+              <div class="grid grid-cols-[64px_repeat(3,48px)] items-center gap-4 border-b border-neutral-200 pb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Light</span>
+                {closeSizes.map((size) => (
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">{size}</span>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </ComponentPreview>
+              </div>
+              <div class="divide-y divide-neutral-100">
+                {closeStateRows.map((state) => (
+                  <div class="grid grid-cols-[64px_repeat(3,48px)] items-center gap-4 py-2.5">
+                    <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                    {closeSizes.map((size) => (
+                      <div class="flex items-center justify-center">
+                        <CloseButton
+                          size={size}
+                          theme="light"
+                          label={`Close ${size} ${state.label}`}
+                          class={state.className}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        <ComponentPreview
-          title="Destructive Variants"
-          badge="4 warianty"
-        >
-          <div class="flex flex-wrap items-center gap-3">
-            {destructive.map((variant) => (
-              <Button variant={variant} size="md" leadingIcon="general/trash-01">
-                Delete
-              </Button>
-            ))}
+            <!-- Dark theme matrix -->
+            <div class="rounded-lg bg-neutral-900 p-4 min-w-[260px]">
+              <div class="grid grid-cols-[64px_repeat(3,48px)] items-center gap-4 border-b border-white/15 pb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Dark</span>
+                {closeSizes.map((size) => (
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">{size}</span>
+                ))}
+              </div>
+              <div class="divide-y divide-white/10">
+                {closeStateRows.map((state) => (
+                  <div class="grid grid-cols-[64px_repeat(3,48px)] items-center gap-4 py-2.5">
+                    <span class="text-xs font-medium text-neutral-400">{state.label}</span>
+                    {closeSizes.map((size) => (
+                      <div class="flex items-center justify-center">
+                        <CloseButton
+                          size={size}
+                          theme="dark"
+                          label={`Close dark ${size} ${state.label}`}
+                          class={state.className}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        </ComponentPreview>
 
-        <ComponentPreview
-          title="States, Icon-Only & Close X"
-        >
-          <div class="flex flex-wrap items-center gap-4">
-            <Button variant="primary" size="md" disabled>Disabled</Button>
-            <Button variant="primary" size="md" loading>Loading</Button>
-            <Button variant="primary" size="md" iconOnly leadingIcon="general/plus" ariaLabel="Dodaj" />
-            <Button variant="secondary" size="md" iconOnly leadingIcon="general/settings-01" ariaLabel="Ustawienia" />
-            <CloseButton size="sm" />
-            <CloseButton size="md" />
-            <CloseButton size="lg" />
+          <!-- Working Example Strip -->
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Click Close X to dismiss and Restore to reopen</span>
+              </div>
+              <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-neutral-600"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 rounded-lg border border-neutral-200 bg-white px-3 py-2" data-demo-close-wrap>
+                <span data-demo-close-status class="text-xs font-medium text-neutral-700">Light surface: Open</span>
+                <CloseButton size="md" theme="light" label="Dismiss light example" data-demo-close />
+                <Button variant="secondary" size="sm" data-demo-restore hidden>Restore</Button>
+              </div>
+              <div class="flex items-center gap-3 rounded-lg bg-neutral-900 px-3 py-2" data-demo-close-wrap>
+                <span data-demo-close-status class="text-xs font-medium text-neutral-200">Dark surface: Open</span>
+                <CloseButton size="md" theme="dark" label="Dismiss dark example" data-demo-close />
+                <Button variant="secondary" size="sm" data-demo-restore hidden>Restore</Button>
+              </div>
+            </div>
           </div>
-        </ComponentPreview>
+        </section>
 
-        <ComponentPreview
-          title="Working Example"
-          description="Kliknij przycisk, aby zasymulować stan wysyłania."
-          badge="Interactive"
+        <!-- Group 11: Utility icon buttons -->
+        <section
+          id="group-utility-icons"
+          aria-label="Utility icon buttons"
+          class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6"
         >
-          <div class="flex flex-wrap items-center gap-4">
-            <Button id="demo-submit-btn" variant="primary" size="md" leadingIcon="general/check">
-              Click to submit
-            </Button>
-            <span id="demo-submit-status" role="status" class="body-sm text-neutral-600"></span>
+          <h3 class="text-lg font-semibold text-neutral-900">Utility icon buttons</h3>
+
+          <div class="overflow-x-auto">
+            <div class="min-w-[300px] max-w-md">
+              <div class="grid grid-cols-[72px_repeat(2,minmax(96px,1fr))] items-center gap-4 border-b border-neutral-200 pb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+                {utilityActions.map((action) => (
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">{action.label}</span>
+                ))}
+              </div>
+              <div class="divide-y divide-neutral-100">
+                {utilityStateRows.map((state) => (
+                  <div class:list={["grid grid-cols-[72px_repeat(2,minmax(96px,1fr))] gap-4 py-3", state.showTooltip ? "items-end pt-4" : "items-center"]}>
+                    <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                    {utilityActions.map((action) => (
+                      <div class="flex flex-col items-center gap-2">
+                        {state.showTooltip && (
+                          <div class="tooltip-box" role="tooltip">
+                            <span>{action.label}</span>
+                            <span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span>
+                          </div>
+                        )}
+                        <Button
+                          variant="utility"
+                          disabled={state.disabled}
+                          leadingIcon={action.icon}
+                          ariaLabel={state.id === "default" ? action.label : `${action.label} ${state.label}`}
+                          class={state.className}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        </ComponentPreview>
+
+          <!-- Working Example Strip -->
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Hover, Tab to focus, or click Copy / Download</span>
+              </div>
+              <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-brand-700"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <div class="tooltip-wrap">
+                <Button
+                  variant="utility"
+                  leadingIcon="general/copy-01"
+                  ariaLabel="Copy to clipboard"
+                  data-demo-copy
+                />
+                <div class="tooltip-box tooltip-popup bottom-full mb-2.5 left-1/2 -translate-x-1/2" role="tooltip">
+                  <span data-demo-tooltip>Copy</span>
+                  <span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="tooltip-wrap">
+                <Button
+                  variant="utility"
+                  leadingIcon="general/download-01"
+                  ariaLabel="Download file"
+                  data-demo-announce="Download started"
+                />
+                <div class="tooltip-box tooltip-popup bottom-full mb-2.5 left-1/2 -translate-x-1/2" role="tooltip">
+                  <span>Download</span>
+                  <span class="tooltip-arrow tooltip-arrow-bottom" aria-hidden="true"></span>
+                </div>
+              </div>
+              <Button
+                variant="utility"
+                disabled
+                leadingIcon="general/settings-01"
+                ariaLabel="Settings (disabled)"
+              />
+            </div>
+          </div>
+        </section>
       </div>
     </div>
 
-    <!-- Tab 2: Social buttons -->
-    <div id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
-      <div class="divide-y divide-neutral-200">
-        <ComponentPreview
-          title="Full-width"
-          badge="6 dostawców"
-        >
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <SocialButton provider="google" theme="outline" />
-            <SocialButton provider="facebook" theme="brand" />
-            <SocialButton provider="apple" theme="brand" />
-            <SocialButton provider="twitter" theme="gray" />
-            <SocialButton provider="figma" theme="outline" />
-            <SocialButton provider="dribbble" theme="brand" />
-          </div>
-        </ComponentPreview>
+    <!-- Tab 2: Social buttons (6 platforms + Social button groups) -->
+    <div id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden class="space-y-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Platform variants</h2>
 
-        <ComponentPreview
-          title="Icon-only"
+      {socialPlatforms.map((platform) => (
+        <section
+          id={`group-social-${platform.id}`}
+          aria-label={`${platform.name} social buttons`}
+          class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-5"
         >
-          <div class="flex flex-wrap gap-3">
-            <SocialButton provider="google" iconOnly />
-            <SocialButton provider="facebook" iconOnly />
-            <SocialButton provider="apple" iconOnly />
-            <SocialButton provider="twitter" iconOnly />
-            <SocialButton provider="figma" iconOnly />
-            <SocialButton provider="dribbble" iconOnly />
+          <h3 class="text-lg font-semibold text-neutral-900">{platform.name}</h3>
+
+          <div class="flex flex-col gap-5">
+            <!-- Sub-table 1: Label buttons (Brand / White / Gray) -->
+            <div class="overflow-x-auto">
+              <div class="min-w-[660px]">
+                <div class="grid grid-cols-[64px_repeat(3,minmax(0,1fr))] items-center gap-3 border-b border-neutral-200 pb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+                  {socialThemes.map((theme) => (
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{theme.label}</span>
+                  ))}
+                </div>
+                <div class="divide-y divide-neutral-100">
+                  {closeStateRows.map((state) => (
+                    <div class="grid grid-cols-[64px_repeat(3,minmax(0,1fr))] items-center gap-3 py-2.5">
+                      <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                      {socialThemes.map((theme) => (
+                        <SocialButton
+                          provider={platform.id}
+                          theme={theme.id}
+                          class={`w-full ${state.className}`}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-table 2: Icon-only buttons (Brand / White / Gray) -->
+            <div class="overflow-x-auto">
+              <div class="min-w-[240px] max-w-xs">
+                <div class="grid grid-cols-[64px_repeat(3,minmax(48px,1fr))] items-center gap-3 border-b border-neutral-200 pb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Icon</span>
+                  {socialThemes.map((theme) => (
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 text-center">{theme.label}</span>
+                  ))}
+                </div>
+                <div class="divide-y divide-neutral-100">
+                  {closeStateRows.map((state) => (
+                    <div class="grid grid-cols-[64px_repeat(3,minmax(48px,1fr))] items-center gap-3 py-2">
+                      <span class="text-xs font-medium text-neutral-500">{state.label}</span>
+                      {socialThemes.map((theme) => (
+                        <div class="flex items-center justify-center">
+                          <SocialButton
+                            provider={platform.id}
+                            theme={theme.id}
+                            iconOnly
+                            label={`Sign in with ${platform.name} (${theme.label}, ${state.label})`}
+                            class={state.className}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-        </ComponentPreview>
-      </div>
+
+          <!-- Working Example Strip -->
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Hover, Tab to focus, or click to test</span>
+              </div>
+              <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-brand-700"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              {socialThemes.map((theme) => (
+                <SocialButton
+                  provider={platform.id}
+                  theme={theme.id}
+                  data-demo-announce={`${platform.name} (${theme.label}) sign-in selected`}
+                />
+              ))}
+              {socialThemes.map((theme) => (
+                <SocialButton
+                  provider={platform.id}
+                  theme={theme.id}
+                  iconOnly
+                  label={`Sign in with ${platform.name} (${theme.label})`}
+                  data-demo-announce={`${platform.name} icon (${theme.label}) selected`}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <!-- Social button groups (3 stacks) -->
+      <section
+        id="group-social-groups"
+        aria-label="Social button groups"
+        class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6"
+      >
+        <h3 class="text-lg font-semibold text-neutral-900">Social button groups</h3>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {socialThemes.map((theme) => (
+            <div class="flex flex-col gap-3 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">
+                {theme.label}
+              </span>
+              <div class="flex flex-col gap-3">
+                {socialGroupProviders.map((provider) => (
+                  <SocialButton provider={provider} theme={theme.id} class="w-full" />
+                ))}
+              </div>
+              <div class="grid grid-cols-3 gap-3 pt-1">
+                {socialGroupProviders.map((provider) => (
+                  <SocialButton provider={provider} theme={theme.id} iconOnly class="w-full" />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+              <span class="text-xs text-neutral-400">Select a provider in the stack</span>
+            </div>
+            <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-brand-700"></span>
+          </div>
+          <div class="max-w-xs flex flex-col gap-2.5">
+            {socialGroupProviders.map((provider) => {
+              const display = provider === "google" ? "Google" : provider === "facebook" ? "Facebook" : "Apple";
+              return (
+                <SocialButton
+                  provider={provider}
+                  theme="brand"
+                  class="w-full"
+                  data-demo-announce={`Continue with ${display} clicked`}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- Tab 3: Mobile app store buttons -->
-    <div id="panel-mobile-app-stores" role="tabpanel" aria-labelledby="tab-mobile-app-stores" hidden>
-      <div class="divide-y divide-neutral-200">
-        <ComponentPreview
-          title="Dark & Light Themes"
-          badge="5 wariantów"
+    <!-- Tab 3: Mobile app store buttons (5 stores × 2 sizes × 2 themes) -->
+    <div id="panel-mobile-app-stores" role="tabpanel" aria-labelledby="tab-mobile-app-stores" hidden class="space-y-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Mobile app store buttons</h2>
+
+      {appStoreSizeGroups.map((sizeGroup) => (
+        <section
+          id={`group-stores-${sizeGroup.id}`}
+          aria-label={sizeGroup.title}
+          class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6"
         >
-          <div class="flex flex-wrap gap-4">
-            <AppStoreButton store="app-store" theme="dark" />
-            <AppStoreButton store="google-play" theme="dark" />
-            <AppStoreButton store="mac-app-store" theme="dark" />
-            <AppStoreButton store="app-store" theme="light" />
-            <AppStoreButton store="google-play" theme="light" />
+          <h3 class="text-lg font-semibold text-neutral-900">{sizeGroup.title}</h3>
+
+          <div class="flex flex-col divide-y divide-neutral-100">
+            <div class="flex flex-col gap-3 pb-4 sm:flex-row sm:items-start sm:gap-4">
+              <span class="w-16 shrink-0 pt-2 text-xs font-medium text-neutral-500">Dark</span>
+              <div class="flex flex-wrap items-center gap-3">
+                {appStores.map((store) => (
+                  <AppStoreButton
+                    as="button"
+                    store={store.id}
+                    theme="dark"
+                    size={sizeGroup.id}
+                    aria-label={`${store.label} (${sizeGroup.id}, dark)`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-4 sm:flex-row sm:items-start sm:gap-4">
+              <span class="w-16 shrink-0 pt-2 text-xs font-medium text-neutral-500">Light</span>
+              <div class="flex flex-wrap items-center gap-3">
+                {appStores.map((store) => (
+                  <AppStoreButton
+                    as="button"
+                    store={store.id}
+                    theme="light"
+                    size={sizeGroup.id}
+                    aria-label={`${store.label} (${sizeGroup.id}, light)`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-        </ComponentPreview>
-      </div>
+
+          <!-- Working Example Strip -->
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-400">Hover, Tab to focus, or click to preview</span>
+              </div>
+              <span data-demo-status role="status" aria-live="polite" class="text-xs font-medium text-brand-700"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <AppStoreButton
+                as="button"
+                store="google-play"
+                theme="dark"
+                size={sizeGroup.id}
+                data-demo-announce={`Google Play (${sizeGroup.id}, dark) preview selected`}
+              />
+              <AppStoreButton
+                as="button"
+                store="app-store"
+                theme="light"
+                size={sizeGroup.id}
+                data-demo-announce={`App Store (${sizeGroup.id}, light) preview selected`}
+              />
+              <AppStoreButton
+                as="button"
+                store="galaxy-store"
+                theme="dark"
+                size={sizeGroup.id}
+                data-demo-announce={`Galaxy Store (${sizeGroup.id}, dark) preview selected`}
+              />
+            </div>
+          </div>
+        </section>
+      ))}
     </div>
 
-    <!-- Tab 4: Notes (1:1) -->
+    <!-- Tab 4: Notes -->
     <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
       <LegacyNotes file="base-components/buttons.notes.html" />
     </div>
@@ -190,30 +928,108 @@ const destructive = ["destructive-primary", "destructive-secondary", "destructiv
 </DocsLayout>
 
 <script>
-  // Banner interactions
   const viewNotesBtn = document.getElementById("banner-view-notes-btn");
-
   viewNotesBtn?.addEventListener("click", () => {
     window.dispatchEvent(new CustomEvent("docs-activate-tab", { detail: { tabId: "notes" } }));
   });
 
-  // Working Example submit state
-  const submitBtn = document.getElementById("demo-submit-btn") as HTMLButtonElement | null;
-  const statusEl = document.getElementById("demo-submit-status");
-  if (submitBtn && statusEl) {
-    const originalHtml = submitBtn.innerHTML;
-    submitBtn.addEventListener("click", () => {
-      submitBtn.disabled = true;
-      submitBtn.setAttribute("aria-busy", "true");
-      submitBtn.innerHTML =
-        '<svg class="size-5 shrink-0 animate-spin" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"></circle><path d="M18 10a8 8 0 0 0-8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>Submitting...</span>';
-      statusEl.textContent = "Trwa zapisywanie...";
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.removeAttribute("aria-busy");
-        submitBtn.innerHTML = originalHtml;
-        statusEl.textContent = "Zapisano pomyślnie.";
-      }, 900);
-    });
+  const mainContent = document.getElementById("main-content");
+
+  function updateSectionStatus(el: Element, message: string) {
+    const scope = el.closest("section") ?? el.parentElement;
+    const status = scope?.querySelector("[data-demo-status]");
+    if (status) {
+      status.textContent = message;
+    }
   }
+
+  mainContent?.addEventListener("click", (e) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+
+    // 1. Loading demo buttons (preserve active variant color — never set disabled = true)
+    const loadingBtn = target.closest("[data-demo-loading]") as HTMLButtonElement | null;
+    if (loadingBtn) {
+      if (loadingBtn.disabled || loadingBtn.dataset.loadingActive === "true") return;
+      const originalHtml = loadingBtn.innerHTML;
+      const isIconOnly = loadingBtn.dataset.demoLoading === "icon";
+      loadingBtn.dataset.loadingActive = "true";
+      loadingBtn.setAttribute("aria-busy", "true");
+      const spinner =
+        '<svg class="size-5 shrink-0 loading-spinner" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+        '<path d="M10 2.5C5.85786 2.5 2.5 5.85786 2.5 10C2.5 14.1421 5.85786 17.5 10 17.5C14.1421 17.5 17.5 14.1421 17.5 10" stroke="currentColor" stroke-width="1.67" stroke-linecap="round"/>' +
+        "</svg>";
+      loadingBtn.innerHTML = isIconOnly ? spinner : `${spinner}<span class="px-0.5">Submitting...</span>`;
+      updateSectionStatus(loadingBtn, "Saving...");
+      window.setTimeout(() => {
+        loadingBtn.innerHTML = originalHtml;
+        delete loadingBtn.dataset.loadingActive;
+        loadingBtn.removeAttribute("aria-busy");
+        updateSectionStatus(loadingBtn, "Saved.");
+      }, 1500);
+      return;
+    }
+
+    // 2. Utility copy button with tooltip feedback
+    const copyBtn = target.closest("[data-demo-copy]") as HTMLButtonElement | null;
+    if (copyBtn && !copyBtn.disabled) {
+      const wrap = copyBtn.closest(".tooltip-wrap") as HTMLElement | null;
+      const tip = wrap?.querySelector("[data-demo-tooltip]") as HTMLElement | null;
+      if (tip && wrap) {
+        const originalText = tip.dataset.originalText || tip.textContent || "Copy";
+        tip.dataset.originalText = originalText;
+        tip.textContent = "Copied!";
+        wrap.dataset.copied = "true";
+        updateSectionStatus(copyBtn, "Copied to clipboard.");
+        window.setTimeout(() => {
+          tip.textContent = originalText;
+          delete wrap.dataset.copied;
+        }, 1400);
+      }
+      return;
+    }
+
+    // 3. Close X dismiss / restore
+    const closeBtn = target.closest("[data-demo-close]") as HTMLButtonElement | null;
+    if (closeBtn) {
+      const wrap = closeBtn.closest("[data-demo-close-wrap]");
+      const status = wrap?.querySelector("[data-demo-close-status]");
+      const restoreBtn = wrap?.querySelector("[data-demo-restore]") as HTMLButtonElement | null;
+      const isDark = closeBtn.classList.contains("btn-close-x-dark");
+      if (status) {
+        status.textContent = `${isDark ? "Dark" : "Light"} surface: Dismissed`;
+      }
+      closeBtn.hidden = true;
+      if (restoreBtn) {
+        restoreBtn.hidden = false;
+        restoreBtn.focus();
+      }
+      updateSectionStatus(closeBtn, `${isDark ? "Dark" : "Light"} close button dismissed.`);
+      return;
+    }
+
+    const restoreBtn = target.closest("[data-demo-restore]") as HTMLButtonElement | null;
+    if (restoreBtn) {
+      const wrap = restoreBtn.closest("[data-demo-close-wrap]");
+      const status = wrap?.querySelector("[data-demo-close-status]");
+      const closeTarget = wrap?.querySelector("[data-demo-close]") as HTMLButtonElement | null;
+      const isDark = closeTarget?.classList.contains("btn-close-x-dark");
+      if (status) {
+        status.textContent = `${isDark ? "Dark" : "Light"} surface: Open`;
+      }
+      restoreBtn.hidden = true;
+      if (closeTarget) {
+        closeTarget.hidden = false;
+        closeTarget.focus();
+      }
+      updateSectionStatus(restoreBtn, `${isDark ? "Dark" : "Light"} surface restored.`);
+      return;
+    }
+
+    // 4. General interactive announcement (CTA, social, app store, download)
+    const announceEl = target.closest("[data-demo-announce]") as HTMLElement | null;
+    if (announceEl && !(announceEl as HTMLButtonElement).disabled) {
+      updateSectionStatus(announceEl, announceEl.dataset.demoAnnounce || "Action triggered.");
+    }
+  });
 </script>

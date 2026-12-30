@@ -1,26 +1,135 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Breadcrumbs from "@/components/application/Breadcrumbs.astro";
+import Breadcrumbs, { type BreadcrumbItem } from "@/components/application/Breadcrumbs.astro";
+import BreadcrumbsDemo from "@/components/application/BreadcrumbsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "breadcrumbs")!;
-const trail = [
-  { label: "Home", href: "/", icon: "general/home-line" },
-  { label: "Settings", href: "#" },
-  { label: "Team", href: "#" },
-  { label: "Members", current: true },
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "breadcrumbs"
+)!;
+
+const trail: BreadcrumbItem[] = [
+  { label: "", href: "#home", icon: "general/home-line", ariaLabel: "Home" },
+  { label: "Settings", href: "#settings" },
+  { label: "...", ariaLabel: "More pages", asButton: true },
+  { label: "Team", current: true },
+];
+
+interface VariantRow {
+  label: string;
+  variant: "text" | "button";
+  separator: "chevron" | "slash";
+  defaultAriaLabel: string;
+  compactAriaLabel: string;
+}
+
+const variantRows: VariantRow[] = [
+  {
+    label: "Text · Chevron",
+    variant: "text",
+    separator: "chevron",
+    defaultAriaLabel: "Breadcrumb text chevron default",
+    compactAriaLabel: "Breadcrumb text chevron compact",
+  },
+  {
+    label: "Text · Slash",
+    variant: "text",
+    separator: "slash",
+    defaultAriaLabel: "Breadcrumb text slash default",
+    compactAriaLabel: "Breadcrumb text slash compact",
+  },
+  {
+    label: "Button · Chevron",
+    variant: "button",
+    separator: "chevron",
+    defaultAriaLabel: "Breadcrumb button chevron default",
+    compactAriaLabel: "Breadcrumb button chevron compact",
+  },
+  {
+    label: "Button · Slash",
+    variant: "button",
+    separator: "slash",
+    defaultAriaLabel: "Breadcrumb button slash default",
+    compactAriaLabel: "Breadcrumb button slash compact",
+  },
 ];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Ścieżki okruszków w stylach Text i Button z separatorami Chevron i Slash.">
-  <ComponentPreview title="Breadcrumb Variants">
-    <div class="space-y-6">
-      <Breadcrumbs items={trail} variant="text" separator="chevron" />
-      <Breadcrumbs items={trail} variant="button" separator="slash" />
-    </div>
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Breadcrumbs serve as an effective visual aid, indicating the location of the user within the website’s hierarchy, making them a great source of contextual information for landing pages. Also, breadcrumbs allow for easy navigation to higher-level pages."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#breadcrumbs-variants"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Breadcrumb variants
+      </a>
+      <a
+        href="#breadcrumbs-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Breadcrumb Variants Matrix -->
+    <section id="breadcrumbs-variants" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Breadcrumb variants</h2>
+        <p class="text-base text-neutral-600">
+          Two visual styles (<code>Text</code> and <code>Button</code>), two divider styles
+          (<code>Chevron</code> and <code>Slash</code>), and two spacing densities
+          (<code>Default</code> and <code>Compact</code>).
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-neutral-200 bg-white overflow-x-auto">
+        <div class="min-w-[720px] p-6 flex flex-col">
+          <div class="grid grid-cols-[140px_repeat(2,minmax(256px,1fr))] items-center gap-5 pb-3 border-b border-neutral-200">
+            <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Default spacing</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Compact spacing</div>
+          </div>
+
+          {variantRows.map((row) => (
+            <div class="grid grid-cols-[140px_repeat(2,minmax(256px,1fr))] items-center gap-5 py-4 border-b border-neutral-100 last:border-b-0">
+              <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+              <Breadcrumbs
+                items={trail}
+                variant={row.variant}
+                separator={row.separator}
+                density="default"
+                ariaLabel={row.defaultAriaLabel}
+              />
+              <Breadcrumbs
+                items={trail}
+                variant={row.variant}
+                separator={row.separator}
+                density="compact"
+                ariaLabel={row.compactAriaLabel}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Working Example -->
+    <section id="breadcrumbs-demo" class="w-full max-w-[1200px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Click any breadcrumb segment to switch the active page, or open the ellipsis dropdown for
+          intermediate levels.
+        </p>
+      </div>
+
+      <BreadcrumbsDemo client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>

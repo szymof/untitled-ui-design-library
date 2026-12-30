@@ -1,7 +1,9 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Button from "@/components/base/Button.astro";
+import CloseButton from "@/components/base/CloseButton.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import BackgroundPattern from "@/components/shared/BackgroundPattern.astro";
 import BackgroundOverlay from "@/components/shared/BackgroundOverlay.astro";
 import { NAV_GROUPS } from "@/data/navigation";
@@ -10,63 +12,664 @@ import { getPublicAssetList } from "@/utils/assets";
 const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "background-patterns")!;
 const fullWidthPatterns = getPublicAssetList("assets/background-patterns");
 const decorativePatterns = getPublicAssetList("assets/background-patterns-decorative");
-const overlays = ["default", "subtle", "heavy", "solid", "light"] as const;
+const totalPatterns = fullWidthPatterns.length + decorativePatterns.length;
+
+const fullWidthRows = [
+  { label: "Grid", slug: "grid", size: "sm", sizeLabel: "small" },
+  { label: "Grid", slug: "grid", size: "md", sizeLabel: "medium" },
+  { label: "Grid check", slug: "grid-check", size: "sm", sizeLabel: "small" },
+  { label: "Grid check", slug: "grid-check", size: "md", sizeLabel: "medium" },
+  { label: "Grid dot", slug: "grid-dot", size: "sm", sizeLabel: "small" },
+  { label: "Grid dot", slug: "grid-dot", size: "md", sizeLabel: "medium" },
+  { label: "Tech grid", slug: "tech-grid", size: "sm", sizeLabel: "small" },
+  { label: "Tech grid", slug: "tech-grid", size: "md", sizeLabel: "medium" },
+] as const;
+
+const decorativeRows = [
+  { label: "Circles", slug: "circles" },
+  { label: "Squares", slug: "squares" },
+  { label: "Grid", slug: "grid" },
+  { label: "Grid dot", slug: "grid-dot" },
+] as const;
+
+const decorativeSizes = [
+  { key: "sm", label: "Small (sm)", altSize: "small" },
+  { key: "md", label: "Medium (md)", altSize: "medium" },
+  { key: "lg", label: "Large (lg)", altSize: "large" },
+] as const;
+
+const patternPresets = [
+  {
+    label: "Full-width: Grid (sm)",
+    src: "/assets/background-patterns/grid-sm-desktop.svg",
+    mode: "cover",
+    active: true,
+  },
+  {
+    label: "Full-width: Grid check (md)",
+    src: "/assets/background-patterns/grid-check-md-desktop.svg",
+    mode: "cover",
+    active: false,
+  },
+  {
+    label: "Full-width: Grid dot (sm)",
+    src: "/assets/background-patterns/grid-dot-sm-desktop.svg",
+    mode: "cover",
+    active: false,
+  },
+  {
+    label: "Decorative: Circles (lg)",
+    src: "/assets/background-patterns-decorative/circles-lg.svg",
+    mode: "contain",
+    active: false,
+  },
+  {
+    label: "Decorative: Squares (lg)",
+    src: "/assets/background-patterns-decorative/squares-lg.svg",
+    mode: "contain",
+    active: false,
+  },
+] as const;
+
+const overlayVariants = [
+  {
+    variant: "default" as const,
+    className: "bg-overlay-default",
+    controlLabel: "Default (blur)",
+    footerLabel: "Default (blur)",
+    cssSpec: "neutral-950/70 · blur(8px)",
+    cardTitle: "Modal content",
+    cardDescription: "Primary focus remains crisp above the dimmed backdrop.",
+  },
+  {
+    variant: "subtle" as const,
+    className: "bg-overlay-subtle",
+    controlLabel: "Subtle (50%)",
+    footerLabel: "Subtle (50%)",
+    cssSpec: "neutral-950/50 · blur(4px)",
+    cardTitle: "Subtle dimmer",
+    cardDescription: "Lighter dimming for slideout menus and drawers.",
+  },
+  {
+    variant: "heavy" as const,
+    className: "bg-overlay-heavy",
+    controlLabel: "Heavy (80%)",
+    footerLabel: "Heavy (80%)",
+    cssSpec: "neutral-950/80 · blur(12px)",
+    cardTitle: "Heavy dimmer",
+    cardDescription: "High-contrast separation for critical confirmations.",
+  },
+  {
+    variant: "solid" as const,
+    className: "bg-overlay-solid",
+    controlLabel: "Solid",
+    footerLabel: "Solid (no blur)",
+    cssSpec: "neutral-950/70",
+    cardTitle: "Solid dimmer",
+    cardDescription: "Flat 70% dark overlay without backdrop blur.",
+  },
+  {
+    variant: "light" as const,
+    className: "bg-overlay-light",
+    controlLabel: "Light (blur)",
+    footerLabel: "Light (blur)",
+    cssSpec: "white/75 · blur(8px)",
+    cardTitle: "Light overlay",
+    cardDescription: "Frosted light dimmer for bright UI surfaces.",
+  },
+] as const;
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Shared Assets"
-  description="20 wzorów tła SVG (full-width i decorative) oraz 5 wariantów nakładki BackgroundOverlay."
-  tabs={item.tabs}
->
-  <div id="panel-background-patterns" role="tabpanel" aria-labelledby="tab-background-patterns" class="divide-y divide-neutral-200">
-    <ComponentPreview title={`Decorative Patterns (${decorativePatterns.length})`}>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {decorativePatterns.map((file) => {
-          const name = file.replace(/\.svg$/i, "");
-          return (
-            <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
-              <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50">
-                <BackgroundPattern name={name} decorative class="max-h-28 w-auto" />
-              </div>
-              <span class="body-xs font-medium text-neutral-700">{name}</span>
-            </div>
-          );
-        })}
-      </div>
-    </ComponentPreview>
+    title={item.label}
+    group="Shared Assets"
+    description={`Background grids and patterns add depth and realism without distracting from primary content. Includes ${totalPatterns} SVG patterns (${fullWidthPatterns.length} full-width and ${decorativePatterns.length} decorative) and ${overlayVariants.length} background overlay variants for dimming content behind modals and notifications.`}
+    tabs={item.tabs}
+    tablistLabel="Section tabs"
+  >
+    <!-- Tab 1: Background Patterns -->
+    <div
+      id="panel-background-patterns"
+      role="tabpanel"
+      aria-labelledby="tab-background-patterns"
+      class="flex flex-col gap-6"
+    >
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2 -mt-2">
+        <a
+          href="#full-width-patterns"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Full-width patterns
+        </a>
+        <a
+          href="#decorative-patterns"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Decorative patterns
+        </a>
+        <a
+          href="#working-example-patterns"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
 
-    <ComponentPreview title={`Full-Width Patterns (${fullWidthPatterns.length})`}>
-      <div class="grid gap-4 sm:grid-cols-2">
-        {fullWidthPatterns.map((file) => {
-          const name = file.replace(/\.svg$/i, "");
-          return (
-            <div class="flex flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
-              <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50">
-                <BackgroundPattern name={name} decorative={false} class="h-full w-full object-cover" />
-              </div>
-              <span class="body-xs font-medium text-neutral-700">{name}</span>
-            </div>
-          );
-        })}
-      </div>
-    </ComponentPreview>
-  </div>
+      <!-- 1. Full-width patterns -->
+      <section
+        id="full-width-patterns"
+        class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Full-width patterns</h2>
+          <span class="text-xs font-medium text-neutral-500">
+            4 types · 2 sizes (sm, md) · Desktop &amp; Mobile
+          </span>
+        </div>
 
-  <div id="panel-background-overlay" role="tabpanel" aria-labelledby="tab-background-overlay" hidden>
-    <ComponentPreview title="Background Overlay Variants">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {overlays.map((variant) => (
-          <div class="relative h-44 overflow-hidden rounded-xl border border-neutral-200">
-            <img src="/assets/misc-assets/light-desktop.png" alt="" class="h-full w-full object-cover" />
-            <BackgroundOverlay variant={variant} class="absolute inset-0 flex items-center justify-center">
-              <span class="badge badge-md badge-pill badge-gray">{variant}</span>
-            </BackgroundOverlay>
+        <div class="flex flex-col">
+          <div class="hidden md:grid md:grid-cols-[100px_48px_minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[112px_52px_minmax(0,1.5fr)_minmax(0,1fr)] items-center gap-5 lg:gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Type</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Desktop (1920×1440)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Mobile (960×960)</span>
           </div>
-        ))}
-      </div>
-    </ComponentPreview>
-  </div>
+
+          {fullWidthRows.map((row, idx) => (
+            <div
+              class:list={[
+                "grid grid-cols-1 gap-4 py-5 sm:py-6 md:grid-cols-[100px_48px_minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[112px_52px_minmax(0,1.5fr)_minmax(0,1fr)] md:items-center md:gap-5 lg:gap-6",
+                idx < fullWidthRows.length - 1 && "border-b border-neutral-100",
+              ]}
+            >
+              <div class="flex items-center justify-between gap-2 md:contents">
+                <span class="text-sm font-medium text-neutral-900 min-w-0">{row.label}</span>
+                <span class="text-xs font-mono text-neutral-500">{row.size}</span>
+              </div>
+
+              <div class="min-w-0 flex flex-col gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">
+                  Desktop (1920×1440)
+                </span>
+                <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden aspect-[4/3] max-h-80 w-full">
+                  <BackgroundPattern
+                    name={`${row.slug}-${row.size}-desktop`}
+                    decorative={false}
+                    alt={`${row.label} ${row.sizeLabel} desktop background pattern`}
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div class="min-w-0 flex flex-col gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">
+                  Mobile (960×960)
+                </span>
+                <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden aspect-square max-h-80 w-full">
+                  <BackgroundPattern
+                    name={`${row.slug}-${row.size}-mobile`}
+                    decorative={false}
+                    alt={`${row.label} ${row.sizeLabel} mobile background pattern`}
+                    class="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. Decorative patterns -->
+      <section
+        id="decorative-patterns"
+        class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Decorative patterns</h2>
+          <span class="text-xs font-medium text-neutral-500">4 types · 3 sizes (sm, md, lg)</span>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="hidden md:grid md:grid-cols-[112px_repeat(3,minmax(0,1fr))] items-center gap-5 lg:gap-6 pb-2 border-b border-neutral-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Type</span>
+            {decorativeSizes.map((size) => (
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{size.label}</span>
+            ))}
+          </div>
+
+          {decorativeRows.map((row, idx) => (
+            <div
+              class:list={[
+                "grid grid-cols-1 gap-4 py-5 sm:py-6 md:grid-cols-[112px_repeat(3,minmax(0,1fr))] md:items-center md:gap-5 lg:gap-6",
+                idx < decorativeRows.length - 1 && "border-b border-neutral-100",
+              ]}
+            >
+              <span class="text-sm font-medium text-neutral-900 min-w-0">{row.label}</span>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:contents">
+                {decorativeSizes.map((size) => (
+                  <div class="min-w-0 flex flex-col gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 md:hidden">
+                      {size.label}
+                    </span>
+                    <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden aspect-square max-h-72 w-full flex items-center justify-center">
+                      <BackgroundPattern
+                        name={`${row.slug}-${size.key}`}
+                        decorative
+                        alt={`${row.label} ${size.altSize} decorative pattern`}
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. Working example (Patterns) -->
+      <section
+        id="working-example-patterns"
+        class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+        data-demo-bg-scope
+      >
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+            <p class="text-sm text-neutral-500">
+              Select a pattern to preview how it sits subtly behind primary hero content.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Pattern presets">
+            {patternPresets.map((preset) => (
+              <Button
+                type="button"
+                variant={preset.active ? "primary" : "secondary"}
+                size="sm"
+                class="whitespace-nowrap"
+                aria-pressed={preset.active ? "true" : "false"}
+                data-demo-bg-src={preset.src}
+                data-demo-bg-mode={preset.mode}
+              >
+                {preset.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative rounded-xl border border-neutral-200 bg-white overflow-hidden min-h-[480px] flex items-center justify-center px-6 py-16 sm:px-8 sm:py-24">
+          <BackgroundPattern
+            name="grid-sm-desktop"
+            decorative={false}
+            loading="eager"
+            class="absolute inset-0 w-full h-full object-cover"
+            data-demo-bg-img
+          />
+          <div class="relative z-10 w-full max-w-(--container-paragraph) mx-auto flex flex-col items-center text-center gap-6">
+            <div class="banner-icon-modern" aria-hidden="true">
+              <Icon name="general/activity" size="md" />
+            </div>
+            <div class="flex flex-col gap-3">
+              <h3 class="text-display-md sm:text-display-lg font-semibold text-neutral-900">
+                Beautiful analytics to grow smarter
+              </h3>
+              <p class="text-lg sm:text-xl text-neutral-600 leading-7 sm:leading-8">
+                Powerful, self-serve product and growth analytics to help you convert, engage, and retain more users.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <Button type="button" variant="secondary" size="md" class="whitespace-nowrap">
+                Demo
+              </Button>
+              <Button type="button" variant="primary" size="md" class="whitespace-nowrap">
+                Sign up
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 2: Background Overlay -->
+    <div
+      id="panel-background-overlay"
+      role="tabpanel"
+      aria-labelledby="tab-background-overlay"
+      class="flex flex-col gap-6"
+      hidden
+    >
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2 -mt-2">
+        <a
+          href="#overlay-variants"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Overlay variants
+        </a>
+        <a
+          href="#working-example-overlay"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      <!-- 1. Overlay variants -->
+      <section
+        id="overlay-variants"
+        class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Overlay variants</h2>
+          <span class="text-xs font-medium text-neutral-500">5 variants · Dim &amp; Backdrop blur</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {overlayVariants.map((itemVariant) => (
+            <div class="flex flex-col gap-3 min-w-0">
+              <div class="relative h-72 rounded-xl border border-neutral-200 overflow-hidden bg-neutral-100">
+                <img
+                  src="/assets/effect-styles/blurs/blurs_background.png"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+                <BackgroundOverlay variant={itemVariant.variant} class="p-6">
+                  <div class="w-full max-w-[28rem] rounded-xl bg-white p-5 sm:p-6 shadow-xl border border-neutral-200 flex flex-col gap-2">
+                    <p class="text-base font-semibold text-neutral-900">{itemVariant.cardTitle}</p>
+                    <p class="text-sm text-neutral-600 leading-5">{itemVariant.cardDescription}</p>
+                  </div>
+                </BackgroundOverlay>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <span class="text-sm font-medium text-neutral-900">{itemVariant.footerLabel}</span>
+                <span class="text-xs font-mono text-neutral-500">{itemVariant.cssSpec}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. Working example (Overlay) -->
+      <section
+        id="working-example-overlay"
+        class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 scroll-mt-6"
+        data-demo-overlay-scope
+      >
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+            <p class="text-sm text-neutral-500">
+              Choose an overlay style and click “Open modal” to test dimming and focus isolation.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Overlay style">
+            {overlayVariants.map((itemVariant, index) => (
+              <Button
+                type="button"
+                variant={index === 0 ? "primary" : "secondary"}
+                size="sm"
+                class="whitespace-nowrap"
+                aria-pressed={index === 0 ? "true" : "false"}
+                data-demo-overlay-variant={itemVariant.className}
+              >
+                {itemVariant.controlLabel}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative rounded-xl border border-neutral-200 bg-neutral-50 overflow-hidden min-h-[380px] p-5 sm:p-8 flex flex-col justify-between gap-6">
+          <!-- Underlying mock UI -->
+          <div class="flex flex-col justify-between gap-6 flex-1" data-demo-overlay-background>
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-neutral-200">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <Icon name="general/activity" size="md" />
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold text-neutral-900">Project settings</p>
+                  <p class="text-xs text-neutral-500">Manage workspace access and billing preferences</p>
+                </div>
+              </div>
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                class="whitespace-nowrap"
+                data-demo-overlay-open
+              >
+                Open modal
+              </Button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 py-4">
+              <div class="p-4 rounded-lg bg-white border border-neutral-200 flex flex-col gap-1">
+                <span class="text-xs font-medium text-neutral-500">Active members</span>
+                <span class="text-2xl font-semibold text-neutral-900">24</span>
+              </div>
+              <div class="p-4 rounded-lg bg-white border border-neutral-200 flex flex-col gap-1">
+                <span class="text-xs font-medium text-neutral-500">Monthly usage</span>
+                <span class="text-2xl font-semibold text-neutral-900">82%</span>
+              </div>
+              <div class="p-4 rounded-lg bg-white border border-neutral-200 flex flex-col gap-1">
+                <span class="text-xs font-medium text-neutral-500">Plan</span>
+                <span class="text-2xl font-semibold text-neutral-900">Enterprise</span>
+              </div>
+            </div>
+          </div>
+
+          <p
+            role="status"
+            aria-live="polite"
+            class="text-xs text-neutral-500"
+            data-demo-overlay-status
+          >
+            Modal is closed. Underlying controls are interactive.
+          </p>
+
+          <!-- Interactive overlay + modal -->
+          <BackgroundOverlay
+            variant="default"
+            class="z-20 p-4 sm:p-6 hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="demo-overlay-title"
+            data-demo-overlay-backdrop
+          >
+            <div
+              class="w-full max-w-(--container-paragraph) rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-neutral-200 flex flex-col gap-6"
+              data-demo-overlay-dialog
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <h3 id="demo-overlay-title" class="text-xl font-semibold text-neutral-900">
+                    Publish changes
+                  </h3>
+                  <p class="text-sm sm:text-base text-neutral-600 leading-6">
+                    Background interactions are disabled while this modal is open. Click outside or Cancel to close.
+                  </p>
+                </div>
+                <CloseButton
+                  size="sm"
+                  label="Close modal"
+                  class="size-9 shrink-0"
+                  data-demo-overlay-close
+                />
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  class="whitespace-nowrap"
+                  data-demo-overlay-close
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  class="whitespace-nowrap"
+                  data-demo-overlay-confirm
+                >
+                  Confirm
+                </Button>
+              </div>
+            </div>
+          </BackgroundOverlay>
+        </div>
+      </section>
+    </div>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  // Working example: Background patterns switcher
+  document.querySelectorAll<HTMLElement>("[data-demo-bg-scope]").forEach((scope) => {
+    const img = scope.querySelector<HTMLImageElement>("[data-demo-bg-img]");
+    const buttons = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-demo-bg-src]"));
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (img) {
+          img.setAttribute("src", button.dataset.demoBgSrc ?? "");
+          const isContain = button.dataset.demoBgMode === "contain";
+          img.classList.toggle("object-contain", isContain);
+          img.classList.toggle("object-cover", !isContain);
+        }
+
+        buttons.forEach((btn) => {
+          const isActive = btn === button;
+          btn.classList.toggle("btn-primary", isActive);
+          btn.classList.toggle("btn-secondary", !isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+      });
+    });
+  });
+
+  // Working example: Background overlay & accessible modal
+  const OVERLAY_CLASSES = [
+    "bg-overlay-default",
+    "bg-overlay-subtle",
+    "bg-overlay-heavy",
+    "bg-overlay-solid",
+    "bg-overlay-light",
+  ];
+
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  document.querySelectorAll<HTMLElement>("[data-demo-overlay-scope]").forEach((scope) => {
+    const backdrop = scope.querySelector<HTMLElement>("[data-demo-overlay-backdrop]");
+    const dialog = scope.querySelector<HTMLElement>("[data-demo-overlay-dialog]");
+    const background = scope.querySelector<HTMLElement>("[data-demo-overlay-background]");
+    const status = scope.querySelector<HTMLElement>("[data-demo-overlay-status]");
+    const openBtn = scope.querySelector<HTMLButtonElement>("[data-demo-overlay-open]");
+    const confirmBtn = scope.querySelector<HTMLButtonElement>("[data-demo-overlay-confirm]");
+    const closeButtons = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-demo-overlay-close]"));
+    const variantButtons = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-demo-overlay-variant]"));
+
+    if (!backdrop || !dialog) return;
+
+    let lastTrigger: HTMLElement | null = null;
+
+    const isOpen = () => !backdrop.classList.contains("hidden");
+
+    const setStatus = (message: string) => {
+      if (status) status.textContent = message;
+    };
+
+    const getFocusableElements = () =>
+      Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+        (el) => el.offsetParent !== null
+      );
+
+    const openModal = (trigger: HTMLElement | null) => {
+      lastTrigger = trigger;
+      backdrop.classList.remove("hidden");
+      background?.setAttribute("inert", "");
+      setStatus("Modal is open. Background interactions are disabled.");
+      const focusables = getFocusableElements();
+      (focusables[0] ?? dialog).focus();
+    };
+
+    const closeModal = (message: string) => {
+      backdrop.classList.add("hidden");
+      background?.removeAttribute("inert");
+      setStatus(message);
+      const returnTarget = lastTrigger;
+      lastTrigger = null;
+      returnTarget?.focus();
+    };
+
+    variantButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const variantClass = button.dataset.demoOverlayVariant;
+        if (variantClass) {
+          backdrop.classList.remove(...OVERLAY_CLASSES);
+          backdrop.classList.add(variantClass);
+        }
+
+        variantButtons.forEach((btn) => {
+          const isActive = btn === button;
+          btn.classList.toggle("btn-primary", isActive);
+          btn.classList.toggle("btn-secondary", !isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        openModal(button);
+      });
+    });
+
+    openBtn?.addEventListener("click", () => openModal(openBtn));
+
+    confirmBtn?.addEventListener("click", () => {
+      closeModal("Changes published. Modal closed.");
+    });
+
+    closeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        closeModal("Modal is closed. Underlying controls are interactive.");
+      });
+    });
+
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) {
+        closeModal("Modal is closed. Underlying controls are interactive.");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen()) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal("Modal is closed. Underlying controls are interactive.");
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusables = getFocusableElements();
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey && (active === first || !dialog.contains(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  });
+</script>

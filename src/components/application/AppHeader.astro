@@ -1,69 +1,286 @@
 ---
-import Logo from "@/components/foundations/Logo.astro";
 import Button from "@/components/base/Button.astro";
-import Input from "@/components/base/Input.astro";
-import Dropdown from "@/components/base/Dropdown.vue";
+import Badge from "@/components/base/Badge.astro";
+import Avatar from "@/components/base/Avatar.astro";
+import Icon from "@/components/foundations/Icon.astro";
+
+export interface NavItem {
+  label: string;
+  href: string;
+  active?: boolean;
+}
 
 export interface Props {
-  navItems?: { label: string; href: string; active?: boolean }[];
+  variant?: "simple" | "subnav" | "mobile-closed" | "mobile-drawer";
+  navItems?: NavItem[];
+  subNavItems?: NavItem[];
   showSearch?: boolean;
+  avatarSrc?: string;
+  ariaLabel?: string;
   class?: string;
 }
 
 const {
+  variant = "simple",
   navItems = [
-    { label: "Home", href: "#" },
-    { label: "Dashboard", href: "#", active: true },
-    { label: "Projects", href: "#" },
-    { label: "Tasks", href: "#" },
-    { label: "Reporting", href: "#" },
+    { label: "Home", href: "#home" },
+    { label: "Dashboard", href: "#dashboard", active: true },
+    { label: "Projects", href: "#projects" },
+    { label: "Tasks", href: "#tasks" },
+    { label: "Reporting", href: "#reporting" },
+    { label: "Users", href: "#users" },
+  ],
+  subNavItems = [
+    { label: "Overview", href: "#overview", active: true },
+    { label: "Notifications", href: "#notifications" },
+    { label: "Analytics", href: "#analytics" },
+    { label: "Saved reports", href: "#saved-reports" },
+    { label: "Scheduled reports", href: "#scheduled-reports" },
+    { label: "User reports", href: "#user-reports" },
   ],
   showSearch = true,
+  avatarSrc = "/assets/avatars-users/Image.jpg",
+  ariaLabel,
   class: className = "",
 } = Astro.props;
+
+const drawerLinks = [
+  { label: "Home", href: "#home", icon: "general/home-line", active: false },
+  { label: "Dashboard", href: "#dashboard", icon: "charts/charts-01", active: true },
+  { label: "Projects", href: "#projects", icon: "files/files-01", active: false },
+  { label: "Tasks", href: "#tasks", icon: "general/check-square", active: false, badge: "8" },
+  { label: "Reporting", href: "#reporting", icon: "charts/charts-03", active: false },
+  { label: "Users", href: "#users", icon: "users/users-01", active: false },
+];
+
+const primaryLabel = ariaLabel ?? (variant === "subnav" ? "Primary header navigation with sub-navigation" : "Primary header navigation");
+const secondaryLabel = ariaLabel ? `${ariaLabel} sub-navigation` : "Secondary sub-navigation";
+const drawerLabel = ariaLabel ?? "Mobile navigation drawer";
 ---
 
-<header class:list={["border-b border-neutral-200 bg-white px-8", className]}>
-  <div class="flex h-18 flex-wrap items-center justify-between gap-4">
-    <div class="flex items-center gap-6">
-      <Button variant="utility" size="sm" iconOnly leadingIcon="general/menu-01" ariaLabel="Otwórz menu" class="md:hidden" />
-      <Logo name="company-01" class="h-8 w-auto" />
-      <nav aria-label="Nawigacja główna" class="hidden md:flex items-center gap-1">
-        {navItems.map((nav) => (
-          <a
-            href={nav.href}
-            aria-current={nav.active ? "page" : undefined}
-            class:list={[
-              "nav-item nav-item-header",
-              nav.active && "is-active",
-            ]}
-          >
-            {nav.label}
-          </a>
-        ))}
-      </nav>
-    </div>
-
-    <div class="flex items-center gap-2">
-      {showSearch && (
-        <Button variant="utility" size="sm" iconOnly leadingIcon="general/search-lg" ariaLabel="Szukaj" />
-      )}
-      <Button variant="utility" size="sm" iconOnly leadingIcon="general/settings-01" ariaLabel="Ustawienia" />
-      <Button variant="utility" size="sm" iconOnly leadingIcon="alerts-feedback/alerts-feedback-07" ariaLabel="Powiadomienia" />
-      <Dropdown
-        client:load
-        triggerVariant="avatar"
-        triggerLabel="Konto użytkownika"
-        avatarSrc="/assets/avatars-users/Image-1.jpg"
-        headerName="Olivia Rhye"
-        headerEmail="olivia@untitledui.com"
-        align="right"
-        items={[
-          { id: "profile", label: "View profile", icon: "users/users-08" },
-          { id: "settings", label: "Settings", icon: "general/settings-01" },
-          { id: "logout", label: "Log out", icon: "general/log-out-01", dividerBefore: true },
-        ]}
+{variant === "mobile-closed" && (
+  <div class:list={["w-full rounded-xl border border-neutral-200 bg-white overflow-hidden shadow-xs", className]}>
+    <div class="flex h-16 items-center justify-between border-b border-neutral-200 px-4">
+      <a href="#home" class="inline-flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:focus-ring rounded-md">
+        <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#7F56D9" />
+          <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+          <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+        </svg>
+        <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+      </a>
+      <Button
+        variant="tertiary"
+        size="sm"
+        iconOnly
+        leadingIcon="general/menu-01"
+        ariaLabel="Open navigation menu"
+        class="text-neutral-700"
       />
     </div>
+    <div class="h-44 bg-neutral-50/40" aria-hidden="true"></div>
   </div>
-</header>
+)}
+
+{variant === "mobile-drawer" && (
+  <div class:list={["w-full rounded-xl border border-neutral-200 overflow-hidden shadow-sm bg-neutral-900/70 flex justify-between", className]}>
+    <aside aria-label={drawerLabel} class="w-full max-w-[304px] bg-white flex flex-col justify-between p-4 gap-6 border-r border-neutral-200">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 px-1">
+          <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7F56D9" />
+            <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+            <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+          </svg>
+          <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+        </div>
+
+        <div class="input-control input-sm px-3 gap-2">
+          <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+          <input
+            type="search"
+            class="input-native text-sm"
+            placeholder="Search"
+            aria-label="Search mobile navigation"
+          />
+        </div>
+
+        <nav aria-label={`${drawerLabel} links`} class="flex flex-col gap-1">
+          {drawerLinks.map((item) => (
+            <a
+              href={item.href}
+              aria-current={item.active ? "page" : undefined}
+              class:list={[
+                "px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold transition focus-visible:outline-none focus-visible:focus-ring",
+                item.active
+                  ? "bg-neutral-50 text-neutral-900"
+                  : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+              ]}
+            >
+              <span class="flex items-center gap-3">
+                <Icon name={item.icon} size="md" class={item.active ? "text-neutral-700" : "text-neutral-500"} />
+                <span>{item.label}</span>
+              </span>
+              {item.badge && <Badge variant="pill" color="gray" size="sm">{item.badge}</Badge>}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <a href="#settings" class="px-3 py-2 rounded-md flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+            <Icon name="general/settings-01" size="md" class="text-neutral-500" />
+            <span>Settings</span>
+          </a>
+          <a href="#support" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+            <span class="flex items-center gap-3">
+              <Icon name="general/life-buoy-01" size="md" class="text-neutral-500" />
+              <span>Support</span>
+            </span>
+            <Badge variant="pill" color="gray" size="sm" class="badge-modern">
+              <span class="badge-dot !bg-success-500" aria-hidden="true"></span>
+              Online
+            </Badge>
+          </a>
+          <a href="#browser" class="px-3 py-2 rounded-md flex items-center justify-between text-sm font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">
+            <span class="flex items-center gap-3">
+              <Icon name="general/zap" size="md" class="text-neutral-500" />
+              <span>Open in browser</span>
+            </span>
+            <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="p-3 rounded-xl border border-neutral-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" status="online" class="shrink-0" />
+            <div class="flex flex-col min-w-0">
+              <span class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</span>
+              <span class="text-xs text-neutral-500 truncate">olivia@untitledui.com</span>
+            </div>
+          </div>
+          <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7 13 3 3 3-3M7 7l3-3 3 3" />
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <div class="p-3 shrink-0">
+      <button type="button" class="btn-close-x btn-close-x-sm text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:focus-ring" aria-label="Close navigation menu">
+        <Icon name="general/x-close" size="md" />
+      </button>
+    </div>
+  </div>
+)}
+
+{(variant === "simple" || variant === "subnav") && (
+  <div class:list={["w-full rounded-xl border border-neutral-200 bg-white overflow-hidden shadow-xs", className]}>
+    <nav aria-label={primaryLabel} class="h-18 border-b border-neutral-200 px-4 lg:px-5 flex items-center justify-between gap-3 overflow-x-auto max-w-full">
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="#home" class="inline-flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:focus-ring rounded-md">
+          <svg class="size-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7F56D9" />
+            <circle cx="16" cy="16" r="7" fill="#FFFFFF" fill-opacity="0.9" />
+            <path d="M4 16h24v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-8Z" fill="#FFFFFF" fill-opacity="0.22" />
+          </svg>
+          <span class="text-base font-semibold text-neutral-900 whitespace-nowrap">Untitled UI</span>
+        </a>
+
+        <div class="flex items-center gap-0.5 shrink-0">
+          {navItems.map((nav) => (
+            <a
+              href={nav.href}
+              aria-current={nav.active ? "page" : undefined}
+              class:list={[
+                "px-2.5 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition focus-visible:outline-none focus-visible:focus-ring",
+                nav.active
+                  ? "bg-neutral-50 text-neutral-900"
+                  : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+              ]}
+            >
+              {nav.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        {variant === "simple" ? (
+          <>
+            {showSearch && (
+              <Button variant="tertiary" size="sm" iconOnly leadingIcon="general/search-lg" ariaLabel="Search" class="text-neutral-500" />
+            )}
+            <Button variant="tertiary" size="sm" iconOnly leadingIcon="general/settings-01" ariaLabel="Settings" class="text-neutral-500" />
+            <Button variant="tertiary" size="sm" iconOnly ariaLabel="Notifications" class="text-neutral-500">
+              <svg class="size-5 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </Button>
+            <button type="button" class="btn btn-sm btn-secondary ml-1 whitespace-nowrap">
+              <span>Account</span>
+              <svg class="size-4 text-neutral-500 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
+            </button>
+          </>
+        ) : (
+          <>
+            <a href="#upgrade" class="btn btn-sm btn-secondary whitespace-nowrap">
+              <Icon name="general/zap" size="sm" class="text-neutral-500" />
+              <span>Upgrade now</span>
+            </a>
+            <Button variant="tertiary" size="sm" iconOnly leadingIcon="general/settings-01" ariaLabel="Settings" class="text-neutral-500" />
+            <Button variant="tertiary" size="sm" iconOnly ariaLabel="Notifications" class="text-neutral-500">
+              <svg class="size-5 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </Button>
+            <Avatar src={avatarSrc} alt="Olivia Rhye" size="md" class="ml-1 shrink-0" />
+          </>
+        )}
+      </div>
+    </nav>
+
+    {variant === "subnav" && (
+      <nav aria-label={secondaryLabel} class="h-14 border-b border-neutral-200 px-4 lg:px-5 flex items-center justify-between gap-3 overflow-x-auto max-w-full">
+        <div class="flex items-center gap-0.5 shrink-0">
+          {subNavItems.map((sub) => (
+            <a
+              href={sub.href}
+              aria-current={sub.active ? "page" : undefined}
+              class:list={[
+                "px-2.5 py-1.5 rounded-md text-sm font-semibold whitespace-nowrap transition focus-visible:outline-none focus-visible:focus-ring",
+                sub.active
+                  ? "bg-neutral-50 text-neutral-900"
+                  : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900",
+              ]}
+            >
+              {sub.label}
+            </a>
+          ))}
+        </div>
+
+        <div class="input-control input-sm px-2.5 gap-1.5 w-44 shrink-0">
+          <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+          <input
+            type="search"
+            class="input-native text-sm"
+            placeholder="Search"
+            aria-label="Search sub-navigation"
+          />
+          <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 bg-neutral-50 border border-neutral-200 rounded shrink-0">⌘K</kbd>
+        </div>
+      </nav>
+    )}
+
+    <div class:list={[variant === "subnav" ? "h-36" : "h-44", "bg-neutral-50/40 flex items-center justify-center text-xs text-neutral-400"]}>
+      Page content area
+    </div>
+  </div>
+)}

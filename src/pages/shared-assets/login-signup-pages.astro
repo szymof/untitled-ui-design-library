@@ -6,7 +6,7 @@ import Button from "@/components/base/Button.astro";
 import SocialButton from "@/components/base/SocialButton.astro";
 import Checkbox from "@/components/base/Checkbox.astro";
 import OtpInput from "@/components/base/OtpInput.vue";
-import Logo from "@/components/foundations/Logo.astro";
+import Icon from "@/components/foundations/Icon.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) => i.id === "login-signup-pages")!;
@@ -14,72 +14,1180 @@ const item = NAV_GROUPS.find((g) => g.id === "shared-assets")!.items.find((i) =>
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Shared Assets"
-  description="Szablony stron uwierzytelniania złożone z Input, Button, SocialButton, Checkbox, OtpInput i Logo."
-  tabs={item.tabs}
->
-  <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
-    <div class="mx-auto max-w-sm space-y-6 py-4">
-      <div class="text-center space-y-2">
-        <Logo name="company-01" class="mx-auto h-9 w-auto" />
-        <h2 class="heading-xs text-neutral-900">Log in to your account</h2>
-        <p class="body-sm text-neutral-600">Welcome back! Please enter your details.</p>
-      </div>
-      <form class="space-y-4" onsubmit="event.preventDefault()">
-        <Input label="Email" type="email" placeholder="Enter your email" required />
-        <Input label="Password" type="password" placeholder="••••••••" required />
-        <div class="flex items-center justify-between">
-          <Checkbox size="sm" label="Remember for 30 days" />
-          <Button variant="link-color" size="sm">Forgot password</Button>
+    title={item.label}
+    group="Shared Assets"
+    description="Authentication page templates composed with Input, Button, SocialButton, Checkbox, and OtpInput."
+    tabs={item.tabs}
+    tablistLabel="Section tabs"
+  >
+    <!-- ======================================================================
+         TAB 1: LOG IN
+         ====================================================================== -->
+    <div id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="space-y-8">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#login-simple" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Simple</a>
+        <a href="#login-social" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Social &amp; passwordless</a>
+        <a href="#login-split" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Split screen</a>
+        <a href="#login-working" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+
+      <!-- 1. Simple log in (3 variants) -->
+      <section id="login-simple" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Simple log in</h2>
+        <div class="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-[1fr_1fr_360px] gap-6 items-start">
+          <!-- Variant A: Minimal -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-5 rounded-full bg-white/90"></div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                  <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-5">
+                <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <Input label="Password" type="password" value="••••••••" ariaLabel="Password" readonly tabindex={-1} />
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <Checkbox size="sm" label="Remember for 30 days" />
+                  <a href="?tab=forgot-password" data-switch-tab="forgot-password" class="btn-link-color text-sm font-semibold hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Forgot password</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Button variant="primary" size="md" class="w-full">Sign in</Button>
+                  <SocialButton provider="google" theme="outline" label="Sign in with Google" class="w-full" />
+                </div>
+              </div>
+              <p class="text-center text-sm text-neutral-600">
+                Don’t have an account?{" "}
+                <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Variant B: Segmented Sign up / Log in tabs -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-5 rounded-full bg-white/90"></div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                  <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+                </div>
+                <div class="w-full p-1 rounded-xl bg-neutral-50 border border-neutral-200 grid grid-cols-2 gap-1">
+                  <a href="?tab=signup" data-switch-tab="signup" class="py-2 rounded-lg text-sm font-semibold text-neutral-500 hover:text-neutral-900 text-center transition">Sign up</a>
+                  <span class="py-2 rounded-lg bg-white shadow-xs text-sm font-semibold text-neutral-900 text-center">Log in</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-5">
+                <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <Input label="Password" type="password" value="••••••••" ariaLabel="Password" readonly tabindex={-1} />
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <Checkbox size="sm" label="Remember for 30 days" />
+                  <a href="?tab=forgot-password" data-switch-tab="forgot-password" class="btn-link-color text-sm font-semibold hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Forgot password</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Button variant="primary" size="md" class="w-full">Sign in</Button>
+                  <SocialButton provider="google" theme="outline" label="Sign in with Google" class="w-full" />
+                </div>
+              </div>
+              <p class="text-center text-sm text-neutral-600">
+                Don’t have an account?{" "}
+                <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Variant C: Mobile preview (400px max) -->
+          <div class="w-full max-w-[400px] mx-auto 2xl:mx-0 xl:col-span-2 2xl:col-span-1 rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-6">
+            <div class="flex flex-col items-center text-center gap-4">
+              <div class="size-10 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-4 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-display-xs font-semibold text-neutral-900">Log in to your account</h3>
+                <p class="text-sm text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4">
+              <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+              <Input label="Password" type="password" value="••••••••" ariaLabel="Password" readonly tabindex={-1} />
+              <Button variant="primary" size="md" class="w-full">Sign in</Button>
+              <SocialButton provider="google" theme="outline" label="Sign in with Google" class="w-full" />
+            </div>
+            <p class="text-center text-sm text-neutral-600">
+              Don’t have an account?{" "}
+              <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+            </p>
+          </div>
         </div>
-        <Button type="submit" variant="primary" size="lg" class="w-full">Sign in</Button>
-        <SocialButton provider="google" theme="outline" class="w-full" />
-      </form>
-    </div>
-  </div>
+      </section>
 
-  <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
-    <div class="mx-auto max-w-sm space-y-6 py-4">
-      <div class="text-center space-y-2">
-        <Logo name="company-01" class="mx-auto h-9 w-auto" />
-        <h2 class="heading-xs text-neutral-900">Create an account</h2>
-        <p class="body-sm text-neutral-600">Start your 30-day free trial.</p>
-      </div>
-      <form class="space-y-4" onsubmit="event.preventDefault()">
-        <Input label="Name" placeholder="Enter your name" required />
-        <Input label="Email" type="email" placeholder="Enter your email" required />
-        <Input label="Password" type="password" placeholder="Create a password" hint="Must be at least 8 characters." required />
-        <Button type="submit" variant="primary" size="lg" class="w-full">Get started</Button>
-        <SocialButton provider="google" theme="outline" class="w-full" />
-      </form>
-    </div>
-  </div>
+      <!-- 2. Social & passwordless log in (2 variants) -->
+      <section id="login-social" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Social &amp; passwordless log in</h2>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+          <!-- Variant A: Email + 3 socials -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-5 rounded-full bg-white/90"></div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                  <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <Button variant="primary" size="md" class="w-full">Continue with email</Button>
+                <div class="flex items-center gap-3 py-1" aria-hidden="true">
+                  <div class="h-px flex-1 bg-neutral-200"></div>
+                  <span class="text-xs font-medium text-neutral-500">OR</span>
+                  <div class="h-px flex-1 bg-neutral-200"></div>
+                </div>
+                <SocialButton provider="google" theme="outline" label="Continue with Google" class="w-full" />
+                <SocialButton provider="facebook" theme="outline" label="Continue with Facebook" class="w-full" />
+                <SocialButton provider="apple" theme="outline" label="Continue with Apple" class="w-full" />
+              </div>
+              <p class="text-center text-sm text-neutral-600">
+                Don’t have an account?{" "}
+                <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+              </p>
+            </div>
+          </div>
 
-  <div id="panel-forgot-password" role="tabpanel" aria-labelledby="tab-forgot-password" hidden>
-    <div class="mx-auto max-w-sm space-y-6 py-4 text-center">
-      <div class="space-y-2">
-        <h2 class="heading-xs text-neutral-900">Forgot password?</h2>
-        <p class="body-sm text-neutral-600">No worries, we’ll send you reset instructions.</p>
-      </div>
-      <form class="space-y-4 text-left" onsubmit="event.preventDefault()">
-        <Input label="Email" type="email" placeholder="Enter your email" required />
-        <Button type="submit" variant="primary" size="lg" class="w-full">Reset password</Button>
-      </form>
-    </div>
-  </div>
+          <!-- Variant B: Google + OR + Email + SAML SSO -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-5 rounded-full bg-white/90"></div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Log in to your account</h3>
+                  <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <SocialButton provider="google" theme="outline" label="Continue with Google" class="w-full" />
+                <div class="flex items-center gap-3 py-1" aria-hidden="true">
+                  <div class="h-px flex-1 bg-neutral-200"></div>
+                  <span class="text-xs font-medium text-neutral-500">OR</span>
+                  <div class="h-px flex-1 bg-neutral-200"></div>
+                </div>
+                <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <Button variant="primary" size="md" class="w-full">Continue with email</Button>
+                <Button variant="secondary" size="md" class="w-full">Continue with SAML SSO</Button>
+              </div>
+              <p class="text-center text-sm text-neutral-600">
+                Don’t have an account?{" "}
+                <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <div id="panel-email-verification" role="tabpanel" aria-labelledby="tab-email-verification" hidden>
-    <div class="mx-auto max-w-sm flex flex-col gap-6 py-4 text-center">
-      <div class="space-y-2">
-        <h2 class="heading-xs text-neutral-900">Check your email</h2>
-        <p class="body-sm text-neutral-600">We sent a verification code to olivia@untitledui.com.</p>
-      </div>
-      <div class="flex justify-center">
-        <OtpInput client:load length={4} size="md" label="Wpisz kod z wiadomości e-mail" />
-      </div>
-      <Button variant="primary" size="lg" class="w-full">Verify email</Button>
+      <!-- 3. Split screen log in (2 variants) -->
+      <section id="login-split" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Split screen log in</h2>
+        <div class="grid grid-cols-1 gap-6 items-stretch">
+          <!-- Split Quote: Pippa Wilkinson -->
+          <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[560px]">
+            <div class="p-6 sm:p-8 flex flex-col justify-between gap-8">
+              <div class="flex items-center gap-2.5">
+                <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-3.5 rounded-full bg-white/90"></div>
+                </div>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </div>
+              <div class="w-full max-w-[22.5rem] mx-auto flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Log in</h3>
+                  <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                  <Input label="Password" type="password" value="••••••••" ariaLabel="Password" readonly tabindex={-1} />
+                  <Button variant="primary" size="md" class="w-full">Sign in</Button>
+                  <SocialButton provider="google" theme="outline" label="Sign in with Google" class="w-full" />
+                </div>
+                <p class="text-center text-sm text-neutral-600">
+                  Don’t have an account?{" "}
+                  <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+                </p>
+              </div>
+              <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+            </div>
+            <div class="bg-neutral-50 p-6 sm:p-10 flex flex-col items-center justify-center text-center gap-6 border-t md:border-t-0 md:border-l border-neutral-200">
+              <p class="max-w-md text-xl font-medium text-neutral-900 leading-8">“We’ve been using Untitled to kickstart every new project and can’t imagine working without it.”</p>
+              <div class="flex flex-col items-center gap-2">
+                <img src="/assets/avatars-users/Image-1.jpg" alt="Pippa Wilkinson" class="size-14 rounded-full object-cover border border-neutral-200" loading="lazy" />
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">Pippa Wilkinson</p>
+                  <p class="text-xs text-neutral-600">Head of Design, Layers</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split Photo Testimonial: Amélie Laurent -->
+          <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[560px]">
+            <div class="p-6 sm:p-8 flex flex-col justify-between gap-8">
+              <div class="flex items-center gap-2.5">
+                <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-3.5 rounded-full bg-white/90"></div>
+                </div>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </div>
+              <div class="w-full max-w-[22.5rem] mx-auto flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Welcome back</h3>
+                  <p class="text-md text-neutral-600">Welcome back! Please enter your details.</p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                  <Input label="Password" type="password" value="••••••••" ariaLabel="Password" readonly tabindex={-1} />
+                  <Button variant="primary" size="md" class="w-full">Sign in</Button>
+                  <SocialButton provider="google" theme="outline" label="Sign in with Google" class="w-full" />
+                </div>
+                <p class="text-center text-sm text-neutral-600">
+                  Don’t have an account?{" "}
+                  <a href="?tab=signup" data-switch-tab="signup" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Sign up</a>
+                </p>
+              </div>
+              <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+            </div>
+            <div class="relative overflow-hidden min-h-[340px] md:min-h-0">
+              <img src="/assets/avatars-users/Image-3.jpg" alt="Amélie Laurent testimonial" class="w-full h-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 p-5 sm:p-6 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white flex flex-col gap-3">
+                <p class="text-md sm:text-lg font-medium leading-6">“We’ve been using Untitled to kick start every new project and can’t imagine working without it.”</p>
+                <div>
+                  <p class="text-sm font-semibold">Amélie Laurent</p>
+                  <p class="text-xs text-white/80">Lead Designer, Untitled</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Working example: Log in -->
+      <section id="login-working" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-500">Test real form validation, password visibility toggle, and sign-in submission.</p>
+        </div>
+        <div class="bg-neutral-50 rounded-xl p-4 sm:p-10 border border-neutral-200/80 flex items-center justify-center">
+          <form id="demo-login-form" class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6">
+            <div class="flex flex-col items-center text-center gap-4">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-display-xs font-semibold text-neutral-900">Log in to your account</h3>
+                <p class="text-sm text-neutral-600">Welcome back! Please enter your details.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4">
+              <Input
+                id="demo-login-email"
+                name="email"
+                type="email"
+                label="Email"
+                autocomplete="email"
+                placeholder="olivia@untitledui.com"
+                required
+              />
+              <Input
+                id="demo-login-pw"
+                name="password"
+                type="password"
+                label="Password"
+                autocomplete="current-password"
+                minlength={6}
+                placeholder="Enter your password"
+                required
+              >
+                <button
+                  slot="trailing"
+                  type="button"
+                  class="text-xs font-medium text-neutral-500 hover:text-neutral-900 shrink-0 rounded px-1 focus-visible:outline-none focus-visible:focus-ring"
+                  data-demo-password-toggle="#demo-login-pw"
+                  aria-label="Show password"
+                >Show</button>
+              </Input>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <Checkbox id="demo-login-remember" name="remember" size="sm" label="Remember for 30 days" />
+                <a href="?tab=forgot-password" data-switch-tab="forgot-password" class="btn-link-color text-sm font-semibold hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Forgot password</a>
+              </div>
+              <Button type="submit" variant="primary" size="md" class="w-full">Sign in</Button>
+            </div>
+            <p id="demo-login-status" role="status" aria-live="polite" class="text-sm text-brand-700 font-medium text-center hidden"></p>
+          </form>
+        </div>
+      </section>
     </div>
-  </div>
+
+    <!-- ======================================================================
+         TAB 2: SIGN UP
+         ====================================================================== -->
+    <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" class="space-y-8" hidden>
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#signup-simple" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Simple</a>
+        <a href="#signup-split" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Split screen</a>
+        <a href="#signup-working" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+
+      <!-- 1. Simple sign up (3 variants) -->
+      <section id="signup-simple" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Simple sign up</h2>
+        <div class="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-[1fr_1fr_360px] gap-6 items-start">
+          <!-- Variant A: Full form + 2 password rules -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-5 rounded-full bg-white/90"></div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Create an account</h3>
+                  <p class="text-md text-neutral-600">Start your 30-day free trial.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-5">
+                <Input label="Name*" type="text" placeholder="Enter your name" readonly tabindex={-1} />
+                <Input label="Email*" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <div class="flex flex-col gap-2">
+                  <Input label="Password*" type="password" placeholder="Create a password" readonly tabindex={-1} />
+                  <div class="flex flex-col gap-2 pt-1">
+                    <div class="flex items-center gap-2 text-sm text-neutral-600">
+                      <Icon name="general/check-circle" size="md" class="text-neutral-400" />
+                      <span>Must be at least 8 characters</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-neutral-600">
+                      <Icon name="general/check-circle" size="md" class="text-neutral-400" />
+                      <span>Must contain one special character</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Button variant="primary" size="md" class="w-full">Get started</Button>
+                  <SocialButton provider="google" theme="outline" label="Sign up with Google" class="w-full" />
+                </div>
+              </div>
+              <p class="text-center text-sm text-neutral-600">
+                Already have an account?{" "}
+                <a href="?tab=login" data-switch-tab="login" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Log in</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Variant B: Social & passwordless -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-5 rounded-full bg-white/90"></div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Create an account</h3>
+                  <p class="text-md text-neutral-600">Start your 30-day free trial.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <Button variant="primary" size="md" class="w-full">Get started</Button>
+                <div class="flex items-center gap-3 py-1" aria-hidden="true">
+                  <div class="h-px flex-1 bg-neutral-200"></div>
+                  <span class="text-xs font-medium text-neutral-500">OR</span>
+                  <div class="h-px flex-1 bg-neutral-200"></div>
+                </div>
+                <SocialButton provider="google" theme="outline" label="Sign up with Google" class="w-full" />
+                <SocialButton provider="facebook" theme="outline" label="Sign up with Facebook" class="w-full" />
+                <SocialButton provider="apple" theme="outline" label="Sign up with Apple" class="w-full" />
+              </div>
+              <p class="text-center text-sm text-neutral-600">
+                Already have an account?{" "}
+                <a href="?tab=login" data-switch-tab="login" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Log in</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Variant C: Mobile preview (400px max) -->
+          <div class="w-full max-w-[400px] mx-auto 2xl:mx-0 xl:col-span-2 2xl:col-span-1 rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-6">
+            <div class="flex flex-col items-center text-center gap-4">
+              <div class="size-10 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-4 rounded-full bg-white/90"></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-display-xs font-semibold text-neutral-900">Create an account</h3>
+                <p class="text-sm text-neutral-600">Start your 30-day free trial.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4">
+              <Input label="Name*" type="text" placeholder="Enter your name" readonly tabindex={-1} />
+              <Input label="Email*" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+              <Input label="Password*" type="password" placeholder="Create a password" readonly tabindex={-1} />
+              <Button variant="primary" size="md" class="w-full">Get started</Button>
+              <SocialButton provider="google" theme="outline" label="Sign up with Google" class="w-full" />
+            </div>
+            <p class="text-center text-sm text-neutral-600">
+              Already have an account?{" "}
+              <a href="?tab=login" data-switch-tab="login" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Log in</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Split screen sign up (2 variants) -->
+      <section id="signup-split" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Split screen sign up</h2>
+        <div class="grid grid-cols-1 gap-6 items-stretch">
+          <!-- Variant A: Photo Testimonial w/ Caitlyn King -->
+          <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[560px]">
+            <div class="p-6 sm:p-8 flex flex-col justify-between gap-8">
+              <div class="flex items-center gap-2.5">
+                <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                  <div class="size-3.5 rounded-full bg-white/90"></div>
+                </div>
+                <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+              </div>
+              <div class="w-full max-w-[22.5rem] mx-auto flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Sign up</h3>
+                  <p class="text-md text-neutral-600">Start your 30-day free trial.</p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Input label="Name*" type="text" placeholder="Enter your name" readonly tabindex={-1} />
+                  <Input label="Email*" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                  <Input label="Password*" type="password" placeholder="Create a password" hint="Must be at least 8 characters." readonly tabindex={-1} />
+                  <Button variant="primary" size="md" class="w-full">Get started</Button>
+                  <SocialButton provider="google" theme="outline" label="Sign up with Google" class="w-full" />
+                </div>
+                <p class="text-center text-sm text-neutral-600">
+                  Already have an account?{" "}
+                  <a href="?tab=login" data-switch-tab="login" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Log in</a>
+                </p>
+              </div>
+              <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+            </div>
+            <div class="relative overflow-hidden min-h-[340px] md:min-h-0">
+              <img src="/assets/avatars-users/Image-6.jpg" alt="Caitlyn King testimonial" class="w-full h-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 p-5 sm:p-6 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white flex flex-col gap-3">
+                <p class="text-md sm:text-lg font-medium leading-6">“We’ve been using Untitled to kick start every new project and can’t imagine working without it. It’s incredible.”</p>
+                <div>
+                  <p class="text-sm font-semibold">Caitlyn King</p>
+                  <p class="text-xs text-white/80">Founder, Catalog</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant B: 4-step Onboarding Stepper -->
+          <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-[260px_1fr] min-h-[560px]">
+            <aside class="bg-neutral-50 border-b md:border-b-0 md:border-r border-neutral-200 p-6 sm:p-8 flex flex-col justify-between gap-8">
+              <div class="flex flex-col gap-8">
+                <div class="flex items-center gap-2.5">
+                  <div class="size-8 rounded-lg bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                    <div class="size-3.5 rounded-full bg-white/90"></div>
+                  </div>
+                  <span class="text-base font-semibold text-neutral-900">Untitled UI</span>
+                </div>
+                <ol class="flex flex-col gap-5 text-sm">
+                  <li class="flex items-start gap-3">
+                    <Icon name="general/check-circle" size="md" class="text-brand-600 mt-0.5" />
+                    <div>
+                      <p class="font-semibold text-neutral-900">Your details</p>
+                      <p class="text-xs text-neutral-500">Please provide your name and email</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3" aria-current="step">
+                    <span class="size-5 rounded-full border-2 border-brand-600 bg-brand-50 shrink-0 mt-0.5 inline-flex items-center justify-center" aria-hidden="true">
+                      <span class="size-2 rounded-full bg-brand-600"></span>
+                    </span>
+                    <div>
+                      <p class="font-semibold text-brand-700">Choose a password</p>
+                      <p class="text-xs text-neutral-600">Choose a secure password</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3 opacity-60">
+                    <span class="size-5 rounded-full border border-neutral-300 bg-white shrink-0 mt-0.5" aria-hidden="true"></span>
+                    <div>
+                      <p class="font-semibold text-neutral-700">Invite your team</p>
+                      <p class="text-xs text-neutral-500">Start collaborating with your team</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3 opacity-60">
+                    <span class="size-5 rounded-full border border-neutral-300 bg-white shrink-0 mt-0.5" aria-hidden="true"></span>
+                    <div>
+                      <p class="font-semibold text-neutral-700">Add your socials</p>
+                      <p class="text-xs text-neutral-500">Share posts to your social accounts</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+              <p class="text-xs text-neutral-500">© Untitled UI 2077</p>
+            </aside>
+            <div class="p-6 sm:p-10 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[22.5rem] flex flex-col gap-6">
+                <div class="flex flex-col items-center text-center gap-4">
+                  <div class="banner-icon-modern" aria-hidden="true">
+                    <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2.5" y="5" width="15" height="10" rx="2"></rect>
+                      <path d="M6.5 10h.01M10 10h.01M13.5 10h.01"></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <h3 class="text-display-xs font-semibold text-neutral-900">Choose a password</h3>
+                    <p class="text-sm text-neutral-600">Must be at least 8 characters.</p>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <Input label="Password*" type="password" placeholder="Choose a password" readonly tabindex={-1} />
+                  <Input label="Confirm password*" type="password" placeholder="Confirm password" readonly tabindex={-1} />
+                  <Button variant="primary" size="md" class="w-full">Continue</Button>
+                </div>
+                <div class="flex items-center justify-center gap-2 pt-2" aria-hidden="true">
+                  <span class="size-2 rounded-full bg-neutral-200"></span>
+                  <span class="size-2 rounded-full bg-brand-600"></span>
+                  <span class="size-2 rounded-full bg-neutral-200"></span>
+                  <span class="size-2 rounded-full bg-neutral-200"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Working example: Sign up -->
+      <section id="signup-working" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-500">Type a password to see live validation checks update in real time.</p>
+        </div>
+        <div class="bg-neutral-50 rounded-xl p-4 sm:p-10 border border-neutral-200/80 flex items-center justify-center">
+          <form id="demo-signup-form" class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6">
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="size-12 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 shadow-xs-skeuomorphic flex items-center justify-center" aria-hidden="true">
+                <div class="size-5 rounded-full bg-white/90"></div>
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Create an account</h3>
+              <p class="text-sm text-neutral-600">Start your 30-day free trial.</p>
+            </div>
+            <div class="flex flex-col gap-4">
+              <Input
+                id="demo-signup-name"
+                name="name"
+                type="text"
+                label="Name"
+                autocomplete="name"
+                placeholder="Olivia Rhye"
+                required
+              />
+              <Input
+                id="demo-signup-email"
+                name="email"
+                type="email"
+                label="Email"
+                autocomplete="email"
+                placeholder="olivia@untitledui.com"
+                required
+              />
+              <div class="flex flex-col gap-2">
+                <Input
+                  id="demo-signup-pw"
+                  name="password"
+                  type="password"
+                  label="Password"
+                  autocomplete="new-password"
+                  minlength={8}
+                  placeholder="Create a password"
+                  required
+                >
+                  <button
+                    slot="trailing"
+                    type="button"
+                    class="text-xs font-medium text-neutral-500 hover:text-neutral-900 shrink-0 rounded px-1 focus-visible:outline-none focus-visible:focus-ring"
+                    data-demo-password-toggle="#demo-signup-pw"
+                    aria-label="Show password"
+                  >Show</button>
+                </Input>
+                <div class="flex flex-col gap-1.5 pt-1" aria-live="polite">
+                  <p class="text-xs text-neutral-500 transition flex items-center gap-1.5" data-demo-pw-rule="length">
+                    <span data-rule-mark aria-hidden="true">•</span>
+                    <span>Must be at least 8 characters</span>
+                  </p>
+                  <p class="text-xs text-neutral-500 transition flex items-center gap-1.5" data-demo-pw-rule="special">
+                    <span data-rule-mark aria-hidden="true">•</span>
+                    <span>Must contain one special character</span>
+                  </p>
+                </div>
+              </div>
+              <Button type="submit" variant="primary" size="md" class="w-full">Get started</Button>
+            </div>
+            <p id="demo-signup-status" role="status" aria-live="polite" class="text-sm text-brand-700 font-medium text-center hidden"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         TAB 3: FORGOT PASSWORD
+         ====================================================================== -->
+    <div id="panel-forgot-password" role="tabpanel" aria-labelledby="tab-forgot-password" class="space-y-8" hidden>
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#forgot-steps" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">4-step reset flow</a>
+        <a href="#forgot-working" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+
+      <!-- 1. 4-step reset flow -->
+      <section id="forgot-steps" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Password reset flow</h2>
+        <div class="grid grid-cols-1 min-[1100px]:grid-cols-2 gap-6 items-stretch">
+          <!-- Step 1: Forgot password? -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 xl:p-10 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 9.167a4.167 4.167 0 1 0-4.167-4.167A4.167 4.167 0 0 0 12.5 9.167Zm0 0V17.5m0-3.333H15"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Forgot password?</h3>
+                  <p class="text-md text-neutral-600">No worries, we’ll send you reset instructions.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-5">
+                <Input label="Email" type="email" placeholder="Enter your email" readonly tabindex={-1} />
+                <Button variant="primary" size="md" class="w-full">Reset password</Button>
+              </div>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 2: Check your email -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 xl:p-10 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <Icon name="communication/communication-12" size="md" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Check your email</h3>
+                  <p class="text-md text-neutral-600">We sent a password reset link to <span class="font-medium text-neutral-900">olivia@untitledui.com</span></p>
+                </div>
+              </div>
+              <Button variant="primary" size="md" class="w-full">Open email app</Button>
+              <div class="flex flex-col items-center gap-2" data-resend-scope>
+                <p class="text-center text-sm text-neutral-600">
+                  Didn’t receive the email?{" "}
+                  <button type="button" data-resend-email="olivia@untitledui.com" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Click to resend</button>
+                </p>
+                <p role="status" aria-live="polite" class="text-xs font-medium text-brand-700 hidden" data-resend-status></p>
+              </div>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 3: Set new password -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 xl:p-10 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.333" y="9.167" width="13.334" height="8.333" rx="2"></rect>
+                    <path d="M5.833 9.167V5.833a4.167 4.167 0 1 1 8.334 0v3.334"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Set new password</h3>
+                  <p class="text-md text-neutral-600">Your new password must be different to previously used passwords.</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-5">
+                <Input label="Password" type="password" value="••••••••" ariaLabel="Password" readonly tabindex={-1} />
+                <Input label="Confirm password" type="password" value="••••••••" ariaLabel="Confirm password" readonly tabindex={-1} />
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2 text-sm text-neutral-600">
+                    <Icon name="general/check-circle" size="md" class="text-neutral-400" />
+                    <span>Must be at least 8 characters</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm text-neutral-600">
+                    <Icon name="general/check-circle" size="md" class="text-neutral-400" />
+                    <span>Must contain one special character</span>
+                  </div>
+                </div>
+                <Button variant="primary" size="md" class="w-full">Reset password</Button>
+              </div>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 4: Password reset -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 xl:p-10 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <Icon name="general/check-circle" size="md" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Password reset</h3>
+                  <p class="text-md text-neutral-600">Your password has been successfully reset. Click below to log in magically.</p>
+                </div>
+              </div>
+              <Button variant="primary" size="md" class="w-full">Continue</Button>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Working example: 4-step reset flow -->
+      <section id="forgot-working" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-500">Click through the 4-step password reset flow interactively.</p>
+        </div>
+        <div class="bg-neutral-50 rounded-xl p-4 sm:p-10 border border-neutral-200/80 flex flex-col items-center justify-center gap-4" data-demo-flow-scope="forgot">
+          <!-- Step 1 -->
+          <form id="demo-forgot-form" class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6" data-demo-flow-step="1">
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.5 9.167a4.167 4.167 0 1 0-4.167-4.167A4.167 4.167 0 0 0 12.5 9.167Zm0 0V17.5m0-3.333H15"></path>
+                </svg>
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Forgot password?</h3>
+              <p class="text-sm text-neutral-600">No worries, we’ll send you reset instructions.</p>
+            </div>
+            <Input
+              id="demo-forgot-email"
+              name="email"
+              type="email"
+              label="Email"
+              autocomplete="email"
+              value="olivia@untitledui.com"
+              required
+            />
+            <Button type="submit" variant="primary" size="md" class="w-full">Reset password</Button>
+          </form>
+
+          <!-- Step 2 -->
+          <div class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6" data-demo-flow-step="2" hidden>
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <Icon name="communication/communication-12" size="md" />
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Check your email</h3>
+              <p class="text-sm text-neutral-600">We sent a password reset link to <span id="demo-forgot-email-display" class="font-medium text-neutral-900">olivia@untitledui.com</span></p>
+            </div>
+            <Button variant="primary" size="md" class="w-full" data-demo-flow-next="3">Open email app</Button>
+            <p class="text-center text-sm text-neutral-600">
+              Didn’t receive the email?{" "}
+              <button type="button" data-resend-target="#demo-forgot-status" data-resend-label="Reset link resent" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Click to resend</button>
+            </p>
+            <button type="button" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded" data-demo-flow-next="1">
+              <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+              </svg>
+              <span>Back</span>
+            </button>
+          </div>
+
+          <!-- Step 3 -->
+          <form id="demo-reset-form" class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6" data-demo-flow-step="3" hidden>
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.333" y="9.167" width="13.334" height="8.333" rx="2"></rect>
+                  <path d="M5.833 9.167V5.833a4.167 4.167 0 1 1 8.334 0v3.334"></path>
+                </svg>
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Set new password</h3>
+              <p class="text-sm text-neutral-600">Your new password must be different to previously used passwords.</p>
+            </div>
+            <div class="flex flex-col gap-4">
+              <Input
+                id="demo-reset-pw"
+                name="password"
+                type="password"
+                label="Password"
+                autocomplete="new-password"
+                minlength={8}
+                value="NewPass!123"
+                required
+              >
+                <button
+                  slot="trailing"
+                  type="button"
+                  class="text-xs font-medium text-neutral-500 hover:text-neutral-900 shrink-0 rounded px-1 focus-visible:outline-none focus-visible:focus-ring"
+                  data-demo-password-toggle="#demo-reset-pw"
+                  aria-label="Show password"
+                >Show</button>
+              </Input>
+              <Button type="submit" variant="primary" size="md" class="w-full">Reset password</Button>
+            </div>
+          </form>
+
+          <!-- Step 4 -->
+          <div class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6" data-demo-flow-step="4" hidden>
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <Icon name="general/check-circle" size="md" />
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Password reset</h3>
+              <p class="text-sm text-neutral-600">Your password has been successfully reset. Click below to log in magically.</p>
+            </div>
+            <Button variant="primary" size="md" class="w-full" data-demo-flow-next="1">Restart demo</Button>
+          </div>
+
+          <p id="demo-forgot-status" role="status" aria-live="polite" class="text-sm text-brand-700 font-medium text-center hidden"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         TAB 4: EMAIL VERIFICATION
+         ====================================================================== -->
+    <div id="panel-email-verification" role="tabpanel" aria-labelledby="tab-email-verification" class="space-y-8" hidden>
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#verify-variants" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Verification screens</a>
+        <a href="#verify-working" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition">Working example</a>
+      </nav>
+
+      <!-- 1. Email verification screens (3 variants) -->
+      <section id="verify-variants" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Email verification screens</h2>
+        <div class="grid grid-cols-1 2xl:grid-cols-3 gap-6 items-stretch">
+          <!-- Variant 1: Link sent -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-5 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <Icon name="communication/communication-12" size="md" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Check your email</h3>
+                  <p class="text-md text-neutral-600">We sent a verification link to <span class="font-medium text-neutral-900">olivia@untitledui.com</span></p>
+                </div>
+              </div>
+              <Button variant="primary" size="md" class="w-full" href="#verify-working">Enter code manually</Button>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Variant 2: 4-digit OTP (3066) -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <Icon name="communication/communication-12" size="md" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Check your email</h3>
+                  <p class="text-md text-neutral-600">We sent a verification link to <span class="font-medium text-neutral-900">olivia@untitledui.com</span></p>
+                </div>
+              </div>
+              <div class="otp-responsive flex items-center justify-center gap-2">
+                <input type="text" maxlength="1" value="3" class="otp-box otp-sm text-brand-600 border-brand-300" aria-label="Digit 1" tabindex="-1" readonly />
+                <input type="text" maxlength="1" value="0" class="otp-box otp-sm text-brand-600 border-brand-300" aria-label="Digit 2" tabindex="-1" readonly />
+                <input type="text" maxlength="1" value="6" class="otp-box otp-sm text-brand-600 border-brand-300" aria-label="Digit 3" tabindex="-1" readonly />
+                <input type="text" maxlength="1" value="6" class="otp-box otp-sm text-brand-600 border-brand-300" aria-label="Digit 4" tabindex="-1" readonly />
+              </div>
+              <Button variant="primary" size="md" class="w-full">Verify email</Button>
+              <div class="flex flex-col items-center gap-2" data-resend-scope>
+                <p class="text-center text-sm text-neutral-600">
+                  Didn’t receive the email?{" "}
+                  <button type="button" data-resend-email="olivia@untitledui.com" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Click to resend</button>
+                </p>
+                <p role="status" aria-live="polite" class="text-xs font-medium text-brand-700 hidden" data-resend-status></p>
+              </div>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Variant 3: Email verified -->
+          <div class="rounded-xl border border-neutral-200 bg-white p-5 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-[22.5rem] flex flex-col gap-8">
+              <div class="flex flex-col items-center text-center gap-6">
+                <div class="banner-icon-modern" aria-hidden="true">
+                  <Icon name="general/check-circle" size="md" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-display-sm font-semibold text-neutral-900">Email verified</h3>
+                  <p class="text-md text-neutral-600">Your email has been successfully verified. Click below to log in magically.</p>
+                </div>
+              </div>
+              <Button variant="primary" size="md" class="w-full">Continue</Button>
+              <a href="?tab=login" data-switch-tab="login" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded">
+                <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.667 8H3.333m0 0L8 12.667M3.333 8 8 3.333"></path>
+                </svg>
+                <span>Back to log in</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Working example: 2-step email verification -->
+      <section id="verify-working" class="w-full p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-sm text-neutral-500">Enter a 4-digit code (with auto-advance) and click Verify email.</p>
+        </div>
+        <div class="bg-neutral-50 rounded-xl p-4 sm:p-10 border border-neutral-200/80 flex flex-col items-center justify-center gap-4" data-demo-flow-scope="verify">
+          <!-- Step 1 -->
+          <div class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-4 sm:p-8 shadow-sm flex flex-col gap-6" data-demo-flow-step="1">
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <Icon name="communication/communication-12" size="md" />
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Check your email</h3>
+              <p class="text-sm text-neutral-600">We sent a verification code to olivia@untitledui.com</p>
+            </div>
+            <div id="demo-verify-otp" class="otp-responsive flex justify-center">
+              <OtpInput client:load length={4} size="sm" label="Verification code" />
+            </div>
+            <Button variant="primary" size="md" class="w-full" data-demo-flow-next="2">Verify email</Button>
+            <p class="text-center text-sm text-neutral-600">
+              Didn’t receive the email?{" "}
+              <button type="button" data-resend-target="#demo-verify-status" data-resend-label="Verification code resent" class="font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:focus-ring rounded">Click to resend</button>
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="w-full max-w-[22.5rem] bg-white rounded-2xl border border-neutral-200 p-5 sm:p-8 shadow-sm flex flex-col gap-6" data-demo-flow-step="2" hidden>
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="banner-icon-modern" aria-hidden="true">
+                <Icon name="general/check-circle" size="md" />
+              </div>
+              <h3 class="text-display-xs font-semibold text-neutral-900">Email verified</h3>
+              <p class="text-sm text-neutral-600">Your email has been successfully verified.</p>
+            </div>
+            <Button variant="primary" size="md" class="w-full" data-demo-flow-next="1">Restart demo</Button>
+          </div>
+
+          <p id="demo-verify-status" role="status" aria-live="polite" class="text-sm text-brand-700 font-medium text-center hidden"></p>
+        </div>
+      </section>
+    </div>
   </PageTemplate>
 </DocsLayout>
+
+<style>
+  .otp-responsive :global(.otp-box) {
+    width: clamp(2.5rem, 12vw, 4rem);
+    height: clamp(2.5rem, 12vw, 4rem);
+    font-size: clamp(1.375rem, 6vw, var(--text-display-lg));
+  }
+</style>
+
+<script>
+  const showStatus = (el: HTMLElement | null, message: string) => {
+    if (!el) return;
+    el.textContent = message;
+    el.classList.remove("hidden");
+  };
+
+  // Switch between auth tabs via links inside panels
+  document.querySelectorAll<HTMLElement>("[data-switch-tab]").forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      const tabId = trigger.dataset.switchTab;
+      if (!tabId) return;
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent("docs-activate-tab", { detail: { tabId } }));
+      const targetTab = document.getElementById(`tab-${tabId}`);
+      targetTab?.focus();
+    });
+  });
+
+  // Password visibility toggles (Show / Hide)
+  document.querySelectorAll<HTMLButtonElement>("[data-demo-password-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selector = btn.dataset.demoPasswordToggle;
+      if (!selector) return;
+      const input = document.querySelector<HTMLInputElement>(selector);
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  });
+
+  // Login working example submit
+  const loginForm = document.getElementById("demo-login-form") as HTMLFormElement | null;
+  const loginEmail = document.getElementById("demo-login-email") as HTMLInputElement | null;
+  const loginStatus = document.getElementById("demo-login-status");
+  loginForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = loginEmail?.value.trim() ?? "";
+    showStatus(loginStatus, email ? `Signed in: ${email}` : "Signed in");
+  });
+
+  // Signup working example live password rules & submit
+  const signupForm = document.getElementById("demo-signup-form") as HTMLFormElement | null;
+  const signupEmail = document.getElementById("demo-signup-email") as HTMLInputElement | null;
+  const signupPw = document.getElementById("demo-signup-pw") as HTMLInputElement | null;
+  const signupStatus = document.getElementById("demo-signup-status");
+  const lenRule = signupForm?.querySelector<HTMLElement>('[data-demo-pw-rule="length"]') ?? null;
+  const specRule = signupForm?.querySelector<HTMLElement>('[data-demo-pw-rule="special"]') ?? null;
+
+  const updateRule = (el: HTMLElement | null, passed: boolean) => {
+    if (!el) return;
+    el.classList.toggle("text-brand-700", passed);
+    el.classList.toggle("font-medium", passed);
+    el.classList.toggle("text-neutral-500", !passed);
+    const mark = el.querySelector("[data-rule-mark]");
+    if (mark) mark.textContent = passed ? "✓" : "•";
+  };
+
+  signupPw?.addEventListener("input", () => {
+    const val = signupPw.value;
+    updateRule(lenRule, val.length >= 8);
+    updateRule(specRule, /[^A-Za-z0-9]/.test(val));
+  });
+
+  signupForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = signupEmail?.value.trim() ?? "";
+    showStatus(signupStatus, email ? `Account created: ${email}` : "Account created");
+  });
+
+  // Helper to switch multi-step demo flows
+  const setFlowStep = (scope: HTMLElement | null, step: string) => {
+    if (!scope) return;
+    scope.querySelectorAll<HTMLElement>("[data-demo-flow-step]").forEach((panel) => {
+      panel.hidden = panel.dataset.demoFlowStep !== step;
+    });
+  };
+
+  // Forgot password 4-step working example
+  const forgotScope = document.querySelector<HTMLElement>('[data-demo-flow-scope="forgot"]');
+  const forgotForm = document.getElementById("demo-forgot-form") as HTMLFormElement | null;
+  const forgotEmail = document.getElementById("demo-forgot-email") as HTMLInputElement | null;
+  const forgotEmailDisplay = document.getElementById("demo-forgot-email-display");
+  const resetForm = document.getElementById("demo-reset-form") as HTMLFormElement | null;
+  const forgotStatus = document.getElementById("demo-forgot-status");
+
+  forgotForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = forgotEmail?.value.trim() || "olivia@untitledui.com";
+    if (forgotEmailDisplay) forgotEmailDisplay.textContent = email;
+    setFlowStep(forgotScope, "2");
+    showStatus(forgotStatus, `Reset instructions sent to ${email}.`);
+  });
+
+  resetForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    setFlowStep(forgotScope, "4");
+    showStatus(forgotStatus, "Password updated successfully.");
+  });
+
+  forgotScope?.querySelectorAll<HTMLElement>("[data-demo-flow-next]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextStep = btn.dataset.demoFlowNext;
+      if (!nextStep) return;
+      setFlowStep(forgotScope, nextStep);
+      if (nextStep === "1") {
+        if (btn.textContent?.trim() === "Restart demo") {
+          showStatus(forgotStatus, "Demo restarted at step 1.");
+        } else {
+          forgotStatus?.classList.add("hidden");
+        }
+      } else if (nextStep === "3") {
+        forgotStatus?.classList.add("hidden");
+      }
+    });
+  });
+
+  // Email verification 2-step working example
+  const verifyScope = document.querySelector<HTMLElement>('[data-demo-flow-scope="verify"]');
+  const verifyOtpContainer = document.getElementById("demo-verify-otp");
+  const verifyStatus = document.getElementById("demo-verify-status");
+
+  verifyScope?.querySelectorAll<HTMLElement>("[data-demo-flow-next]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextStep = btn.dataset.demoFlowNext;
+      if (!nextStep) return;
+      if (nextStep === "2") {
+        const digits = Array.from(verifyOtpContainer?.querySelectorAll<HTMLInputElement>(".otp-box") ?? [])
+          .map((input) => input.value.trim())
+          .join("");
+        setFlowStep(verifyScope, "2");
+        showStatus(
+          verifyStatus,
+          digits.length === 4 ? `Email verified with code ${digits}.` : "Email verified."
+        );
+      } else {
+        setFlowStep(verifyScope, "1");
+        verifyOtpContainer?.querySelectorAll<HTMLInputElement>(".otp-box").forEach((input) => {
+          input.value = "";
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        showStatus(verifyStatus, "Demo restarted. Enter a new 4-digit code.");
+      }
+    });
+  });
+
+  // Resend confirmation links (static reference cards + working examples)
+  document.querySelectorAll<HTMLButtonElement>("[data-resend-email]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const email = btn.dataset.resendEmail || "olivia@untitledui.com";
+      const scope = btn.closest("[data-resend-scope]");
+      const status = scope?.querySelector<HTMLElement>("[data-resend-status]") ?? null;
+      showStatus(status, `Email resent to ${email}.`);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-resend-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selector = btn.dataset.resendTarget;
+      const label = btn.dataset.resendLabel || "Email resent";
+      const status = selector ? document.querySelector<HTMLElement>(selector) : null;
+      const email =
+        selector === "#demo-forgot-status"
+          ? forgotEmailDisplay?.textContent?.trim() || "olivia@untitledui.com"
+          : "olivia@untitledui.com";
+      showStatus(status, `${label} to ${email}.`);
+    });
+  });
+</script>

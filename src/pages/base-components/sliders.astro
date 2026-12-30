@@ -1,24 +1,136 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Slider from "@/components/base/Slider.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "sliders")!;
+
+const rangePresets = [
+  { min: 0, max: 25 },
+  { min: 0, max: 50 },
+  { min: 0, max: 75 },
+  { min: 0, max: 100 },
+  { min: 25, max: 50 },
+  { min: 25, max: 75 },
+  { min: 25, max: 100 },
+  { min: 50, max: 75 },
+  { min: 50, max: 100 },
+  { min: 75, max: 100 },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Dwupunktowy suwak zakresowy (Slider.vue) z obsługą klawiatury."
->
-  <ComponentPreview title="Dual-Thumb Range Sliders">
-    <div class="max-w-lg space-y-8">
-      <Slider client:load initialMin={25} initialMax={75} showLabels label="Zakres 25%–75%" />
-      <Slider client:load initialMin={10} initialMax={90} showLabels={false} label="Zakres bez etykiet" />
+    title={item.label}
+    group="Base components"
+    description="Sliders allow users to select a range of data points. They’re useful for dynamic filtering of data."
+  >
+    <div class="flex min-w-0 flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Range sliders</h2>
+
+      <section class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6">
+        <h3 class="text-lg font-semibold text-neutral-900">Dual-thumb range (0% – 100%)</h3>
+
+        <div class="flex min-w-0 flex-col">
+          <div class="hidden sm:grid sm:grid-cols-[6rem_1fr_1fr] sm:items-center sm:gap-8 lg:gap-12 border-b border-neutral-200 pb-2">
+            <span class="w-24 text-xs font-semibold uppercase tracking-wider text-neutral-400">Range</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No label</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Bottom labels</span>
+          </div>
+
+          {rangePresets.map((preset) => {
+            const width = preset.max - preset.min;
+            return (
+              <div class="grid grid-cols-1 gap-4 border-b border-neutral-100 py-4 last:border-b-0 sm:grid-cols-[6rem_1fr_1fr] sm:items-center sm:gap-8 lg:gap-12">
+                <span class="w-24 shrink-0 text-xs font-medium text-neutral-500 tabular-nums">
+                  {preset.min}% – {preset.max}%
+                </span>
+
+                <div class="min-w-0 flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    No label
+                  </span>
+                  <div class="px-4">
+                    <div class="w-full py-2">
+                      <div class="slider-track" aria-hidden="true">
+                        <div class="slider-fill" style={`left:${preset.min}%;width:${width}%`} />
+                        <span class="slider-thumb" style={`left:${preset.min}%`} />
+                        <span class="slider-thumb" style={`left:${preset.max}%`} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="min-w-0 flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                    Bottom labels
+                  </span>
+                  <div class="px-4">
+                    <div class="w-full py-2">
+                      <div class="slider-track" aria-hidden="true">
+                        <div class="slider-fill" style={`left:${preset.min}%;width:${width}%`} />
+                        <span class="slider-thumb" style={`left:${preset.min}%`} />
+                        <span class="slider-thumb" style={`left:${preset.max}%`} />
+                      </div>
+                      <div class="relative mt-3 h-5">
+                        <span
+                          class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums whitespace-nowrap"
+                          style={`left:${preset.min}%`}
+                        >
+                          {preset.min}%
+                        </span>
+                        <span
+                          class="absolute -translate-x-1/2 text-xs font-medium text-neutral-700 tabular-nums whitespace-nowrap"
+                          style={`left:${preset.max}%`}
+                        >
+                          {preset.max}%
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="mt-2 flex min-w-0 flex-col gap-6 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4 sm:px-6 sm:py-5">
+          <div class="flex flex-wrap items-center gap-2 border-b border-neutral-200/80 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+            <span class="text-xs text-neutral-400">Drag either handle or use arrow keys to adjust the selected range</span>
+          </div>
+
+          <div class="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+            <Slider
+              client:load
+              initialMin={25}
+              initialMax={75}
+              showLabels
+              showSummary
+              showReset
+              unit="%"
+              label="Range with bottom labels"
+              description="Bottom labels"
+              minAriaLabel="Minimum percentage"
+              maxAriaLabel="Maximum percentage"
+            />
+            <Slider
+              client:load
+              initialMin={10}
+              initialMax={90}
+              showLabels={false}
+              showSummary
+              showReset
+              unit=""
+              label="Range without labels"
+              description="No label"
+              minAriaLabel="Minimum value"
+              maxAriaLabel="Maximum value"
+            />
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

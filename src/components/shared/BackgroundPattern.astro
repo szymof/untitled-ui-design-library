@@ -2,26 +2,36 @@
 export interface Props {
   name: string;
   decorative?: boolean;
+  alt?: string;
   class?: string;
+  loading?: "lazy" | "eager";
+  decoding?: "async" | "sync" | "auto";
+  [key: string]: unknown;
 }
 
 const {
   name,
   decorative = true,
+  alt = "",
   class: className = "",
+  loading = "lazy",
+  decoding = "async",
+  ...rest
 } = Astro.props;
 
 const cleanName = name.replace(/\.svg$/i, "");
 const src = decorative
   ? `/assets/background-patterns-decorative/${cleanName}.svg`
   : `/assets/background-patterns/${cleanName}.svg`;
+const hasAlt = alt.trim().length > 0;
 ---
 
 <img
   src={src}
-  alt=""
-  aria-hidden="true"
-  loading="lazy"
-  decoding="async"
+  alt={alt}
+  aria-hidden={hasAlt ? undefined : "true"}
+  loading={loading}
+  decoding={decoding}
   class:list={["pointer-events-none select-none", className]}
+  {...rest}
 />

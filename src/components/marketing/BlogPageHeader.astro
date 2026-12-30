@@ -5,9 +5,11 @@ import Button from "@/components/base/Button.astro";
 
 export interface Props {
   eyebrow?: string;
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   centered?: boolean;
+  showHeading?: boolean;
+  headingLevel?: "h2" | "h3" | "h4";
   showNewsletter?: boolean;
   showSearch?: boolean;
   showFilters?: boolean;
@@ -17,9 +19,11 @@ export interface Props {
 
 const {
   eyebrow = "Our blog",
-  title,
-  description,
+  title = "",
+  description = "",
   centered = false,
+  showHeading = true,
+  headingLevel = "h3",
   showNewsletter = false,
   showSearch = false,
   showFilters = true,
@@ -27,11 +31,14 @@ const {
   class: className = "",
 } = Astro.props;
 
+const Heading = headingLevel;
+const shouldRenderIntro = showHeading || showNewsletter || showSearch;
+
 const categories = [
   { value: "all", label: "View all" },
   { value: "design", label: "Design" },
   { value: "product", label: "Product" },
-  { value: "engineering", label: "Software Engineering" },
+  { value: "software-engineering", label: "Software Engineering" },
   { value: "customer-success", label: "Customer Success" },
 ];
 
@@ -40,38 +47,67 @@ const sortOptions = [
   { value: "popular", label: "Most popular" },
   { value: "oldest", label: "Oldest first" },
 ];
+
+const sortLabelMap = JSON.stringify(
+  Object.fromEntries(sortOptions.map((o) => [o.label, o.value]))
+);
 ---
 
-<header class:list={["space-y-8", className]}>
-  <div class:list={["max-w-2xl space-y-4", centered && "mx-auto flex flex-col items-center text-center"]}>
-    <span class="block body-md font-semibold text-brand-700">{eyebrow}</span>
-    <h2 class="heading-lg text-neutral-900">{title}</h2>
-    <p class="body-xl text-neutral-600">{description}</p>
+<header class:list={["min-w-0 space-y-8", className]}>
+  {shouldRenderIntro && (
+    <div class:list={["max-w-2xl space-y-4", centered && "mx-auto flex flex-col items-center text-center"]}>
+      {showHeading && eyebrow && (
+        <span class="block body-md font-semibold text-brand-700">{eyebrow}</span>
+      )}
+      {showHeading && title && (
+        <Heading class="heading-lg text-neutral-900">{title}</Heading>
+      )}
+      {showHeading && description && (
+        <p class="body-xl text-neutral-600">{description}</p>
+      )}
 
-    {showNewsletter && (
-      <form class="flex w-full max-w-md flex-wrap items-start gap-3 pt-2 text-left" onsubmit="event.preventDefault()">
-        <div class="min-w-56 flex-1 space-y-1.5">
-          <Input type="email" placeholder="Enter your email" />
-          <p class="body-xs text-neutral-600">
-            We care about your data in our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.
-          </p>
+      {showNewsletter && (
+        <form
+          class="flex w-full max-w-md flex-wrap items-start gap-3 pt-2 text-left"
+          data-newsletter-form
+          novalidate
+        >
+          <div class="min-w-56 flex-1 space-y-1.5">
+            <Input
+              type="email"
+              name="email"
+              required
+              ariaLabel="Email address"
+              placeholder="Enter your email"
+            />
+            <p class="body-xs text-neutral-600">
+              We care about your data in our <a href="#privacy" class="underline hover:text-neutral-900">privacy policy</a>.
+            </p>
+            <p data-newsletter-status role="status" aria-live="polite" class="min-h-4 body-xs font-medium"></p>
+          </div>
+          <Button type="submit" variant="primary" size="lg" class="shrink-0">Get started</Button>
+        </form>
+      )}
+
+      {showSearch && (
+        <div class="w-full max-w-xs pt-2 text-left" data-blog-search>
+          <Input
+            type="search"
+            name="search"
+            ariaLabel="Search posts"
+            placeholder="Search"
+            leadingIcon="general/search-lg"
+          />
         </div>
-        <Button type="submit" variant="primary" size="lg">Get started</Button>
-      </form>
-    )}
-
-    {showSearch && (
-      <div class="w-full max-w-xs pt-2 text-left">
-        <Input type="search" placeholder="Search" leadingIcon="general/search-lg" />
-      </div>
-    )}
-  </div>
+      )}
+    </div>
+  )}
 
   {showFilters && (
     filterStyle === "pills" ? (
-      <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex min-w-0 flex-wrap items-center justify-between gap-4">
         <div
-          class="inline-flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 p-1"
+          class="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 p-1"
           role="tablist"
           aria-label="Blog categories"
           data-blog-pill-tabs
@@ -81,9 +117,10 @@ const sortOptions = [
               type="button"
               role="tab"
               aria-selected={idx === 0 ? "true" : "false"}
+              tabindex={idx === 0 ? 0 : -1}
               data-blog-tab={cat.value}
               class:list={[
-                "rounded-md px-3 py-1.5 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                "rounded-md px-3 py-1.5 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:focus-ring",
                 idx === 0
                   ? "border border-neutral-200 bg-white text-neutral-900 shadow-xs"
                   : "border border-transparent text-neutral-500 hover:text-neutral-900",
@@ -93,31 +130,34 @@ const sortOptions = [
             </button>
           ))}
         </div>
-        <div class="w-44">
-          <Select client:load options={sortOptions} modelValue="recent" />
+        <div class="w-44 shrink-0" data-blog-sort data-sort-map={sortLabelMap}>
+          <Select client:load options={sortOptions} modelValue="recent" ariaLabel="Sort posts" />
         </div>
       </div>
     ) : (
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200">
-        <div class="flex flex-wrap gap-4" role="tablist" aria-label="Blog categories" data-blog-tabs>
+      <div class="flex min-w-0 flex-wrap items-center justify-between gap-4 border-b border-neutral-200">
+        <div class="flex max-w-full flex-wrap gap-1" role="tablist" aria-label="Blog categories" data-blog-tabs>
           {categories.map((cat, idx) => (
             <button
               type="button"
               role="tab"
               aria-selected={idx === 0 ? "true" : "false"}
+              tabindex={idx === 0 ? 0 : -1}
               data-blog-tab={cat.value}
               class:list={[
-                "pb-3 text-sm font-semibold transition-colors border-b-2 -mb-px cursor-pointer whitespace-nowrap",
-                idx === 0 ? "border-brand-600 text-brand-700" : "border-transparent text-neutral-500 hover:text-neutral-700",
+                "px-3 py-2 text-sm font-semibold transition-colors border-b-2 -mb-px cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:focus-ring",
+                idx === 0
+                  ? "border-brand-600 text-brand-700"
+                  : "border-transparent text-neutral-500 hover:text-neutral-900",
               ]}
             >
               {cat.label}
             </button>
           ))}
         </div>
-        <div class="flex items-center gap-3 pb-3">
-          <div class="w-44">
-            <Select client:load options={sortOptions} modelValue="recent" />
+        <div class="flex shrink-0 items-center gap-3 pb-3">
+          <div class="w-44" data-blog-sort data-sort-map={sortLabelMap}>
+            <Select client:load options={sortOptions} modelValue="recent" ariaLabel="Sort posts" />
           </div>
         </div>
       </div>
@@ -126,37 +166,164 @@ const sortOptions = [
 </header>
 
 <script>
-  document.querySelectorAll("[data-blog-tabs]").forEach((tablist) => {
-    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[data-blog-tab]"));
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
+  function bindBlogTablist(
+    selector: string,
+    applyActive: (tab: HTMLButtonElement, active: boolean) => void
+  ) {
+    document.querySelectorAll<HTMLElement>(selector).forEach((tablist) => {
+      if (tablist.dataset.blogBound === "true") return;
+      tablist.dataset.blogBound = "true";
+
+      const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[data-blog-tab]"));
+      const activate = (target: HTMLButtonElement, moveFocus = false) => {
         tabs.forEach((t) => {
-          const active = t === tab;
+          const active = t === target;
           t.setAttribute("aria-selected", String(active));
-          t.classList.toggle("border-brand-600", active);
-          t.classList.toggle("text-brand-700", active);
-          t.classList.toggle("border-transparent", !active);
-          t.classList.toggle("text-neutral-500", !active);
+          t.tabIndex = active ? 0 : -1;
+          applyActive(t, active);
+        });
+        if (moveFocus) target.focus();
+        tablist.dispatchEvent(
+          new CustomEvent("blog:category-change", {
+            bubbles: true,
+            detail: { category: target.dataset.blogTab ?? "all" },
+          })
+        );
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activate(tab, false));
+        tab.addEventListener("keydown", (event) => {
+          let nextIdx: number | null = null;
+          if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIdx = 0;
+          else if (event.key === "End") nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            event.preventDefault();
+            activate(tabs[nextIdx], true);
+          }
         });
       });
     });
+  }
+
+  bindBlogTablist("[data-blog-tabs]", (t, active) => {
+    t.classList.toggle("border-brand-600", active);
+    t.classList.toggle("text-brand-700", active);
+    t.classList.toggle("border-transparent", !active);
+    t.classList.toggle("text-neutral-500", !active);
+    t.classList.toggle("hover:text-neutral-900", !active);
   });
 
-  document.querySelectorAll("[data-blog-pill-tabs]").forEach((tablist) => {
-    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[data-blog-tab]"));
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.setAttribute("aria-selected", String(active));
-          t.classList.toggle("bg-white", active);
-          t.classList.toggle("border-neutral-200", active);
-          t.classList.toggle("text-neutral-900", active);
-          t.classList.toggle("shadow-xs", active);
-          t.classList.toggle("border-transparent", !active);
-          t.classList.toggle("text-neutral-500", !active);
-        });
+  bindBlogTablist("[data-blog-pill-tabs]", (t, active) => {
+    t.classList.toggle("bg-white", active);
+    t.classList.toggle("border-neutral-200", active);
+    t.classList.toggle("text-neutral-900", active);
+    t.classList.toggle("shadow-xs", active);
+    t.classList.toggle("border-transparent", !active);
+    t.classList.toggle("text-neutral-500", !active);
+    t.classList.toggle("hover:text-neutral-900", !active);
+  });
+
+  document.querySelectorAll<HTMLInputElement>("[data-blog-search] input").forEach((input) => {
+    if (input.dataset.blogSearchBound === "true") return;
+    input.dataset.blogSearchBound = "true";
+    input.addEventListener("input", () => {
+      input.dispatchEvent(
+        new CustomEvent("blog:search-change", {
+          bubbles: true,
+          detail: { query: input.value.trim().toLowerCase() },
+        })
+      );
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-blog-sort]").forEach((wrap) => {
+    if (wrap.dataset.blogSortBound === "true") return;
+    wrap.dataset.blogSortBound = "true";
+    let labelMap: Record<string, string> = {};
+    try {
+      labelMap = JSON.parse(wrap.dataset.sortMap ?? "{}");
+    } catch {
+      labelMap = {};
+    }
+
+    const emitSort = (text: string) => {
+      const normalized = text.trim();
+      const sortValue = labelMap[normalized];
+      if (!sortValue) return;
+      wrap.dispatchEvent(
+        new CustomEvent("blog:sort-change", {
+          bubbles: true,
+          detail: { sort: sortValue },
+        })
+      );
+    };
+
+    const attachObserver = () => {
+      const trigger = wrap.querySelector<HTMLButtonElement>('[role="combobox"]');
+      if (!trigger) return false;
+      let lastLabel = trigger.textContent?.trim() ?? "";
+      const observer = new MutationObserver(() => {
+        const nextLabel = trigger.textContent?.trim() ?? "";
+        if (nextLabel && nextLabel !== lastLabel) {
+          lastLabel = nextLabel;
+          emitSort(nextLabel);
+        }
       });
+      observer.observe(trigger, { childList: true, characterData: true, subtree: true });
+      return true;
+    };
+
+    if (!attachObserver()) {
+      const waitObserver = new MutationObserver(() => {
+        if (attachObserver()) waitObserver.disconnect();
+      });
+      waitObserver.observe(wrap, { childList: true, subtree: true });
+    }
+  });
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.querySelectorAll<HTMLFormElement>("[data-newsletter-form]").forEach((form) => {
+    if (form.dataset.nlBound === "true") return;
+    form.dataset.nlBound = "true";
+
+    const emailInput = form.querySelector<HTMLInputElement>('input[type="email"]');
+    const controlWrap = emailInput?.closest<HTMLElement>(".input-control");
+    const statusEl = form.querySelector<HTMLElement>("[data-newsletter-status]");
+
+    emailInput?.addEventListener("input", () => {
+      if (emailInput.getAttribute("aria-invalid") === "true") {
+        emailInput.removeAttribute("aria-invalid");
+        controlWrap?.classList.remove("is-error");
+        if (statusEl) {
+          statusEl.textContent = "";
+          statusEl.className = "min-h-4 body-xs font-medium";
+        }
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!emailInput || !statusEl) return;
+
+      const email = emailInput.value.trim();
+      if (!email || !emailPattern.test(email)) {
+        emailInput.setAttribute("aria-invalid", "true");
+        controlWrap?.classList.add("is-error");
+        statusEl.textContent = "Please enter a valid email address.";
+        statusEl.className = "min-h-4 body-xs font-medium text-error-700";
+        emailInput.focus();
+        return;
+      }
+
+      emailInput.removeAttribute("aria-invalid");
+      controlWrap?.classList.remove("is-error");
+      statusEl.textContent = `Subscribed: ${email}`;
+      statusEl.className = "min-h-4 body-xs font-medium text-success-700";
+      emailInput.value = "";
     });
   });
 </script>

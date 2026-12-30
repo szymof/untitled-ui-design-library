@@ -1,67 +1,540 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import RadioGroup from "@/components/base/RadioGroup.astro";
+import RadioGroup, { type RadioCardOption } from "@/components/base/RadioGroup.astro";
+import Button from "@/components/base/Button.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "radio-groups")!;
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find(
+  (i) => i.id === "radio-groups"
+)!;
+
+const stateRows = [
+  { id: "default", label: "Default", uncheckedClass: "", checkedClass: "is-selected" },
+  {
+    id: "hover",
+    label: "Hover",
+    uncheckedClass: "border-brand-300",
+    checkedClass: "is-selected border-brand-300",
+  },
+  {
+    id: "focused",
+    label: "Focused",
+    uncheckedClass: "is-focused",
+    checkedClass: "is-selected is-focused",
+  },
+] as const;
+
+interface GroupConfig {
+  id: string;
+  title: string;
+  variant: "default" | "pricing" | "payment";
+  matrixType: "radio" | "checkbox";
+  controlPosition: "left" | "right";
+  demoType: "radio" | "checkbox";
+  demoLegend: string;
+  demoHint: string;
+  demoInitialStatus: string;
+  matrixCard: Omit<RadioCardOption, "id" | "name" | "checked" | "stateClass" | "inputClass">;
+  demoOptions: RadioCardOption[];
+}
+
+const groups: GroupConfig[] = [
+  {
+    id: "icon-simple",
+    title: "Icon simple",
+    variant: "default",
+    matrixType: "checkbox",
+    controlPosition: "right",
+    demoType: "checkbox",
+    demoLegend: "Choose plans",
+    demoHint: "Click cards or press Space to toggle options",
+    demoInitialStatus: "Selected: Basic plan",
+    matrixCard: {
+      value: "basic",
+      title: "Basic plan",
+      price: "$10/month",
+      description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+      icon: "shapes/shapes-01",
+    },
+    demoOptions: [
+      {
+        value: "Basic plan",
+        title: "Basic plan",
+        price: "$10/month",
+        description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+        icon: "shapes/shapes-01",
+        checked: true,
+      },
+      {
+        value: "Business plan",
+        title: "Business plan",
+        price: "$20/month",
+        description: "Includes up to 20 users, 40 GB individual data and priority support.",
+        icon: "shapes/shapes-01",
+      },
+      {
+        value: "Enterprise plan",
+        title: "Enterprise plan",
+        subtitle: "(Disabled)",
+        price: "$40/month",
+        description: "Unlimited users, unlimited data and personalized onboarding — unavailable on current tier.",
+        icon: "shapes/shapes-01",
+        disabled: true,
+        class: "md:col-span-2",
+      },
+    ],
+  },
+  {
+    id: "icon-pricing",
+    title: "Icon card with pricing",
+    variant: "pricing",
+    matrixType: "checkbox",
+    controlPosition: "right",
+    demoType: "radio",
+    demoLegend: "Select a subscription plan",
+    demoHint: "Click cards or use arrow keys to select a plan",
+    demoInitialStatus: "Selected: Basic plan ($10/month)",
+    matrixCard: {
+      value: "basic",
+      title: "Basic plan",
+      price: "$10",
+      pricePeriod: "per month",
+      badge: "Limited time only",
+      badgeColor: "success",
+      badgeDot: true,
+      description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+      icon: "shapes/shapes-01",
+    },
+    demoOptions: [
+      {
+        value: "Basic plan ($10/month)",
+        title: "Basic plan",
+        price: "$10",
+        pricePeriod: "per month",
+        badge: "Limited time only",
+        badgeColor: "success",
+        badgeDot: true,
+        description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+        icon: "shapes/shapes-01",
+        checked: true,
+      },
+      {
+        value: "Business plan ($20/month)",
+        title: "Business plan",
+        price: "$20",
+        pricePeriod: "per month",
+        badge: "Popular",
+        badgeColor: "brand",
+        badgeDot: true,
+        description: "Includes up to 20 users, 40 GB individual data and priority support.",
+        icon: "shapes/shapes-01",
+      },
+      {
+        value: "Enterprise plan ($40/month)",
+        title: "Enterprise plan",
+        price: "$40",
+        pricePeriod: "per month",
+        badge: "Unavailable",
+        badgeColor: "gray",
+        badgeDot: false,
+        description: "Unlimited users, dedicated SSO and SLA support. Contact sales to enable.",
+        icon: "shapes/shapes-01",
+        disabled: true,
+        class: "md:col-span-2",
+      },
+    ],
+  },
+  {
+    id: "avatar",
+    title: "Avatar",
+    variant: "default",
+    matrixType: "checkbox",
+    controlPosition: "right",
+    demoType: "checkbox",
+    demoLegend: "Assign team members",
+    demoHint: "Click cards or press Space to toggle team members",
+    demoInitialStatus: "Assigned: Olivia Rhye",
+    matrixCard: {
+      value: "olivia",
+      title: "Olivia Rhye",
+      subtitle: "@olivia",
+      description: "Product Manager, Integrations",
+      avatarSrc: "/assets/avatars-users/Image.jpg",
+    },
+    demoOptions: [
+      {
+        value: "Olivia Rhye",
+        title: "Olivia Rhye",
+        subtitle: "@olivia",
+        description: "Product Manager, Integrations",
+        avatarSrc: "/assets/avatars-users/Image.jpg",
+        checked: true,
+      },
+      {
+        value: "Phoenix Baker",
+        title: "Phoenix Baker",
+        subtitle: "@phoenix",
+        description: "Frontend Engineer, Design Systems",
+        avatarSrc: "/assets/avatars-users/Image-1.jpg",
+      },
+      {
+        value: "Lana Steiner",
+        title: "Lana Steiner",
+        subtitle: "@lana (Out of office)",
+        description: "Product Designer, Core Experience",
+        avatarSrc: "/assets/avatars-users/Image-2.jpg",
+        disabled: true,
+        class: "md:col-span-2",
+      },
+    ],
+  },
+  {
+    id: "payment-method",
+    title: "Payment method",
+    variant: "payment",
+    matrixType: "checkbox",
+    controlPosition: "right",
+    demoType: "radio",
+    demoLegend: "Select payment method",
+    demoHint: "Click cards or use arrow keys; use action buttons independently",
+    demoInitialStatus: "Selected: Visa ending in 1234 (Default: Visa ending in 1234)",
+    matrixCard: {
+      value: "visa-1234",
+      title: "Visa ending in 1234",
+      description: "Expiry 06/2028",
+      paymentIconSrc: "/assets/misc-icons/payment-method-icons/visa.svg",
+      actions: [
+        { label: "Set as default", variant: "link-gray", action: "set-default" },
+        { label: "Edit", variant: "link-color", action: "edit" },
+      ],
+    },
+    demoOptions: [
+      {
+        value: "Visa ending in 1234",
+        title: "Visa ending in 1234",
+        description: "Expiry 06/2028",
+        paymentIconSrc: "/assets/misc-icons/payment-method-icons/visa.svg",
+        checked: true,
+        actions: [
+          {
+            label: "Set as default",
+            variant: "link-gray",
+            action: "set-default",
+            ariaLabel: "Set Visa ending in 1234 as default payment method",
+          },
+          {
+            label: "Edit",
+            variant: "link-color",
+            action: "edit",
+            ariaLabel: "Edit Visa ending in 1234",
+          },
+        ],
+      },
+      {
+        value: "Mastercard ending in 5678",
+        title: "Mastercard ending in 5678",
+        description: "Expiry 09/2029",
+        paymentIconSrc: "/assets/misc-icons/payment-method-icons/mastercard.svg",
+        actions: [
+          {
+            label: "Set as default",
+            variant: "link-gray",
+            action: "set-default",
+            ariaLabel: "Set Mastercard ending in 5678 as default payment method",
+          },
+          {
+            label: "Edit",
+            variant: "link-color",
+            action: "edit",
+            ariaLabel: "Edit Mastercard ending in 5678",
+          },
+        ],
+      },
+      {
+        value: "Amex ending in 9012",
+        title: "Amex ending in 9012",
+        description: "Expired 01/2025 — card disabled",
+        paymentIconSrc: "/assets/misc-icons/payment-method-icons/amex.svg",
+        disabled: true,
+        class: "md:col-span-2",
+        actions: [
+          { label: "Set as default", variant: "link-gray", action: "set-default" },
+          { label: "Edit", variant: "link-color", action: "edit" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "radio-simple",
+    title: "Radio simple",
+    variant: "default",
+    matrixType: "radio",
+    controlPosition: "left",
+    demoType: "radio",
+    demoLegend: "Choose billing tier",
+    demoHint: "Click cards or use arrow keys to switch selection",
+    demoInitialStatus: "Selected: Basic plan",
+    matrixCard: {
+      value: "basic",
+      title: "Basic plan",
+      price: "$10/month",
+      description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+    },
+    demoOptions: [
+      {
+        value: "Basic plan",
+        title: "Basic plan",
+        price: "$10/month",
+        description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+        checked: true,
+      },
+      {
+        value: "Enterprise plan",
+        title: "Enterprise plan",
+        price: "$40/month",
+        description: "Includes unlimited users, unlimited data and access to all features.",
+      },
+      {
+        value: "Legacy plan",
+        title: "Legacy plan",
+        subtitle: "(Disabled)",
+        price: "$5/month",
+        description: "Grandfathered tier — no longer available for new subscriptions.",
+        disabled: true,
+        class: "md:col-span-2",
+      },
+    ],
+  },
+  {
+    id: "checkbox-simple",
+    title: "Checkbox simple",
+    variant: "default",
+    matrixType: "checkbox",
+    controlPosition: "left",
+    demoType: "checkbox",
+    demoLegend: "Select plan add-ons",
+    demoHint: "Click cards or press Space to toggle add-ons",
+    demoInitialStatus: "Selected: Basic plan",
+    matrixCard: {
+      value: "basic",
+      title: "Basic plan",
+      price: "$10/month",
+      description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+    },
+    demoOptions: [
+      {
+        value: "Basic plan",
+        title: "Basic plan",
+        price: "$10/month",
+        description: "Includes up to 10 users, 20 GB individual data and access to all features.",
+        checked: true,
+      },
+      {
+        value: "Analytics add-on",
+        title: "Analytics add-on",
+        price: "$8/month",
+        description: "Unlock custom funnels, cohort retention reports and scheduled exports.",
+      },
+      {
+        value: "Dedicated SLA",
+        title: "Dedicated SLA",
+        subtitle: "(Disabled)",
+        price: "$25/month",
+        description: "99.99% uptime guarantee with 24/7 response — requires Enterprise plan.",
+        disabled: true,
+        class: "md:col-span-2",
+      },
+    ],
+  },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Karty wyboru RadioGroup (ikona, cennik, awatar, wybór pojedynczy i wielokrotny)."
->
-  <ComponentPreview title="Radio Group Cards">
-    <div class="grid gap-6 lg:grid-cols-2">
-      <RadioGroup
-        name="plan"
-        legend="Wybierz plan"
-        options={[
-          {
-            value: "basic",
-            title: "Basic plan",
-            price: "$10/month",
-            description: "Includes up to 10 users, 20GB individual data and access to all features.",
-            icon: "layout/layout-02",
-            checked: true,
-          },
-          {
-            value: "business",
-            title: "Business plan",
-            price: "$20/month",
-            badge: "Popular",
-            description: "Includes up to 20 users, 40GB individual data and priority support.",
-            icon: "layout/layout-01",
-          },
-        ]}
-      />
+    title={item.label}
+    group="Base components"
+    description="Radio groups are a great way to make checkboxes more interesting, or to add more information to the user's options without adding clutter. When options are explicitly separated into cards, it's obvious which elements belong to which group and easier to quickly distinguish between options."
+  >
+    <div class="flex flex-col gap-6 w-full max-w-[1440px] min-w-0">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Radio group variants</h2>
 
-      <RadioGroup
-        name="assignee"
-        legend="Przypisz członka zespołu (multi-select)"
-        type="checkbox"
-        options={[
-          {
-            value: "olivia",
-            title: "Olivia Rhye",
-            subtitle: "@olivia",
-            description: "Product Designer • Design Systems",
-            avatarSrc: "/assets/avatars-users/Image-1.jpg",
-            checked: true,
-          },
-          {
-            value: "phoenix",
-            title: "Phoenix Baker",
-            subtitle: "@phoenix",
-            description: "Frontend Engineer • Astro & Vue",
-            avatarSrc: "/assets/avatars-users/Image-2.jpg",
-          },
-        ]}
-      />
+      {groups.map((group) => (
+        <section
+          id={`group-${group.id}`}
+          aria-labelledby={`heading-${group.id}`}
+          class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+        >
+          <h3 id={`heading-${group.id}`} class="text-lg font-semibold text-neutral-900">
+            {group.title}
+          </h3>
+
+          <div class="overflow-x-auto min-w-0">
+            <div class="flex flex-col min-w-[640px]">
+              <div class="grid grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 sm:gap-6 pb-2 border-b border-neutral-200">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                  State
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                  Unchecked
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                  Checked
+                </span>
+              </div>
+
+              {stateRows.map((row, rowIdx) => {
+                const uncheckedOpt: RadioCardOption = {
+                  ...group.matrixCard,
+                  name: `matrix-${group.id}-${row.id}-unchecked`,
+                  checked: false,
+                  stateClass: row.uncheckedClass,
+                  inputClass: "",
+                };
+                const checkedOpt: RadioCardOption = {
+                  ...group.matrixCard,
+                  name: `matrix-${group.id}-${row.id}-checked`,
+                  checked: true,
+                  stateClass: row.checkedClass,
+                  inputClass: "is-checked",
+                };
+                return (
+                  <div
+                    class:list={[
+                      "grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)] items-start gap-4 sm:gap-6 py-3",
+                      rowIdx < stateRows.length - 1 && "border-b border-neutral-100",
+                    ]}
+                  >
+                    <span class="text-xs font-medium text-neutral-500 pt-4">{row.label}</span>
+                    <RadioGroup
+                      name={`matrix-${group.id}-${row.id}`}
+                      legend={`${group.title} — ${row.label} state`}
+                      legendClass="sr-only"
+                      type={group.matrixType}
+                      variant={group.variant}
+                      controlPosition={group.controlPosition}
+                      gridClass="grid grid-cols-2 gap-4 sm:gap-6"
+                      options={[uncheckedOpt, checkedOpt]}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            id={`demo-${group.id}`}
+            data-rg-demo={group.id}
+            data-rg-mode={group.demoType}
+            class="bg-neutral-50 rounded-lg p-4 border border-neutral-200/80 flex flex-col gap-4 min-w-0"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                    Working example
+                  </span>
+                  <span class="text-xs text-neutral-400">{group.demoHint}</span>
+                </div>
+                <p
+                  id={`status-${group.id}`}
+                  role="status"
+                  aria-live="polite"
+                  class="text-xs font-medium text-neutral-600"
+                >
+                  {group.demoInitialStatus}
+                </p>
+              </div>
+              <Button variant="secondary" size="sm" id={`reset-${group.id}`}>
+                Reset
+              </Button>
+            </div>
+
+            <RadioGroup
+              name={`demo-rg-${group.id}`}
+              legend={group.demoLegend}
+              legendClass="sr-only"
+              type={group.demoType}
+              variant={group.variant}
+              controlPosition={group.controlPosition}
+              gridClass="grid grid-cols-1 md:grid-cols-2 gap-4"
+              options={group.demoOptions}
+            />
+          </div>
+        </section>
+      ))}
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>
+
+<script>
+  const demos = Array.from(document.querySelectorAll<HTMLElement>("[data-rg-demo]"));
+
+  demos.forEach((container) => {
+    const id = container.dataset.rgDemo;
+    const mode = container.dataset.rgMode;
+    if (!id || !mode) return;
+
+    const statusEl = document.getElementById(`status-${id}`);
+    const resetBtn = document.getElementById(`reset-${id}`);
+    const inputs = Array.from(container.querySelectorAll<HTMLInputElement>("input:not(:disabled)"));
+    const initialChecked = inputs.map((input) => input.checked);
+
+    let defaultPayment = id === "payment-method" ? (inputs[0]?.value ?? "") : "";
+    let lastActionNote = "";
+
+    const prefix = id === "avatar" ? "Assigned" : "Selected";
+
+    const updateStatus = () => {
+      if (!statusEl) return;
+      const selected = inputs.filter((input) => input.checked).map((input) => input.value);
+      const selectionText = selected.length > 0 ? selected.join(", ") : "None";
+      if (id === "payment-method") {
+        const base = `Selected: ${selectionText} (Default: ${defaultPayment || "None"})`;
+        statusEl.textContent = lastActionNote ? `${base} — ${lastActionNote}` : base;
+      } else {
+        statusEl.textContent = `${prefix}: ${selectionText}`;
+      }
+    };
+
+    inputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        lastActionNote = "";
+        updateStatus();
+      });
+    });
+
+    if (id === "payment-method") {
+      const actionButtons = Array.from(
+        container.querySelectorAll<HTMLButtonElement>("button[data-card-action]")
+      );
+      actionButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.cardAction;
+          const cardValue = btn.dataset.cardValue ?? "";
+          if (action === "set-default") {
+            defaultPayment = cardValue;
+            lastActionNote = `Default updated to ${cardValue}`;
+            updateStatus();
+          } else if (action === "edit") {
+            lastActionNote = `Editing ${cardValue}`;
+            updateStatus();
+          }
+        });
+      });
+    }
+
+    resetBtn?.addEventListener("click", () => {
+      inputs.forEach((input, idx) => {
+        input.checked = initialChecked[idx] ?? false;
+      });
+      if (id === "payment-method") {
+        defaultPayment = inputs[0]?.value ?? "";
+      }
+      lastActionNote = "";
+      updateStatus();
+    });
+
+    updateStatus();
+  });
+</script>

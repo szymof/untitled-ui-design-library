@@ -1,180 +1,597 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Input from "@/components/base/Input.astro";
 import Textarea from "@/components/base/Textarea.astro";
-import Tag from "@/components/base/Tag.astro";
 import Icon from "@/components/foundations/Icon.astro";
 import OtpInput from "@/components/base/OtpInput.vue";
+import InputsDemo from "@/components/base/InputsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "inputs")!;
+
+interface StateRow {
+  label: string;
+  slug: string;
+  focused: boolean;
+  disabled: boolean;
+  error: boolean;
+}
+
+const inputStates: StateRow[] = [
+  { label: "Default", slug: "default", focused: false, disabled: false, error: false },
+  { label: "Focused", slug: "focused", focused: true, disabled: false, error: false },
+  { label: "Disabled", slug: "disabled", focused: false, disabled: true, error: false },
+  { label: "Error", slug: "error", focused: false, disabled: false, error: true },
+  { label: "Error focused", slug: "error-focused", focused: true, disabled: false, error: true },
+];
+
+const otpSizes = [
+  { key: "sm" as const, label: "sm (64px)" },
+  { key: "md" as const, label: "md (80px)" },
+  { key: "lg" as const, label: "lg (96px)" },
+];
+
+const staticTags = ["Design", "Marketing"];
+const defaultHint = "This is a hint text to help user.";
+const defaultError = "This is an error message.";
+const defaultDescription =
+  "A little about the company and the team that you’ll be working with.";
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Pola tekstowe, dodatki (prefix/suffix, tagi, karty), Textarea oraz pola kodu weryfikacyjnego OTP (OtpInput.vue)."
-  tabs={item.tabs}
->
-  <div id="panel-inputs" role="tabpanel" aria-labelledby="tab-inputs" class="divide-y divide-neutral-200">
-    <ComponentPreview title="Text, Phone, Amount & Website Inputs" description="Standardowe pola formularza w stanach Default, Error i Disabled oraz w rozmiarach sm i md.">
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <Input
-          label="Email"
-          type="email"
-          placeholder="olivia@untitledui.com"
-          leadingIcon="communication/communication-12"
-          trailingIcon="general/help-circle"
-          hint="This is a hint text to help user."
-          required
-        />
-        <Input
-          label="Phone number"
-          type="tel"
-          prefix="US"
-          placeholder="+1 (555) 000-0000"
-          trailingIcon="general/help-circle"
-          hint="This is a hint text to help user."
-          required
-        />
-        <Input
-          label="Sale amount"
-          type="text"
-          prefix="$"
-          value="1,000.00"
-          placeholder="1,000.00"
-          trailingIcon="general/help-circle"
-          hint="This is a hint text to help user."
-          required
-        />
-        <Input
-          label="Website"
-          type="url"
-          prefix="https://"
-          placeholder="www.untitledui.com"
-          trailingIcon="general/help-circle"
-          hint="This is a hint text to help user."
-        />
-        <Input
-          label="Small size (sm)"
-          size="sm"
-          placeholder="Search..."
-          leadingIcon="general/search-lg"
-          hint="Compact input control (36px)."
-        />
-        <Input
-          label="Medium size (md)"
-          size="md"
-          placeholder="Search..."
-          leadingIcon="general/search-lg"
-          hint="Default input control (40px)."
-        />
-        <Input
-          label="Error state"
-          type="email"
-          value="invalid-email"
-          leadingIcon="communication/communication-12"
-          trailingIcon="alerts-feedback/alerts-feedback-01"
-          error="Please enter a valid email address."
-        />
-        <Input
-          label="Disabled state"
-          value="olivia@untitledui.com"
-          leadingIcon="communication/communication-12"
-          hint="This field is currently disabled."
-          disabled
-        />
-      </div>
-    </ComponentPreview>
+    title="Input fields"
+    group="Base components"
+    description="Input fields allow users to enter text into a UI. They typically appear in forms and dialogs. Input fields on mobiles should be at least 16px text size to avoid auto zoom on mobile browsers."
+    tabs={item.tabs}
+    tablistLabel="Input sections"
+  >
+    <!-- Tab 1: Input fields -->
+    <div id="panel-inputs" role="tabpanel" aria-labelledby="tab-inputs" class="flex min-w-0 flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Input variants</h2>
 
-    <ComponentPreview title="Card, Tags & Copy Inputs" description="Złożone kontrolki wejściowe z ikoną karty, chipami tagów oraz przyciskiem kopiowania.">
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="input-field">
-          <label for="inp-card" class="input-label">Card number <span class="text-brand-600" aria-hidden="true">*</span></label>
-          <div class="input-control input-md px-3.5 gap-2.5">
-            <img src="/assets/misc-icons/payment-method-icons/mastercard.svg" alt="Mastercard" class="w-8 h-5 shrink-0 object-contain" />
-            <input id="inp-card" type="text" value="1234 1234 1234 1234" placeholder="0000 0000 0000 0000" class="input-native min-w-0 flex-1" />
-            <Icon name="general/help-circle" size="sm" class="shrink-0 text-neutral-400" />
+      <!-- Card 1: Text, Phone, Amount & Website inputs -->
+      <section
+        id="standard-inputs"
+        class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+      >
+        <h3 class="text-lg font-semibold text-neutral-900">
+          Text, Phone, Amount &amp; Website inputs
+        </h3>
+
+        <!-- Sub-table 1A: Email & Phone number -->
+        <div class="flex min-w-0 flex-col">
+          <div class="hidden items-center gap-5 border-b border-neutral-200 pb-2 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))]">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Email</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Phone number</span>
           </div>
-          <p class="input-hint">This is a hint text to help user.</p>
-        </div>
 
-        <div class="input-field">
-          <label for="inp-tags" class="input-label">Tags <span class="text-brand-600" aria-hidden="true">*</span></label>
-          <div class="input-control input-md px-3 gap-1.5">
-            <Tag size="sm" dismissible>Design</Tag>
-            <Tag size="sm" dismissible>Marketing</Tag>
-            <input id="inp-tags" type="text" placeholder="Add tag" class="input-native min-w-0 flex-1 text-sm" />
-            <Icon name="general/help-circle" size="sm" class="shrink-0 text-neutral-400" />
-          </div>
-          <p class="input-hint">This is a hint text to help user.</p>
-        </div>
+          {inputStates.map((state) => (
+            <div class="flex min-w-0 flex-col gap-4 border-b border-neutral-100 py-4 last:border-b-0 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))] md:items-start md:gap-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 md:pt-8 md:font-medium md:normal-case md:tracking-normal">
+                {state.label}
+              </span>
 
-        <div class="input-field">
-          <label for="inp-copy" class="input-label">Website + Copy <span class="text-brand-600" aria-hidden="true">*</span></label>
-          <div class="input-control input-md pl-3.5 gap-2">
-            <input id="inp-copy" type="text" value="www.untitledui.com" placeholder="www.untitledui.com" class="input-native min-w-0 flex-1" />
-            <Icon name="general/help-circle" size="sm" class="shrink-0 text-neutral-400" />
-            <button
-              type="button"
-              id="demo-copy-input-btn"
-              class="input-addon input-addon-trailing gap-1.5 font-semibold text-neutral-700 hover:bg-neutral-50 cursor-pointer shrink-0"
-            >
-              <Icon name="general/copy-01" size="sm" class="text-neutral-500" />
-              <span id="demo-copy-input-label">Copy</span>
-            </button>
-          </div>
-          <p class="input-hint">Click Copy to copy the URL.</p>
-        </div>
-      </div>
-    </ComponentPreview>
+              <Input
+                id={`email-${state.slug}`}
+                label="Email"
+                type="email"
+                value="olivia@untitledui.com"
+                placeholder="olivia@untitledui.com"
+                leadingIcon="communication/communication-12"
+                trailingIcon={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              />
 
-    <ComponentPreview title="Textarea" description="Pola wielowierszowe w stanie domyślnym, z tagami, z błędem oraz wyłączone.">
-      <div class="grid gap-6 sm:grid-cols-2">
-        <Textarea
-          label="Description"
-          value="A little about the company and the team that you’ll be working with."
-          placeholder="Enter a description..."
-          hint="Max 500 characters."
-          required
-        />
-        <div class="input-field">
-          <label for="ta-tags" class="input-label">Description (tags) <span class="text-brand-600" aria-hidden="true">*</span></label>
-          <div class="textarea-control">
-            <div class="flex flex-wrap items-center gap-1.5 mb-2">
-              <Tag size="sm" dismissible>Design</Tag>
-              <Tag size="sm" dismissible>Marketing</Tag>
+              <Input
+                id={`phone-${state.slug}`}
+                label="Phone number"
+                type="tel"
+                value="+1 (555) 000-0000"
+                placeholder="+1 (555) 000-0000"
+                trailingIcon={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              >
+                <span
+                  slot="leading-addon"
+                  class="input-addon gap-1.5 font-medium text-neutral-700 shrink-0"
+                >
+                  US
+                  <Icon name="arrows/arrows-50" size="sm" class="text-neutral-500" />
+                </span>
+              </Input>
             </div>
-            <textarea id="ta-tags" placeholder="Add tag or description..." class="input-native resize-none flex-1"></textarea>
-          </div>
-          <p class="input-hint">This is a hint text to help user.</p>
+          ))}
         </div>
-        <Textarea
-          label="Error textarea"
-          value="Too short"
-          error="Description must be at least 20 characters."
-        />
-        <Textarea
-          label="Disabled textarea"
-          value="A little about the company and the team that you’ll be working with."
-          hint="This field is disabled."
-          disabled
-        />
-      </div>
-    </ComponentPreview>
-  </div>
 
-  <div id="panel-verification" role="tabpanel" aria-labelledby="tab-verification" hidden>
-    <ComponentPreview title="Verification Code (OTP)" description="Obsługuje automatyczne przejście między polami oraz wklejanie kodu.">
-      <div class="flex flex-col gap-8">
-        <OtpInput client:load length={4} size="sm" label="4-digit code (sm)" />
-        <OtpInput client:load length={4} size="md" label="4-digit code (md)" modelValue="3066" />
-        <OtpInput client:load length={6} size="lg" label="6-digit code (lg)" />
+        <!-- Sub-table 1B: Sale amount & Website -->
+        <div class="flex min-w-0 flex-col border-t border-neutral-200 pt-6">
+          <div class="hidden items-center gap-5 border-b border-neutral-200 pb-2 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))]">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Sale amount</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Website</span>
+          </div>
+
+          {inputStates.map((state) => (
+            <div class="flex min-w-0 flex-col gap-4 border-b border-neutral-100 py-4 last:border-b-0 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))] md:items-start md:gap-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 md:pt-8 md:font-medium md:normal-case md:tracking-normal">
+                {state.label}
+              </span>
+
+              <Input
+                id={`amount-${state.slug}`}
+                label="Sale amount"
+                type="text"
+                inlinePrefix="$"
+                value="1,000.00"
+                placeholder="1,000.00"
+                trailingIcon={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              >
+                <span
+                  slot="trailing-addon"
+                  class="input-addon input-addon-trailing gap-1 font-medium text-neutral-700 shrink-0"
+                >
+                  USD
+                  <Icon name="arrows/arrows-50" size="sm" class="text-neutral-500" />
+                </span>
+              </Input>
+
+              <Input
+                id={`website-${state.slug}`}
+                label="Website"
+                type="text"
+                prefix="https://"
+                value="www.untitledui.com"
+                placeholder="www.untitledui.com"
+                trailingIcon={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              />
+            </div>
+          ))}
+        </div>
+
+        <!-- Sizes & Keyboard Shortcut reference -->
+        <div class="flex min-w-0 flex-col border-t border-neutral-200 pt-6">
+          <div class="hidden items-center gap-5 border-b border-neutral-200 pb-2 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))]">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Small (input-sm · 40px)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Medium (input-md · 44px)</span>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-4 py-4 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))] md:items-start md:gap-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 md:pt-8 md:font-medium md:normal-case md:tracking-normal">
+              Height &amp; shortcut
+            </span>
+
+            <Input
+              id="size-sm-search"
+              label="Small size (sm)"
+              size="sm"
+              type="search"
+              placeholder="Search..."
+              leadingIcon="general/search-lg"
+              shortcut="⌘K"
+              hint="Compact input control (40px)."
+              class="min-w-0"
+            />
+
+            <Input
+              id="size-md-search"
+              label="Medium size (md)"
+              size="md"
+              type="search"
+              placeholder="Search..."
+              leadingIcon="general/search-lg"
+              shortcut="⌘K"
+              hint="Default input control (44px)."
+              class="min-w-0"
+            />
+          </div>
+        </div>
+
+        <!-- Working example -->
+        <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Working example
+            </span>
+            <span class="text-xs text-neutral-400">
+              Type, switch country or currency, or focus any input to test live states
+            </span>
+          </div>
+          <InputsDemo client:load section="standard" />
+        </div>
+      </section>
+
+      <!-- Card 2: Card, Tags & Copy inputs -->
+      <section
+        id="composite-inputs"
+        class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+      >
+        <h3 class="text-lg font-semibold text-neutral-900">Card, Tags &amp; Copy inputs</h3>
+
+        <!-- Sub-table 2A: Card number & Website + Copy -->
+        <div class="flex min-w-0 flex-col">
+          <div class="hidden items-center gap-5 border-b border-neutral-200 pb-2 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))]">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Card number</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Website + Copy</span>
+          </div>
+
+          {inputStates.map((state) => (
+            <div class="flex min-w-0 flex-col gap-4 border-b border-neutral-100 py-4 last:border-b-0 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))] md:items-start md:gap-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 md:pt-8 md:font-medium md:normal-case md:tracking-normal">
+                {state.label}
+              </span>
+
+              <Input
+                id={`card-${state.slug}`}
+                label="Card number"
+                type="text"
+                value="1234 1234 1234 1234"
+                placeholder="0000 0000 0000 0000"
+                trailingIcon={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              >
+                <img
+                  slot="leading"
+                  src="/assets/misc-icons/payment-method-icons/mastercard.svg"
+                  alt="Mastercard"
+                  class="w-8 h-5 shrink-0 object-contain"
+                />
+              </Input>
+
+              <Input
+                id={`copy-${state.slug}`}
+                label="Website"
+                type="text"
+                value="www.untitledui.com"
+                placeholder="www.untitledui.com"
+                trailingIcon={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              >
+                <span
+                  slot="trailing-addon"
+                  class="input-addon input-addon-trailing gap-1.5 font-semibold text-neutral-700 shrink-0"
+                >
+                  <Icon name="general/copy-01" size="sm" class="text-neutral-500" />
+                  <span>Copy</span>
+                </span>
+              </Input>
+            </div>
+          ))}
+        </div>
+
+        <!-- Sub-table 2B: Tags input -->
+        <div class="flex min-w-0 flex-col border-t border-neutral-200 pt-6">
+          <div class="hidden items-center gap-5 border-b border-neutral-200 pb-2 md:grid md:grid-cols-[100px_minmax(0,1fr)]">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Tags</span>
+          </div>
+
+          {inputStates.map((state) => {
+            const tagsId = `tags-${state.slug}`;
+            const tagsMsgId = `${tagsId}-msg`;
+            return (
+              <div class="flex min-w-0 flex-col gap-4 border-b border-neutral-100 py-4 last:border-b-0 md:grid md:grid-cols-[100px_minmax(0,1fr)] md:items-start md:gap-5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 md:pt-8 md:font-medium md:normal-case md:tracking-normal">
+                  {state.label}
+                </span>
+
+                <div class="input-field min-w-0 max-w-lg">
+                  <label for={tagsId} class="input-label">
+                    Tags <span class="text-brand-600" aria-hidden="true">*</span>
+                  </label>
+                  <div
+                    class:list={[
+                      "input-control input-md flex-wrap px-3 py-1.5 gap-1.5",
+                      state.focused && "is-focused",
+                      state.disabled && "is-disabled",
+                      state.error && "is-error",
+                    ]}
+                  >
+                    {staticTags.map((tag) => (
+                      <span class="tag-chip tag-sm shrink-0">
+                        <span>{tag}</span>
+                        <button
+                          type="button"
+                          aria-label={`Remove ${tag} tag`}
+                          disabled={state.disabled}
+                          class="tag-close"
+                        >
+                          <Icon name="general/x-close" size={12} class="size-3" />
+                        </button>
+                      </span>
+                    ))}
+                    <input
+                      id={tagsId}
+                      type="text"
+                      placeholder="Add tag"
+                      disabled={state.disabled}
+                      aria-invalid={state.error ? "true" : undefined}
+                      aria-describedby={tagsMsgId}
+                      class="input-native min-w-[5rem] flex-1 text-sm"
+                    />
+                    <Icon
+                      name={state.error ? "alerts-feedback/alerts-feedback-01" : "general/help-circle"}
+                      size="sm"
+                      class:list={["shrink-0", state.error ? "text-error-500" : "text-neutral-400"]}
+                    />
+                  </div>
+                  {state.error ? (
+                    <p id={tagsMsgId} role="alert" class="input-hint-error">{defaultError}</p>
+                  ) : (
+                    <p id={tagsMsgId} class="input-hint">{defaultHint}</p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <!-- Working example -->
+        <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Working example
+            </span>
+            <span class="text-xs text-neutral-400">
+              Type into fields, add or remove tags, or click Copy
+            </span>
+          </div>
+          <InputsDemo client:load section="composite" />
+        </div>
+      </section>
+
+      <!-- Card 3: Textareas -->
+      <section
+        id="textareas"
+        class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+      >
+        <h3 class="text-lg font-semibold text-neutral-900">Textareas</h3>
+
+        <div class="flex min-w-0 flex-col">
+          <div class="hidden items-center gap-5 border-b border-neutral-200 pb-2 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))]">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Description</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Description with tags</span>
+          </div>
+
+          {inputStates.map((state) => (
+            <div class="flex min-w-0 flex-col gap-4 border-b border-neutral-100 py-4 last:border-b-0 md:grid md:grid-cols-[100px_repeat(2,minmax(0,1fr))] md:items-start md:gap-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 md:pt-8 md:font-medium md:normal-case md:tracking-normal">
+                {state.label}
+              </span>
+
+              <Textarea
+                id={`desc-${state.slug}`}
+                label="Description"
+                value={defaultDescription}
+                placeholder="Enter a description..."
+                rows={3}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              />
+
+              <Textarea
+                id={`desc-tags-${state.slug}`}
+                label="Description (tags)"
+                placeholder="Add tag"
+                rows={2}
+                hint={state.error ? undefined : defaultHint}
+                error={state.error ? defaultError : undefined}
+                focused={state.focused}
+                disabled={state.disabled}
+                required
+                class="min-w-0"
+              >
+                <div slot="header" class="mb-2 flex flex-wrap items-center gap-1.5">
+                  {staticTags.map((tag) => (
+                    <span class="tag-chip tag-sm shrink-0">
+                      <span>{tag}</span>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${tag} tag`}
+                        disabled={state.disabled}
+                        class="tag-close"
+                      >
+                        <Icon name="general/x-close" size={12} class="size-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              </Textarea>
+            </div>
+          ))}
+        </div>
+
+        <!-- Working example -->
+        <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Working example
+            </span>
+            <span class="text-xs text-neutral-400">
+              Editable textareas with focus ring and interactive tags
+            </span>
+          </div>
+          <InputsDemo client:load section="textarea" />
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 2: Verification code -->
+    <div id="panel-verification" role="tabpanel" aria-labelledby="tab-verification" hidden class="flex min-w-0 flex-col gap-6">
+      <div class="space-y-1.5">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Verification code variants</h2>
+        <p class="max-w-(--container-paragraph) body-sm text-neutral-600">
+          Verification code input fields should be large and clear for the user. For more than 4 digits, break up the inputs into separate sections to help users visually group and remember them.
+        </p>
       </div>
-    </ComponentPreview>
-  </div>
+
+      <div class="flex min-w-0 flex-col gap-6">
+        <!-- Card 1: 4-digit verification code -->
+        <section
+          id="otp-4-digit"
+          class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+        >
+          <h3 class="text-lg font-semibold text-neutral-900">4-digit verification code</h3>
+
+          <div class="flex min-w-0 flex-col">
+            <div class="hidden items-center gap-4 border-b border-neutral-200 pb-2 sm:grid sm:grid-cols-[88px_minmax(0,1fr)]">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Secure code input</span>
+            </div>
+
+            {otpSizes.map((sz) => (
+              <div class="flex min-w-0 flex-col gap-3 border-b border-neutral-100 py-4 last:border-b-0 sm:grid sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center sm:gap-4">
+                <span class="text-xs font-medium text-neutral-500">{sz.label}</span>
+                <div class="input-field min-w-0">
+                  <span class="input-label">Secure code</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    {[1, 2, 3, 4].map((digit) => (
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="1"
+                        placeholder="0"
+                        aria-label={`4-digit ${sz.key} code digit ${digit} of 4`}
+                        class:list={["otp-box", `otp-${sz.key}`]}
+                      />
+                    ))}
+                  </div>
+                  <span class="input-hint">{defaultHint}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Working example -->
+          <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">
+                Type or paste digits — focus advances automatically
+              </span>
+            </div>
+            <OtpInput
+              client:load
+              length={4}
+              size="md"
+              label="Secure code"
+              hint={defaultHint}
+            />
+          </div>
+        </section>
+
+        <!-- Card 2: 6-digit verification code (3–3 grouped) -->
+        <section
+          id="otp-6-digit"
+          class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+        >
+          <h3 class="text-lg font-semibold text-neutral-900">
+            6-digit verification code (3–3 grouped)
+          </h3>
+
+          <div class="flex min-w-0 flex-col">
+            <div class="hidden items-center gap-4 border-b border-neutral-200 pb-2 sm:grid sm:grid-cols-[88px_minmax(0,1fr)]">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Size</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Secure code input</span>
+            </div>
+
+            {otpSizes.map((sz) => (
+              <div class="flex min-w-0 flex-col gap-3 border-b border-neutral-100 py-4 last:border-b-0 sm:grid sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center sm:gap-4">
+                <span class="text-xs font-medium text-neutral-500">{sz.label}</span>
+                <div class="input-field min-w-0">
+                  <span class="input-label">Secure code</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    {[1, 2, 3].map((digit) => (
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="1"
+                        placeholder="0"
+                        aria-label={`6-digit ${sz.key} code digit ${digit} of 6`}
+                        class:list={["otp-box", `otp-${sz.key}`]}
+                      />
+                    ))}
+                    <span class="text-display-md font-medium text-neutral-300 px-1" aria-hidden="true">-</span>
+                    {[4, 5, 6].map((digit) => (
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="1"
+                        placeholder="0"
+                        aria-label={`6-digit ${sz.key} code digit ${digit} of 6`}
+                        class:list={["otp-box", `otp-${sz.key}`]}
+                      />
+                    ))}
+                  </div>
+                  <span class="input-hint">{defaultHint}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Working example -->
+          <div class="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Working example
+              </span>
+              <span class="text-xs text-neutral-400">
+                Type or paste digits — focus advances automatically
+              </span>
+            </div>
+            <OtpInput
+              client:load
+              length={6}
+              size="md"
+              label="Secure code"
+              hint={defaultHint}
+            />
+          </div>
+        </section>
+      </div>
+    </div>
   </PageTemplate>
 </DocsLayout>

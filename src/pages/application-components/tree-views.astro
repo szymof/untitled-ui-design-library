@@ -1,7 +1,7 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
+import Badge from "@/components/base/Badge.astro";
 import TreeView from "@/components/application/TreeView.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
@@ -9,9 +9,145 @@ const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.fi
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Widok drzewa (role='tree' / 'treeitem') z rozwijaniem gałęzi i polami wyboru.">
-  <ComponentPreview title="Tree View (Interactive)">
-    <TreeView client:load />
-  </ComponentPreview>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Tree views display hierarchical data in a structured, scannable layout, allowing users to expand and collapse nested levels to reveal or hide content. They support single or multi-selection, keyboard navigation, drag-and-drop to rearrange items, and inline actions, making them ideal for managing files, categories, permissions, and complex data relationships."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#tree-views-sm"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition"
+      >
+        Small (sm)
+      </a>
+      <a
+        href="#tree-views-md"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition"
+      >
+        Medium (md)
+      </a>
+      <a
+        href="#tree-views-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Small (sm) Tree Views -->
+    <section id="tree-views-sm" class="w-full max-w-[1200px] flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">
+          Small (<code class="code-sm">sm</code>) tree views
+        </h2>
+        <p class="text-base text-neutral-600">
+          Compact density (<code class="code-sm">px-2 py-1.5</code>, <code class="code-sm">16px</code> icons and avatars) shown in both minimal and full (checkboxes, icons, connector lines, drag handles) configurations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+        <article class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4 overflow-x-auto">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-neutral-100">
+            <h3 class="text-sm font-semibold text-neutral-900">
+              Minimal · <code class="code-sm">sm</code>
+            </h3>
+            <Badge variant="pill" size="sm" color="gray">Chevrons only</Badge>
+          </div>
+          <TreeView
+            size="sm"
+            rich={false}
+            showControls={false}
+            showStatePanel={false}
+            interactive={false}
+            ariaLabel="Minimal sm tree view"
+          />
+        </article>
+
+        <article class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4 overflow-x-auto">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-neutral-100">
+            <h3 class="text-sm font-semibold text-neutral-900">
+              Full · <code class="code-sm">sm</code>
+            </h3>
+            <Badge variant="pill" size="sm" color="brand">Checkboxes + Icons + Lines</Badge>
+          </div>
+          <TreeView
+            size="sm"
+            rich={true}
+            showControls={false}
+            showStatePanel={false}
+            interactive={false}
+            ariaLabel="Full sm tree view"
+          />
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Medium (md) Tree Views -->
+    <section id="tree-views-md" class="w-full max-w-[1200px] flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">
+          Medium (<code class="code-sm">md</code>) tree views
+        </h2>
+        <p class="text-base text-neutral-600">
+          Standard density (<code class="code-sm">p-2</code>, <code class="code-sm">20px</code> icons and avatars) for primary navigation sidebars and file explorers.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+        <article class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4 overflow-x-auto">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-neutral-100">
+            <h3 class="text-sm font-semibold text-neutral-900">
+              Minimal · <code class="code-sm">md</code>
+            </h3>
+            <Badge variant="pill" size="sm" color="gray">Chevrons only</Badge>
+          </div>
+          <TreeView
+            size="md"
+            rich={false}
+            showControls={false}
+            showStatePanel={false}
+            interactive={false}
+            ariaLabel="Minimal md tree view"
+          />
+        </article>
+
+        <article class="p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-4 overflow-x-auto">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-neutral-100">
+            <h3 class="text-sm font-semibold text-neutral-900">
+              Full · <code class="code-sm">md</code>
+            </h3>
+            <Badge variant="pill" size="sm" color="brand">Checkboxes + Icons + Lines</Badge>
+          </div>
+          <TreeView
+            size="md"
+            rich={true}
+            showControls={false}
+            showStatePanel={false}
+            interactive={false}
+            ariaLabel="Full md tree view"
+          />
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="tree-views-demo" class="w-full max-w-[1200px] flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Interactive tree view supporting expand/collapse, tri-state cascading checkboxes, keyboard navigation (<code class="code-sm">ArrowUp</code>/<code class="code-sm">Down</code>/<code class="code-sm">Left</code>/<code class="code-sm">Right</code>, <code class="code-sm">Space</code>), and drag-and-drop reordering.
+        </p>
+      </div>
+
+      <TreeView
+        client:load
+        size="sm"
+        rich={true}
+        showControls={true}
+        showStatePanel={true}
+        ariaLabel="Full sm tree view"
+      />
+    </section>
   </PageTemplate>
 </DocsLayout>

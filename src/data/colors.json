@@ -54,7 +54,13 @@
           "step": "400",
           "hex": "#B692F6",
           "contrast": "2.49",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#9E77ED",
+          "contrast": "3.32",
+          "lightText": false
         },
         {
           "step": "600",
@@ -122,7 +128,13 @@
           "step": "400",
           "hex": "#F87171",
           "contrast": "2.76",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#EF4444",
+          "contrast": "3.76",
+          "lightText": false
         },
         {
           "step": "600",
@@ -190,13 +202,19 @@
           "step": "400",
           "hex": "#FB923C",
           "contrast": "2.26",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#F97316",
+          "contrast": "2.80",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#EA580C",
           "contrast": "3.55",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -258,13 +276,19 @@
           "step": "400",
           "hex": "#FBBF24",
           "contrast": "1.66",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#F59E0B",
+          "contrast": "2.14",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#D97706",
           "contrast": "3.18",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -326,13 +350,19 @@
           "step": "400",
           "hex": "#FACC15",
           "contrast": "1.53",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#EAB308",
+          "contrast": "1.91",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#CA8A04",
           "contrast": "2.93",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -394,13 +424,19 @@
           "step": "400",
           "hex": "#A3E635",
           "contrast": "1.50",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#84CC16",
+          "contrast": "1.97",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#65A30D",
           "contrast": "3.08",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -462,13 +498,19 @@
           "step": "400",
           "hex": "#4ADE80",
           "contrast": "1.74",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#22C55E",
+          "contrast": "2.27",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#16A34A",
           "contrast": "3.29",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -530,13 +572,19 @@
           "step": "400",
           "hex": "#34D399",
           "contrast": "1.92",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#10B981",
+          "contrast": "2.53",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#059669",
           "contrast": "3.76",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -598,13 +646,19 @@
           "step": "400",
           "hex": "#2DD4BF",
           "contrast": "1.86",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#14B8A6",
+          "contrast": "2.48",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#0D9488",
           "contrast": "3.74",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -666,13 +720,19 @@
           "step": "400",
           "hex": "#22D3EE",
           "contrast": "1.80",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#06B6D4",
+          "contrast": "2.42",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#0891B2",
           "contrast": "3.68",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -734,13 +794,19 @@
           "step": "400",
           "hex": "#38BDF8",
           "contrast": "2.14",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#0EA5E9",
+          "contrast": "2.77",
+          "lightText": false
         },
         {
           "step": "600",
           "hex": "#0284C7",
           "contrast": "4.09",
-          "lightText": true
+          "lightText": false
         },
         {
           "step": "700",
@@ -802,7 +868,13 @@
           "step": "400",
           "hex": "#60A5FA",
           "contrast": "2.54",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#3B82F6",
+          "contrast": "3.67",
+          "lightText": false
         },
         {
           "step": "600",
@@ -870,7 +942,13 @@
           "step": "400",
           "hex": "#818CF8",
           "contrast": "2.98",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#6366F1",
+          "contrast": "4.46",
+          "lightText": false
         },
         {
           "step": "600",
@@ -938,7 +1016,13 @@
           "step": "400",
           "hex": "#A78BFA",
           "contrast": "2.72",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#8B5CF6",
+          "contrast": "4.23",
+          "lightText": false
         },
         {
           "step": "600",
@@ -1006,7 +1090,13 @@
           "step": "400",
           "hex": "#C084FC",
           "contrast": "2.64",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#A855F7",
+          "contrast": "3.95",
+          "lightText": false
         },
         {
           "step": "600",
@@ -1074,7 +1164,13 @@
           "step": "400",
           "hex": "#E879F9",
           "contrast": "2.46",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#D946EF",
+          "contrast": "3.45",
+          "lightText": false
         },
         {
           "step": "600",
@@ -1142,7 +1238,13 @@
           "step": "400",
           "hex": "#F472B6",
           "contrast": "2.64",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#EC4899",
+          "contrast": "3.52",
+          "lightText": false
         },
         {
           "step": "600",
@@ -1210,7 +1312,13 @@
           "step": "400",
           "hex": "#FB7185",
           "contrast": "2.69",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#F43F5E",
+          "contrast": "3.67",
+          "lightText": false
         },
         {
           "step": "600",
@@ -1278,6 +1386,12 @@
           "step": "400",
           "hex": "#94A3B8",
           "contrast": "2.56",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#64748B",
+          "contrast": "AA 4.75",
           "lightText": true
         },
         {
@@ -1346,6 +1460,12 @@
           "step": "400",
           "hex": "#9CA3AF",
           "contrast": "2.53",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#6B7280",
+          "contrast": "AA 4.83",
           "lightText": true
         },
         {
@@ -1414,6 +1534,12 @@
           "step": "400",
           "hex": "#A1A1AA",
           "contrast": "2.56",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#71717A",
+          "contrast": "AA 4.83",
           "lightText": true
         },
         {
@@ -1482,6 +1608,12 @@
           "step": "400",
           "hex": "#A3A3A3",
           "contrast": "2.52",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#737373",
+          "contrast": "AA 4.74",
           "lightText": true
         },
         {
@@ -1550,6 +1682,12 @@
           "step": "400",
           "hex": "#A8A29E",
           "contrast": "2.52",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#78716C",
+          "contrast": "AA 4.79",
           "lightText": true
         },
         {
@@ -1618,6 +1756,12 @@
           "step": "400",
           "hex": "#ABA09C",
           "contrast": "3.09",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#7C6D67",
+          "contrast": "AA 4.95",
           "lightText": true
         },
         {
@@ -1686,6 +1830,12 @@
           "step": "400",
           "hex": "#A89EA9",
           "contrast": "3.11",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#79697B",
+          "contrast": "AA 5.09",
           "lightText": true
         },
         {
@@ -1754,6 +1904,12 @@
           "step": "400",
           "hex": "#9CA8AB",
           "contrast": "3.02",
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#67787C",
+          "contrast": "AA 4.61",
           "lightText": true
         },
         {
@@ -1822,7 +1978,13 @@
           "step": "400",
           "hex": "#ABAB9C",
           "contrast": "2.96",
-          "lightText": true
+          "lightText": false
+        },
+        {
+          "step": "500",
+          "hex": "#7C7C67",
+          "contrast": "4.25",
+          "lightText": false
         },
         {
           "step": "600",

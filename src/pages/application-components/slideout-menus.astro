@@ -1,30 +1,1273 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import SlideoutMenu from "@/components/application/SlideoutMenu.vue";
-import Input from "@/components/base/Input.astro";
-import Checkbox from "@/components/base/Checkbox.astro";
+import Badge from "@/components/base/Badge.astro";
+import Icon from "@/components/foundations/Icon.astro";
+import SlideoutMenusDemo from "@/components/application/SlideoutMenusDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "slideout-menus")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "slideout-menus"
+)!;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Szuflady boczne oparte o natywny <dialog class='slideout-dialog' closedby='any'>.">
-  <ComponentPreview title="Slideout Drawer (Interactive)">
-    <SlideoutMenu
-      client:load
-      triggerLabel="Open filters drawer"
-      title="Filter projects"
-      subtitle="Refine the list by status and assignee."
-    >
-      <div class="space-y-4">
-        <Input label="Search keyword" placeholder="e.g. Astro migration" />
-        <Checkbox label="Active projects only" checked />
-        <Checkbox label="Include archived" />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Many websites use slideout navigations to hide menu items. Slideout menus are similar and allow for more content to be accessible to the user without taking up extra space on the screen. They behave similar to a modal, but with the added benefit of taking up less prominent screen real estate and are easier to scroll for longer content requirements."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#slideout-general"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        General &amp; filters
+      </a>
+      <a
+        href="#slideout-messaging"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Profile, chat &amp; activity
+      </a>
+      <a
+        href="#slideout-billing"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Billing &amp; checkout
+      </a>
+      <a
+        href="#slideout-workspace"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Workspace, notifications &amp; events
+      </a>
+      <a
+        href="#slideout-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. General, Filters, Team Members & Labels -->
+    <section id="slideout-general" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">General, filters &amp; team drawers</h2>
+        <p class="text-base text-neutral-600">
+          Standard slideout containers, table filter panels, team member directories, and project label pickers across Desktop (<code>400px</code>) and Mobile (<code>343px</code>).
+        </p>
       </div>
-    </SlideoutMenu>
-  </ComponentPreview>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-start min-w-0">
+        <!-- 1.1 Heading (Base Template) -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Base template · Heading</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-start gap-3">
+                <div class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700 shrink-0">
+                  <Icon name="general/settings-01" size="md" />
+                </div>
+                <div class="flex min-w-0 flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-neutral-900 leading-7">Heading</h3>
+                  <p class="text-sm text-neutral-600 leading-5">Lorem ipsum dolor sit amet.</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Close slideout menu" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold text-neutral-900">Label</span>
+                  <p class="text-sm text-neutral-600 leading-5">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Odio dictumst tempus magna elit cras posuere cursus pulvinar id.
+                  </p>
+                </div>
+                <div class="h-16 rounded-lg bg-neutral-50 border border-dashed border-neutral-200"></div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold text-neutral-900">Label</span>
+                  <p class="text-sm text-neutral-600 leading-5">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Odio dictumst tempus magna elit cras posuere cursus pulvinar id.
+                  </p>
+                </div>
+                <div class="h-16 rounded-lg bg-neutral-50 border border-dashed border-neutral-200"></div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+              <button type="button" class="btn btn-md btn-primary">Save</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.2 Filters -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Table filters</span>
+            <Badge variant="pill" size="sm" color="brand">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-lg font-semibold text-neutral-900 leading-7">Filters</h3>
+                <p class="text-sm text-neutral-600 leading-5">Apply filters to table data.</p>
+              </div>
+              <button type="button" aria-label="Close filters" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-5">
+              <div class="input-field">
+                <label for="sld-filters-saved" class="sr-only">Saved filter</label>
+                <div class="input-control input-md px-3 gap-2">
+                  <Icon name="general/filter-lines" size="md" class="text-neutral-400 shrink-0" />
+                  <select id="sld-filters-saved" class="input-native text-sm text-neutral-600 bg-transparent">
+                    <option value="">Select saved filter</option>
+                    <option value="design">Design team</option>
+                    <option value="engineering">Engineering leads</option>
+                  </select>
+                </div>
+              </div>
+              <fieldset class="flex flex-col gap-3">
+                <legend class="text-sm font-semibold text-neutral-900">Teams</legend>
+                <div class="flex flex-col gap-2.5 pl-1 pt-1">
+                  <label for="sld-filter-team-design" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-filter-team-design" type="checkbox" class="checkbox-input checkbox-sm" checked />
+                    <Badge variant="pill" size="sm" color="brand">Design</Badge>
+                  </label>
+                  <label for="sld-filter-team-product" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-filter-team-product" type="checkbox" class="checkbox-input checkbox-sm" checked />
+                    <Badge variant="pill" size="sm" color="blue">Product</Badge>
+                  </label>
+                  <label for="sld-filter-team-marketing" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-filter-team-marketing" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="indigo">Marketing</Badge>
+                  </label>
+                  <label for="sld-filter-team-management" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-filter-team-management" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="pink">Management</Badge>
+                  </label>
+                  <label for="sld-filter-team-sales" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-filter-team-sales" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="success">Sales</Badge>
+                  </label>
+                  <label for="sld-filter-team-operations" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-filter-team-operations" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="blue-light">Operations</Badge>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="flex flex-col gap-3">
+                <label for="sld-filters-role-search" class="text-sm font-semibold text-neutral-900">Role</label>
+                <div class="input-field">
+                  <div class="input-control input-sm px-3 gap-2">
+                    <Icon name="general/search-lg" size="sm" class="text-neutral-400 shrink-0" />
+                    <input id="sld-filters-role-search" type="search" placeholder="Search" class="input-native text-sm" />
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2 pl-1">
+                  <label for="sld-filter-role-backend" class="inline-flex items-center gap-2.5 text-sm font-medium text-neutral-700 cursor-pointer">
+                    <input id="sld-filter-role-backend" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <span>Backend Developer</span>
+                  </label>
+                  <label for="sld-filter-role-frontend" class="inline-flex items-center gap-2.5 text-sm font-medium text-neutral-700 cursor-pointer">
+                    <input id="sld-filter-role-frontend" type="checkbox" class="checkbox-input checkbox-sm" checked />
+                    <span>Frontend Developer</span>
+                  </label>
+                  <label for="sld-filter-role-designer" class="inline-flex items-center gap-2.5 text-sm font-medium text-neutral-700 cursor-pointer">
+                    <input id="sld-filter-role-designer" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <span>Product Designer</span>
+                  </label>
+                  <label for="sld-filter-role-researcher" class="inline-flex items-center gap-2.5 text-sm font-medium text-neutral-700 cursor-pointer">
+                    <input id="sld-filter-role-researcher" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <span>UX Researcher</span>
+                  </label>
+                </div>
+                <button type="button" class="btn btn-link-color btn-link-sm self-start">Show 10 more</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-between gap-3">
+              <button type="button" class="btn btn-link-color btn-link-sm">Save filter</button>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+                <button type="button" class="btn btn-md btn-primary">Apply</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.3 Team members -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Team members directory</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <h3 class="text-lg font-semibold text-neutral-900 leading-7">Team members</h3>
+              <button type="button" aria-label="Close team members" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-5">
+              <div class="input-field">
+                <label for="sld-team-search" class="sr-only">Search team members</label>
+                <div class="input-control input-md px-3 gap-2">
+                  <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                  <input id="sld-team-search" type="search" placeholder="Search" class="input-native text-sm" />
+                  <kbd class="px-1.5 py-0.5 text-xs font-medium text-neutral-500 border border-neutral-200 rounded bg-neutral-50">⌘K</kbd>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <span class="text-sm font-semibold text-neutral-900">Design</span>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" /></div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold text-neutral-900 truncate">Olivia Rhye</p>
+                      <p class="text-sm text-neutral-600 truncate">Product Designer</p>
+                    </div>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-1.jpg" alt="Natali Craig" class="avatar-img" /></div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold text-neutral-900 truncate">Natali Craig</p>
+                      <p class="text-sm text-neutral-600 truncate">UX Designer</p>
+                    </div>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-2.jpg" alt="Drew Cano" class="avatar-img" /></div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold text-neutral-900 truncate">Drew Cano</p>
+                      <p class="text-sm text-neutral-600 truncate">UX Copywriter</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="flex flex-col gap-3">
+                <span class="text-sm font-semibold text-neutral-900">Engineering</span>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold text-neutral-900 truncate">Phoenix Baker</p>
+                      <p class="text-sm text-neutral-600 truncate">Product Manager</p>
+                    </div>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold text-neutral-900 truncate">Lana Steiner</p>
+                      <p class="text-sm text-neutral-600 truncate">Frontend Developer</p>
+                    </div>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold text-neutral-900 truncate">Demi Wilkinson</p>
+                      <p class="text-sm text-neutral-600 truncate">Backend Developer</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-between gap-3">
+              <button type="button" class="btn btn-link-color btn-link-sm">Save filter</button>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+                <button type="button" class="btn btn-md btn-primary">Apply</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.4 Add labels to project (Mobile) -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Add labels to project</span>
+            <Badge variant="pill" size="sm" color="gray">Mobile · 343px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[343px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="px-4 py-5 pb-3 flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-base font-semibold text-neutral-900 leading-6">Add labels to project</h3>
+                <p class="text-sm text-neutral-600 leading-5">Labels help organize projects.</p>
+              </div>
+              <button type="button" aria-label="Close labels" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-4 pb-5 flex flex-col gap-5">
+              <div class="input-field">
+                <label for="sld-labels-search" class="sr-only">Search for label</label>
+                <div class="input-control input-md px-3 gap-2">
+                  <Icon name="general/search-lg" size="md" class="text-neutral-400 shrink-0" />
+                  <input id="sld-labels-search" type="search" placeholder="Search for label" class="input-native text-sm" />
+                </div>
+              </div>
+              <fieldset class="flex flex-col gap-3">
+                <legend class="text-sm font-semibold text-neutral-900">Custom labels</legend>
+                <div class="flex flex-col gap-2.5 pl-1 pt-1">
+                  <label for="sld-label-design" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-design" type="checkbox" class="checkbox-input checkbox-sm" checked />
+                    <Badge variant="pill" size="sm" color="brand">Design</Badge>
+                  </label>
+                  <label for="sld-label-product" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-product" type="checkbox" class="checkbox-input checkbox-sm" checked />
+                    <Badge variant="pill" size="sm" color="blue">Product</Badge>
+                  </label>
+                  <label for="sld-label-marketing" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-marketing" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="indigo">Marketing</Badge>
+                  </label>
+                  <label for="sld-label-management" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-management" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="pink">Management</Badge>
+                  </label>
+                  <label for="sld-label-sales" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-sales" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="success">Sales</Badge>
+                  </label>
+                  <label for="sld-label-operations" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-operations" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="blue-light">Operations</Badge>
+                  </label>
+                  <label for="sld-label-cs" class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="sld-label-cs" type="checkbox" class="checkbox-input checkbox-sm" />
+                    <Badge variant="pill" size="sm" color="warning">Customer Success</Badge>
+                  </label>
+                </div>
+                <button type="button" class="btn btn-link-color btn-link-sm self-start inline-flex items-center gap-1.5">
+                  <Icon name="general/plus" size="sm" />
+                  <span>Add label</span>
+                </button>
+              </fieldset>
+            </div>
+            <div class="px-4 py-4 bg-white border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" class="btn btn-link-color btn-link-sm">Manage labels</button>
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn btn-sm btn-secondary">Cancel</button>
+                <button type="button" class="btn btn-sm btn-primary">Apply</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Profile, Messaging, Group Chat & Activity Feed -->
+    <section id="slideout-messaging" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Profile, messaging &amp; activity drawers</h2>
+        <p class="text-base text-neutral-600">
+          User profile inspection drawers, tabbed inbox lists, live group chat threads with attachments, and notification activity feeds.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-start min-w-0">
+        <!-- 2.1 Freelancer profile -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Freelancer profile</span>
+            <Badge variant="pill" size="sm" color="brand">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="px-6 py-4 flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-neutral-900">Freelancer</h3>
+              <button type="button" aria-label="Close profile" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-6">
+              <div class="flex flex-col">
+                <div class="h-24 rounded-xl bg-gradient-to-tr from-sky-200 via-brand-100 to-pink-200"></div>
+                <div class="-mt-10 px-2 flex flex-col gap-3">
+                  <div class="avatar avatar-2xl border-4 border-white shadow-md">
+                    <img src="/assets/avatars-users/Image.jpg" alt="Olivia Rhye" class="avatar-img" />
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xl font-semibold text-neutral-900">Olivia Rhye</span>
+                      <span class="size-2 rounded-full bg-success-500" aria-label="Available"></span>
+                    </div>
+                    <span class="text-sm text-neutral-600">olivia@untitledui.com</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="badge badge-pill badge-sm badge-modern">Design</span>
+                    <span class="badge badge-pill badge-sm badge-modern">Product</span>
+                    <span class="badge badge-pill badge-sm badge-modern">Marketing</span>
+                    <span class="badge badge-pill badge-sm badge-modern">Management</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <button type="button" class="btn btn-md btn-secondary w-full">Add to project</button>
+                    <button type="button" class="btn btn-md btn-primary w-full">View project</button>
+                  </div>
+                </div>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+              <div class="flex flex-col gap-1.5">
+                <h4 class="text-sm font-semibold text-neutral-900">About</h4>
+                <p class="text-sm text-neutral-600 leading-5">
+                  Enim feugiat ut ipsum, neque ut. Tristique mi id elementum praesent. Gravida in tempus feugiat netus enim aliquet a, quam scelerisque.
+                </p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <h4 class="text-sm font-semibold text-neutral-900">Work experience</h4>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-start gap-3">
+                    <div class="size-10 rounded-full bg-brand-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">L</div>
+                    <div class="flex flex-col">
+                      <span class="text-sm font-semibold text-neutral-900">Lead Product Designer</span>
+                      <span class="text-sm text-neutral-600">Layers · May 2020 – Present</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div class="size-10 rounded-full bg-success-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">S</div>
+                    <div class="flex flex-col">
+                      <span class="text-sm font-semibold text-neutral-900">UX Designer</span>
+                      <span class="text-sm text-neutral-600">Sisyphus · Jan 2018 – May 2020</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.2 Messages inbox -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Messages inbox</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-neutral-900">Messages</h3>
+                  <p class="text-sm text-neutral-600">Lorem ipsum dolor sit amet.</p>
+                </div>
+                <button type="button" aria-label="Close messages" class="btn-close-x btn-close-x-md shrink-0">
+                  <Icon name="general/x-close" size="md" />
+                </button>
+              </div>
+              <div role="tablist" aria-label="Messages inbox views" class="p-1 bg-neutral-50 border border-neutral-200 rounded-lg grid grid-cols-3 gap-1">
+                <button type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-md bg-white shadow-xs text-sm font-semibold text-neutral-700">Recent</button>
+                <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500 hover:text-neutral-700">Groups</button>
+                <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500 hover:text-neutral-700">Archive</button>
+              </div>
+            </div>
+            <ul class="px-6 pb-6 flex flex-col divide-y divide-neutral-200">
+              <li class="py-3.5 first:pt-0 flex items-start gap-3">
+                <span class="mt-4 size-2 rounded-full bg-success-500 shrink-0" aria-label="Unread"></span>
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-neutral-900 truncate">Phoenix Baker</span>
+                    <span class="text-xs text-neutral-500 shrink-0">Just now</span>
+                  </div>
+                  <p class="text-xs text-neutral-500">@phoenix</p>
+                  <p class="text-sm text-neutral-600">Looks good!</p>
+                </div>
+              </li>
+              <li class="py-3.5 flex items-start gap-3">
+                <span class="mt-4 size-2 rounded-full bg-success-500 shrink-0" aria-label="Unread"></span>
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-neutral-900 truncate">Lana Steiner</span>
+                    <span class="text-xs text-neutral-500 shrink-0">2 mins ago</span>
+                  </div>
+                  <p class="text-xs text-neutral-500">@lana</p>
+                  <p class="text-sm text-neutral-600">Thanks so much, happy with that.</p>
+                </div>
+              </li>
+              <li class="py-3.5 flex items-start gap-3">
+                <span class="mt-4 size-2 rounded-full bg-transparent shrink-0" aria-hidden="true"></span>
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-neutral-900 truncate">Demi Wilkinson</span>
+                    <span class="text-xs text-neutral-500 shrink-0">5 mins ago</span>
+                  </div>
+                  <p class="text-xs text-neutral-500">@demi</p>
+                  <p class="text-sm text-neutral-600">Got you a coffee!</p>
+                </div>
+              </li>
+              <li class="py-3.5 last:pb-0 flex items-start gap-3">
+                <span class="mt-4 size-2 rounded-full bg-transparent shrink-0" aria-hidden="true"></span>
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-6.jpg" alt="Candice Wu" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-neutral-900 truncate">Candice Wu</span>
+                    <span class="text-xs text-neutral-500 shrink-0">3 hours ago</span>
+                  </div>
+                  <p class="text-xs text-neutral-500">@candice</p>
+                  <p class="text-sm text-neutral-600">Great to see you again!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2.3 Group chat -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Group chat thread</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-neutral-900">Group chat</h3>
+                  <p class="text-sm text-neutral-600">Lorem ipsum dolor sit amet.</p>
+                </div>
+                <button type="button" aria-label="Close group chat" class="btn-close-x btn-close-x-md shrink-0">
+                  <Icon name="general/x-close" size="md" />
+                </button>
+              </div>
+              <div role="tablist" aria-label="Group chat views" class="p-1 bg-neutral-50 border border-neutral-200 rounded-lg grid grid-cols-3 gap-1">
+                <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500">Recent</button>
+                <button type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-md bg-white shadow-xs text-sm font-semibold text-neutral-700">Groups</button>
+                <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-md text-sm font-semibold text-neutral-500">Archive</button>
+              </div>
+            </div>
+            <div class="px-6 pb-5 flex flex-col gap-4">
+              <div class="flex items-start gap-3">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-7.jpg" alt="Orlando Diggs" class="avatar-img" /></div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-medium text-neutral-700 truncate">Orlando Diggs</span>
+                    <span class="text-xs text-neutral-500 shrink-0">Thursday 10:16am</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 rounded-lg rounded-tl-none bg-neutral-100 text-sm text-neutral-900">Thanks everyone! Almost there.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                <div class="flex-1 min-w-0 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-medium text-neutral-700 truncate">Lana Steiner</span>
+                    <span class="text-xs text-neutral-500 shrink-0">Thursday 11:40am</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 rounded-lg rounded-tl-none bg-neutral-100 text-sm text-neutral-900">Hey team, I've finished with the requirements doc!</div>
+                  <div class="px-3.5 py-2.5 rounded-lg rounded-tl-none bg-neutral-100 border border-neutral-200 flex items-center gap-3">
+                    <span class="px-1.5 py-0.5 rounded bg-error-600 text-white text-[10px] font-bold shrink-0">PDF</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-medium text-neutral-700 truncate">Tech requirements.pdf</p>
+                      <p class="text-xs text-neutral-500">1.2 MB</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-px bg-neutral-200"></div>
+                <span class="text-xs font-medium text-neutral-500">Today</span>
+                <div class="flex-1 h-px bg-neutral-200"></div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <div class="flex items-center gap-4 text-xs text-neutral-500">
+                  <span class="font-medium text-neutral-700">You</span>
+                  <span>Friday 2:20pm</span>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-lg rounded-tr-none bg-brand-600 text-sm text-white">Sure thing, I'll have a look today.</div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center gap-3">
+              <div class="input-field flex-1 min-w-0 w-auto">
+                <label for="sld-chat-message" class="sr-only">Chat message</label>
+                <div class="input-control input-md px-3.5">
+                  <input id="sld-chat-message" type="text" placeholder="Message" class="input-native text-sm" />
+                </div>
+              </div>
+              <button type="button" aria-label="Send message" class="btn btn-md btn-primary btn-icon-md shrink-0">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.4 Activity feed (Notifications) -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Activity notifications</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-neutral-900">Notifications</h3>
+              <button type="button" aria-label="Close notifications" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <ul class="px-6 pb-6 flex flex-col gap-5">
+              <li class="flex items-start gap-3">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-3.jpg" alt="Phoenix Baker" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-neutral-700">Phoenix Baker</span>
+                    <span class="text-xs text-neutral-500">Just now</span>
+                  </div>
+                  <p class="text-sm text-neutral-600">Added a file to <span class="font-medium text-brand-700">Marketing site redesign</span></p>
+                  <div class="flex items-center gap-2 text-xs text-neutral-600">
+                    <span class="px-1.5 py-0.5 rounded bg-error-600 text-white font-bold">PDF</span>
+                    <span class="font-medium text-neutral-700 truncate">Tech requirements.pdf</span>
+                    <span class="text-neutral-500 shrink-0">720 KB</span>
+                  </div>
+                </div>
+                <span class="mt-2 size-2 rounded-full bg-success-500 shrink-0" aria-label="Unread"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-4.jpg" alt="Lana Steiner" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-neutral-700">Lana Steiner</span>
+                    <span class="text-xs text-neutral-500">2 mins ago</span>
+                  </div>
+                  <p class="text-sm text-neutral-600">Was invited to <span class="font-medium text-brand-700">Marketing site redesign</span></p>
+                </div>
+                <span class="mt-2 size-2 rounded-full bg-success-500 shrink-0" aria-label="Unread"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-neutral-700">Demi Wilkinson</span>
+                    <span class="text-xs text-neutral-500">2 mins ago</span>
+                  </div>
+                  <p class="text-sm text-neutral-600">Invited <span class="font-medium text-brand-700">Alisa Hester</span> to the team</p>
+                </div>
+                <span class="mt-2 size-2 rounded-full bg-success-500 shrink-0" aria-label="Unread"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-6.jpg" alt="Candice Wu" class="avatar-img" /></div>
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-neutral-700">Candice Wu</span>
+                    <span class="text-xs text-neutral-500">3 hours ago</span>
+                  </div>
+                  <p class="text-sm text-neutral-600">Commented in <span class="font-medium text-brand-700">Marketing site redesign</span></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Billing, Payment & Checkout -->
+    <section id="slideout-billing" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Billing, plans &amp; checkout drawers</h2>
+        <p class="text-base text-neutral-600">
+          Payment method selection, credit card details form, subscription plan switcher, and e-commerce order summary.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-start min-w-0">
+        <!-- 3.1 Payment method -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Payment method</span>
+            <Badge variant="pill" size="sm" color="brand">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-start gap-3">
+                <div class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700 shrink-0">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                  </svg>
+                </div>
+                <div class="flex min-w-0 flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-neutral-900">Payment method</h3>
+                  <p class="text-sm text-neutral-600">Update your plan payment details.</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Close payment method" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <label for="sld-pay-visa" class="p-4 rounded-xl border-2 border-brand-600 bg-white flex items-start gap-3 cursor-pointer">
+                <span class="px-2 py-1 rounded border border-neutral-200 text-xs font-bold text-indigo-800 shrink-0">VISA</span>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <span class="text-sm font-medium text-neutral-900">Visa ending in 1234</span>
+                  <span class="text-sm text-neutral-600">Expiry 06/2026</span>
+                  <div class="flex items-center gap-3 text-xs font-semibold pt-1">
+                    <span class="text-neutral-500">Set as default</span>
+                    <span class="text-brand-700">Edit</span>
+                  </div>
+                </div>
+                <input id="sld-pay-visa" type="radio" name="pay-method-static" class="radio-input radio-sm shrink-0" checked />
+              </label>
+              <label for="sld-pay-mc" class="p-4 rounded-xl border border-neutral-200 bg-white flex items-start gap-3 cursor-pointer">
+                <span class="px-2 py-1 rounded border border-neutral-200 text-xs font-bold text-orange-600 shrink-0">MC</span>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <span class="text-sm font-medium text-neutral-900">Mastercard ending in 1234</span>
+                  <span class="text-sm text-neutral-600">Expiry 06/2026</span>
+                  <div class="flex items-center gap-3 text-xs font-semibold pt-1">
+                    <span class="text-neutral-500">Set as default</span>
+                    <span class="text-brand-700">Edit</span>
+                  </div>
+                </div>
+                <input id="sld-pay-mc" type="radio" name="pay-method-static" class="radio-input radio-sm shrink-0" />
+              </label>
+              <label for="sld-pay-apple" class="p-4 rounded-xl border border-neutral-200 bg-white flex items-start gap-3 cursor-pointer">
+                <span class="px-2 py-1 rounded border border-neutral-200 text-xs font-bold text-neutral-900 shrink-0">Pay</span>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <span class="text-sm font-medium text-neutral-900">Visa ending in 1234</span>
+                  <span class="text-sm text-neutral-600">Expiry 06/2026</span>
+                </div>
+                <input id="sld-pay-apple" type="radio" name="pay-method-static" class="radio-input radio-sm shrink-0" />
+              </label>
+              <button type="button" class="btn btn-link-color btn-link-sm self-end inline-flex items-center gap-1.5">
+                <Icon name="general/plus" size="sm" />
+                <span>Add payment method</span>
+              </button>
+              <div class="input-field">
+                <label for="sld-pay-email" class="input-label">Email address <span class="text-brand-600">*</span></label>
+                <div class="input-control input-md px-3.5 gap-2">
+                  <span class="text-neutral-400 text-sm" aria-hidden="true">@</span>
+                  <input id="sld-pay-email" type="email" value="accounts@untitledui.com" class="input-native text-sm" readonly />
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+              <button type="button" class="btn btn-md btn-primary">Confirm</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3.2 Payment details -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Payment details</span>
+            <Badge variant="pill" size="sm" color="brand">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-start gap-3">
+                <div class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700 shrink-0">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                  </svg>
+                </div>
+                <div class="flex min-w-0 flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-neutral-900">Payment details</h3>
+                  <p class="text-sm text-neutral-600">Update your plan payment details.</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Close payment details" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="h-44 rounded-2xl p-5 bg-gradient-to-tr from-sky-300 via-brand-400 to-amber-200 text-white flex flex-col justify-between shadow-md">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold">Untitled.</span>
+                  <span class="text-xs font-medium opacity-90">VISA</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between text-xs tracking-wider opacity-90">
+                    <span>OLIVIA RHYE</span>
+                    <span>06/26</span>
+                  </div>
+                  <p class="text-base font-semibold tracking-widest">1234 1234 1234 1234</p>
+                </div>
+              </div>
+              <div class="input-field">
+                <label for="sld-pay-name" class="input-label">Name on card <span class="text-brand-600">*</span></label>
+                <div class="input-control input-md px-3.5">
+                  <input id="sld-pay-name" type="text" value="Olivia Rhye" class="input-native text-sm" readonly />
+                </div>
+              </div>
+              <div class="input-field">
+                <label for="sld-pay-number" class="input-label">Card number <span class="text-brand-600">*</span></label>
+                <div class="input-control input-md px-3.5">
+                  <input id="sld-pay-number" type="text" value="1234 1234 1234 1234" class="input-native text-sm" readonly />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="input-field min-w-0">
+                  <label for="sld-pay-expiry" class="input-label">Expiry <span class="text-brand-600">*</span></label>
+                  <div class="input-control input-md px-3.5">
+                    <input id="sld-pay-expiry" type="text" value="06 / 2026" class="input-native text-sm" readonly />
+                  </div>
+                </div>
+                <div class="input-field min-w-0">
+                  <label for="sld-pay-cvv" class="input-label">CVV <span class="text-brand-600">*</span></label>
+                  <div class="input-control input-md px-3.5">
+                    <input id="sld-pay-cvv" type="password" value="123" class="input-native text-sm" readonly />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+              <button type="button" class="btn btn-md btn-primary">Confirm</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3.3 Change your plan -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Change your plan</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-start gap-3">
+                <div class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700 shrink-0">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="flex min-w-0 flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-neutral-900">Change your plan</h3>
+                  <p class="text-sm text-neutral-600">Flexible pricing that grows with you.</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Close plan selector" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-3">
+              <label for="sld-plan-basic" class="rounded-xl border-2 border-brand-600 bg-white overflow-hidden cursor-pointer">
+                <div class="px-4 py-3 border-b border-neutral-200 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-neutral-900">Basic plan</span>
+                  <input id="sld-plan-basic" type="radio" name="plan-static" class="radio-input radio-sm" checked />
+                </div>
+                <div class="p-4 flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-display-xs font-semibold text-neutral-900">$10</span>
+                      <span class="text-xs text-neutral-500">per month</span>
+                    </div>
+                    <Badge variant="pill" size="sm" color="success">Limited time only</Badge>
+                  </div>
+                  <p class="text-sm text-neutral-600">Includes up to 10 users, 20 GB individual data and access to all features.</p>
+                </div>
+              </label>
+              <label for="sld-plan-business" class="rounded-xl border border-neutral-200 bg-white overflow-hidden cursor-pointer">
+                <div class="px-4 py-3 border-b border-neutral-200 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-neutral-900">Business plan</span>
+                  <input id="sld-plan-business" type="radio" name="plan-static" class="radio-input radio-sm" />
+                </div>
+                <div class="p-4 flex flex-col gap-1">
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-display-xs font-semibold text-neutral-900">$20</span>
+                    <span class="text-xs text-neutral-500">per month</span>
+                  </div>
+                  <p class="text-sm text-neutral-600">Includes up to 20 users, 40 GB individual data and access to all features.</p>
+                </div>
+              </label>
+              <label for="sld-plan-enterprise" class="rounded-xl border border-neutral-200 bg-white overflow-hidden cursor-pointer">
+                <div class="px-4 py-3 border-b border-neutral-200 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-neutral-900">Enterprise plan</span>
+                  <input id="sld-plan-enterprise" type="radio" name="plan-static" class="radio-input radio-sm" />
+                </div>
+                <div class="p-4 flex flex-col gap-1">
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-display-xs font-semibold text-neutral-900">$40</span>
+                    <span class="text-xs text-neutral-500">per month</span>
+                  </div>
+                  <p class="text-sm text-neutral-600">Unlimited users, unlimited individual data and access to all features.</p>
+                </div>
+              </label>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+              <button type="button" class="btn btn-md btn-primary">Confirm</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3.4 Order summary -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Order summary</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-neutral-900">Order summary</h3>
+              <button type="button" aria-label="Close order summary" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between">
+                <span class="badge badge-pill badge-sm badge-modern">4 items</span>
+                <span class="text-xl font-semibold text-neutral-900">$49.00</span>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+              <div class="input-field">
+                <label for="sld-order-shipping" class="input-label">Shipping method</label>
+                <div class="input-control input-md px-3.5">
+                  <select id="sld-order-shipping" class="input-native text-sm bg-transparent">
+                    <option>Express post + $3.99</option>
+                    <option>Standard shipping (Free)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex items-end gap-2">
+                <div class="input-field flex-1 min-w-0 w-auto">
+                  <label for="sld-order-code" class="input-label">Discount code</label>
+                  <div class="input-control input-md px-3.5">
+                    <input id="sld-order-code" type="text" value="FRIENDS" class="input-native text-sm" readonly />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-md btn-secondary shrink-0">Apply</button>
+              </div>
+              <div class="h-px bg-neutral-200"></div>
+              <dl class="flex flex-col gap-2 text-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-neutral-600 flex items-center gap-2">Discount <span class="badge badge-pill badge-sm badge-modern">FRIENDS</span></dt>
+                  <dd class="font-medium text-neutral-900">10% ($4.90)</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-neutral-600">Express shipping</dt>
+                  <dd class="font-medium text-neutral-900">$3.99</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-neutral-200">
+                  <dt class="font-semibold text-neutral-900">Subtotal</dt>
+                  <dd class="text-base font-semibold text-neutral-900">$48.09</dd>
+                </div>
+              </dl>
+              <button type="button" class="btn btn-lg btn-primary w-full">Continue to checkout</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Workspace, Files, Notifications & Events -->
+    <section id="slideout-workspace" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Workspace, files, notifications &amp; event drawers</h2>
+        <p class="text-base text-neutral-600">
+          File upload queues, project settings with share link and member management, notification preference matrices, and calendar event RSVPs.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-start min-w-0">
+        <!-- 4.1 Upload and attach files -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Upload and attach files</span>
+            <Badge variant="pill" size="sm" color="brand">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-lg font-semibold text-neutral-900">Upload and attach files</h3>
+                <p class="text-sm text-neutral-600">Upload and attach files to this project.</p>
+              </div>
+              <button type="button" aria-label="Close file upload" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="file-dropzone p-5 text-center flex flex-col items-center gap-2">
+                <div class="size-10 rounded-lg bg-white border border-neutral-200 shadow-xs inline-flex items-center justify-center text-neutral-700">
+                  <Icon name="general/upload-cloud-02" size="md" />
+                </div>
+                <p class="text-sm text-neutral-600"><span class="font-semibold text-brand-700">Click to upload</span> or drag and drop</p>
+                <p class="text-xs text-neutral-500">SVG, PNG, JPG or GIF (max. 800×400px)</p>
+              </div>
+              <div class="file-upload-card p-3.5 flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-1.5 py-1 rounded bg-error-600 text-white text-[10px] font-bold shrink-0">PDF</span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-neutral-700 truncate">Tech design requirements.pdf</p>
+                      <p class="text-xs text-neutral-500">200 KB of 200 KB · <span class="text-success-700 font-medium">Complete</span></p>
+                    </div>
+                  </div>
+                  <Icon name="general/check-circle" size="sm" class="text-brand-600 shrink-0" />
+                </div>
+                <div class="flex items-center gap-3">
+                  <progress class="file-upload-progress flex-1" value="100" max="100" aria-label="Tech design requirements.pdf upload progress"></progress>
+                  <span class="text-xs font-medium text-neutral-700">100%</span>
+                </div>
+              </div>
+              <div class="file-upload-card p-3.5 flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-1.5 py-1 rounded bg-indigo-600 text-white text-[10px] font-bold shrink-0">MP4</span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-neutral-700 truncate">Dashboard recording.mp4</p>
+                      <p class="text-xs text-neutral-500">6.4 MB of 16 MB · Uploading...</p>
+                    </div>
+                  </div>
+                  <button type="button" aria-label="Remove file" class="text-neutral-400 hover:text-neutral-600 shrink-0">
+                    <Icon name="general/trash-01" size="sm" />
+                  </button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <progress class="file-upload-progress flex-1" value="40" max="100" aria-label="Dashboard recording.mp4 upload progress"></progress>
+                  <span class="text-xs font-medium text-neutral-700">40%</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+              <button type="button" class="btn btn-md btn-primary">Attach to project</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4.2 Marketing site redesign (Project settings) -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Project settings</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-lg font-semibold text-neutral-900">Marketing site redesign</h3>
+                <p class="text-sm text-neutral-600">Redesign of untitledui.com.</p>
+              </div>
+              <button type="button" aria-label="Close project settings" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="text-sm font-medium text-neutral-700">Share project</span>
+                <div class="flex items-center gap-2 text-sm text-neutral-600 min-w-0">
+                  <Icon name="general/link-01" size="sm" class="text-neutral-400 shrink-0" />
+                  <span class="truncate">untitledui.com/projects/marketing-site</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary self-start inline-flex items-center gap-1.5">
+                  <Icon name="general/copy-01" size="sm" />
+                  <span>Copy link</span>
+                </button>
+              </div>
+              <div class="input-field">
+                <label for="sld-proj-name" class="input-label">Name of project <span class="text-brand-600">*</span></label>
+                <div class="input-control input-md px-3.5">
+                  <input id="sld-proj-name" type="text" value="Marketing site redesign" class="input-native text-sm" readonly />
+                </div>
+              </div>
+              <div class="input-field">
+                <label for="sld-proj-status" class="input-label">Project status</label>
+                <div class="input-control input-md px-3.5">
+                  <select id="sld-proj-status" class="input-native text-sm bg-transparent">
+                    <option>In progress</option>
+                    <option>Completed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <span class="text-sm font-medium text-neutral-700">Team members</span>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-6.jpg" alt="Candice Wu" class="avatar-img" /></div>
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold text-neutral-900 truncate">Candice Wu</p>
+                        <p class="text-xs text-neutral-500 truncate">candice@untitledui.com</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-destructive-link btn-link-sm shrink-0">Remove</button>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="avatar avatar-sm shrink-0"><img src="/assets/avatars-users/Image-5.jpg" alt="Demi Wilkinson" class="avatar-img" /></div>
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold text-neutral-900 truncate">Demi Wilkinson</p>
+                        <p class="text-xs text-neutral-500 truncate">demi@untitledui.com</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-destructive-link btn-link-sm shrink-0">Remove</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" class="btn btn-destructive-link btn-link-sm">Delete project</button>
+              <div class="flex items-center gap-3">
+                <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+                <button type="button" class="btn btn-md btn-primary">Apply</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4.3 Notifications (Segmented button groups + Checkboxes) -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Notification preferences</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="text-lg font-semibold text-neutral-900">Notifications</h3>
+                <p class="text-sm text-neutral-600">Manage when you'll receive notifications.</p>
+              </div>
+              <button type="button" aria-label="Close notification preferences" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">Message mentions</p>
+                  <p class="text-xs text-neutral-600">I'm mentioned in a message or comment.</p>
+                </div>
+                <div class="btn-group btn-group-sm self-start" role="group" aria-label="Message mentions notification channel">
+                  <button type="button" class="btn-group-item" aria-pressed="false">None</button>
+                  <button type="button" class="btn-group-item is-active" aria-pressed="true">In-app</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">Email</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">Message replies</p>
+                  <p class="text-xs text-neutral-600">Someone replies to any message or comment.</p>
+                </div>
+                <div class="btn-group btn-group-sm self-start" role="group" aria-label="Message replies notification channel">
+                  <button type="button" class="btn-group-item" aria-pressed="false">None</button>
+                  <button type="button" class="btn-group-item is-active" aria-pressed="true">In-app</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">Email</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">New projects</p>
+                  <p class="text-xs text-neutral-600">New projects are created on my team.</p>
+                </div>
+                <div class="btn-group btn-group-sm self-start" role="group" aria-label="New projects notification channel">
+                  <button type="button" class="btn-group-item" aria-pressed="false">None</button>
+                  <button type="button" class="btn-group-item" aria-pressed="false">In-app</button>
+                  <button type="button" class="btn-group-item is-active" aria-pressed="true">Email</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div>
+                  <label for="sld-notif-value" class="text-sm font-semibold text-neutral-900">Outstanding tasks</label>
+                  <p class="text-xs text-neutral-600">I've had outstanding tasks for more than:</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="input-field w-20">
+                    <div class="input-control input-sm px-2.5">
+                      <input id="sld-notif-value" type="number" value="24" class="input-native text-sm" readonly />
+                    </div>
+                  </div>
+                  <div class="input-field w-28">
+                    <label for="sld-notif-unit" class="sr-only">Time unit</label>
+                    <div class="input-control input-sm px-2.5">
+                      <select id="sld-notif-unit" class="input-native text-sm bg-transparent">
+                        <option>Hours</option>
+                        <option>Days</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex items-center justify-end gap-3">
+              <button type="button" class="btn btn-md btn-secondary">Cancel</button>
+              <button type="button" class="btn btn-md btn-primary">Save</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4.4 Product demo (Calendar event RSVP) -->
+        <article class="w-full min-w-0 rounded-2xl border border-neutral-200 bg-neutral-900/75 p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-neutral-300">
+            <span>Calendar event details</span>
+            <Badge variant="pill" size="sm" color="gray">Desktop · 400px</Badge>
+          </div>
+          <div class="ml-auto w-full max-w-[400px] min-w-0 bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between gap-3">
+              <div class="w-14 rounded-lg border border-neutral-200 overflow-hidden text-center shrink-0">
+                <div class="bg-neutral-100 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-600">JAN</div>
+                <div class="py-1.5 text-lg font-bold text-neutral-900">10</div>
+              </div>
+              <button type="button" aria-label="Close event details" class="btn-close-x btn-close-x-md shrink-0">
+                <Icon name="general/x-close" size="md" />
+              </button>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-5">
+              <h3 class="text-lg font-semibold text-neutral-900">Product demo</h3>
+              <div class="flex flex-col gap-2.5 text-sm text-neutral-600">
+                <span class="text-sm font-semibold text-neutral-900">Details</span>
+                <p>Friday, Jan 10, 2027</p>
+                <p>1:30 PM – 3:30 PM</p>
+                <p>10 mins before</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="text-sm font-semibold text-neutral-900">Organizer</span>
+                <div class="flex items-center gap-3">
+                  <div class="avatar avatar-md shrink-0"><img src="/assets/avatars-users/Image-8.jpg" alt="Sienna Hewitt" class="avatar-img" /></div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-neutral-900 truncate">Sienna Hewitt</p>
+                    <p class="text-xs text-neutral-500 truncate">sienna@untitledui.com</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="text-sm font-semibold text-neutral-900">Attendees</span>
+                <div class="avatar-group avatar-group-sm">
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image.jpg" alt="Attendee 1" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-1.jpg" alt="Attendee 2" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-3.jpg" alt="Attendee 3" class="avatar-img" /></div>
+                  <div class="avatar avatar-sm"><img src="/assets/avatars-users/Image-4.jpg" alt="Attendee 4" class="avatar-img" /></div>
+                  <span class="avatar avatar-sm bg-neutral-100 text-xs font-semibold text-neutral-600">+4</span>
+                </div>
+                <p class="text-xs text-neutral-500">8 guests · 5 yes · 1 awaiting</p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="text-sm font-semibold text-neutral-900">About this event</span>
+                <p class="text-sm text-neutral-600 leading-5">
+                  Sienna is inviting you to a scheduled Zoom meeting. Topic: Product demo for the new dashboard and Q&amp;A session.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-neutral-900">Going?</span>
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn btn-sm btn-secondary">Yes</button>
+                <button type="button" class="btn btn-sm btn-secondary">No</button>
+                <button type="button" class="btn btn-sm btn-secondary">Maybe</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Working Example -->
+    <section id="slideout-demo" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Launch real right-docked slideout drawers built with native <code>&lt;dialog closedby="any"&gt;</code>. Supports backdrop click, <code>Escape</code> key, live filtering, segmented toggles, and dynamic order calculation.
+        </p>
+      </div>
+
+      <SlideoutMenusDemo client:load />
+    </section>
   </PageTemplate>
 </DocsLayout>

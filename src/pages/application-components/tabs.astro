@@ -1,50 +1,362 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Tabs from "@/components/application/Tabs.vue";
+import Tabs, { type TabItem, type TabVariant } from "@/components/application/Tabs.vue";
+import TabsDemo from "@/components/application/TabsDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "tabs")!;
-const tabItems = [
-  { id: "details", label: "My details", content: "Zarządzaj danymi profilu i adresem e-mail." },
-  { id: "profile", label: "Profile", badge: 2, content: "Publiczny opis oraz zdjęcie profilowe." },
-  { id: "password", label: "Password", content: "Zmień hasło lub skonfiguruj uwierzytelnianie 2FA." },
-  { id: "team", label: "Team", badge: 8, content: "Lista członków zespołu i uprawnienia." },
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "tabs"
+)!;
+
+const fullTabList: TabItem[] = [
+  { id: "details", label: "My details" },
+  { id: "profile", label: "Profile" },
+  { id: "password", label: "Password" },
+  { id: "team", label: "Team" },
+  { id: "plan", label: "Plan" },
+  { id: "billing", label: "Billing" },
+  { id: "email", label: "Email" },
+  { id: "notifications", label: "Notifications", badge: 2 },
+  { id: "integrations", label: "Integrations" },
+  { id: "api", label: "API" },
+];
+
+const fullWidthTabList: TabItem[] = [
+  { id: "details", label: "My details" },
+  { id: "profile", label: "Profile" },
+  { id: "password", label: "Password" },
+  { id: "team", label: "Team", badge: 2 },
+  { id: "plan", label: "Plan" },
+];
+
+interface HorizontalSection {
+  id: string;
+  title: string;
+  description: string;
+  variant: TabVariant;
+  selectAriaPrefix: string;
+  stripAriaLabel: string;
+}
+
+const horizontalSections: HorizontalSection[] = [
+  {
+    id: "tabs-button-gray",
+    title: "Button gray",
+    description:
+      "Subtle gray-filled active tab buttons in sm and md sizes, with default, full-width, and mobile select layouts.",
+    variant: "button-gray",
+    selectAriaPrefix: "Select tab",
+    stripAriaLabel: "Button gray interactive tabs",
+  },
+  {
+    id: "tabs-underline",
+    title: "Underline",
+    description:
+      "Bottom-bordered tab bar with a brand-600 active indicator, paired with full-width and mobile select variants.",
+    variant: "underline",
+    selectAriaPrefix: "Select underline tab",
+    stripAriaLabel: "Underline interactive tabs",
+  },
+  {
+    id: "tabs-button-white",
+    title: "Button white",
+    description:
+      "Elevated white active tab inside a neutral-50 segmented track with border and subtle shadow.",
+    variant: "button-white",
+    selectAriaPrefix: "Select button white tab",
+    stripAriaLabel: "Button white interactive tabs",
+  },
+  {
+    id: "tabs-button-minimal",
+    title: "Button minimal",
+    description:
+      "Bordered white active tab flush inside a neutral-50 container with a 1px neutral-300 outline and xs shadow.",
+    variant: "button-minimal",
+    selectAriaPrefix: "Select button minimal tab",
+    stripAriaLabel: "Button minimal interactive tabs",
+  },
+];
+
+interface VerticalSection {
+  id: string;
+  title: string;
+  description: string;
+  variant: TabVariant;
+  selectAriaPrefix: string;
+  stripAriaLabel: string;
+}
+
+const verticalSections: VerticalSection[] = [
+  {
+    id: "vtabs-button-gray",
+    title: "Button gray",
+    description:
+      "Vertical stack of subtle gray-filled tab items in sm and md sizes alongside mobile select triggers.",
+    variant: "button-gray",
+    selectAriaPrefix: "Select vertical tab",
+    stripAriaLabel: "Button gray vertical interactive tabs",
+  },
+  {
+    id: "vtabs-line",
+    title: "Line",
+    description:
+      "Left-bordered active indicator using brand-600 and brand-700 text for vertical navigation.",
+    variant: "line",
+    selectAriaPrefix: "Select vertical line tab",
+    stripAriaLabel: "Line vertical interactive tabs",
+  },
+  {
+    id: "vtabs-button-white",
+    title: "Button white",
+    description:
+      "Elevated white active tab inside a neutral-50 vertical container with subtle shadow.",
+    variant: "button-white",
+    selectAriaPrefix: "Select vertical button white tab",
+    stripAriaLabel: "Button white vertical interactive tabs",
+  },
+  {
+    id: "vtabs-button-minimal",
+    title: "Button minimal",
+    description:
+      "Flush bordered white active tab inside a neutral-50 vertical track with a neutral-300 border.",
+    variant: "button-minimal",
+    selectAriaPrefix: "Select vertical button minimal tab",
+    stripAriaLabel: "Button minimal vertical interactive tabs",
+  },
+];
+
+const horizontalRows = [
+  { key: "sm-default", label: "sm · Default", size: "sm" as const, fullWidth: false, ariaSuffix: "(sm)" },
+  { key: "sm-full", label: "sm · Full width", size: "sm" as const, fullWidth: true, ariaSuffix: "(sm full width)" },
+  { key: "md-default", label: "md · Default", size: "md" as const, fullWidth: false, ariaSuffix: "(md)" },
+  { key: "md-full", label: "md · Full width", size: "md" as const, fullWidth: true, ariaSuffix: "(md full width)" },
+];
+
+const verticalSizes = [
+  { key: "sm", label: "sm · Desktop & Mobile", size: "sm" as const, ariaSuffix: "(sm)" },
+  { key: "md", label: "md · Desktop & Mobile", size: "md" as const, ariaSuffix: "(md)" },
 ];
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Zakładki poziome i pionowe z obsługą strzałek, Home i End." tabs={item.tabs}>
-  <div id="panel-horizontal" role="tabpanel" aria-labelledby="tab-horizontal">
-    <ComponentPreview title="Horizontal Tabs (Underline, Button Gray, Button White, Button Minimal)">
-      <div class="rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-8">
-        <div class="space-y-2">
-          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Underline (sm)</span>
-          <Tabs client:load tabs={tabItems} variant="underline" orientation="horizontal" />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Tabs organize similar content together into individual sections in the same page. Supports horizontal and vertical layouts, keyboard navigation, searchable panels, and synced mobile select."
+    tabs={item.tabs}
+    tablistLabel="Tabs views"
+  >
+    <!-- Tab 1: Horizontal -->
+    <div id="panel-horizontal" role="tabpanel" aria-labelledby="tab-horizontal" class="space-y-10 min-w-0">
+      <nav aria-label="Horizontal tabs sections" class="flex flex-wrap items-center gap-2">
+        {horizontalSections.map((section) => (
+          <a
+            href={`#${section.id}`}
+            class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+          >
+            {section.title}
+          </a>
+        ))}
+        <a
+          href="#tabs-horizontal-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      {horizontalSections.map((section) => (
+        <section id={section.id} class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-display-xs font-semibold text-neutral-900">{section.title}</h2>
+            <p class="text-base text-neutral-600">{section.description}</p>
+          </div>
+
+          <div class="@container p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col divide-y divide-neutral-100 min-w-0">
+            <div class="hidden @5xl:grid @5xl:grid-cols-[120px_minmax(0,1fr)_240px] gap-6 pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              <span>Variant</span>
+              <span>Desktop</span>
+              <span>Mobile</span>
+            </div>
+
+            {horizontalRows.map((row) => (
+              <div class="grid grid-cols-1 @5xl:grid-cols-[120px_minmax(0,1fr)_240px] gap-4 @5xl:gap-6 py-5 first:pt-0 @5xl:first:pt-5 items-start @5xl:items-center min-w-0">
+                <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <span class="@5xl:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                    Desktop
+                  </span>
+                  <Tabs
+                    client:load
+                    tabs={row.fullWidth ? fullWidthTabList : fullTabList}
+                    variant={section.variant}
+                    orientation="horizontal"
+                    size={row.size}
+                    fullWidth={row.fullWidth}
+                    showPanels={false}
+                    ariaLabel={`${section.title} horizontal ${row.label} tabs`}
+                  />
+                </div>
+
+                <div class="flex flex-col gap-1.5 w-full max-w-[280px] min-w-0">
+                  <span class="@5xl:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                    Mobile
+                  </span>
+                  <button
+                    type="button"
+                    class:list={[
+                      "select-trigger font-medium",
+                      row.size === "md"
+                        ? "min-h-11 py-2.5 px-3.5 text-base"
+                        : "min-h-9 py-2 px-3 text-sm",
+                    ]}
+                    aria-label={`${section.selectAriaPrefix} ${row.ariaSuffix}`}
+                  >
+                    <span>My details</span>
+                    <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 7.5L10 12.5L15 7.5"
+                        stroke="currentColor"
+                        stroke-width="1.67"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            ))}
+
+            <div class="pt-4 mt-2">
+              <TabsDemo
+                client:load
+                orientation="horizontal"
+                mode="strip"
+                variant={section.variant}
+                ariaLabel={section.stripAriaLabel}
+              />
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <!-- Full Interactive Working Example -->
+      <section id="tabs-horizontal-demo" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Interactive tabbed settings panel with keyboard navigation (<code>ArrowLeft</code>,
+            <code>ArrowRight</code>, <code>Home</code>, <code>End</code>), searchable
+            <code>hidden="until-found"</code> panels, and synced mobile select.
+          </p>
         </div>
-        <div class="space-y-2">
-          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Button gray (sm)</span>
-          <Tabs client:load tabs={tabItems} variant="button-gray" orientation="horizontal" />
+
+        <TabsDemo client:load orientation="horizontal" mode="full" ariaLabel="Account settings" />
+      </section>
+    </div>
+
+    <!-- Tab 2: Vertical -->
+    <div id="panel-vertical" role="tabpanel" aria-labelledby="tab-vertical" hidden class="space-y-10 min-w-0">
+      <nav aria-label="Vertical tabs sections" class="flex flex-wrap items-center gap-2">
+        {verticalSections.map((section) => (
+          <a
+            href={`#${section.id}`}
+            class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+          >
+            {section.title}
+          </a>
+        ))}
+        <a
+          href="#vtabs-demo"
+          class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+        >
+          Working example
+        </a>
+      </nav>
+
+      {verticalSections.map((section) => (
+        <section id={section.id} class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-display-xs font-semibold text-neutral-900">{section.title}</h2>
+            <p class="text-base text-neutral-600">{section.description}</p>
+          </div>
+
+          <div class="@container p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0">
+            <div class="grid grid-cols-1 @4xl:grid-cols-2 gap-8 lg:gap-10 min-w-0">
+              {verticalSizes.map((sz) => (
+                <div class="flex flex-col gap-4 min-w-0">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 border-b border-neutral-200 pb-2">
+                    {sz.label}
+                  </span>
+
+                  <div class="flex flex-col sm:flex-row items-start gap-6 min-w-0">
+                    <div class="w-full sm:w-52 shrink-0 min-w-0">
+                      <Tabs
+                        client:load
+                        tabs={fullTabList}
+                        variant={section.variant}
+                        orientation="vertical"
+                        size={sz.size}
+                        showPanels={false}
+                        ariaLabel={`${section.title} vertical ${sz.size} tabs`}
+                      />
+                    </div>
+
+                    <div class="w-full sm:flex-1 sm:max-w-[280px] min-w-0">
+                      <button
+                        type="button"
+                        class:list={[
+                          "select-trigger font-medium",
+                          sz.size === "md"
+                            ? "min-h-11 py-2.5 px-3.5 text-base"
+                            : "min-h-9 py-2 px-3 text-sm",
+                        ]}
+                        aria-label={`${section.selectAriaPrefix} ${sz.ariaSuffix}`}
+                      >
+                        <span>My details</span>
+                        <svg class="size-4 text-neutral-400 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                          <path
+                            d="M5 7.5L10 12.5L15 7.5"
+                            stroke="currentColor"
+                            stroke-width="1.67"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="border-t border-neutral-200 pt-4">
+              <TabsDemo
+                client:load
+                orientation="vertical"
+                mode="strip"
+                variant={section.variant}
+                ariaLabel={section.stripAriaLabel}
+              />
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <!-- Full Interactive Working Example -->
+      <section id="vtabs-demo" class="w-full min-w-0 flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">
+            Interactive vertical settings sidebar with <code>ArrowUp</code>/<code>ArrowDown</code>/<code>Home</code>/<code>End</code>
+            keyboard navigation, searchable <code>hidden="until-found"</code> panels, and synced mobile select.
+          </p>
         </div>
-        <div class="space-y-2">
-          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Button white (sm)</span>
-          <Tabs client:load tabs={tabItems} variant="button-white" orientation="horizontal" />
-        </div>
-        <div class="space-y-2">
-          <span class="body-xs font-semibold uppercase tracking-wider text-neutral-400">Button minimal (md · full width)</span>
-          <Tabs client:load tabs={tabItems} variant="button-minimal" size="md" fullWidth orientation="horizontal" />
-        </div>
-      </div>
-    </ComponentPreview>
-  </div>
-  <div id="panel-vertical" role="tabpanel" aria-labelledby="tab-vertical" hidden>
-    <ComponentPreview title="Vertical Tabs (Underline & Button Gray)">
-      <div class="rounded-xl border border-neutral-200 bg-white p-6 flex flex-col gap-8">
-        <Tabs client:load tabs={tabItems} variant="underline" orientation="vertical" />
-        <Tabs client:load tabs={tabItems} variant="button-gray" orientation="vertical" />
-      </div>
-    </ComponentPreview>
-  </div>
+
+        <TabsDemo client:load orientation="vertical" mode="full" ariaLabel="Vertical account settings" />
+      </section>
+    </div>
   </PageTemplate>
 </DocsLayout>

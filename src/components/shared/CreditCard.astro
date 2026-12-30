@@ -18,6 +18,7 @@ export interface Props {
   last4?: string;
   cardNumber?: string;
   network?: "visa" | "mastercard";
+  interactive?: boolean;
   class?: string;
 }
 
@@ -28,6 +29,7 @@ const {
   last4,
   cardNumber,
   network = "mastercard",
+  interactive = false,
   class: className = "",
 } = Astro.props;
 
@@ -49,7 +51,10 @@ const surfaceClasses: Record<string, string> = {
 const formattedNumber = cardNumber ?? (last4 ? `•••• •••• •••• ${last4}` : "1234 1234 1234 1234");
 ---
 
-<div class:list={["credit-card", surfaceClasses[type] ?? "credit-card-dark-brand", className]}>
+<div
+  class:list={["credit-card", surfaceClasses[type] ?? "credit-card-dark-brand", className]}
+  data-card-preview={interactive ? "" : undefined}
+>
   <div class="flex items-center justify-between">
     <span class="text-base font-bold tracking-tight">Untitled.</span>
     <svg class="size-5 opacity-75" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -57,15 +62,15 @@ const formattedNumber = cardNumber ?? (last4 ? `•••• •••• ••
     </svg>
   </div>
   <div class="flex items-end justify-between gap-2">
-    <div class="flex flex-col gap-1">
-      <div class="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-wider opacity-80">
-        <span>{holder}</span>
-        <span>{expiry}</span>
+    <div class="flex min-w-0 flex-col gap-1">
+      <div class="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-wider opacity-90">
+        <span class="truncate" data-card-out={interactive ? "holder" : undefined}>{holder}</span>
+        <span class="shrink-0" data-card-out={interactive ? "exp" : undefined}>{expiry}</span>
       </div>
-      <div class="font-mono text-sm font-medium tracking-wider">{formattedNumber}</div>
+      <div class="whitespace-nowrap font-mono text-sm font-medium tracking-wider" data-card-out={interactive ? "number" : undefined}>{formattedNumber}</div>
     </div>
     {network === "mastercard" ? (
-      <svg class="h-6 w-9 shrink-0" viewBox="0 0 36 24" fill="none" aria-label="Mastercard">
+      <svg class="h-6 w-9 shrink-0" viewBox="0 0 36 24" fill="none" role="img" aria-label="Mastercard">
         <circle cx="13" cy="12" r="8" fill="#EB001B" fill-opacity="0.88" />
         <circle cx="23" cy="12" r="8" fill="#F79E1B" fill-opacity="0.88" />
       </svg>

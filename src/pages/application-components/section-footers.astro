@@ -1,22 +1,180 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import SectionFooter from "@/components/application/SectionFooter.astro";
+import SectionFootersDemo from "@/components/application/SectionFootersDemo.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "section-footers")!;
+const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find(
+  (i) => i.id === "section-footers"
+)!;
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Stopki sekcji w wersjach Unpadded i Card-padded z grupą przycisków zakresu czasu.">
-  <ComponentPreview title="Section Footers">
-    <div class="space-y-8">
-      <SectionFooter />
-      <div class="rounded-xl border border-neutral-200 bg-white shadow-xs">
-        <SectionFooter cardPadded showTimeframe />
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Section footers provide space for actions related to the current section on a screen."
+  >
+    <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+      <a
+        href="#section-footers-default"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Section footers
+      </a>
+      <a
+        href="#section-footers-card"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Card-padded footers
+      </a>
+      <a
+        href="#section-footers-demo"
+        class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring transition"
+      >
+        Working example
+      </a>
+    </nav>
+
+    <!-- 1. Section Footers (Unpadded) -->
+    <section id="section-footers-default" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Section footers</h2>
+        <p class="text-base text-neutral-600">
+          Standard section footers with optional timeframe button group, <code>Learn more</code> link,
+          and action buttons in Desktop and Compact (<code>688px</code>) widths.
+        </p>
       </div>
-    </div>
-  </ComponentPreview>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-8 min-w-0">
+        <!-- Row 1: With button group -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              With button group · Desktop
+            </span>
+            <SectionFooter showTimeframe secondaryLabel="Secondary" primaryLabel="Primary" />
+          </div>
+
+          <div class="w-full max-w-[688px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              With button group · Compact (688px)
+            </span>
+            <SectionFooter showTimeframe compact secondaryLabel="Secondary" primaryLabel="Primary" />
+          </div>
+        </div>
+
+        <div class="h-px bg-neutral-100" aria-hidden="true"></div>
+
+        <!-- Row 2: Actions only -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Actions only · Desktop
+            </span>
+            <SectionFooter secondaryLabel="Secondary" primaryLabel="Primary" />
+          </div>
+
+          <div class="w-full max-w-[688px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Actions only · Compact (688px)
+            </span>
+            <SectionFooter compact secondaryLabel="Secondary" primaryLabel="Primary" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Card-Padded Section Footers -->
+    <section id="section-footers-card" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Card-padded section footers</h2>
+        <p class="text-base text-neutral-600">
+          Section footers inset with horizontal card padding (<code>px-6 pb-4</code> on Desktop,
+          <code>px-4 pb-3</code> on Compact) for use inside bordered cards and tables.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 rounded-xl border border-dashed border-brand-300 bg-white flex flex-col gap-8 min-w-0">
+        <!-- Row 1: With button group -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Card-padded with button group · Desktop
+            </span>
+            <div class="w-full min-w-0 bg-white border border-neutral-200 rounded-xl overflow-hidden">
+              <SectionFooter cardPadded showTimeframe secondaryLabel="Secondary" primaryLabel="Primary" />
+            </div>
+          </div>
+
+          <div class="w-full max-w-[688px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Card-padded with button group · Compact (688px)
+            </span>
+            <div class="w-full max-w-[688px] min-w-0 bg-white border border-neutral-200 rounded-xl overflow-hidden">
+              <SectionFooter
+                cardPadded
+                showTimeframe
+                compact
+                secondaryLabel="Secondary"
+                primaryLabel="Primary"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="h-px bg-neutral-100" aria-hidden="true"></div>
+
+        <!-- Row 2: Actions only -->
+        <div class="flex flex-col gap-6 min-w-0">
+          <div class="w-full min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Card-padded actions only · Desktop
+            </span>
+            <div class="w-full min-w-0 bg-white border border-neutral-200 rounded-xl overflow-hidden">
+              <SectionFooter cardPadded secondaryLabel="Secondary" primaryLabel="Primary" />
+            </div>
+          </div>
+
+          <div class="w-full max-w-[688px] min-w-0 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Card-padded actions only · Compact (688px)
+            </span>
+            <div class="w-full max-w-[688px] min-w-0 bg-white border border-neutral-200 rounded-xl overflow-hidden">
+              <SectionFooter cardPadded compact secondaryLabel="Secondary" primaryLabel="Primary" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Working Example -->
+    <section id="section-footers-demo" class="w-full max-w-[1200px] min-w-0 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+        <p class="text-base text-neutral-600">
+          Interactive section footer—switch timeframe ranges, toggle card padding or button group
+          visibility, and trigger footer actions.
+        </p>
+      </div>
+
+      <SectionFootersDemo client:load />
+    </section>
   </PageTemplate>
+
+  <script>
+    document.querySelectorAll<HTMLElement>("[data-sf-btn-group]").forEach((group) => {
+      const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>(".btn-group-item"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.classList.toggle("is-active", active);
+          });
+        });
+      });
+    });
+  </script>
 </DocsLayout>

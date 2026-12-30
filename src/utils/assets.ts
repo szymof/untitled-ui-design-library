@@ -7,6 +7,15 @@ export interface IconCategory {
   icons: string[];
 }
 
+const EXCLUDED_DUPLICATE_ICONS = new Set(["arrows/arrows-33", "arrows/arrows-54"]);
+
+const CATEGORY_LABELS: Record<string, string> = {
+  "alerts-feedback": "Alerts & feedback",
+  "finance-ecommerce": "Finance & eCommerce",
+  "maps-travel": "Maps & travel",
+  "media-devices": "Media & devices",
+};
+
 export function getFoundationIconCatalog(): IconCategory[] {
   const root = path.resolve(process.cwd(), "foundations/icons");
   if (!fs.existsSync(root)) return [];
@@ -23,11 +32,14 @@ export function getFoundationIconCatalog(): IconCategory[] {
       .readdirSync(catDir)
       .filter((f) => f.endsWith(".svg"))
       .map((f) => f.replace(/\.svg$/i, ""))
+      .filter((name) => !EXCLUDED_DUPLICATE_ICONS.has(`${cat}/${name}`))
       .sort();
-    const label = cat
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
+    const label =
+      CATEGORY_LABELS[cat] ??
+      cat
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
     return { category: cat, label, icons };
   });
 }

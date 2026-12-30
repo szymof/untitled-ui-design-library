@@ -5,60 +5,100 @@ export interface Props {
   value?: string;
   label?: string;
   description?: string;
+  ariaLabel?: string;
   size?: "sm" | "md";
   checked?: boolean;
   indeterminate?: boolean;
   disabled?: boolean;
   class?: string;
+  inputClass?: string;
 }
 
+const g = globalThis as { __untiltedCheckboxSeq?: number };
+const nextCheckboxId = () => `chk-${(g.__untiltedCheckboxSeq = (g.__untiltedCheckboxSeq ?? 0) + 1)}`;
+
 const {
-  id = `chk-${Math.random().toString(36).slice(2, 8)}`,
+  id,
   name,
   value,
   label,
   description,
+  ariaLabel,
   size = "sm",
   checked = false,
   indeterminate = false,
   disabled = false,
   class: className = "",
+  inputClass = "",
 } = Astro.props;
 
-const descId = description ? `${id}-desc` : undefined;
+const inputId = id ?? nextCheckboxId();
+const descId = description ? `${inputId}-desc` : undefined;
+const hasText = Boolean(label || description);
 ---
 
-<div class:list={["flex items-start gap-2.5", className]}>
+{hasText ? (
+  <label class:list={["check-label-group", className]}>
+    <input
+      id={inputId}
+      type="checkbox"
+      name={name}
+      value={value}
+      checked={checked}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      aria-describedby={descId}
+      aria-checked={indeterminate ? "mixed" : undefined}
+      data-indeterminate={indeterminate ? "true" : undefined}
+      class:list={[
+        "checkbox-input mt-0.5",
+        `checkbox-${size}`,
+        indeterminate && "is-indeterminate",
+        inputClass,
+      ]}
+    />
+    <span class="flex min-w-0 flex-col">
+      {label && (
+        <span
+          class:list={[
+            "font-medium select-none",
+            size === "sm" ? "text-sm leading-5" : "text-md leading-6",
+            disabled ? "text-neutral-400" : "text-neutral-700",
+          ]}
+        >
+          {label}
+        </span>
+      )}
+      {description && (
+        <span
+          id={descId}
+          class:list={[
+            size === "sm" ? "text-sm leading-5" : "text-md leading-6",
+            disabled ? "text-neutral-400" : "text-neutral-500",
+          ]}
+        >
+          {description}
+        </span>
+      )}
+    </span>
+  </label>
+) : (
   <input
-    id={id}
+    id={inputId}
     type="checkbox"
     name={name}
     value={value}
     checked={checked}
     disabled={disabled}
-    aria-describedby={descId}
+    aria-label={ariaLabel}
+    aria-checked={indeterminate ? "mixed" : undefined}
     data-indeterminate={indeterminate ? "true" : undefined}
-    class:list={["checkbox-input mt-0.5", `checkbox-${size}`]}
+    class:list={[
+      "checkbox-input",
+      `checkbox-${size}`,
+      indeterminate && "is-indeterminate",
+      inputClass,
+      className,
+    ]}
   />
-  {(label || description) && (
-    <div class="min-w-0">
-      {label && (
-        <label
-          for={id}
-          class:list={[
-            "block font-medium text-neutral-700 select-none",
-            size === "sm" ? "body-sm" : "body-md",
-            disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
-          ]}
-        >
-          {label}
-        </label>
-      )}
-      {description && (
-        <p id={descId} class:list={[size === "sm" ? "body-sm" : "body-md", "text-neutral-500"]}>
-          {description}
-        </p>
-      )}
-    </div>
-  )}
-</div>
+)}

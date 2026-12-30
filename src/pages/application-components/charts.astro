@@ -1,29 +1,770 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
 import Charts from "@/components/application/Charts.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "application-components")!.items.find((i) => i.id === "charts")!;
+
+const monthsAll = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monthsMobile = ["Jan", "Mar", "May", "Jul", "Sep", "Nov", "Dec"];
+const yTicks = ["1,000", "800", "600", "400", "200", "0"];
+
+const lineSeries = [
+  {
+    id: "s1",
+    label: "Series 1",
+    dotClass: "bg-brand-700",
+    strokeClass: "stroke-brand-700",
+    gradColor: "#6941C6",
+    gradOpacity: "0.16",
+    linePath: "M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96",
+    areaPath: "M0 148 C50 144, 100 140, 150 134 C200 128, 250 122, 300 126 C350 130, 400 112, 450 118 C500 116, 550 104, 600 96 L600 180 L0 180 Z",
+  },
+  {
+    id: "s2",
+    label: "Series 2",
+    dotClass: "bg-brand-500",
+    strokeClass: "stroke-brand-500",
+    gradColor: "#9E77ED",
+    gradOpacity: "0.18",
+    linePath: "M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66",
+    areaPath: "M0 108 C50 104, 100 98, 150 96 C200 94, 250 86, 300 88 C350 92, 400 76, 450 80 C500 82, 550 70, 600 66 L600 180 L0 180 Z",
+  },
+  {
+    id: "s3",
+    label: "Series 3",
+    dotClass: "bg-brand-400",
+    strokeClass: "stroke-brand-400",
+    gradColor: "#B692F6",
+    gradOpacity: "0.22",
+    linePath: "M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18",
+    areaPath: "M0 62 C50 56, 100 50, 150 48 C200 46, 250 38, 300 42 C350 46, 400 30, 450 32 C500 34, 550 22, 600 18 L600 180 L0 180 Z",
+  },
+];
+
+// Painter's order (top curve first so fills layer cleanly)
+const lineSeriesRenderOrder = [...lineSeries].reverse();
+
+const staticBars = [
+  { s1: 28, s2: 30, s3: 18 },
+  { s1: 34, s2: 28, s3: 22 },
+  { s1: 24, s2: 24, s3: 18 },
+  { s1: 30, s2: 26, s3: 16 },
+  { s1: 24, s2: 22, s3: 16 },
+  { s1: 34, s2: 32, s3: 20 },
+  { s1: 26, s2: 28, s3: 18 },
+  { s1: 28, s2: 26, s3: 18 },
+  { s1: 26, s2: 26, s3: 16 },
+  { s1: 30, s2: 28, s3: 18 },
+  { s1: 36, s2: 28, s3: 18 },
+  { s1: 28, s2: 26, s3: 18 },
+];
+
+type LegendPos = "none" | "top" | "right";
+interface DesktopChartVariant {
+  id: string;
+  label: string;
+  legend: LegendPos;
+  axes: boolean;
+  divider: boolean;
+}
+
+const desktopVariants: DesktopChartVariant[] = [
+  { id: "no-legend", label: "No legend", legend: "none", axes: false, divider: false },
+  { id: "top-legend", label: "Top legend", legend: "top", axes: false, divider: false },
+  { id: "right-legend", label: "Right legend", legend: "right", axes: false, divider: false },
+  { id: "no-legend-axes", label: "No legend + Axis labels", legend: "none", axes: true, divider: true },
+  { id: "top-legend-axes", label: "Top legend + Axis labels", legend: "top", axes: true, divider: true },
+  { id: "right-legend-axes", label: "Right legend + Axis labels", legend: "right", axes: true, divider: true },
+];
+
+interface MobileColumn {
+  id: string;
+  label: string;
+  kind: "line" | "bar";
+  legend: "none" | "top";
+}
+
+const mobileColumns: MobileColumn[] = [
+  { id: "line-none", label: "Line (No legend)", kind: "line", legend: "none" },
+  { id: "line-top", label: "Line (Top legend)", kind: "line", legend: "top" },
+  { id: "bar-none", label: "Bar (No legend)", kind: "bar", legend: "none" },
+  { id: "bar-top", label: "Bar (Top legend)", kind: "bar", legend: "top" },
+];
+
+interface GaugeSizeConfig {
+  key: string;
+  size: number;
+  center: number;
+  strokeWidth: number;
+  radii: [number, number, number];
+  labelClass: string;
+  valueClass: string;
+}
+
+const gaugeSizes: GaugeSizeConfig[] = [
+  {
+    key: "xs",
+    size: 160,
+    center: 80,
+    strokeWidth: 8,
+    radii: [70, 54, 38],
+    labelClass: "text-xs leading-4",
+    valueClass: "text-xl leading-7",
+  },
+  {
+    key: "sm",
+    size: 192,
+    center: 96,
+    strokeWidth: 12,
+    radii: [84, 64, 44],
+    labelClass: "text-xs leading-4",
+    valueClass: "text-2xl leading-8",
+  },
+  {
+    key: "md",
+    size: 240,
+    center: 120,
+    strokeWidth: 16,
+    radii: [104, 80, 56],
+    labelClass: "text-sm leading-5",
+    valueClass: "text-3xl leading-9",
+  },
+  {
+    key: "lg",
+    size: 288,
+    center: 144,
+    strokeWidth: 18,
+    radii: [126, 98, 70],
+    labelClass: "text-sm leading-5",
+    valueClass: "text-4xl leading-10",
+  },
+];
+
+const gaugeValues: [number, number, number] = [78, 68, 56];
+const gaugeRingClasses: [string, string, string] = [
+  "stroke-brand-700",
+  "stroke-brand-500",
+  "stroke-brand-400",
+];
+const gaugeLegendItems = [
+  { label: "Series 1", dotClass: "bg-brand-700" },
+  { label: "Series 2", dotClass: "bg-brand-500" },
+  { label: "Series 3", dotClass: "bg-brand-400" },
+];
+
+const pieSizes = [
+  { key: "xxs", size: 112 },
+  { key: "xs", size: 160 },
+  { key: "sm", size: 192 },
+  { key: "md", size: 240 },
+  { key: "lg", size: 288 },
+];
+
+const pieSeriesRaw = [
+  { label: "Series 1", pct: 20, strokeClass: "stroke-brand-600", dotClass: "bg-brand-600" },
+  { label: "Series 2", pct: 25, strokeClass: "stroke-brand-500", dotClass: "bg-brand-500" },
+  { label: "Series 3", pct: 15, strokeClass: "stroke-brand-400", dotClass: "bg-brand-400" },
+  { label: "Series 4", pct: 12, strokeClass: "stroke-brand-300", dotClass: "bg-brand-300" },
+  { label: "Series 5", pct: 18, strokeClass: "stroke-brand-200", dotClass: "bg-brand-200" },
+  { label: "Series 6", pct: 10, strokeClass: "stroke-neutral-200", dotClass: "bg-neutral-200" },
+];
+
+const pieSegments = pieSeriesRaw.map((seg, idx) => ({
+  ...seg,
+  dash: `${seg.pct} 100`,
+  offset: -pieSeriesRaw.slice(0, idx).reduce((sum, s) => sum + s.pct, 0),
+}));
 ---
 
 <DocsLayout title={item.label} shellOnly>
-  <PageTemplate title={item.label} group="Application Components" description="Wykresy słupkowe, pierścienie aktywności oraz wykresy kołowe." tabs={item.tabs}>
-  <div id="panel-line-bar-charts" role="tabpanel" aria-labelledby="tab-line-bar-charts">
-    <ComponentPreview title="Line & Bar Charts">
-      <Charts client:load type="line-bar" />
-    </ComponentPreview>
-  </div>
-  <div id="panel-activity-gauges" role="tabpanel" aria-labelledby="tab-activity-gauges" hidden>
-    <ComponentPreview title="Activity Gauges">
-      <Charts client:load type="gauge" />
-    </ComponentPreview>
-  </div>
-  <div id="panel-pie-charts" role="tabpanel" aria-labelledby="tab-pie-charts" hidden>
-    <ComponentPreview title="Pie Charts">
-      <Charts client:load type="pie" />
-    </ComponentPreview>
-  </div>
+  <PageTemplate
+    title={item.label}
+    group="Application components"
+    description="Line and bar charts, activity gauges, and donut/pie charts for dashboard UI design."
+    tabs={item.tabs}
+    tablistLabel="Chart categories"
+  >
+    <!-- Tab 1: Line & bar charts -->
+    <div id="panel-line-bar-charts" role="tabpanel" aria-labelledby="tab-line-bar-charts" class="space-y-12">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#charts-tooltips" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Chart tooltips</a>
+        <a href="#charts-line-desktop" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Line charts (Desktop)</a>
+        <a href="#charts-bar-desktop" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Bar charts (Desktop)</a>
+        <a href="#charts-mobile" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Mobile charts</a>
+        <a href="#charts-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Working example</a>
+      </nav>
+
+      <!-- 1. Chart tooltips -->
+      <section id="charts-tooltips" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Chart tooltips &amp; active indicators</h2>
+          <p class="text-base text-neutral-600">Hover crosshair indicators with supporting date text, hollow/solid active point rings, and compact value-only tooltips.</p>
+        </div>
+
+        <div class="p-8 rounded-xl border border-dashed border-brand-300 bg-white flex flex-wrap items-end gap-16">
+          <div class="flex flex-col items-center gap-0">
+            <div class="px-3 py-2 bg-neutral-900 rounded-lg shadow-lg flex flex-col gap-0.5 mb-2">
+              <span class="text-white text-xs font-semibold leading-4">1,218</span>
+              <span class="text-neutral-300 text-xs font-medium leading-4">Jan 8, 2027</span>
+            </div>
+            <div class="size-3 rounded-full bg-white border-2 border-brand-500"></div>
+            <div class="w-0.5 h-32 bg-brand-500"></div>
+          </div>
+
+          <div class="flex flex-col items-center gap-0">
+            <div class="px-3 py-2 bg-neutral-900 rounded-lg shadow-lg flex flex-col gap-0.5 mb-2">
+              <span class="text-white text-xs font-semibold leading-4">1,218</span>
+              <span class="text-neutral-300 text-xs font-medium leading-4">Jan 8, 2027</span>
+            </div>
+            <div class="size-2 rounded-full bg-brand-500"></div>
+            <div class="w-0.5 h-32 bg-brand-500"></div>
+          </div>
+
+          <div class="flex flex-col items-center gap-0">
+            <div class="px-3 py-2 bg-neutral-900 rounded-lg shadow-lg mb-2">
+              <span class="text-white text-xs font-semibold leading-4">1,218</span>
+            </div>
+            <div class="w-0.5 h-36 bg-brand-500"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Line charts (Desktop) -->
+      <section id="charts-line-desktop" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Line charts (Desktop)</h2>
+          <p class="text-base text-neutral-600">Three-series gradual line charts across three legend placements (<code class="code-sm">None</code>, <code class="code-sm">Top</code>, <code class="code-sm">Right</code>) with optional Y-axis and axis titles.</p>
+        </div>
+
+        <div class="rounded-xl border border-dashed border-brand-300 bg-white">
+          <div class="p-6 xl:p-8 grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6 xl:gap-8">
+            {desktopVariants.map((variant) => (
+              <div class:list={["min-w-0 flex flex-col gap-2", variant.divider && "2xl:pt-4 2xl:border-t 2xl:border-neutral-100"]}>
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{variant.label}</span>
+                <div class="flex flex-col w-full">
+                  {variant.legend === "top" && (
+                    <div class="flex items-center justify-end gap-3 mb-2">
+                      {lineSeries.map((s) => (
+                        <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap">
+                          <span class:list={["size-2 rounded-full border border-black/10", s.dotClass]}></span>
+                          {s.label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="flex items-stretch gap-3 sm:gap-4 w-full">
+                    <div class="flex-1 min-w-0 flex">
+                      {variant.axes && (
+                        <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+                          <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+                          <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+                            {yTicks.map((t) => <span>{t}</span>)}
+                          </div>
+                        </div>
+                      )}
+
+                      <div class="flex-1 min-w-0 flex flex-col">
+                        <div class="relative h-44 flex flex-col justify-between">
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-200"></div>
+                          <div class="absolute inset-0">
+                            <svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+                              <defs>
+                                {lineSeriesRenderOrder.map((s) => (
+                                  <linearGradient id={`static-line-desktop-${variant.id}-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color={s.gradColor} stop-opacity={s.gradOpacity} />
+                                    <stop offset="100%" stop-color={s.gradColor} stop-opacity="0" />
+                                  </linearGradient>
+                                ))}
+                              </defs>
+                              {lineSeriesRenderOrder.map((s) => (
+                                <path d={s.areaPath} fill={`url(#static-line-desktop-${variant.id}-${s.id})`} />
+                              ))}
+                              {lineSeriesRenderOrder.map((s) => (
+                                <path d={s.linePath} fill="none" class={s.strokeClass} stroke-width="2" stroke-linecap="round" />
+                              ))}
+                            </svg>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-0.5 px-0.5 pt-2">
+                          {monthsAll.map((m) => (
+                            <span class="text-[10px] text-neutral-600">{m}</span>
+                          ))}
+                        </div>
+                        {variant.axes && (
+                          <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+                        )}
+                      </div>
+                    </div>
+
+                    {variant.legend === "right" && (
+                      <div class="flex flex-col items-start gap-1 shrink-0 pt-1">
+                        {lineSeries.map((s) => (
+                          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap">
+                            <span class:list={["size-2 rounded-full border border-black/10", s.dotClass]}></span>
+                            {s.label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Bar charts (Desktop) -->
+      <section id="charts-bar-desktop" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Bar charts (Desktop)</h2>
+          <p class="text-base text-neutral-600">Stacked 12-month bar charts across three legend placements with optional Y-axis ticks and axis titles.</p>
+        </div>
+
+        <div class="rounded-xl border border-dashed border-brand-300 bg-white">
+          <div class="p-6 xl:p-8 grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6 xl:gap-8">
+            {desktopVariants.map((variant) => (
+              <div class:list={["min-w-0 flex flex-col gap-2", variant.divider && "2xl:pt-4 2xl:border-t 2xl:border-neutral-100"]}>
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{variant.label}</span>
+                <div class="flex flex-col w-full">
+                  {variant.legend === "top" && (
+                    <div class="flex items-center justify-end gap-3 mb-2">
+                      {lineSeries.map((s) => (
+                        <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap">
+                          <span class:list={["size-2 rounded-full border border-black/10", s.dotClass]}></span>
+                          {s.label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="flex items-stretch gap-3 sm:gap-4 w-full">
+                    <div class="flex-1 min-w-0 flex">
+                      {variant.axes && (
+                        <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+                          <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+                          <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+                            {yTicks.map((t) => <span>{t}</span>)}
+                          </div>
+                        </div>
+                      )}
+
+                      <div class="flex-1 min-w-0 flex flex-col">
+                        <div class="relative h-44 flex flex-col justify-between">
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-100"></div>
+                          <div class="w-full border-t border-neutral-200"></div>
+                          <div class="absolute inset-0 px-0.5 flex items-end justify-between gap-1">
+                            {staticBars.map((bar) => (
+                              <div class="flex-1 max-w-6 h-full flex flex-col justify-end items-stretch">
+                                <div class="w-full bg-neutral-100 rounded-t-sm" style={`height:${bar.s3}%`}></div>
+                                <div class="w-full bg-brand-500" style={`height:${bar.s2}%`}></div>
+                                <div class="w-full bg-brand-700" style={`height:${bar.s1}%`}></div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-0.5 px-0.5 pt-2">
+                          {monthsAll.map((m) => (
+                            <span class="text-[10px] text-neutral-600">{m}</span>
+                          ))}
+                        </div>
+                        {variant.axes && (
+                          <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+                        )}
+                      </div>
+                    </div>
+
+                    {variant.legend === "right" && (
+                      <div class="flex flex-col items-start gap-1 shrink-0 pt-1">
+                        {lineSeries.map((s) => (
+                          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap">
+                            <span class:list={["size-2 rounded-full border border-black/10", s.dotClass]}></span>
+                            {s.label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Mobile charts (375px) -->
+      <section id="charts-mobile" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Mobile charts (375px)</h2>
+          <p class="text-base text-neutral-600">Compact bi-monthly X-axis (<code class="code-sm">Jan</code>–<code class="code-sm">Dec</code>) variants for narrow mobile viewports.</p>
+        </div>
+
+        <div class="p-6 xl:p-8 rounded-xl border border-dashed border-brand-300 bg-white grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 items-start gap-8">
+          {mobileColumns.map((col) => (
+            <div class="min-w-0 w-full max-w-[343px] flex flex-col gap-6">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{col.label}</span>
+
+              {[false, true].map((withAxes) => {
+                const variantKey = `${col.id}-${withAxes ? "axes" : "plain"}`;
+                return (
+                  <div class="flex flex-col w-full">
+                    {col.legend === "top" && (
+                      <div class="flex items-center justify-end gap-3 mb-2">
+                        {lineSeries.map((s) => (
+                          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-600 whitespace-nowrap">
+                            <span class:list={["size-2 rounded-full border border-black/10", s.dotClass]}></span>
+                            {s.label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div class="flex items-stretch gap-4 w-full">
+                      <div class="flex-1 min-w-0 flex">
+                        {withAxes && (
+                          <div class="flex items-center gap-2 shrink-0 pr-2 pb-5">
+                            <span class="text-[11px] text-neutral-500 -rotate-90 whitespace-nowrap w-4 text-center">Active users</span>
+                            <div class="h-44 flex flex-col justify-between items-end text-[11px] text-neutral-500 leading-none">
+                              {yTicks.map((t) => <span>{t}</span>)}
+                            </div>
+                          </div>
+                        )}
+
+                        <div class="flex-1 min-w-0 flex flex-col">
+                          <div class="relative h-44 flex flex-col justify-between">
+                            <div class="w-full border-t border-neutral-100"></div>
+                            <div class="w-full border-t border-neutral-100"></div>
+                            <div class="w-full border-t border-neutral-100"></div>
+                            <div class="w-full border-t border-neutral-100"></div>
+                            <div class="w-full border-t border-neutral-100"></div>
+                            <div class="w-full border-t border-neutral-200"></div>
+
+                            {col.kind === "line" ? (
+                              <div class="absolute inset-0">
+                                <svg viewBox="0 0 600 180" preserveAspectRatio="none" class="w-full h-full overflow-visible" aria-hidden="true">
+                                  <defs>
+                                    {lineSeriesRenderOrder.map((s) => (
+                                      <linearGradient id={`static-line-mobile-${variantKey}-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color={s.gradColor} stop-opacity={s.gradOpacity} />
+                                        <stop offset="100%" stop-color={s.gradColor} stop-opacity="0" />
+                                      </linearGradient>
+                                    ))}
+                                  </defs>
+                                  {lineSeriesRenderOrder.map((s) => (
+                                    <path d={s.areaPath} fill={`url(#static-line-mobile-${variantKey}-${s.id})`} />
+                                  ))}
+                                  {lineSeriesRenderOrder.map((s) => (
+                                    <path d={s.linePath} fill="none" class={s.strokeClass} stroke-width="2.5" stroke-linecap="round" />
+                                  ))}
+                                </svg>
+                              </div>
+                            ) : (
+                              <div class="absolute inset-0 px-3 flex items-end justify-between">
+                                {staticBars.map((bar) => (
+                                  <div class="w-2.5 h-full flex flex-col justify-end items-stretch">
+                                    <div class="w-full bg-neutral-100 rounded-t-sm" style={`height:${bar.s3}%`}></div>
+                                    <div class="w-full bg-brand-500" style={`height:${bar.s2}%`}></div>
+                                    <div class="w-full bg-brand-700" style={`height:${bar.s1}%`}></div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div class="flex items-center justify-between px-3 pt-2">
+                            {monthsMobile.map((m) => (
+                              <span class="text-xs text-neutral-600">{m}</span>
+                            ))}
+                          </div>
+                          {withAxes && (
+                            <div class="text-center text-[11px] text-neutral-500 mt-1">Month</div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. Working example -->
+      <section id="charts-demo" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">Switch between Bar and Line views, toggle individual series (recalculating totals), and hover or Tab across months to inspect the crosshair tooltip.</p>
+        </div>
+
+        <Charts client:load type="line-bar" />
+      </section>
+    </div>
+
+    <!-- Tab 2: Activity gauges -->
+    <div id="panel-activity-gauges" role="tabpanel" aria-labelledby="tab-activity-gauges" hidden class="space-y-12">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#gauges-sizes" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Sizes &amp; legends</a>
+        <a href="#gauges-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Working example</a>
+      </nav>
+
+      <!-- 1. Sizes & legend variants -->
+      <section id="gauges-sizes" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Sizes &amp; legend variants</h2>
+          <p class="text-base text-neutral-600">Concentric progress rings in four sizes (<code class="code-sm">xs</code>–<code class="code-sm">lg</code>) with no legend, bottom horizontal legend, and right vertical legend.</p>
+        </div>
+
+        <div class="rounded-xl border border-dashed border-brand-300 bg-white">
+          <div class="p-6 sm:p-8 flex flex-col">
+            {gaugeSizes.map((g) => (
+              <div class="flex flex-col gap-5 py-8 first:pt-0 last:pb-0 border-b border-neutral-100 last:border-b-0">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-sm font-semibold text-neutral-900">{g.key}</span>
+                  <span class="text-xs text-neutral-500">{g.size}px</span>
+                </div>
+
+                <div class="flex flex-wrap items-start gap-x-8 gap-y-8 2xl:grid 2xl:grid-cols-[288px_288px_1fr]">
+                  <!-- No legend -->
+                  <div class="flex flex-col gap-3 min-w-0 max-w-full">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No legend</span>
+                    <div class="flex items-center justify-start">
+                      <div class="relative shrink-0" style={`width:${g.size}px;height:${g.size}px;`}>
+                        <svg viewBox={`0 0 ${g.size} ${g.size}`} class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+                          {g.radii.map((r, i) => (
+                            <>
+                              <circle cx={g.center} cy={g.center} r={r} fill="none" class="stroke-neutral-100" stroke-width={g.strokeWidth} />
+                              <circle
+                                cx={g.center}
+                                cy={g.center}
+                                r={r}
+                                fill="none"
+                                class:list={[gaugeRingClasses[i], "transition-all duration-200"]}
+                                stroke-width={g.strokeWidth}
+                                stroke-linecap="round"
+                                pathLength="100"
+                                stroke-dasharray={`${gaugeValues[i]} 100`}
+                                transform={`rotate(-90 ${g.center} ${g.center})`}
+                              />
+                            </>
+                          ))}
+                        </svg>
+                        <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+                          <span class:list={["text-neutral-600 font-medium", g.labelClass]}>Active users</span>
+                          <span class:list={["text-neutral-900 font-semibold", g.valueClass]}>1,000</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom legend -->
+                  <div class="flex flex-col gap-3 min-w-0 max-w-full">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Bottom legend</span>
+                    <div class="flex flex-col items-center justify-start gap-4 w-fit max-w-full">
+                      <div class="relative shrink-0" style={`width:${g.size}px;height:${g.size}px;`}>
+                        <svg viewBox={`0 0 ${g.size} ${g.size}`} class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+                          {g.radii.map((r, i) => (
+                            <>
+                              <circle cx={g.center} cy={g.center} r={r} fill="none" class="stroke-neutral-100" stroke-width={g.strokeWidth} />
+                              <circle
+                                cx={g.center}
+                                cy={g.center}
+                                r={r}
+                                fill="none"
+                                class:list={[gaugeRingClasses[i], "transition-all duration-200"]}
+                                stroke-width={g.strokeWidth}
+                                stroke-linecap="round"
+                                pathLength="100"
+                                stroke-dasharray={`${gaugeValues[i]} 100`}
+                                transform={`rotate(-90 ${g.center} ${g.center})`}
+                              />
+                            </>
+                          ))}
+                        </svg>
+                        <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+                          <span class:list={["text-neutral-600 font-medium", g.labelClass]}>Active users</span>
+                          <span class:list={["text-neutral-900 font-semibold", g.valueClass]}>1,000</span>
+                        </div>
+                      </div>
+                      <div class="inline-flex flex-wrap items-center justify-center gap-3">
+                        {gaugeLegendItems.map((leg) => (
+                          <span class="inline-flex items-center gap-2 text-sm text-neutral-600 whitespace-nowrap">
+                            <span class:list={["size-2 rounded-full border border-black/10", leg.dotClass]}></span>
+                            {leg.label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right legend -->
+                  <div class="flex flex-col gap-3 min-w-0 max-w-full">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Right legend</span>
+                    <div class="flex flex-wrap sm:flex-nowrap items-start justify-start gap-4">
+                      <div class="relative shrink-0" style={`width:${g.size}px;height:${g.size}px;`}>
+                        <svg viewBox={`0 0 ${g.size} ${g.size}`} class="size-full" role="img" aria-label="Activity gauge showing 1,000 active users">
+                          {g.radii.map((r, i) => (
+                            <>
+                              <circle cx={g.center} cy={g.center} r={r} fill="none" class="stroke-neutral-100" stroke-width={g.strokeWidth} />
+                              <circle
+                                cx={g.center}
+                                cy={g.center}
+                                r={r}
+                                fill="none"
+                                class:list={[gaugeRingClasses[i], "transition-all duration-200"]}
+                                stroke-width={g.strokeWidth}
+                                stroke-linecap="round"
+                                pathLength="100"
+                                stroke-dasharray={`${gaugeValues[i]} 100`}
+                                transform={`rotate(-90 ${g.center} ${g.center})`}
+                              />
+                            </>
+                          ))}
+                        </svg>
+                        <div class="inset-0 absolute flex flex-col items-center justify-center pointer-events-none">
+                          <span class:list={["text-neutral-600 font-medium", g.labelClass]}>Active users</span>
+                          <span class:list={["text-neutral-900 font-semibold", g.valueClass]}>1,000</span>
+                        </div>
+                      </div>
+                      <div class="inline-flex flex-col items-start gap-1">
+                        {gaugeLegendItems.map((leg) => (
+                          <span class="inline-flex items-center gap-2 text-sm text-neutral-600 whitespace-nowrap">
+                            <span class:list={["size-2 rounded-full border border-black/10", leg.dotClass]}></span>
+                            {leg.label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Working example -->
+      <section id="gauges-demo" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">Adjust each series progress slider to update the concentric SVG rings and active user total in real time.</p>
+        </div>
+
+        <Charts client:load type="gauge" />
+      </section>
+    </div>
+
+    <!-- Tab 3: Pie charts -->
+    <div id="panel-pie-charts" role="tabpanel" aria-labelledby="tab-pie-charts" hidden class="space-y-12">
+      <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+        <a href="#pie-sizes" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Sizes &amp; legends</a>
+        <a href="#pie-demo" class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:focus-ring">Working example</a>
+      </nav>
+
+      <!-- 1. Sizes & legend variants -->
+      <section id="pie-sizes" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Sizes &amp; legend variants</h2>
+          <p class="text-base text-neutral-600">Six-segment donut charts (<code class="code-sm">50%</code> inner hole) across five sizes (<code class="code-sm">xxs</code>–<code class="code-sm">lg</code>) with and without a vertical legend.</p>
+        </div>
+
+        <div class="rounded-xl border border-dashed border-brand-300 bg-white">
+          <div class="p-6 sm:p-8 flex flex-col">
+            {pieSizes.map((p) => (
+              <div class="flex flex-col gap-5 py-8 first:pt-0 last:pb-0 border-b border-neutral-100 last:border-b-0">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-sm font-semibold text-neutral-900">{p.key}</span>
+                  <span class="text-xs text-neutral-500">{p.size}px</span>
+                </div>
+
+                <div class="flex flex-wrap items-start gap-x-8 gap-y-8">
+                  <!-- No legend -->
+                  <div class="flex flex-col gap-3 min-w-0 max-w-full sm:w-[288px] sm:shrink-0">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">No legend</span>
+                    <div class="flex items-center justify-start">
+                      <div class="relative shrink-0" style={`width:${p.size}px;height:${p.size}px;`}>
+                        <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+                          {pieSegments.map((seg) => (
+                            <circle
+                              cx="50"
+                              cy="50"
+                              r="37.5"
+                              fill="none"
+                              stroke-width="25"
+                              pathLength="100"
+                              stroke-dasharray={seg.dash}
+                              stroke-dashoffset={seg.offset}
+                              transform="rotate(-90 50 50)"
+                              class={seg.strokeClass}
+                            />
+                          ))}
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right legend -->
+                  <div class="flex flex-col gap-3 min-w-0 max-w-full">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Right legend</span>
+                    <div class="flex flex-wrap sm:flex-nowrap items-start justify-start gap-5">
+                      <div class="relative shrink-0" style={`width:${p.size}px;height:${p.size}px;`}>
+                        <svg viewBox="0 0 100 100" class="size-full" role="img" aria-label="Donut chart showing 6 data series">
+                          {pieSegments.map((seg) => (
+                            <circle
+                              cx="50"
+                              cy="50"
+                              r="37.5"
+                              fill="none"
+                              stroke-width="25"
+                              pathLength="100"
+                              stroke-dasharray={seg.dash}
+                              stroke-dashoffset={seg.offset}
+                              transform="rotate(-90 50 50)"
+                              class={seg.strokeClass}
+                            />
+                          ))}
+                        </svg>
+                      </div>
+                      <div class="inline-flex flex-col items-start gap-1">
+                        {pieSegments.map((seg) => (
+                          <span class="inline-flex items-center gap-2 text-sm text-neutral-600 whitespace-nowrap">
+                            <span class:list={["size-2 rounded-full border border-black/10", seg.dotClass]}></span>
+                            {seg.label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Working example -->
+      <section id="pie-demo" class="flex flex-col gap-6 scroll-mt-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-display-xs font-semibold text-neutral-900">Working example</h2>
+          <p class="text-base text-neutral-600">Click any legend item or donut segment to isolate a series and inspect its proportion.</p>
+        </div>
+
+        <Charts client:load type="pie" />
+      </section>
+    </div>
   </PageTemplate>
 </DocsLayout>

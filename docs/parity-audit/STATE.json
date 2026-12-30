@@ -1,0 +1,744 @@
+{
+  "updatedAt": "2026-12-30T17:42:00+01:00",
+  "currentWave": 5,
+  "servers": {
+    "vite": "http://localhost:5173",
+    "astro": "http://localhost:4322"
+  },
+  "components": {
+    "tree-views": {
+      "wave": 0,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 22,
+      "diffIds": [
+        "PARITY-TREE-01", "PARITY-TREE-02", "PARITY-TREE-03", "PARITY-TREE-04", "PARITY-TREE-05",
+        "PARITY-TREE-06", "PARITY-TREE-07", "PARITY-TREE-08", "PARITY-TREE-09", "PARITY-TREE-10",
+        "PARITY-TREE-11", "PARITY-TREE-12", "PARITY-TREE-13", "PARITY-TREE-14", "PARITY-TREE-15",
+        "PARITY-TREE-16", "PARITY-TREE-17", "PARITY-TREE-18", "PARITY-TREE-19", "PARITY-TREE-20",
+        "PARITY-TREE-21", "PARITY-TREE-22"
+      ],
+      "modifiedFiles": [
+        "src/data/treeViews.ts",
+        "src/components/application/TreeViewNode.vue",
+        "src/components/application/TreeView.vue",
+        "src/pages/application-components/tree-views.astro"
+      ]
+    },
+    "charts": {
+      "wave": 0,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 29,
+      "diffIds": [
+        "PARITY-CHART-01", "PARITY-CHART-02", "PARITY-CHART-03", "PARITY-CHART-04", "PARITY-CHART-05",
+        "PARITY-CHART-06", "PARITY-CHART-07", "PARITY-CHART-08", "PARITY-CHART-09", "PARITY-CHART-10",
+        "PARITY-CHART-11", "PARITY-CHART-12", "PARITY-CHART-13", "PARITY-CHART-14", "PARITY-CHART-15",
+        "PARITY-CHART-16", "PARITY-CHART-17", "PARITY-CHART-18", "PARITY-CHART-19", "PARITY-CHART-20",
+        "PARITY-CHART-21", "PARITY-CHART-22", "PARITY-CHART-23", "PARITY-CHART-24", "PARITY-CHART-25",
+        "PARITY-CHART-26", "PARITY-CHART-27", "PARITY-CHART-28", "PARITY-CHART-29"
+      ],
+      "modifiedFiles": [
+        "src/components/application/LineBarChartDemo.vue",
+        "src/components/application/ActivityGaugeDemo.vue",
+        "src/components/application/PieChartDemo.vue",
+        "src/components/application/Charts.vue",
+        "src/components/docs/PageTemplate.astro",
+        "src/pages/application-components/charts.astro"
+      ]
+    },
+    "date-pickers": {
+      "wave": 0,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 31,
+      "diffIds": [
+        "PARITY-DP-01", "PARITY-DP-02", "PARITY-DP-03", "PARITY-DP-04", "PARITY-DP-05",
+        "PARITY-DP-06", "PARITY-DP-07", "PARITY-DP-08", "PARITY-DP-09", "PARITY-DP-10",
+        "PARITY-DP-11", "PARITY-DP-12", "PARITY-DP-13", "PARITY-DP-14", "PARITY-DP-15",
+        "PARITY-DP-16", "PARITY-DP-17", "PARITY-DP-18", "PARITY-DP-19", "PARITY-DP-20",
+        "PARITY-DP-21", "PARITY-DP-22", "PARITY-DP-23", "PARITY-DP-24", "PARITY-DP-25",
+        "PARITY-DP-26", "PARITY-DP-27", "PARITY-DP-28", "PARITY-DP-29", "PARITY-DP-30",
+        "PARITY-DP-31"
+      ],
+      "modifiedFiles": [
+        "src/data/datePickers.ts",
+        "src/components/application/DatePicker.vue",
+        "src/pages/application-components/date-pickers.astro"
+      ]
+    },
+    "calendar": {
+      "wave": 0,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 26,
+      "diffIds": [
+        "PARITY-CAL-01", "PARITY-CAL-02", "PARITY-CAL-03", "PARITY-CAL-04", "PARITY-CAL-05",
+        "PARITY-CAL-06", "PARITY-CAL-07", "PARITY-CAL-08", "PARITY-CAL-09", "PARITY-CAL-10",
+        "PARITY-CAL-11", "PARITY-CAL-12", "PARITY-CAL-13", "PARITY-CAL-14", "PARITY-CAL-15",
+        "PARITY-CAL-16", "PARITY-CAL-17", "PARITY-CAL-18", "PARITY-CAL-19", "PARITY-CAL-20",
+        "PARITY-CAL-21", "PARITY-CAL-22", "PARITY-CAL-23", "PARITY-CAL-24", "PARITY-CAL-25",
+        "PARITY-CAL-26"
+      ],
+      "modifiedFiles": [
+        "src/data/calendar.ts",
+        "src/components/application/CalendarEventSidebar.vue",
+        "src/components/application/Calendar.vue",
+        "src/pages/application-components/calendar.astro"
+      ]
+    },
+    "activity-feeds": {
+      "wave": 1,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 10,
+      "diffIds": [
+        "PARITY-ACT-01", "PARITY-ACT-02", "PARITY-ACT-03", "PARITY-ACT-04", "PARITY-ACT-05",
+        "PARITY-ACT-06", "PARITY-ACT-07", "PARITY-ACT-08", "PARITY-ACT-09", "PARITY-ACT-10"
+      ],
+      "modifiedFiles": [
+        "src/data/activityFeeds.ts",
+        "src/components/application/ActivityFeedItem.vue",
+        "src/components/application/ActivityFeed.vue",
+        "src/pages/application-components/activity-feeds.astro"
+      ]
+    },
+    "command-menus": {
+      "wave": 1,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 15,
+      "diffIds": [
+        "PARITY-CMD-01", "PARITY-CMD-02", "PARITY-CMD-03", "PARITY-CMD-04", "PARITY-CMD-05",
+        "PARITY-CMD-06", "PARITY-CMD-07", "PARITY-CMD-08", "PARITY-CMD-09", "PARITY-CMD-10",
+        "PARITY-CMD-11", "PARITY-CMD-12", "PARITY-CMD-13", "PARITY-CMD-14", "PARITY-CMD-15"
+      ],
+      "modifiedFiles": [
+        "src/data/commandMenus.ts",
+        "src/components/application/CommandMenu.vue",
+        "src/components/application/CommandMenuDemo.vue",
+        "src/pages/application-components/command-menus.astro",
+        "src/layouts/DocsLayout.astro"
+      ]
+    },
+    "file-upload": {
+      "wave": 1,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 16,
+      "diffIds": [
+        "PARITY-UPL-01", "PARITY-UPL-02", "PARITY-UPL-03", "PARITY-UPL-04", "PARITY-UPL-05",
+        "PARITY-UPL-06", "PARITY-UPL-07", "PARITY-UPL-08", "PARITY-UPL-09", "PARITY-UPL-10",
+        "PARITY-UPL-11", "PARITY-UPL-12", "PARITY-UPL-13", "PARITY-UPL-14", "PARITY-UPL-15",
+        "PARITY-UPL-16"
+      ],
+      "modifiedFiles": [
+        "src/data/fileUpload.ts",
+        "src/components/application/FileUpload.vue",
+        "src/pages/application-components/file-upload.astro"
+      ]
+    },
+    "messaging": {
+      "wave": 1,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 12,
+      "diffIds": [
+        "PARITY-MSG-01", "PARITY-MSG-02", "PARITY-MSG-03", "PARITY-MSG-04", "PARITY-MSG-05",
+        "PARITY-MSG-06", "PARITY-MSG-07", "PARITY-MSG-08", "PARITY-MSG-09", "PARITY-MSG-10",
+        "PARITY-MSG-11", "PARITY-MSG-12"
+      ],
+      "modifiedFiles": [
+        "src/data/messaging.ts",
+        "src/components/application/Messaging.vue",
+        "src/pages/application-components/messaging.astro"
+      ]
+    },
+    "modals": {
+      "wave": 1,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 12,
+      "diffIds": [
+        "PARITY-MOD-01", "PARITY-MOD-02", "PARITY-MOD-03", "PARITY-MOD-04", "PARITY-MOD-05",
+        "PARITY-MOD-06", "PARITY-MOD-07", "PARITY-MOD-08", "PARITY-MOD-09", "PARITY-MOD-10",
+        "PARITY-MOD-11", "PARITY-MOD-12"
+      ],
+      "modifiedFiles": [
+        "src/components/application/Modal.vue",
+        "src/components/application/ModalsDemo.vue",
+        "src/pages/application-components/modals.astro"
+      ]
+    },
+    "pagination": {
+      "wave": 1,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 15,
+      "diffIds": [
+        "PARITY-PAG-01", "PARITY-PAG-02", "PARITY-PAG-03", "PARITY-PAG-04", "PARITY-PAG-05",
+        "PARITY-PAG-06", "PARITY-PAG-07", "PARITY-PAG-08", "PARITY-PAG-09", "PARITY-PAG-10",
+        "PARITY-PAG-11", "PARITY-PAG-12", "PARITY-PAG-13", "PARITY-PAG-14", "PARITY-PAG-15"
+      ],
+      "modifiedFiles": [
+        "src/components/application/Pagination.vue",
+        "src/components/application/PaginationDemo.vue",
+        "src/components/application/Carousel.vue",
+        "src/pages/application-components/pagination.astro",
+        "src/styles/components/buttons.css"
+      ]
+    },
+    "slideout-menus": {
+      "wave": 1,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 8,
+      "diffIds": [
+        "PARITY-SLD-01", "PARITY-SLD-02", "PARITY-SLD-03", "PARITY-SLD-04", "PARITY-SLD-05",
+        "PARITY-SLD-06", "PARITY-SLD-07", "PARITY-SLD-08"
+      ],
+      "modifiedFiles": [
+        "src/components/application/SlideoutMenu.vue",
+        "src/components/application/SlideoutMenusDemo.vue",
+        "src/pages/application-components/slideout-menus.astro"
+      ]
+    },
+    "tables": {
+      "wave": 1,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 19,
+      "diffIds": [
+        "PARITY-TBL-01", "PARITY-TBL-02", "PARITY-TBL-03", "PARITY-TBL-04", "PARITY-TBL-05",
+        "PARITY-TBL-06", "PARITY-TBL-07", "PARITY-TBL-08", "PARITY-TBL-09", "PARITY-TBL-10",
+        "PARITY-TBL-11", "PARITY-TBL-12", "PARITY-TBL-13", "PARITY-TBL-14", "PARITY-TBL-15",
+        "PARITY-TBL-16", "PARITY-TBL-17", "PARITY-TBL-18", "PARITY-TBL-19"
+      ],
+      "modifiedFiles": [
+        "src/data/tables.ts",
+        "src/components/application/Table.vue",
+        "src/pages/application-components/tables.astro",
+        "src/components/docs/LegacyNotes.astro",
+        "src/styles/components/badges.css"
+      ]
+    },
+    "tabs": {
+      "wave": 1,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 10,
+      "diffIds": [
+        "PARITY-TAB-01", "PARITY-TAB-02", "PARITY-TAB-03", "PARITY-TAB-04", "PARITY-TAB-05",
+        "PARITY-TAB-06", "PARITY-TAB-07", "PARITY-TAB-08", "PARITY-TAB-09", "PARITY-TAB-10"
+      ],
+      "modifiedFiles": [
+        "src/components/application/Tabs.vue",
+        "src/components/application/TabsDemo.vue",
+        "src/pages/application-components/tabs.astro"
+      ]
+    },
+    "alerts": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-ALR-01", "PARITY-ALR-02", "PARITY-ALR-03", "PARITY-ALR-04"],
+      "modifiedFiles": [
+        "src/components/application/Alert.astro",
+        "src/components/application/AlertsDemo.vue",
+        "src/pages/application-components/alerts.astro"
+      ]
+    },
+    "application-navigation": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-NAV-01", "PARITY-NAV-02", "PARITY-NAV-03", "PARITY-NAV-04", "PARITY-NAV-05", "PARITY-NAV-06"],
+      "modifiedFiles": [
+        "src/components/application/AppHeader.astro",
+        "src/components/application/AppSidebar.astro",
+        "src/components/application/AppHeaderDemo.vue",
+        "src/components/application/AppSidebarDemo.vue",
+        "src/pages/application-components/application-navigation.astro"
+      ]
+    },
+    "breadcrumbs": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-BRC-01", "PARITY-BRC-02", "PARITY-BRC-03", "PARITY-BRC-04"],
+      "modifiedFiles": [
+        "src/components/application/Breadcrumbs.astro",
+        "src/components/application/BreadcrumbsDemo.vue",
+        "src/pages/application-components/breadcrumbs.astro"
+      ]
+    },
+    "card-headers": {
+      "wave": 2,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 4,
+      "diffIds": ["PARITY-CRD-01", "PARITY-CRD-02", "PARITY-CRD-03", "PARITY-CRD-04"],
+      "modifiedFiles": [
+        "src/components/application/CardHeader.astro",
+        "src/components/application/CardHeadersDemo.vue",
+        "src/pages/application-components/card-headers.astro"
+      ]
+    },
+    "code-snippets": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-COD-01", "PARITY-COD-02", "PARITY-COD-03", "PARITY-COD-04"],
+      "modifiedFiles": [
+        "src/components/application/CodeSnippet.astro",
+        "src/components/application/CodeSnippetDemo.vue",
+        "src/pages/application-components/code-snippets.astro"
+      ]
+    },
+    "content-dividers": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 3,
+      "diffIds": ["PARITY-DIV-01", "PARITY-DIV-02", "PARITY-DIV-03"],
+      "modifiedFiles": [
+        "src/components/application/ContentDivider.astro",
+        "src/components/application/ContentDividerDemo.vue",
+        "src/pages/application-components/content-dividers.astro"
+      ]
+    },
+    "empty-states": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-EMP-01", "PARITY-EMP-02", "PARITY-EMP-03", "PARITY-EMP-04"],
+      "modifiedFiles": [
+        "src/components/application/EmptyState.astro",
+        "src/components/application/EmptyStatesDemo.vue",
+        "src/pages/application-components/empty-states.astro"
+      ]
+    },
+    "inline-ctas": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 3,
+      "diffIds": ["PARITY-CTA-01", "PARITY-CTA-02", "PARITY-CTA-03"],
+      "modifiedFiles": [
+        "src/components/application/InlineCTA.astro",
+        "src/components/application/InlineCTADemo.vue",
+        "src/pages/application-components/inline-ctas.astro"
+      ]
+    },
+    "loading-indicators": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 3,
+      "diffIds": ["PARITY-LDR-01", "PARITY-LDR-02", "PARITY-LDR-03"],
+      "modifiedFiles": [
+        "src/components/application/LoadingIndicator.astro",
+        "src/components/application/LoadingIndicatorsDemo.vue",
+        "src/pages/application-components/loading-indicators.astro"
+      ]
+    },
+    "metrics": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-MET-01", "PARITY-MET-02", "PARITY-MET-03", "PARITY-MET-04"],
+      "modifiedFiles": [
+        "src/components/application/Metric.astro",
+        "src/components/application/MetricsDemo.vue",
+        "src/pages/application-components/metrics.astro"
+      ]
+    },
+    "page-headers": {
+      "wave": 2,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 7,
+      "diffIds": ["PARITY-PGH-01", "PARITY-PGH-02", "PARITY-PGH-03", "PARITY-PGH-04", "PARITY-PGH-05", "PARITY-PGH-06", "PARITY-PGH-07"],
+      "modifiedFiles": [
+        "src/components/application/PageHeader.astro",
+        "src/components/application/PageHeadersDemo.vue",
+        "src/pages/application-components/page-headers.astro"
+      ]
+    },
+    "progress-steps": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-PRG-01", "PARITY-PRG-02", "PARITY-PRG-03", "PARITY-PRG-04", "PARITY-PRG-05", "PARITY-PRG-06"],
+      "modifiedFiles": [
+        "src/components/application/ProgressSteps.astro",
+        "src/components/application/ProgressStepsDemo.vue",
+        "src/pages/application-components/progress-steps.astro"
+      ]
+    },
+    "section-footers": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-SFT-01", "PARITY-SFT-02", "PARITY-SFT-03", "PARITY-SFT-04", "PARITY-SFT-05", "PARITY-SFT-06"],
+      "modifiedFiles": [
+        "src/components/application/SectionFooter.astro",
+        "src/components/application/SectionFootersDemo.vue",
+        "src/pages/application-components/section-footers.astro"
+      ]
+    },
+    "section-headers": {
+      "wave": 2,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 7,
+      "diffIds": ["PARITY-SHD-01", "PARITY-SHD-02", "PARITY-SHD-03", "PARITY-SHD-04", "PARITY-SHD-05", "PARITY-SHD-06", "PARITY-SHD-07"],
+      "modifiedFiles": [
+        "src/components/application/SectionHeader.astro",
+        "src/components/application/SectionHeadersDemo.vue",
+        "src/pages/application-components/section-headers.astro"
+      ]
+    },
+    "dropdowns": {
+      "wave": 3,
+      "status": "fixed_revisit",
+      "attempts": 2,
+      "resolvedAfterWave4": true,
+      "diffCount": 5,
+      "diffIds": ["PARITY-DRP-01", "PARITY-DRP-02", "PARITY-DRP-03", "PARITY-DRP-04", "PARITY-DRP-05"],
+      "modifiedFiles": [
+        "src/components/base/Dropdown.vue",
+        "src/pages/base-components/dropdowns.astro",
+        "src/styles/components/overlays.css",
+        "src/styles/components/buttons.css"
+      ]
+    },
+    "select": {
+      "wave": 3,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 5,
+      "diffIds": ["PARITY-SEL-01", "PARITY-SEL-02", "PARITY-SEL-03", "PARITY-SEL-04", "PARITY-SEL-05"],
+      "modifiedFiles": [
+        "src/components/base/Select.vue",
+        "src/pages/base-components/select.astro"
+      ]
+    },
+    "sliders": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 3,
+      "diffIds": ["PARITY-SLI-01", "PARITY-SLI-02", "PARITY-SLI-03"],
+      "modifiedFiles": [
+        "src/components/base/Slider.vue",
+        "src/pages/base-components/sliders.astro",
+        "src/styles/components/forms.css"
+      ]
+    },
+    "video-players": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-VID-01", "PARITY-VID-02", "PARITY-VID-03", "PARITY-VID-04"],
+      "modifiedFiles": [
+        "src/components/base/VideoPlayer.vue",
+        "src/pages/base-components/video-players.astro"
+      ]
+    },
+    "inputs": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-INP-01", "PARITY-INP-02", "PARITY-INP-03", "PARITY-INP-04", "PARITY-INP-05", "PARITY-INP-06"],
+      "modifiedFiles": [
+        "src/components/base/Input.astro",
+        "src/components/base/Textarea.astro",
+        "src/components/base/OtpInput.vue",
+        "src/components/base/InputsDemo.vue",
+        "src/pages/base-components/inputs.astro",
+        "src/styles/components/forms.css"
+      ]
+    },
+    "buttons": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 10,
+      "diffIds": ["PARITY-BTN-01", "PARITY-BTN-02", "PARITY-BTN-03", "PARITY-BTN-04", "PARITY-BTN-05", "PARITY-BTN-06", "PARITY-BTN-07", "PARITY-BTN-08", "PARITY-BTN-09", "PARITY-BTN-10"],
+      "modifiedFiles": [
+        "src/components/base/Button.astro",
+        "src/components/base/CloseButton.astro",
+        "src/components/base/AppStoreButton.astro",
+        "src/components/docs/LegacyNotes.astro",
+        "src/pages/base-components/buttons.astro",
+        "src/styles/components/buttons.css"
+      ]
+    },
+    "badges": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 5,
+      "diffIds": ["PARITY-BDG-01", "PARITY-BDG-02", "PARITY-BDG-03", "PARITY-BDG-04", "PARITY-BDG-05"],
+      "modifiedFiles": [
+        "src/components/base/Badge.astro",
+        "src/components/base/BadgeGroup.astro",
+        "src/pages/base-components/badges.astro"
+      ]
+    },
+    "button-groups": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 5,
+      "diffIds": ["PARITY-BTG-01", "PARITY-BTG-02", "PARITY-BTG-03", "PARITY-BTG-04", "PARITY-BTG-05"],
+      "modifiedFiles": [
+        "src/components/base/ButtonGroup.astro",
+        "src/pages/base-components/button-groups.astro"
+      ]
+    },
+    "avatars": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-AVT-01", "PARITY-AVT-02", "PARITY-AVT-03", "PARITY-AVT-04", "PARITY-AVT-05", "PARITY-AVT-06"],
+      "modifiedFiles": [
+        "src/components/base/Avatar.astro",
+        "src/components/base/AvatarGroup.astro",
+        "src/pages/base-components/avatars.astro",
+        "src/styles/components/avatars.css"
+      ]
+    },
+    "checkboxes": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-CHK-01", "PARITY-CHK-02", "PARITY-CHK-03", "PARITY-CHK-04", "PARITY-CHK-05", "PARITY-CHK-06"],
+      "modifiedFiles": [
+        "src/components/base/Checkbox.astro",
+        "src/components/base/Radio.astro",
+        "src/pages/base-components/checkboxes.astro"
+      ]
+    },
+    "progress-indicators": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-PIN-01", "PARITY-PIN-02", "PARITY-PIN-03", "PARITY-PIN-04", "PARITY-PIN-05", "PARITY-PIN-06"],
+      "modifiedFiles": [
+        "src/components/base/ProgressBar.astro",
+        "src/components/base/ProgressCircle.astro",
+        "src/pages/base-components/progress-indicators.astro"
+      ]
+    },
+    "radio-groups": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 5,
+      "diffIds": ["PARITY-RAD-01", "PARITY-RAD-02", "PARITY-RAD-03", "PARITY-RAD-04", "PARITY-RAD-05"],
+      "modifiedFiles": [
+        "src/components/base/RadioGroup.astro",
+        "src/pages/base-components/radio-groups.astro",
+        "src/styles/components/forms.css"
+      ]
+    },
+    "tags": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 6,
+      "diffIds": ["PARITY-TAG-01", "PARITY-TAG-02", "PARITY-TAG-03", "PARITY-TAG-04", "PARITY-TAG-05", "PARITY-TAG-06"],
+      "modifiedFiles": [
+        "src/components/base/Tag.astro",
+        "src/styles/components/badges.css",
+        "src/pages/base-components/tags.astro"
+      ]
+    },
+    "toggles": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 5,
+      "diffIds": ["PARITY-TOG-01", "PARITY-TOG-02", "PARITY-TOG-03", "PARITY-TOG-04", "PARITY-TOG-05"],
+      "modifiedFiles": [
+        "src/components/base/Toggle.astro",
+        "src/pages/base-components/toggles.astro"
+      ]
+    },
+    "tooltips": {
+      "wave": 3,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 5,
+      "diffIds": ["PARITY-TIP-01", "PARITY-TIP-02", "PARITY-TIP-03", "PARITY-TIP-04", "PARITY-TIP-05"],
+      "modifiedFiles": [
+        "src/components/base/Tooltip.astro",
+        "src/styles/components/feedback.css",
+        "src/pages/base-components/tooltips.astro"
+      ]
+    },
+    "banners": {
+      "wave": 4,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 11,
+      "diffIds": ["PARITY-BAN-01", "PARITY-BAN-02", "PARITY-BAN-03", "PARITY-BAN-04", "PARITY-BAN-05", "PARITY-BAN-06", "PARITY-BAN-07", "PARITY-BAN-08", "PARITY-BAN-09", "PARITY-BAN-10", "PARITY-BAN-11"],
+      "modifiedFiles": [
+        "src/components/base/Input.astro",
+        "src/components/shared/Banner.astro",
+        "src/pages/shared-assets/banners.astro"
+      ]
+    },
+    "background-patterns": {
+      "wave": 4,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 11,
+      "diffIds": ["PARITY-BGP-01", "PARITY-BGP-02", "PARITY-BGP-03", "PARITY-BGP-04", "PARITY-BGP-05", "PARITY-BGP-06", "PARITY-BGP-07", "PARITY-BGP-08", "PARITY-BGP-09", "PARITY-BGP-10", "PARITY-BGP-11"],
+      "modifiedFiles": [
+        "src/components/shared/BackgroundPattern.astro",
+        "src/components/shared/BackgroundOverlay.astro",
+        "src/pages/shared-assets/background-patterns.astro"
+      ]
+    },
+    "login-signup-pages": {
+      "wave": 4,
+      "status": "fixed_attempt_2",
+      "attempts": 2,
+      "diffCount": 15,
+      "diffIds": ["PARITY-LGN-01", "PARITY-LGN-02", "PARITY-LGN-03", "PARITY-LGN-04", "PARITY-LGN-05", "PARITY-LGN-06", "PARITY-LGN-07", "PARITY-LGN-08", "PARITY-LGN-09", "PARITY-LGN-10", "PARITY-LGN-11", "PARITY-LGN-12", "PARITY-LGN-13", "PARITY-LGN-14", "PARITY-LGN-15"],
+      "modifiedFiles": [
+        "src/components/base/Input.astro",
+        "src/pages/shared-assets/login-signup-pages.astro"
+      ]
+    },
+    "404-pages": {
+      "wave": 4,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 14,
+      "diffIds": ["PARITY-404-01", "PARITY-404-02", "PARITY-404-03", "PARITY-404-04", "PARITY-404-05", "PARITY-404-06", "PARITY-404-07", "PARITY-404-08", "PARITY-404-09", "PARITY-404-10", "PARITY-404-11", "PARITY-404-12", "PARITY-404-13", "PARITY-404-14"],
+      "modifiedFiles": [
+        "src/pages/shared-assets/404-pages.astro"
+      ]
+    },
+    "misc-assets": {
+      "wave": 4,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 11,
+      "diffIds": ["PARITY-MSC-01", "PARITY-MSC-02", "PARITY-MSC-03", "PARITY-MSC-04", "PARITY-MSC-05", "PARITY-MSC-06", "PARITY-MSC-07", "PARITY-MSC-08", "PARITY-MSC-09", "PARITY-MSC-10", "PARITY-MSC-11"],
+      "modifiedFiles": [
+        "src/styles/components/media-assets.css",
+        "src/components/shared/CreditCard.astro",
+        "src/components/shared/ScreenMockup.astro",
+        "src/components/shared/DeviceMockup.astro",
+        "src/pages/shared-assets/misc-assets.astro"
+      ]
+    },
+    "blog-sections": {
+      "wave": 4,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 19,
+      "diffIds": ["PARITY-BLG-01", "PARITY-BLG-02", "PARITY-BLG-03", "PARITY-BLG-04", "PARITY-BLG-05", "PARITY-BLG-06", "PARITY-BLG-07", "PARITY-BLG-08", "PARITY-BLG-09", "PARITY-BLG-10", "PARITY-BLG-11", "PARITY-BLG-12", "PARITY-BLG-13", "PARITY-BLG-14", "PARITY-BLG-15", "PARITY-BLG-16", "PARITY-BLG-17", "PARITY-BLG-18", "PARITY-BLG-19"],
+      "modifiedFiles": [
+        "src/components/marketing/BlogCard.astro",
+        "src/components/marketing/BlogPageHeader.astro",
+        "src/components/marketing/BlogSection.astro",
+        "src/pages/marketing-components/blog-sections.astro"
+      ]
+    },
+    "colors": {
+      "wave": 5,
+      "status": "unresolved",
+      "attempts": 2,
+      "diffCount": 4,
+      "diffIds": ["PARITY-CLR-01", "PARITY-CLR-02", "PARITY-CLR-03", "PARITY-CLR-04"],
+      "modifiedFiles": [
+        "src/data/colors.json",
+        "src/pages/foundations/colors.astro"
+      ]
+    },
+    "typography": {
+      "wave": 5,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-TYP-01", "PARITY-TYP-02", "PARITY-TYP-03", "PARITY-TYP-04"],
+      "modifiedFiles": [
+        "src/pages/foundations/typography.astro"
+      ]
+    },
+    "spacing-radius-grids": {
+      "wave": 5,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 7,
+      "diffIds": ["PARITY-FND-01", "PARITY-FND-02", "PARITY-FND-03", "PARITY-FND-04", "PARITY-SPG-01", "PARITY-SPG-02", "PARITY-SPG-03"],
+      "modifiedFiles": [
+        "src/components/docs/LegacyNotes.astro",
+        "src/components/docs/PageTemplate.astro",
+        "src/pages/foundations/spacing-radius-grids.astro"
+      ]
+    },
+    "effect-styles": {
+      "wave": 5,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 3,
+      "diffIds": ["PARITY-EFF-01", "PARITY-EFF-02", "PARITY-EFF-03"],
+      "modifiedFiles": [
+        "src/pages/foundations/effect-styles.astro"
+      ]
+    },
+    "icons": {
+      "wave": 5,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 8,
+      "diffIds": ["PARITY-ICN-01", "PARITY-ICN-02", "PARITY-ICN-03", "PARITY-ICN-04", "PARITY-ICN-05", "PARITY-ICN-06", "PARITY-ICN-07", "PARITY-ICN-08"],
+      "modifiedFiles": [
+        "src/components/foundations/Icon.vue",
+        "src/utils/assets.ts",
+        "src/pages/foundations/icons.astro"
+      ]
+    },
+    "logos": {
+      "wave": 5,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 4,
+      "diffIds": ["PARITY-LOG-01", "PARITY-LOG-02", "PARITY-LOG-03", "PARITY-LOG-04"],
+      "modifiedFiles": [
+        "src/components/foundations/Logo.astro",
+        "src/pages/foundations/logos.astro"
+      ]
+    },
+    "misc-icons": {
+      "wave": 5,
+      "status": "fixed_attempt_1",
+      "attempts": 1,
+      "diffCount": 5,
+      "diffIds": ["PARITY-MIC-01", "PARITY-MIC-02", "PARITY-MIC-03", "PARITY-MIC-04", "PARITY-MIC-05"],
+      "modifiedFiles": [
+        "src/pages/foundations/misc-icons.astro"
+      ]
+    }
+  }
+}

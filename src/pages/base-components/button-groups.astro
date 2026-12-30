@@ -1,61 +1,293 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import ButtonGroup from "@/components/base/ButtonGroup.astro";
+import ButtonGroup, { type ButtonGroupItem } from "@/components/base/ButtonGroup.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
-const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "button-groups")!;
+const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find(
+  (i) => i.id === "button-groups"
+)!;
+
+const textDefaultItems: ButtonGroupItem[] = [
+  { id: "text-1", label: "Text" },
+  { id: "text-2", label: "Text" },
+  { id: "text-3", label: "Text" },
+];
+
+const textActiveItems: ButtonGroupItem[] = [
+  { id: "text-1", label: "Text", active: true },
+  { id: "text-2", label: "Text" },
+  { id: "text-3", label: "Text" },
+];
+
+const leadingIconDefaultItems: ButtonGroupItem[] = [
+  { id: "icon-text-1", label: "Text", icon: "shapes/shapes-01" },
+  { id: "icon-text-2", label: "Text", icon: "shapes/shapes-01" },
+  { id: "icon-text-3", label: "Text", icon: "shapes/shapes-01" },
+];
+
+const leadingIconActiveItems: ButtonGroupItem[] = [
+  { id: "icon-text-1", label: "Text", icon: "shapes/shapes-01", active: true },
+  { id: "icon-text-2", label: "Text", icon: "shapes/shapes-01" },
+  { id: "icon-text-3", label: "Text", icon: "shapes/shapes-01" },
+];
+
+const iconOnlyDefaultItems: ButtonGroupItem[] = [
+  { id: "previous", icon: "arrows/arrows-24", ariaLabel: "Previous" },
+  { id: "add", icon: "general/plus", ariaLabel: "Add" },
+  { id: "next", icon: "arrows/arrow-right", ariaLabel: "Next" },
+];
+
+const iconOnlyActiveItems: ButtonGroupItem[] = [
+  { id: "previous", icon: "arrows/arrows-24", ariaLabel: "Previous" },
+  { id: "add", icon: "general/plus", ariaLabel: "Add", active: true },
+  { id: "next", icon: "arrows/arrow-right", ariaLabel: "Next" },
+];
+
+const dateRangeDemoItems: ButtonGroupItem[] = [
+  { id: "12m", label: "12 months", pressed: true },
+  { id: "30d", label: "30 days", pressed: false },
+  { id: "7d", label: "7 days", pressed: false },
+  { id: "custom", label: "Custom", pressed: false, disabled: true },
+];
+
+const viewModeDemoItems: ButtonGroupItem[] = [
+  { id: "overview", label: "Overview", icon: "shapes/shapes-01", pressed: true },
+  { id: "activity", label: "Activity", icon: "shapes/shapes-01", pressed: false },
+  { id: "settings", label: "Settings", icon: "shapes/shapes-01", pressed: false },
+];
+
+const iconToolbarDemoItems: ButtonGroupItem[] = [
+  { id: "previous", icon: "arrows/arrows-24", ariaLabel: "Previous", pressed: false },
+  { id: "add", icon: "general/plus", ariaLabel: "Add", pressed: true },
+  { id: "next", icon: "arrows/arrow-right", ariaLabel: "Next", pressed: false },
+];
+
+const iconToolbarDisabledItems: ButtonGroupItem[] = [
+  { id: "previous-disabled", icon: "arrows/arrows-24", ariaLabel: "Previous (disabled)", disabled: true },
+  { id: "add-disabled", icon: "general/plus", ariaLabel: "Add (disabled)", disabled: true },
+  { id: "next-disabled", icon: "arrows/arrow-right", ariaLabel: "Next (disabled)", disabled: true },
+];
+
+const matrixGroups = [
+  {
+    id: "text-only",
+    title: "Text only",
+    defaultItems: textDefaultItems,
+    activeItems: textActiveItems,
+    ariaPrefix: "Text button group",
+    demoId: "date-range",
+    demoAriaLabel: "Date range selector",
+    demoHint: "Click segments to switch active range (Custom is disabled)",
+    demoItems: dateRangeDemoItems,
+    statusId: "status-date-range",
+    statusPrefix: "Selected range",
+    initialStatus: "12 months",
+  },
+  {
+    id: "leading-icon",
+    title: "Leading icon",
+    defaultItems: leadingIconDefaultItems,
+    activeItems: leadingIconActiveItems,
+    ariaPrefix: "Leading icon button group",
+    demoId: "view-mode",
+    demoAriaLabel: "View mode selector",
+    demoHint: "Click segments to switch active view",
+    demoItems: viewModeDemoItems,
+    statusId: "status-view-mode",
+    statusPrefix: "Active view",
+    initialStatus: "Overview",
+  },
+  {
+    id: "icon-only",
+    title: "Icon only",
+    defaultItems: iconOnlyDefaultItems,
+    activeItems: iconOnlyActiveItems,
+    ariaPrefix: "Icon only button group",
+    demoId: "icon-toolbar",
+    demoAriaLabel: "Interactive icon toolbar",
+    demoHint: "Hover, Tab to focus, or click toolbar actions",
+    demoItems: iconToolbarDemoItems,
+    disabledItems: iconToolbarDisabledItems,
+    disabledAriaLabel: "Disabled icon toolbar",
+    statusId: "status-icon-toolbar",
+    statusPrefix: "Active action",
+    initialStatus: "Add",
+  },
+];
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Grupy przycisków w rozmiarach sm i md ze wspólnym obramowaniem i obsługą aria-pressed."
->
-  <ComponentPreview title="Text, Leading Icon & Icon-Only">
-    <div class="space-y-6">
-      <div class="flex flex-wrap items-center gap-4">
-        <ButtonGroup
-          size="sm"
-          items={[
-            { id: "12m", label: "12 months", active: true },
-            { id: "30d", label: "30 days" },
-            { id: "7d", label: "7 days" },
-            { id: "24h", label: "24 hours" },
-          ]}
-        />
-        <ButtonGroup
-          size="md"
-          items={[
-            { id: "list", label: "List", icon: "general/menu-01", active: true },
-            { id: "grid", label: "Grid", icon: "general/dots-grid" },
-          ]}
-        />
-        <ButtonGroup
-          size="md"
-          items={[
-            { id: "left", icon: "arrows/arrows-24", active: true },
-            { id: "right", icon: "arrows/arrow-right" },
-          ]}
-        />
-      </div>
+    title={item.label}
+    group="Base components"
+    description="Button groups combine sets of buttons into toolbars or split buttons for more complex components. Button groups are also useful for acting as mini “tabs” in UI, for example, switching between date ranges."
+  >
+    <div class="flex flex-col gap-6 w-full max-w-[1440px] min-w-0">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Variants</h2>
+
+      {matrixGroups.map((group) => (
+        <section
+          id={`group-${group.id}`}
+          aria-labelledby={`heading-${group.id}`}
+          class="p-4 sm:p-6 rounded-xl border border-neutral-200 bg-white flex flex-col gap-6 min-w-0"
+        >
+          <h3 id={`heading-${group.id}`} class="text-lg font-semibold text-neutral-900">
+            {group.title}
+          </h3>
+
+          <div class="flex flex-col min-w-0">
+            <div class="hidden sm:grid sm:grid-cols-[96px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-6 pb-2 border-b border-neutral-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                State
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                sm
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                md
+              </span>
+            </div>
+
+            <!-- Default row -->
+            <div class="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-3.5 border-b border-neutral-100 min-w-0">
+              <span class="text-xs font-medium text-neutral-500">Default</span>
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                  sm
+                </span>
+                <div class="max-w-full overflow-x-auto sm:overflow-visible px-0.5 -mx-0.5 pb-1 -mb-1">
+                  <ButtonGroup
+                    size="sm"
+                    ariaLabel={`${group.ariaPrefix} sm default`}
+                    items={group.defaultItems}
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                  md
+                </span>
+                <div class="max-w-full overflow-x-auto sm:overflow-visible px-0.5 -mx-0.5 pb-1 -mb-1">
+                  <ButtonGroup
+                    size="md"
+                    ariaLabel={`${group.ariaPrefix} md default`}
+                    items={group.defaultItems}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Active row -->
+            <div class="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)_minmax(0,1fr)] items-start sm:items-center gap-3 sm:gap-6 py-3.5 min-w-0">
+              <span class="text-xs font-medium text-neutral-500">Active</span>
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                  sm
+                </span>
+                <div class="max-w-full overflow-x-auto sm:overflow-visible px-0.5 -mx-0.5 pb-1 -mb-1">
+                  <ButtonGroup
+                    size="sm"
+                    ariaLabel={`${group.ariaPrefix} sm active`}
+                    items={group.activeItems}
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 sm:hidden">
+                  md
+                </span>
+                <div class="max-w-full overflow-x-auto sm:overflow-visible px-0.5 -mx-0.5 pb-1 -mb-1">
+                  <ButtonGroup
+                    size="md"
+                    ariaLabel={`${group.ariaPrefix} md active`}
+                    items={group.activeItems}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Working example strip -->
+          <div class="bg-neutral-50 rounded-lg px-4 py-3.5 border border-neutral-200/80 flex flex-col gap-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-4 min-w-0">
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                    Working example
+                  </span>
+                  <span class="text-xs text-neutral-400">{group.demoHint}</span>
+                </div>
+                <p
+                  id={group.statusId}
+                  role="status"
+                  aria-live="polite"
+                  class="text-xs font-medium text-neutral-600"
+                >
+                  {group.statusPrefix}: {group.initialStatus}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 max-w-full min-w-0">
+                <div class="max-w-full overflow-x-auto sm:overflow-visible px-0.5 -mx-0.5 pb-1 -mb-1">
+                  <ButtonGroup
+                    size="md"
+                    ariaLabel={group.demoAriaLabel}
+                    items={group.demoItems}
+                    data-demo-btn-group={group.demoId}
+                    data-status-target={group.statusId}
+                    data-status-prefix={group.statusPrefix}
+                  />
+                </div>
+
+                {group.disabledItems && (
+                  <div class="flex items-center gap-2 max-w-full min-w-0">
+                    <span class="text-xs font-medium text-neutral-400 whitespace-nowrap">
+                      Disabled
+                    </span>
+                    <div class="max-w-full overflow-x-auto sm:overflow-visible px-0.5 -mx-0.5 pb-1 -mb-1">
+                      <ButtonGroup
+                        size="md"
+                        ariaLabel={group.disabledAriaLabel}
+                        items={group.disabledItems}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>
 
 <script>
-  document.querySelectorAll('[role="group"]').forEach((group) => {
-    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>("[data-group-item]"));
+  document.querySelectorAll<HTMLElement>("[data-demo-btn-group]").forEach((group) => {
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>(".btn-group-item"));
+    const statusTargetId = group.dataset.statusTarget;
+    const statusPrefix = group.dataset.statusPrefix ?? "Selected";
+    const statusEl = statusTargetId ? document.getElementById(statusTargetId) : null;
+
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+
         buttons.forEach((b) => {
           const active = b === btn;
           b.setAttribute("aria-pressed", String(active));
           b.classList.toggle("is-active", active);
         });
+
+        if (statusEl) {
+          const label =
+            btn.textContent?.trim() ||
+            btn.getAttribute("aria-label") ||
+            btn.dataset.groupItem ||
+            "";
+          statusEl.textContent = `${statusPrefix}: ${label}`;
+        }
       });
     });
   });

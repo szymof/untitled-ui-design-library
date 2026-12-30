@@ -7,11 +7,25 @@ import Input from "@/components/base/Input.astro";
 export interface Props {
   variant?: "announcement" | "email-capture" | "cookie" | "slim";
   theme?: "default" | "brand";
+  layout?: "desktop" | "mobile";
+  as?: "div" | "aside";
+  ariaLabel?: string;
   title: string;
   description?: string;
   icon?: string;
+  linkPrefix?: string;
+  linkLabel?: string;
+  linkHref?: string;
+  linkSuffix?: string;
+  linkAction?: string;
   primaryLabel?: string;
   secondaryLabel?: string;
+  primaryActionMessage?: string;
+  secondaryActionMessage?: string;
+  closeOnAction?: boolean;
+  emailPlaceholder?: string;
+  emailAriaLabel?: string;
+  interactive?: boolean;
   dismissible?: boolean;
   class?: string;
 }
@@ -19,77 +33,530 @@ export interface Props {
 const {
   variant = "announcement",
   theme = "default",
+  layout = "desktop",
+  as = "div",
+  ariaLabel,
   title,
   description,
-  icon = "general/check-verified-02",
-  primaryLabel = "Confirm",
-  secondaryLabel = "Dismiss",
+  icon,
+  linkPrefix,
+  linkLabel,
+  linkHref,
+  linkSuffix = ".",
+  linkAction,
+  primaryLabel,
+  secondaryLabel,
+  primaryActionMessage,
+  secondaryActionMessage,
+  closeOnAction = false,
+  emailPlaceholder = "Enter your email",
+  emailAriaLabel = "Email address",
+  interactive = false,
   dismissible = true,
   class: className = "",
 } = Astro.props;
 
 const isBrand = theme === "brand";
+const isMobile = layout === "mobile";
+const isSlim = variant === "slim";
+const isCookie = variant === "cookie";
+const isAnnouncement = variant === "announcement";
+const isEmailCapture = variant === "email-capture";
+
+const resolvedPrimaryLabel =
+  primaryLabel !== undefined
+    ? primaryLabel
+    : isEmailCapture
+      ? "Subscribe"
+      : isAnnouncement
+        ? "Read update"
+        : isCookie
+          ? "Allow"
+          : "";
+
+const resolvedSecondaryLabel =
+  secondaryLabel !== undefined
+    ? secondaryLabel
+    : isCookie
+      ? "Decline"
+      : "";
+
+const resolvedIcon =
+  icon !== undefined
+    ? icon
+    : isEmailCapture
+      ? "communication/communication-12"
+      : isCookie
+        ? "general/check-verified-02"
+        : undefined;
+
+const useSparklesSvg = isAnnouncement && icon === undefined;
+
+const titleClass = isBrand ? "text-white" : "text-neutral-700";
+const descClass = isBrand
+  ? isMobile && isAnnouncement
+    ? "text-brand-100"
+    : "text-brand-200"
+  : "text-neutral-600";
+const linkClass = isBrand
+  ? "underline hover:text-white focus-visible:outline-none focus-visible:focus-ring rounded-xs"
+  : "underline hover:text-neutral-900 focus-visible:outline-none focus-visible:focus-ring rounded-xs";
+
+const hasLink = Boolean(linkLabel && linkHref);
+const hasDescriptionSlot = Astro.slots.has("description");
+const Tag = as;
 ---
 
-<aside
-  role="region"
-  aria-label={title}
+<Tag
+  role={as === "aside" ? "region" : undefined}
+  aria-label={as === "aside" ? (ariaLabel ?? title) : ariaLabel}
   data-banner-root
+  data-demo-banner={interactive ? "" : undefined}
   class:list={[
-    "banner",
+    isMobile ? "banner-mobile" : "banner",
     isBrand ? "banner-brand" : "banner-light",
-    variant === "slim" && "banner-slim",
+    !isMobile && isSlim && "banner-slim",
+    isMobile && isSlim && !isBrand && "banner-slim-mobile",
     className,
   ]}
 >
-  <div class="banner-inner">
-    <div class="flex flex-1 flex-wrap items-center gap-3 min-w-0">
-      {variant !== "slim" && (
-        <span class:list={[isBrand ? "banner-icon-brand" : "banner-icon-modern", "shrink-0"]}>
-          <Icon name={icon} size="md" />
-        </span>
+  {isMobile ? (
+    isSlim ? (
+      <div class="p-4 flex items-start justify-between gap-2">
+        <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+          <p class:list={[titleClass, "text-sm font-semibold leading-5"]}>{title}</p>
+          {(description || hasLink || hasDescriptionSlot) && (
+            <p class:list={[descClass, "text-sm font-normal leading-5"]}>
+              {hasDescriptionSlot ? (
+                <slot name="description" />
+              ) : hasLink ? (
+                <>
+                  {linkPrefix}{" "}
+                  <a
+                    href={linkHref}
+                    class={linkClass}
+                    data-demo-banner-action={interactive && linkAction ? linkAction : undefined}
+                  >
+                    {linkLabel}
+                  </a>{linkSuffix}
+                </>
+              ) : (
+                description
+              )}
+            </p>
+          )}
+        </div>
+        {dismissible && (
+          <CloseButton
+            size="sm"
+            theme={isBrand ? "dark" : "light"}
+            label="Dismiss banner"
+            class="size-9 -mt-2 -mr-2 shrink-0"
+            data-banner-close
+            data-demo-banner-dismiss={interactive ? "" : undefined}
+          />
+        )}
+      </div>
+    ) : isEmailCapture ? (
+      <div class="p-4 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+            <p class:list={[titleClass, "text-sm font-semibold leading-5"]}>{title}</p>
+            {description && (
+              <p class:list={[descClass, "text-sm font-normal leading-5"]}>{description}</p>
+            )}
+          </div>
+          {dismissible && (
+            <CloseButton
+              size="sm"
+              theme={isBrand ? "dark" : "light"}
+              label="Dismiss banner"
+              class="size-9 -mt-2 -mr-2 shrink-0"
+              data-banner-close
+              data-demo-banner-dismiss={interactive ? "" : undefined}
+            />
+          )}
+        </div>
+        {interactive ? (
+          <form class="flex flex-col gap-3" data-demo-banner-form>
+            <Input
+              type="email"
+              size="sm"
+              required
+              placeholder={emailPlaceholder}
+              ariaLabel={emailAriaLabel}
+              controlClass={isBrand ? "banner-brand-input" : undefined}
+              class="w-full"
+            />
+            {resolvedPrimaryLabel && (
+              <Button
+                type="submit"
+                variant="secondary"
+                size="sm"
+                class:list={["w-full whitespace-nowrap", isBrand && "banner-brand-secondary"]}
+              >
+                {resolvedPrimaryLabel}
+              </Button>
+            )}
+          </form>
+        ) : (
+          <div class="flex flex-col gap-3">
+            <Input
+              type="email"
+              size="sm"
+              readonly
+              tabindex={-1}
+              placeholder={emailPlaceholder}
+              ariaLabel={emailAriaLabel}
+              controlClass={isBrand ? "banner-brand-input" : undefined}
+              class="w-full"
+            />
+            {resolvedPrimaryLabel && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                class:list={["w-full whitespace-nowrap", isBrand && "banner-brand-secondary"]}
+              >
+                {resolvedPrimaryLabel}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+    ) : isAnnouncement ? (
+      <div class="p-4 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-2">
+          <div class:list={[isBrand ? "banner-icon-brand" : "banner-icon-modern"]} aria-hidden="true">
+            {useSparklesSvg ? (
+              <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z" />
+                <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z" />
+              </svg>
+            ) : resolvedIcon ? (
+              <Icon name={resolvedIcon} size="md" />
+            ) : null}
+          </div>
+          {dismissible && (
+            <CloseButton
+              size="sm"
+              theme={isBrand ? "dark" : "light"}
+              label="Dismiss banner"
+              class="size-9 -mt-2 -mr-2 shrink-0"
+              data-banner-close
+              data-demo-banner-dismiss={interactive ? "" : undefined}
+            />
+          )}
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <p class:list={[titleClass, "text-sm font-semibold leading-5"]}>{title}</p>
+          {description && (
+            <p class:list={[descClass, "text-sm font-normal leading-5"]}>{description}</p>
+          )}
+        </div>
+        {resolvedPrimaryLabel && (
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            class:list={["w-full whitespace-nowrap", isBrand && "banner-brand-secondary"]}
+            data-demo-banner-action={interactive && primaryActionMessage ? primaryActionMessage : undefined}
+            data-demo-banner-close-on-action={interactive && closeOnAction ? "" : undefined}
+          >
+            {resolvedPrimaryLabel}
+          </Button>
+        )}
+      </div>
+    ) : (
+      <div class="p-4 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-2">
+          {resolvedIcon && (
+            <Icon
+              name={resolvedIcon}
+              size="md"
+              class:list={[isBrand ? "text-brand-300" : "text-brand-500", "shrink-0"]}
+            />
+          )}
+          {dismissible && (
+            <CloseButton
+              size="sm"
+              theme={isBrand ? "dark" : "light"}
+              label="Dismiss banner"
+              class="size-9 -mt-2 -mr-2 shrink-0"
+              data-banner-close
+              data-demo-banner-dismiss={interactive ? "" : undefined}
+            />
+          )}
+        </div>
+        <div class="flex flex-col gap-2">
+          <p class:list={[titleClass, "text-sm font-semibold leading-5"]}>{title}</p>
+          {(description || hasLink || hasDescriptionSlot) && (
+            <p class:list={[descClass, "text-sm font-normal leading-5"]}>
+              {hasDescriptionSlot ? (
+                <slot name="description" />
+              ) : hasLink ? (
+                <>
+                  {linkPrefix}{" "}
+                  <a
+                    href={linkHref}
+                    class={linkClass}
+                    data-demo-banner-action={interactive && linkAction ? linkAction : undefined}
+                  >
+                    {linkLabel}
+                  </a>{linkSuffix}
+                </>
+              ) : (
+                description
+              )}
+            </p>
+          )}
+        </div>
+        <div class="flex flex-col gap-3">
+          {resolvedPrimaryLabel && (
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              class="w-full whitespace-nowrap"
+              data-demo-banner-action={interactive && primaryActionMessage ? primaryActionMessage : undefined}
+              data-demo-banner-close-on-action={interactive && closeOnAction ? "" : undefined}
+            >
+              {resolvedPrimaryLabel}
+            </Button>
+          )}
+          {resolvedSecondaryLabel && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              class:list={["w-full whitespace-nowrap", isBrand && "banner-brand-secondary"]}
+              data-demo-banner-action={interactive && secondaryActionMessage ? secondaryActionMessage : undefined}
+              data-demo-banner-close-on-action={interactive && closeOnAction ? "" : undefined}
+            >
+              {resolvedSecondaryLabel}
+            </Button>
+          )}
+        </div>
+      </div>
+    )
+  ) : isSlim ? (
+    <div class="banner-inner max-sm:px-4 max-sm:py-3.5">
+      <div class="w-9 shrink-0 max-sm:hidden" aria-hidden="true"></div>
+      <p class:list={["min-w-0 flex-1 text-left sm:text-center text-sm font-normal leading-5", descClass]}>
+        <strong class:list={[titleClass, "font-semibold"]}>{title}</strong>{" "}
+        {hasDescriptionSlot ? (
+          <slot name="description" />
+        ) : hasLink ? (
+          <>
+            {linkPrefix}{" "}
+            <a
+              href={linkHref}
+              class={linkClass}
+              data-demo-banner-action={interactive && linkAction ? linkAction : undefined}
+            >
+              {linkLabel}
+            </a>{linkSuffix}
+          </>
+        ) : description ? (
+          <span>{description}</span>
+        ) : null}
+      </p>
+      {dismissible && (
+        <CloseButton
+          size="sm"
+          theme={isBrand ? "dark" : "light"}
+          label="Dismiss banner"
+          class="size-9 shrink-0"
+          data-banner-close
+          data-demo-banner-dismiss={interactive ? "" : undefined}
+        />
       )}
-      <div class:list={["min-w-0 flex-1", variant === "slim" && "text-center"]}>
-        <p class:list={["body-sm font-semibold", isBrand ? "text-white" : "text-neutral-900"]}>
-          {title}
-        </p>
-        {description && (
-          <p class:list={["body-sm", isBrand ? "text-brand-100" : "text-neutral-600"]}>
-            {description}
-          </p>
+    </div>
+  ) : isEmailCapture ? (
+    <div class="banner-inner flex-wrap max-sm:px-4 max-sm:py-4">
+      <div class="flex items-center gap-3 min-w-0 flex-1 max-sm:w-full max-sm:flex-none">
+        <div class:list={[isBrand ? "banner-icon-brand" : "banner-icon-modern"]} aria-hidden="true">
+          {resolvedIcon && <Icon name={resolvedIcon} size="md" />}
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+          <p class:list={[titleClass, "text-sm font-semibold leading-5 sm:truncate"]}>{title}</p>
+          {description && (
+            <p class:list={[descClass, "text-sm font-normal leading-5 sm:truncate"]}>{description}</p>
+          )}
+        </div>
+      </div>
+      <div class="flex items-center gap-2 min-w-0 max-sm:w-full sm:shrink-0">
+        {interactive ? (
+          <form class="w-full max-w-80 min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-3 sm:w-80" data-demo-banner-form>
+            <Input
+              type="email"
+              size="sm"
+              required
+              placeholder={emailPlaceholder}
+              ariaLabel={emailAriaLabel}
+              controlClass={isBrand ? "banner-brand-input" : undefined}
+              class="min-w-0 flex-1 w-full sm:w-auto"
+            />
+            {resolvedPrimaryLabel && (
+              <Button
+                type="submit"
+                variant="secondary"
+                size="sm"
+                class:list={["whitespace-nowrap shrink-0", isBrand && "banner-brand-secondary"]}
+              >
+                {resolvedPrimaryLabel}
+              </Button>
+            )}
+          </form>
+        ) : (
+          <div class="w-full max-w-80 min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-3 sm:w-80">
+            <Input
+              type="email"
+              size="sm"
+              readonly
+              tabindex={-1}
+              placeholder={emailPlaceholder}
+              ariaLabel={emailAriaLabel}
+              controlClass={isBrand ? "banner-brand-input" : undefined}
+              class="min-w-0 flex-1 w-full sm:w-auto"
+            />
+            {resolvedPrimaryLabel && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                class:list={["whitespace-nowrap shrink-0", isBrand && "banner-brand-secondary"]}
+              >
+                {resolvedPrimaryLabel}
+              </Button>
+            )}
+          </div>
+        )}
+        {dismissible && (
+          <CloseButton
+            size="sm"
+            theme={isBrand ? "dark" : "light"}
+            label="Dismiss banner"
+            class="size-9 shrink-0 max-sm:self-end"
+            data-banner-close
+            data-demo-banner-dismiss={interactive ? "" : undefined}
+          />
         )}
       </div>
     </div>
-
-    {variant === "email-capture" ? (
-      <form class="flex flex-wrap items-center gap-2" onsubmit="event.preventDefault()">
-        <Input type="email" size="sm" placeholder="Enter your email" class:list={["w-80", isBrand && "banner-brand-input"]} />
-        <Button type="submit" variant={isBrand ? "secondary" : "primary"} size="sm" class={isBrand ? "banner-brand-secondary" : ""}>
-          {primaryLabel}
-        </Button>
-      </form>
-    ) : variant !== "slim" ? (
-      <div class="flex flex-wrap items-center gap-2">
-        {secondaryLabel && (
-          <Button variant={isBrand ? "tertiary" : "secondary"} size="sm" class={isBrand ? "!text-white hover:!bg-white/10" : ""}>
-            {secondaryLabel}
+  ) : isAnnouncement ? (
+    <div class="banner-inner flex-wrap max-sm:px-4 max-sm:py-4">
+      <div class="flex items-center gap-3 min-w-0 flex-1 max-sm:w-full max-sm:flex-none">
+        <div class:list={[isBrand ? "banner-icon-brand" : "banner-icon-modern"]} aria-hidden="true">
+          {useSparklesSvg ? (
+            <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.5 2.5 13.7 6.3 17.5 7.5 13.7 8.7 12.5 12.5 11.3 8.7 7.5 7.5 11.3 6.3 12.5 2.5Z" />
+              <path d="M5 12.5 5.8 14.2 7.5 15 5.8 15.8 5 17.5 4.2 15.8 2.5 15 4.2 14.2 5 12.5Z" />
+            </svg>
+          ) : resolvedIcon ? (
+            <Icon name={resolvedIcon} size="md" />
+          ) : null}
+        </div>
+        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0 flex-1">
+          <span class:list={[titleClass, "text-sm font-semibold leading-5"]}>{title}</span>
+          {description && (
+            <span class:list={[descClass, "text-sm font-normal leading-5"]}>{description}</span>
+          )}
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 max-sm:w-full max-sm:justify-between">
+        {resolvedPrimaryLabel && (
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            class:list={["whitespace-nowrap", isBrand && "banner-brand-secondary"]}
+            data-demo-banner-action={interactive && primaryActionMessage ? primaryActionMessage : undefined}
+            data-demo-banner-close-on-action={interactive && closeOnAction ? "" : undefined}
+          >
+            {resolvedPrimaryLabel}
           </Button>
         )}
-        {primaryLabel && (
-          <Button variant={isBrand ? "secondary" : "primary"} size="sm">
-            {primaryLabel}
-          </Button>
+        {dismissible && (
+          <CloseButton
+            size="sm"
+            theme={isBrand ? "dark" : "light"}
+            label="Dismiss banner"
+            class="size-9 shrink-0"
+            data-banner-close
+            data-demo-banner-dismiss={interactive ? "" : undefined}
+          />
         )}
       </div>
-    ) : null}
-
-    {dismissible && (
-      <CloseButton
-        size="sm"
-        label="Zamknij baner"
-        class={isBrand ? "!text-white hover:!bg-white/10" : ""}
-        data-banner-close
-      />
-    )}
-  </div>
-</aside>
+    </div>
+  ) : (
+    <div class="banner-inner flex-wrap max-sm:px-4 max-sm:py-4">
+      <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1 max-sm:w-full max-sm:flex-none">
+        {resolvedIcon && (
+          <Icon
+            name={resolvedIcon}
+            size="md"
+            class:list={[isBrand ? "text-brand-300" : "text-brand-500", "shrink-0 max-sm:mt-0.5"]}
+          />
+        )}
+        <p class:list={[descClass, "min-w-0 flex-1 text-sm font-normal leading-5"]}>
+          <strong class:list={[titleClass, "font-semibold"]}>{title}</strong>{" "}
+          {hasDescriptionSlot ? (
+            <slot name="description" />
+          ) : hasLink ? (
+            <>
+              {linkPrefix}{" "}
+              <a
+                href={linkHref}
+                class={linkClass}
+                data-demo-banner-action={interactive && linkAction ? linkAction : undefined}
+              >
+                {linkLabel}
+              </a>{linkSuffix}
+            </>
+          ) : description ? (
+            <span>{description}</span>
+          ) : null}
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 max-sm:w-full max-sm:justify-between max-sm:flex-wrap">
+        <div class="flex items-center gap-3 flex-wrap">
+          {resolvedSecondaryLabel && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              class:list={["whitespace-nowrap", isBrand && "banner-brand-secondary"]}
+              data-demo-banner-action={interactive && secondaryActionMessage ? secondaryActionMessage : undefined}
+              data-demo-banner-close-on-action={interactive && closeOnAction ? "" : undefined}
+            >
+              {resolvedSecondaryLabel}
+            </Button>
+          )}
+          {resolvedPrimaryLabel && (
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              class="whitespace-nowrap"
+              data-demo-banner-action={interactive && primaryActionMessage ? primaryActionMessage : undefined}
+              data-demo-banner-close-on-action={interactive && closeOnAction ? "" : undefined}
+            >
+              {resolvedPrimaryLabel}
+            </Button>
+          )}
+        </div>
+        {dismissible && (
+          <CloseButton
+            size="sm"
+            theme={isBrand ? "dark" : "light"}
+            label="Dismiss banner"
+            class="size-9 shrink-0"
+            data-banner-close
+            data-demo-banner-dismiss={interactive ? "" : undefined}
+          />
+        )}
+      </div>
+    </div>
+  )}
+</Tag>

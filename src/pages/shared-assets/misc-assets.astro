@@ -26,8 +26,9 @@ const cardVariants = [
   <PageTemplate
     title={item.label}
     group="Shared Assets"
-    description="Karty płatnicze (8 stylów + podgląd na żywo), makiety ekranów 3:2, makiety urządzeń (MacBook Pro & iPhone) oraz separatory sekcji."
+    description="Credit cards (8 styles + live preview), 3:2 screen mockups, device mockups (MacBook Pro & iPhone), and section dividers."
     tabs={item.tabs}
+    tablistLabel="Section tabs"
   >
     <!-- Tab 1: Credit Cards -->
     <div id="panel-credit-cards" role="tabpanel" aria-labelledby="tab-credit-cards">
@@ -35,12 +36,12 @@ const cardVariants = [
         <ComponentPreview
           title="Credit card styles"
           description="Light, Glass, Brand, Dark & Gradient variants."
-          badge="8 stylów"
+          badge="8 styles"
         >
-          <div class="rounded-xl border border-neutral-200 bg-white p-6">
-            <div class="flex flex-wrap gap-6">
+          <div class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6">
+            <div class="grid grid-cols-1 justify-items-center gap-6 md:grid-cols-2">
               {cardVariants.map((c) => (
-                <div class="flex flex-col gap-2">
+                <div class="flex w-fit max-w-full flex-col gap-2">
                   <CreditCard type={c.type} network={c.network} cardNumber="1234 1234 1234 1234" />
                   <span class="body-xs font-medium text-neutral-500">{c.label}</span>
                 </div>
@@ -54,16 +55,22 @@ const cardVariants = [
           description="Customize the cardholder details and switch card themes live."
           badge="Interactive"
         >
-          <div class="rounded-xl border border-neutral-200 bg-white p-6 space-y-6" data-misc-card-demo>
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Card theme">
-              <button type="button" class="btn btn-sm btn-primary" data-card-theme="credit-card-brand">Brand</button>
-              <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-dark">Dark</button>
-              <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-glass">Glass</button>
-              <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-sunset">Sunset</button>
+          <div class="rounded-xl border border-neutral-200 bg-white p-4 space-y-6 sm:p-6" data-misc-card-demo>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Card theme">
+                <button type="button" class="btn btn-sm btn-primary" data-card-theme="credit-card-brand" aria-pressed="true">Brand</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-dark" aria-pressed="false">Dark</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-glass" aria-pressed="false">Glass</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-card-theme="credit-card-sunset" aria-pressed="false">Sunset</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <p class="body-xs text-neutral-500" role="status" aria-live="polite" data-card-status>Theme: Brand</p>
+                <button type="button" class="btn btn-sm btn-tertiary" data-card-reset>Reset</button>
+              </div>
             </div>
 
-            <div class="grid items-center gap-8 rounded-xl border border-neutral-200/80 bg-neutral-50 p-6 lg:grid-cols-[1fr_auto]">
-              <div class="grid gap-4 sm:grid-cols-3">
+            <div class="grid grid-cols-1 items-center gap-6 rounded-xl border border-neutral-200/80 bg-neutral-50 p-4 sm:gap-8 sm:p-6 2xl:grid-cols-[1fr_auto]">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-[1.2fr_1.7fr_0.7fr]">
                 <div class="input-field">
                   <label for="misc-card-holder" class="input-label">Cardholder</label>
                   <div class="input-control input-md px-3.5">
@@ -84,27 +91,15 @@ const cardVariants = [
                 </div>
               </div>
 
-              <div class="credit-card credit-card-brand mx-auto shrink-0" data-card-preview>
-                <div class="flex items-center justify-between">
-                  <span class="text-base font-bold tracking-tight">Untitled.</span>
-                  <svg class="size-5 opacity-80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                    <path d="M5 13.5a6.5 6.5 0 0 1 0-7M8.5 15a9 9 0 0 1 0-10M12 16.5a11.5 11.5 0 0 1 0-13" />
-                  </svg>
-                </div>
-                <div class="flex items-end justify-between gap-2">
-                  <div class="flex flex-col gap-1">
-                    <div class="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-wider opacity-80">
-                      <span data-card-out="holder">OLIVIA RHYE</span>
-                      <span data-card-out="exp">06/28</span>
-                    </div>
-                    <p class="font-mono text-sm font-medium tracking-wider" data-card-out="number">1234 1234 1234 1234</p>
-                  </div>
-                  <svg class="h-6 w-9 shrink-0" viewBox="0 0 36 24" aria-hidden="true">
-                    <circle cx="13" cy="12" r="8" fill="#EB001B" fill-opacity="0.88" />
-                    <circle cx="23" cy="12" r="8" fill="#F79E1B" fill-opacity="0.88" />
-                  </svg>
-                </div>
-              </div>
+              <CreditCard
+                type="brand"
+                network="mastercard"
+                holder="OLIVIA RHYE"
+                expiry="06/28"
+                cardNumber="1234 1234 1234 1234"
+                interactive
+                class="mx-auto shrink-0"
+              />
             </div>
           </div>
         </ComponentPreview>
@@ -118,7 +113,7 @@ const cardVariants = [
           title="3:2 Screen mockups (Light, Dark & Minimal)"
           description="1440×960 / 2880×1920 @2x."
         >
-          <div class="grid gap-6 rounded-xl border border-neutral-200 bg-white p-6 md:grid-cols-3">
+          <div class="grid gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 md:grid-cols-3">
             <div class="flex flex-col gap-2">
               <ScreenMockup theme="light" device="desktop" alt="Dashboard screen mockup light mode" />
               <span class="body-xs font-medium text-neutral-500">Light · 3:2 (1440×960)</span>
@@ -135,14 +130,14 @@ const cardVariants = [
         </ComponentPreview>
 
         <ComponentPreview title="Desktop + Mobile composite">
-          <div class="grid gap-8 rounded-xl border border-neutral-200 bg-white p-6 lg:grid-cols-2">
-            <div class="flex items-end gap-5 rounded-xl border border-neutral-200 bg-neutral-50 p-6">
-              <ScreenMockup theme="light" device="desktop" class="flex-1" alt="Desktop dashboard mockup light mode" />
-              <ScreenMockup theme="light" device="mobile" class="w-32 shrink-0 sm:w-40" alt="Mobile dashboard mockup light mode" />
+          <div class="grid grid-cols-1 gap-8 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 2xl:grid-cols-2">
+            <div class="grid grid-cols-1 items-end gap-5 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6">
+              <ScreenMockup theme="light" device="desktop" class="w-full" alt="Desktop dashboard mockup light mode" />
+              <ScreenMockup theme="light" device="mobile" class="mx-auto w-full max-w-[10rem] sm:mx-0 sm:w-28 md:w-36 lg:w-32 xl:w-40 2xl:w-32" alt="Mobile dashboard mockup light mode" />
             </div>
-            <div class="flex items-end gap-5 rounded-xl border border-neutral-800 bg-neutral-900 p-6">
-              <ScreenMockup theme="dark" device="desktop" class="flex-1 !border-neutral-700" alt="Desktop dashboard mockup dark mode" />
-              <ScreenMockup theme="dark" device="mobile" class="w-32 shrink-0 sm:w-40 !border-neutral-700" alt="Mobile dashboard mockup dark mode" />
+            <div class="grid grid-cols-1 items-end gap-5 rounded-xl border border-neutral-800 bg-neutral-900 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6">
+              <ScreenMockup theme="dark" device="desktop" borderClass="border-neutral-700" class="w-full" alt="Desktop dashboard mockup dark mode" />
+              <ScreenMockup theme="dark" device="mobile" borderClass="border-neutral-700" class="mx-auto w-full max-w-[10rem] sm:mx-0 sm:w-28 md:w-36 lg:w-32 xl:w-40 2xl:w-32" alt="Mobile dashboard mockup dark mode" />
             </div>
           </div>
         </ComponentPreview>
@@ -156,26 +151,26 @@ const cardVariants = [
           title="MacBook Pro (8:5 — 1440×900)"
           description="Light & Dark dashboard screens."
         >
-          <div class="grid gap-10 rounded-xl border border-neutral-200 bg-white p-6 lg:grid-cols-2">
+          <div class="grid grid-cols-1 gap-8 rounded-xl border border-neutral-200 bg-white p-4 sm:gap-10 sm:p-6 lg:grid-cols-2">
             <div class="flex flex-col items-center gap-3">
-              <DeviceMockup device="macbook" theme="light" />
+              <DeviceMockup device="macbook" theme="light" alt="MacBook Pro light mode dashboard" />
               <span class="body-xs font-medium text-neutral-500">MacBook · Light</span>
             </div>
             <div class="flex flex-col items-center gap-3">
-              <DeviceMockup device="macbook" theme="dark" />
+              <DeviceMockup device="macbook" theme="dark" alt="MacBook Pro dark mode dashboard" />
               <span class="body-xs font-medium text-neutral-500">MacBook · Dark</span>
             </div>
           </div>
         </ComponentPreview>
 
         <ComponentPreview title="iPhone (375×812)">
-          <div class="flex flex-wrap items-center justify-center gap-12 rounded-xl border border-neutral-200 bg-white p-8">
-            <div class="flex flex-col items-center gap-3">
-              <DeviceMockup device="iphone" theme="light" />
+          <div class="flex flex-wrap items-center justify-center gap-8 rounded-xl border border-neutral-200 bg-white p-4 sm:gap-12 sm:p-8">
+            <div class="flex w-full max-w-72 flex-col items-center gap-3">
+              <DeviceMockup device="iphone" theme="light" alt="iPhone light mode dashboard" />
               <span class="body-xs font-medium text-neutral-500">iPhone · Light</span>
             </div>
-            <div class="flex flex-col items-center gap-3">
-              <DeviceMockup device="iphone" theme="dark" />
+            <div class="flex w-full max-w-72 flex-col items-center gap-3">
+              <DeviceMockup device="iphone" theme="dark" alt="iPhone dark mode dashboard" />
               <span class="body-xs font-medium text-neutral-500">iPhone · Dark</span>
             </div>
           </div>
@@ -185,23 +180,25 @@ const cardVariants = [
 
     <!-- Tab 4: Section Divider -->
     <div id="panel-section-divider" role="tabpanel" aria-labelledby="tab-section-divider" hidden>
-      <div class="rounded-xl border border-neutral-200 bg-white p-8">
-        <div class="mx-auto flex max-w-(--container-desktop) flex-col gap-8 py-4">
-          <div class="space-y-1">
-            <p class="body-sm font-semibold text-neutral-900">Section above</p>
-            <p class="body-sm text-neutral-600">
-              Marketing section content separated by a full-width container divider (<code class="code-sm text-xs">max-w-(--container-desktop)</code>).
-            </p>
-          </div>
-          <SectionDivider />
-          <div class="space-y-1">
-            <p class="body-sm font-semibold text-neutral-900">Section below</p>
-            <p class="body-sm text-neutral-600">
-              Consistent <code class="code-sm text-xs">1px</code> (<code class="code-sm text-xs">border-neutral-200</code>) horizontal divider between landing page blocks.
-            </p>
+      <ComponentPreview title="Section divider">
+        <div class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-8">
+          <div class="mx-auto flex max-w-(--container-desktop) flex-col gap-8 py-4">
+            <div class="space-y-1">
+              <p class="body-sm font-semibold text-neutral-900">Section above</p>
+              <p class="body-sm text-neutral-600">
+                Marketing section content separated by a full-width container divider (<code class="code-sm text-xs">max-w-(--container-desktop)</code>).
+              </p>
+            </div>
+            <SectionDivider />
+            <div class="space-y-1">
+              <p class="body-sm font-semibold text-neutral-900">Section below</p>
+              <p class="body-sm text-neutral-600">
+                Consistent <code class="code-sm text-xs">1px</code> (<code class="code-sm text-xs">border-neutral-200</code>) horizontal divider between landing page blocks.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </ComponentPreview>
     </div>
   </PageTemplate>
 </DocsLayout>
@@ -209,29 +206,64 @@ const cardVariants = [
 <script>
   document.querySelectorAll<HTMLElement>("[data-misc-card-demo]").forEach((scope) => {
     const preview = scope.querySelector<HTMLElement>("[data-card-preview]");
+    const status = scope.querySelector<HTMLElement>("[data-card-status]");
+    const resetBtn = scope.querySelector<HTMLButtonElement>("[data-card-reset]");
     const themeBtns = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-card-theme]"));
+    const inputs = Array.from(scope.querySelectorAll<HTMLInputElement>("[data-card-in]"));
     const allThemes = ["credit-card-brand", "credit-card-dark", "credit-card-glass", "credit-card-sunset"];
+    const defaultTheme = "credit-card-brand";
+    const defaults: Record<string, string> = {
+      holder: "OLIVIA RHYE",
+      number: "1234 1234 1234 1234",
+      exp: "06/28",
+    };
+
+    const setTheme = (nextTheme: string, announce = true) => {
+      if (!preview) return;
+      preview.classList.remove(...allThemes);
+      preview.classList.add(nextTheme);
+      let activeLabel = "";
+      themeBtns.forEach((btn) => {
+        const active = btn.dataset.cardTheme === nextTheme;
+        btn.classList.toggle("btn-primary", active);
+        btn.classList.toggle("btn-secondary", !active);
+        btn.setAttribute("aria-pressed", String(active));
+        if (active) activeLabel = btn.textContent?.trim() ?? "";
+      });
+      if (announce && status && activeLabel) {
+        status.textContent = `Theme: ${activeLabel}`;
+      }
+    };
 
     themeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextTheme = btn.dataset.cardTheme;
-        if (!preview || !nextTheme) return;
-        preview.classList.remove(...allThemes);
-        preview.classList.add(nextTheme);
-        themeBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("btn-primary", active);
-          b.classList.toggle("btn-secondary", !active);
-        });
+        if (nextTheme) setTheme(nextTheme);
       });
     });
 
-    scope.querySelectorAll<HTMLInputElement>("[data-card-in]").forEach((input) => {
+    inputs.forEach((input) => {
       input.addEventListener("input", () => {
         const key = input.dataset.cardIn;
+        if (!key) return;
         const out = scope.querySelector<HTMLElement>(`[data-card-out="${key}"]`);
-        if (out) out.textContent = input.value || "—";
+        if (out) {
+          out.textContent = input.value.trim() || defaults[key] || "";
+        }
       });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      setTheme(defaultTheme, false);
+      inputs.forEach((input) => {
+        const key = input.dataset.cardIn;
+        if (!key) return;
+        const fallback = defaults[key] ?? "";
+        input.value = fallback;
+        const out = scope.querySelector<HTMLElement>(`[data-card-out="${key}"]`);
+        if (out) out.textContent = fallback;
+      });
+      if (status) status.textContent = "Reset to default card (Brand)";
     });
   });
 </script>

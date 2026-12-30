@@ -1,32 +1,493 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Select from "@/components/base/Select.vue";
+import Icon from "@/components/foundations/Icon.astro";
+import Select, { type SelectOption } from "@/components/base/Select.vue";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "select")!;
 
-const teamOptions = [
-  { value: "olivia", label: "Olivia Rhye", subtitle: "@olivia", avatarSrc: "/assets/avatars-users/Image-1.jpg", dotColor: "#22C55E" },
-  { value: "phoenix", label: "Phoenix Baker", subtitle: "@phoenix", avatarSrc: "/assets/avatars-users/Image-2.jpg", dotColor: "#7F56D9" },
-  { value: "lana", label: "Lana Steiner", subtitle: "@lana", avatarSrc: "/assets/avatars-users/Image-3.jpg", dotColor: "#EAB308" },
-  { value: "demi", label: "Demi Wilkinson", subtitle: "@demi", avatarSrc: "/assets/avatars-users/Image-4.jpg", dotColor: "#3B82F6" },
+const teamBaseOptions = [
+  { value: "phoenix", label: "Phoenix Baker", subtitle: "@phoenix", tagLabel: "Phoenix", avatarSrc: "/assets/avatars-users/Image-1.jpg" },
+  { value: "olivia", label: "Olivia Rhye", subtitle: "@olivia", tagLabel: "Olivia", avatarSrc: "/assets/avatars-users/Image.jpg" },
+  { value: "lana", label: "Lana Steiner", subtitle: "@lana", tagLabel: "Lana", avatarSrc: "/assets/avatars-users/Image-2.jpg" },
+  { value: "demi", label: "Demi Wilkinson", subtitle: "@demi", tagLabel: "Demi", avatarSrc: "/assets/avatars-users/Image-3.jpg" },
+  { value: "candice", label: "Candice Wu", subtitle: "@candice", tagLabel: "Candice", avatarSrc: "/assets/avatars-users/Image-4.jpg" },
+  { value: "natali", label: "Natali Craig", subtitle: "@natali", tagLabel: "Natali", avatarSrc: "/assets/avatars-users/Image-5.jpg" },
 ];
+
+const defaultOptions: SelectOption[] = teamBaseOptions.map(({ value, label, subtitle }) => ({
+  value,
+  label,
+  subtitle,
+}));
+
+const iconOptions: SelectOption[] = teamBaseOptions.map(({ value, label, subtitle }) => ({
+  value,
+  label,
+  subtitle,
+  icon: "users/users-08",
+}));
+
+const avatarOptions: SelectOption[] = teamBaseOptions.map(({ value, label, subtitle, avatarSrc, tagLabel }) => ({
+  value,
+  label,
+  subtitle,
+  avatarSrc,
+  tagLabel,
+}));
+
+const dotOptions: SelectOption[] = teamBaseOptions.map(({ value, label, subtitle }) => ({
+  value,
+  label,
+  subtitle,
+  dotClass: "status-dot-success",
+}));
+
+const states = ["Placeholder", "Filled", "Focused", "Open", "Disabled"] as const;
+type SelectState = (typeof states)[number];
+
+const standardColumns = [
+  { key: "default", label: "Default", fieldLabel: "Team member", placeholder: "Select team member" },
+  { key: "icon", label: "Icon leading", fieldLabel: "Team member", placeholder: "Select team member" },
+  { key: "avatar", label: "Avatar leading", fieldLabel: "Team member", placeholder: "Select team member" },
+] as const;
+
+const advancedColumns = [
+  { key: "dot", label: "Dot leading", fieldLabel: "Team member", placeholder: "Select team member" },
+  { key: "search", label: "Search (⌘K)", fieldLabel: "Search", placeholder: "Search" },
+  { key: "tags", label: "Tags (multi-select)", fieldLabel: "Search", placeholder: "Search" },
+] as const;
+
+const selectedUser = teamBaseOptions[1]; // Olivia Rhye
+const selectedTags = [teamBaseOptions[1], teamBaseOptions[0], teamBaseOptions[2]]; // Olivia, Phoenix, Lana
+
+const stateSlug = (s: SelectState) => s.toLowerCase();
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Interaktywny Select.vue z wyszukiwaniem, awatarami, kropkami statusu oraz multi-select tags."
->
-  <ComponentPreview title="Select Variants">
-    <div class="grid min-h-72 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <Select client:load label="Team member" placeholder="Select team member" options={teamOptions} />
-      <Select client:load label="Searchable" placeholder="Search team..." searchable options={teamOptions} modelValue="olivia" />
-      <Select client:load label="Multi-select tags" placeholder="Select members..." multiple searchable options={teamOptions} modelValue={["olivia", "phoenix"]} />
+    title={item.label}
+    group="Base components"
+    description="Select components (previously called Input dropdowns) are used to group together actions in a subview. They're useful for allowing users to select from a large number of options, or to even search for options within the input field before selecting."
+  >
+    <div class="flex min-w-0 flex-col gap-6">
+      <h2 class="text-display-xs font-semibold text-neutral-900">Select variants</h2>
+
+      <!-- Card 1: Standard Select -->
+      <section
+        id="standard-select"
+        class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+      >
+        <h3 class="text-lg font-semibold text-neutral-900">Standard Select</h3>
+
+        <div class="flex min-w-0 flex-col">
+          <!-- Column headers (desktop 2xl matrix) -->
+          <div class="hidden border-b border-neutral-200 pb-2 2xl:grid 2xl:grid-cols-[100px_minmax(0,1fr)] 2xl:items-center 2xl:gap-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <div class="grid grid-cols-3 gap-5">
+              {standardColumns.map((col) => (
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{col.label}</span>
+              ))}
+            </div>
+          </div>
+
+          {states.map((state) => (
+            <div class="flex min-w-0 flex-col gap-3 border-b border-neutral-100 py-4 last:border-b-0 2xl:grid 2xl:grid-cols-[100px_minmax(0,1fr)] 2xl:items-start 2xl:gap-6">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 2xl:pt-7 2xl:font-medium 2xl:normal-case 2xl:tracking-normal">
+                {state}
+              </span>
+
+              <div class="grid min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-2 2xl:grid-cols-3">
+                {standardColumns.map((col, colIdx) => {
+                  const triggerId = `std-${stateSlug(state)}-${col.key}`;
+                  const listboxId = `std-${stateSlug(state)}-${col.key}-listbox`;
+                  const isPlaceholder = state === "Placeholder" || state === "Disabled";
+                  const isFocused = state === "Focused" || state === "Open";
+                  const isOpen = state === "Open";
+                  const isDisabled = state === "Disabled";
+                  const opts =
+                    col.key === "avatar"
+                      ? avatarOptions
+                      : col.key === "icon"
+                        ? iconOptions
+                        : defaultOptions;
+                  return (
+                    <div
+                      class:list={[
+                        "input-field min-w-0",
+                        colIdx === 2 && "md:col-span-2 2xl:col-span-1",
+                      ]}
+                    >
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">
+                        {col.label}
+                      </span>
+                      <label for={triggerId} class="input-label inline-flex items-center gap-1">
+                        <span>{col.fieldLabel} <span aria-hidden="true">*</span></span>
+                        <Icon name="general/help-circle" size="sm" class="text-neutral-400" />
+                      </label>
+                      <button
+                        id={triggerId}
+                        type="button"
+                        disabled={isDisabled}
+                        role={isOpen ? "combobox" : undefined}
+                        aria-haspopup={isOpen ? "listbox" : undefined}
+                        aria-expanded={isOpen ? "true" : undefined}
+                        aria-controls={isOpen ? listboxId : undefined}
+                        class:list={["select-trigger w-full justify-between", isFocused && "is-focused"]}
+                      >
+                        <span class="inline-flex min-w-0 items-center gap-2 truncate">
+                          {col.key === "icon" && (
+                            <Icon name="users/users-08" size="md" class="text-neutral-500" />
+                          )}
+                          {col.key === "avatar" && !isPlaceholder && (
+                            <span class="avatar avatar-xs shrink-0">
+                              <img src={selectedUser.avatarSrc} alt="" class="avatar-img" />
+                            </span>
+                          )}
+                          {isPlaceholder ? (
+                            <span class="truncate text-neutral-500">{col.placeholder}</span>
+                          ) : (
+                            <span class="truncate">
+                              <span class="font-medium text-neutral-900">{selectedUser.label}</span>
+                              <span class="ml-1 text-neutral-500">{selectedUser.subtitle}</span>
+                            </span>
+                          )}
+                        </span>
+                        <Icon name="arrows/arrows-50" size="md" class="text-neutral-500" />
+                      </button>
+
+                      {isOpen && (
+                        <div id={listboxId} class="select-menu mt-1" role="listbox" aria-label={`${col.label} options preview`}>
+                          {opts.map((opt) => {
+                            const selected = opt.value === "olivia";
+                            return (
+                              <button
+                                type="button"
+                                role="option"
+                                aria-selected={selected ? "true" : "false"}
+                                class:list={["select-option w-full justify-between", selected && "is-selected"]}
+                              >
+                                <span class="inline-flex min-w-0 items-center gap-2">
+                                  {opt.icon && (
+                                    <Icon name={opt.icon} size="md" class="text-neutral-500" />
+                                  )}
+                                  {opt.avatarSrc && (
+                                    <span class="avatar avatar-xs shrink-0">
+                                      <img src={opt.avatarSrc} alt="" class="avatar-img" />
+                                    </span>
+                                  )}
+                                  <span class="truncate font-medium text-neutral-900">{opt.label}</span>
+                                  <span class="truncate text-neutral-500">{opt.subtitle}</span>
+                                </span>
+                                <Icon name="general/check" size="sm" class="select-check shrink-0" />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <span class="input-hint">This is a hint text to help user.</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Working example strip -->
+        <div class="flex min-w-0 flex-col gap-4 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Working example
+            </span>
+            <span class="text-xs text-neutral-400">
+              Click to open dropdown, navigate with Arrow keys, Escape closes and restores focus
+            </span>
+          </div>
+
+          <div class="grid min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-2 2xl:grid-cols-3">
+            <div class="relative min-w-0 focus-within:z-20">
+              <Select
+                client:load
+                label="Team member"
+                placeholder="Select team member"
+                required
+                helpText="This field is required."
+                hint="This is a hint text to help user."
+                options={defaultOptions}
+              />
+            </div>
+
+            <div class="relative min-w-0 focus-within:z-20">
+              <Select
+                client:load
+                label="Team member"
+                placeholder="Select team member"
+                required
+                leadingIcon="users/users-08"
+                helpText="This field is required."
+                hint="This is a hint text to help user."
+                options={iconOptions}
+              />
+            </div>
+
+            <div class="relative min-w-0 focus-within:z-20 md:col-span-2 2xl:col-span-1">
+              <Select
+                client:load
+                label="Team member"
+                placeholder="Select team member"
+                required
+                helpText="This field is required."
+                hint="This is a hint text to help user."
+                options={avatarOptions}
+              />
+            </div>
+          </div>
+
+          <div class="border-t border-neutral-200/80 pt-3">
+            <div class="max-w-md relative focus-within:z-20">
+              <Select
+                client:load
+                label="Validation error state"
+                placeholder="Select team member"
+                required
+                helpText="A team member must be assigned before saving."
+                error="Please select a team member."
+                options={avatarOptions}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Status Dot, Search & Multi-select Tags -->
+      <section
+        id="advanced-select"
+        class="flex min-w-0 flex-col gap-6 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6"
+      >
+        <h3 class="text-lg font-semibold text-neutral-900">Status Dot, Search &amp; Multi-select Tags</h3>
+
+        <div class="flex min-w-0 flex-col">
+          <!-- Column headers (desktop 2xl matrix) -->
+          <div class="hidden border-b border-neutral-200 pb-2 2xl:grid 2xl:grid-cols-[100px_minmax(0,1fr)] 2xl:items-center 2xl:gap-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">State</span>
+            <div class="grid grid-cols-3 gap-5">
+              {advancedColumns.map((col) => (
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{col.label}</span>
+              ))}
+            </div>
+          </div>
+
+          {states.map((state) => (
+            <div class="flex min-w-0 flex-col gap-3 border-b border-neutral-100 py-4 last:border-b-0 2xl:grid 2xl:grid-cols-[100px_minmax(0,1fr)] 2xl:items-start 2xl:gap-6">
+              <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 2xl:pt-7 2xl:font-medium 2xl:normal-case 2xl:tracking-normal">
+                {state}
+              </span>
+
+              <div class="grid min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-2 2xl:grid-cols-3">
+                {advancedColumns.map((col, colIdx) => {
+                  const triggerId = `adv-${stateSlug(state)}-${col.key}`;
+                  const listboxId = `adv-${stateSlug(state)}-${col.key}-listbox`;
+                  const isPlaceholder = state === "Placeholder" || state === "Disabled";
+                  const isFocused = state === "Focused" || state === "Open";
+                  const isOpen = state === "Open";
+                  const isDisabled = state === "Disabled";
+                  const opts =
+                    col.key === "dot"
+                      ? dotOptions
+                      : col.key === "tags"
+                        ? avatarOptions
+                        : defaultOptions;
+                  return (
+                    <div
+                      class:list={[
+                        "input-field min-w-0",
+                        colIdx === 2 && "md:col-span-2 2xl:col-span-1",
+                      ]}
+                    >
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 2xl:hidden">
+                        {col.label}
+                      </span>
+                      <label for={triggerId} class="input-label inline-flex items-center gap-1">
+                        <span>{col.fieldLabel} <span aria-hidden="true">*</span></span>
+                        <Icon name="general/help-circle" size="sm" class="text-neutral-400" />
+                      </label>
+                      <button
+                        id={triggerId}
+                        type="button"
+                        disabled={isDisabled}
+                        role={isOpen ? "combobox" : undefined}
+                        aria-haspopup={isOpen ? "listbox" : undefined}
+                        aria-expanded={isOpen ? "true" : undefined}
+                        aria-controls={isOpen ? listboxId : undefined}
+                        class:list={["select-trigger w-full justify-between", isFocused && "is-focused"]}
+                      >
+                        {col.key === "dot" && (
+                          <span class="inline-flex min-w-0 items-center gap-2 truncate">
+                            <span class="status-dot status-dot-success shrink-0" aria-hidden="true"></span>
+                            {isPlaceholder ? (
+                              <span class="truncate text-neutral-500">{col.placeholder}</span>
+                            ) : (
+                              <span class="truncate">
+                                <span class="font-medium text-neutral-900">{selectedUser.label}</span>
+                                <span class="ml-1 text-neutral-500">{selectedUser.subtitle}</span>
+                              </span>
+                            )}
+                          </span>
+                        )}
+
+                        {col.key === "search" && (
+                          <span class="inline-flex min-w-0 items-center gap-2 truncate">
+                            <Icon name="general/search-lg" size="md" class="text-neutral-500" />
+                            {isPlaceholder ? (
+                              <span class="truncate text-neutral-500">{col.placeholder}</span>
+                            ) : (
+                              <span class="truncate">
+                                <span class="font-medium text-neutral-900">{selectedUser.label}</span>
+                                <span class="ml-1 text-neutral-500">{selectedUser.subtitle}</span>
+                              </span>
+                            )}
+                          </span>
+                        )}
+
+                        {col.key === "tags" && (
+                          isPlaceholder ? (
+                            <span class="inline-flex min-w-0 items-center gap-2 text-neutral-500">
+                              <Icon name="general/search-lg" size="md" class="text-neutral-500" />
+                              <span class="truncate">{col.placeholder}</span>
+                            </span>
+                          ) : (
+                            <span class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                              {selectedTags.map((tag) => (
+                                <span class="tag-chip tag-sm">
+                                  <span class="avatar avatar-2xs shrink-0">
+                                    <img src={tag.avatarSrc} alt="" class="avatar-img" />
+                                  </span>
+                                  <span>{tag.tagLabel}</span>
+                                  <span class="tag-close" aria-hidden="true">
+                                    <Icon name="general/x-close" size={12} />
+                                  </span>
+                                </span>
+                              ))}
+                            </span>
+                          )
+                        )}
+
+                        {col.key === "search" ? (
+                          <kbd class="tag-chip tag-sm shrink-0 text-neutral-500">⌘K</kbd>
+                        ) : (
+                          <Icon name="arrows/arrows-50" size="md" class="text-neutral-500" />
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <div
+                          id={listboxId}
+                          class="select-menu mt-1"
+                          role="listbox"
+                          aria-label={`${col.label} options preview`}
+                          aria-multiselectable={col.key === "tags" ? "true" : undefined}
+                        >
+                          {opts.map((opt) => {
+                            const selected =
+                              col.key === "tags"
+                                ? ["olivia", "phoenix", "lana"].includes(opt.value)
+                                : opt.value === "olivia";
+                            return (
+                              <button
+                                type="button"
+                                role="option"
+                                aria-selected={selected ? "true" : "false"}
+                                class:list={["select-option w-full justify-between", selected && "is-selected"]}
+                              >
+                                <span class="inline-flex min-w-0 items-center gap-2">
+                                  {opt.dotClass && (
+                                    <span class:list={["status-dot shrink-0", opt.dotClass]} aria-hidden="true"></span>
+                                  )}
+                                  {opt.avatarSrc && (
+                                    <span class="avatar avatar-xs shrink-0">
+                                      <img src={opt.avatarSrc} alt="" class="avatar-img" />
+                                    </span>
+                                  )}
+                                  <span class="truncate font-medium text-neutral-900">{opt.label}</span>
+                                  <span class="truncate text-neutral-500">{opt.subtitle}</span>
+                                </span>
+                                <Icon name="general/check" size="sm" class="select-check shrink-0" />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <span class="input-hint">This is a hint text to help user.</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Working example strip -->
+        <div class="flex min-w-0 flex-col gap-4 rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-4">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Working example
+            </span>
+            <span class="text-xs text-neutral-400">
+              Dot status, searchable filtering, and multi-select tags with Enter/Space removal
+            </span>
+          </div>
+
+          <div class="grid min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-2 2xl:grid-cols-3">
+            <div class="relative min-w-0 focus-within:z-20">
+              <Select
+                client:load
+                label="Team member"
+                placeholder="Select team member"
+                required
+                helpText="This field is required."
+                hint="This is a hint text to help user."
+                options={dotOptions}
+                modelValue="olivia"
+              />
+            </div>
+
+            <div class="relative min-w-0 focus-within:z-20">
+              <Select
+                client:load
+                label="Search"
+                placeholder="Search"
+                required
+                searchable
+                leadingIcon="general/search-lg"
+                shortcut="⌘K"
+                helpText="This field is required."
+                hint="This is a hint text to help user."
+                options={defaultOptions}
+              />
+            </div>
+
+            <div class="relative min-w-0 focus-within:z-20 md:col-span-2 2xl:col-span-1">
+              <Select
+                client:load
+                label="Search"
+                placeholder="Search"
+                required
+                multiple
+                searchable
+                leadingIcon="general/search-lg"
+                helpText="This field is required."
+                hint="This is a hint text to help user."
+                options={avatarOptions}
+                modelValue={["olivia", "phoenix", "lana"]}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>

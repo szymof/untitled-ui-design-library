@@ -1,59 +1,104 @@
 ---
-export interface Props {
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props
+  extends Omit<
+    HTMLAttributes<"input">,
+    "size" | "type" | "class" | "id" | "name" | "checked" | "disabled"
+  > {
   id?: string;
   name?: string;
   label?: string;
   description?: string;
+  ariaLabel?: string;
   size?: "sm" | "md";
   checked?: boolean;
   disabled?: boolean;
   class?: string;
+  inputClass?: string;
 }
 
+const g = globalThis as { __untiltedToggleSeq?: number };
+const nextToggleId = () =>
+  `tgl-${(g.__untiltedToggleSeq = (g.__untiltedToggleSeq ?? 0) + 1)}`;
+
 const {
-  id = `tgl-${Math.random().toString(36).slice(2, 8)}`,
+  id,
   name,
   label,
   description,
+  ariaLabel,
   size = "sm",
   checked = false,
   disabled = false,
   class: className = "",
+  inputClass = "",
+  ...rest
 } = Astro.props;
 
-const descId = description ? `${id}-desc` : undefined;
+const inputId = id ?? nextToggleId();
+const descId = description ? `${inputId}-desc` : undefined;
+const hasText = Boolean(label || description);
+const resolvedAriaLabel = ariaLabel ?? (rest["aria-label"] as string | undefined);
+const resolvedAriaChecked =
+  (rest["aria-checked"] as HTMLAttributes<"input">["aria-checked"]) ??
+  (checked ? "true" : "false");
+const resolvedAriaDescribedBy =
+  (rest["aria-describedby"] as string | undefined) ?? descId;
 ---
 
-<div class:list={["flex items-start gap-3", className]}>
+{hasText ? (
+  <label class:list={["check-label-group", className]}>
+    <input
+      {...rest}
+      id={inputId}
+      type="checkbox"
+      role="switch"
+      name={name}
+      checked={checked}
+      disabled={disabled}
+      aria-label={resolvedAriaLabel}
+      aria-checked={resolvedAriaChecked}
+      aria-describedby={resolvedAriaDescribedBy}
+      class:list={["toggle-input mt-0.5", `toggle-${size}`, inputClass]}
+    />
+    <span class="flex min-w-0 flex-col">
+      {label && (
+        <span
+          class:list={[
+            "font-medium select-none",
+            size === "sm" ? "text-sm leading-5" : "text-md leading-6",
+            disabled ? "text-neutral-400" : "text-neutral-700",
+          ]}
+        >
+          {label}
+        </span>
+      )}
+      {description && (
+        <span
+          id={descId}
+          class:list={[
+            size === "sm" ? "text-sm leading-5" : "text-md leading-6",
+            disabled ? "text-neutral-400" : "text-neutral-500",
+          ]}
+        >
+          {description}
+        </span>
+      )}
+    </span>
+  </label>
+) : (
   <input
-    id={id}
+    {...rest}
+    id={inputId}
     type="checkbox"
     role="switch"
     name={name}
     checked={checked}
     disabled={disabled}
-    aria-describedby={descId}
-    class:list={["toggle-input mt-0.5", `toggle-${size}`]}
+    aria-label={resolvedAriaLabel}
+    aria-checked={resolvedAriaChecked}
+    aria-describedby={resolvedAriaDescribedBy}
+    class:list={["toggle-input", `toggle-${size}`, inputClass, className]}
   />
-  {(label || description) && (
-    <div class="min-w-0">
-      {label && (
-        <label
-          for={id}
-          class:list={[
-            "block font-medium text-neutral-700 select-none",
-            size === "sm" ? "body-sm" : "body-md",
-            disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
-          ]}
-        >
-          {label}
-        </label>
-      )}
-      {description && (
-        <p id={descId} class:list={[size === "sm" ? "body-sm" : "body-md", "text-neutral-500"]}>
-          {description}
-        </p>
-      )}
-    </div>
-  )}
-</div>
+)}

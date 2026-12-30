@@ -1,36 +1,336 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Tag from "@/components/base/Tag.astro";
+import Tag, { type Props as TagProps } from "@/components/base/Tag.astro";
+import Button from "@/components/base/Button.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "tags")!;
+
+type TagSize = NonNullable<TagProps["size"]>;
+type AccessoryId = "default" | "country" | "avatar" | "dot";
+type RowId = "label" | "dismissible" | "counter";
+
+const sizes: TagSize[] = ["sm", "md", "lg"];
+
+const accessorySubTables: Array<{
+  id: string;
+  columns: [
+    { id: AccessoryId; label: string },
+    { id: AccessoryId; label: string },
+  ];
+}> = [
+  {
+    id: "default-country",
+    columns: [
+      { id: "default", label: "Default (sm / md / lg)" },
+      { id: "country", label: "Country" },
+    ],
+  },
+  {
+    id: "avatar-dot",
+    columns: [
+      { id: "avatar", label: "Avatar" },
+      { id: "dot", label: "Dot" },
+    ],
+  },
+];
+
+const variantRows: Array<{ id: RowId; label: string }> = [
+  { id: "label", label: "Label only" },
+  { id: "dismissible", label: "Dismissible (×)" },
+  { id: "counter", label: "Counter (5)" },
+];
+
+const tagSections = [
+  {
+    id: "tags-standard",
+    title: "Tags (standard)",
+    description: "Standard compact tags across sizes sm, md, and lg with optional country flag, avatar, status dot, counter, or dismiss button.",
+    selectable: false,
+    demoHint: "Click × on a dismissible tag to remove or restore",
+  },
+  {
+    id: "tags-selectable",
+    title: "Selectable tags (with checkbox)",
+    description: "Interactive checkbox tags across all accessory variants, including focus-visible ring and disabled state support.",
+    selectable: true,
+    demoHint: "Click a tag to toggle selection, or × to dismiss without toggling",
+  },
+] as const;
+
+function getTagProps(
+  selectable: boolean,
+  row: RowId,
+  accessory: AccessoryId,
+  size: TagSize
+): TagProps {
+  return {
+    size,
+    selectable,
+    countryFlagSrc: accessory === "country" ? "/assets/misc-icons/country-flag-icons/au.svg" : undefined,
+    avatarSrc: accessory === "avatar" ? "/assets/avatars-users/Image.jpg" : undefined,
+    dot: accessory === "dot",
+    dismissible: row === "dismissible",
+    count: row === "counter" ? 5 : undefined,
+  };
+}
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Tagi / chipy w rozmiarach sm–lg (z kropką, awatarem, licznikiem, checkboxem i zamykaniem)."
->
-  <ComponentPreview title="Standard & Dismissible Tags">
-    <div class="flex flex-wrap items-center gap-3">
-      <Tag size="sm">Label sm</Tag>
-      <Tag size="md" dot>Active</Tag>
-      <Tag size="md" avatarSrc="/assets/avatars-users/Image-1.jpg" dismissible>Olivia Rhye</Tag>
-      <Tag size="lg" count={5} dismissible>Design</Tag>
-      <Tag size="md" selectable checked>Selectable</Tag>
+    title={item.label}
+    group="Base Components"
+    description='Tags (also known as "chips") are compact elements that allow users to enter information, make selections, filter content, or trigger actions. They’re similar to badges, but are more commonly used in inputs to allow users to select multiple items at once.'
+  >
+    <div class="flex flex-col gap-8">
+      {tagSections.map((section) => (
+        <section
+          id={section.id}
+          class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6"
+          data-tag-section
+        >
+          <div class="space-y-1">
+            <h2 class="text-lg font-semibold text-neutral-900">{section.title}</h2>
+            <p class="body-sm text-neutral-600">{section.description}</p>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            {accessorySubTables.map((subTable) => (
+              <div class="flex flex-col">
+                <div class="hidden sm:grid sm:grid-cols-[120px_repeat(2,minmax(0,1fr))] items-center gap-4 pb-2 border-b border-neutral-200">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Variant</span>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{subTable.columns[0].label}</span>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{subTable.columns[1].label}</span>
+                </div>
+
+                {variantRows.map((row) => (
+                  <div class="grid grid-cols-1 sm:grid-cols-[120px_repeat(2,minmax(0,1fr))] items-start sm:items-center gap-2.5 sm:gap-4 py-3.5 border-b border-neutral-100 last:border-b-0">
+                    <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+
+                    {subTable.columns.map((col) => (
+                      <div class="flex flex-col gap-1 min-w-0">
+                        <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                          {col.label}
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                          {sizes.map((size) => (
+                            <Tag {...getTagProps(section.selectable, row.id, col.id, size)}>Label</Tag>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div
+            class="border-t border-neutral-200 pt-4 mt-2"
+            data-tag-demo-container
+            data-tag-demo-mode={section.selectable ? "selectable" : "standard"}
+          >
+            <div class="rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-3.5 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                  <span class="text-xs text-neutral-500">{section.demoHint}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span
+                    class="text-xs font-medium text-neutral-500"
+                    role="status"
+                    aria-live="polite"
+                    data-tag-demo-status
+                  >
+                    {section.selectable ? "2 selected · 5 of 5 visible" : "4 of 4 tags visible"}
+                  </span>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled
+                    class="whitespace-nowrap"
+                    data-tag-demo-restore
+                  >
+                    Restore tags
+                  </Button>
+                </div>
+              </div>
+
+              {section.selectable ? (
+                <div class="flex flex-wrap items-center gap-3" data-tag-demo-list>
+                  <Tag
+                    size="md"
+                    selectable
+                    checked
+                    id="demo-tag-design"
+                    name="demo-selectable-tags"
+                    value="design"
+                  >
+                    Design
+                  </Tag>
+                  <Tag
+                    size="md"
+                    selectable
+                    id="demo-tag-australia"
+                    name="demo-selectable-tags"
+                    value="australia"
+                    countryFlagSrc="/assets/misc-icons/country-flag-icons/au.svg"
+                  >
+                    Australia
+                  </Tag>
+                  <Tag
+                    size="md"
+                    selectable
+                    checked
+                    id="demo-tag-olivia"
+                    name="demo-selectable-tags"
+                    value="olivia"
+                    avatarSrc="/assets/avatars-users/Image.jpg"
+                    dismissible
+                  >
+                    Olivia Rhye
+                  </Tag>
+                  <Tag
+                    size="md"
+                    selectable
+                    id="demo-tag-active"
+                    name="demo-selectable-tags"
+                    value="active"
+                    dot
+                    count={5}
+                  >
+                    Active
+                  </Tag>
+                  <Tag
+                    size="md"
+                    selectable
+                    disabled
+                    id="demo-tag-archived"
+                    name="demo-selectable-tags"
+                    value="archived"
+                  >
+                    Archived
+                  </Tag>
+                </div>
+              ) : (
+                <div class="flex flex-wrap items-center gap-3" data-tag-demo-list>
+                  <Tag size="md">Design</Tag>
+                  <Tag
+                    size="md"
+                    countryFlagSrc="/assets/misc-icons/country-flag-icons/au.svg"
+                    dismissible
+                  >
+                    Australia
+                  </Tag>
+                  <Tag
+                    size="md"
+                    avatarSrc="/assets/avatars-users/Image.jpg"
+                    dismissible
+                  >
+                    Olivia Rhye
+                  </Tag>
+                  <Tag size="md" dot count={5}>
+                    Active
+                  </Tag>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-tag-chip]").forEach((chip) => {
-    const closeBtn = chip.querySelector<HTMLButtonElement>(".tag-close");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => chip.remove());
+  const matrixFadeTimers = new WeakMap<HTMLElement, number>();
+
+  function getTagLabel(chip: HTMLElement): string {
+    return (
+      chip.querySelector(":scope > span:not(.tag-count)")?.textContent?.trim() ||
+      "tag"
+    );
+  }
+
+  function updateDemoStatus(container: HTMLElement, note?: string) {
+    const statusEl = container.querySelector<HTMLElement>("[data-tag-demo-status]");
+    const restoreBtn = container.querySelector<HTMLButtonElement>("[data-tag-demo-restore]");
+    const chips = Array.from(container.querySelectorAll<HTMLElement>("[data-tag-demo-list] [data-tag-chip]"));
+    const visibleChips = chips.filter((chip) => !chip.classList.contains("hidden"));
+    const hiddenCount = chips.length - visibleChips.length;
+    const isSelectable = container.getAttribute("data-tag-demo-mode") === "selectable";
+
+    if (restoreBtn) {
+      restoreBtn.disabled = hiddenCount === 0;
     }
+
+    if (!statusEl) return;
+
+    const baseMessage = isSelectable
+      ? `${visibleChips.filter((c) => c.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked).length} selected · ${visibleChips.length} of ${chips.length} visible`
+      : `${visibleChips.length} of ${chips.length} tags visible`;
+
+    statusEl.textContent = note ? `${baseMessage} — ${note}` : baseMessage;
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const closeBtn = target.closest<HTMLButtonElement>("[data-tag-close]");
+    if (closeBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (closeBtn.disabled) return;
+
+      const chip = closeBtn.closest<HTMLElement>("[data-tag-chip]");
+      if (!chip) return;
+
+      const demoContainer = closeBtn.closest<HTMLElement>("[data-tag-demo-container]");
+      if (demoContainer) {
+        const label = getTagLabel(chip);
+        chip.classList.add("hidden");
+        updateDemoStatus(demoContainer, `Removed "${label}"`);
+        return;
+      }
+
+      const existing = matrixFadeTimers.get(chip);
+      if (existing) window.clearTimeout(existing);
+      chip.style.opacity = "0.25";
+      const timer = window.setTimeout(() => {
+        chip.style.opacity = "";
+        matrixFadeTimers.delete(chip);
+      }, 1200);
+      matrixFadeTimers.set(chip, timer);
+      return;
+    }
+
+    const restoreBtn = target.closest<HTMLButtonElement>("[data-tag-demo-restore]");
+    if (restoreBtn && !restoreBtn.disabled) {
+      const demoContainer = restoreBtn.closest<HTMLElement>("[data-tag-demo-container]");
+      if (!demoContainer) return;
+
+      const hiddenChips = Array.from(
+        demoContainer.querySelectorAll<HTMLElement>("[data-tag-demo-list] [data-tag-chip].hidden")
+      );
+      hiddenChips.forEach((chip) => chip.classList.remove("hidden"));
+      updateDemoStatus(
+        demoContainer,
+        hiddenChips.length === 1 ? "Restored 1 tag" : `Restored ${hiddenChips.length} tags`
+      );
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement) || target.type !== "checkbox") return;
+
+    const demoContainer = target.closest<HTMLElement>("[data-tag-demo-container]");
+    if (!demoContainer) return;
+
+    updateDemoStatus(demoContainer);
   });
 </script>

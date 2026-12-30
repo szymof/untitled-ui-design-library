@@ -1,57 +1,524 @@
 ---
 import DocsLayout from "@/layouts/DocsLayout.astro";
 import PageTemplate from "@/components/docs/PageTemplate.astro";
-import ComponentPreview from "@/components/docs/ComponentPreview.astro";
-import Badge from "@/components/base/Badge.astro";
+import Badge, { type Props as BadgeProps } from "@/components/base/Badge.astro";
 import BadgeGroup from "@/components/base/BadgeGroup.astro";
 import { NAV_GROUPS } from "@/data/navigation";
 
 const item = NAV_GROUPS.find((g) => g.id === "base-components")!.items.find((i) => i.id === "badges")!;
-const colors = ["gray", "brand", "error", "warning", "success", "gray-blue", "blue-light", "blue", "indigo", "purple", "pink", "orange"] as const;
+
+type BadgeColor = NonNullable<BadgeProps["color"]>;
+type BadgeSize = NonNullable<BadgeProps["size"]>;
+type BadgeVariant = NonNullable<BadgeProps["variant"]>;
+
+const allColors: Array<{ id: BadgeColor; label: string }> = [
+  { id: "gray", label: "Gray" },
+  { id: "brand", label: "Brand" },
+  { id: "error", label: "Error" },
+  { id: "warning", label: "Warning" },
+  { id: "success", label: "Success" },
+  { id: "gray-blue", label: "Gray blue" },
+  { id: "blue-light", label: "Blue light" },
+  { id: "blue", label: "Blue" },
+  { id: "indigo", label: "Indigo" },
+  { id: "purple", label: "Purple" },
+  { id: "pink", label: "Pink" },
+  { id: "orange", label: "Orange" },
+];
+
+const modernColors: Array<{ id: BadgeColor; label: string }> = [
+  { id: "gray", label: "Gray" },
+  { id: "brand", label: "Brand" },
+];
+
+const sizes: BadgeSize[] = ["sm", "md", "lg"];
+
+type AccessoryType =
+  | "default"
+  | "dot"
+  | "country"
+  | "avatar"
+  | "dismissible"
+  | "icon-trailing"
+  | "icon-leading"
+  | "icon-only";
+
+const accessorySubTables: Array<{
+  id: string;
+  columns: [
+    { id: AccessoryType; label: string },
+    { id: AccessoryType; label: string },
+  ];
+}> = [
+  {
+    id: "core",
+    columns: [
+      { id: "default", label: "Default (sm / md / lg)" },
+      { id: "dot", label: "Dot" },
+    ],
+  },
+  {
+    id: "media",
+    columns: [
+      { id: "country", label: "Country" },
+      { id: "avatar", label: "Avatar" },
+    ],
+  },
+  {
+    id: "actions",
+    columns: [
+      { id: "dismissible", label: "Dismissible (×)" },
+      { id: "icon-trailing", label: "Icon trailing" },
+    ],
+  },
+  {
+    id: "icons",
+    columns: [
+      { id: "icon-leading", label: "Icon leading" },
+      { id: "icon-only", label: "Icon only" },
+    ],
+  },
+];
+
+const badgeSections: Array<{
+  id: string;
+  title: string;
+  description: string;
+  variant: BadgeVariant;
+  colors: Array<{ id: BadgeColor; label: string }>;
+}> = [
+  {
+    id: "pill-color",
+    title: "Pill color badges",
+    description: "Full pill radius across all 12 semantic and palette colors, 3 sizes, and 8 accessory variants.",
+    variant: "pill",
+    colors: allColors,
+  },
+  {
+    id: "badge-color",
+    title: "Badge color (rounded)",
+    description: "Subtle square-rounded badges across all 12 colors, 3 sizes, and 8 accessory variants.",
+    variant: "badge",
+    colors: allColors,
+  },
+  {
+    id: "badge-modern",
+    title: "Badge modern",
+    description: "High-contrast white surface badges with subtle border and shadow for gray and brand accents.",
+    variant: "modern",
+    colors: modernColors,
+  },
+];
+
+const badgeGroupThemes: Array<{
+  id: string;
+  label: string;
+  color: BadgeColor;
+  theme: "light" | "modern";
+  leadingAddon: string;
+  trailingAddon: string;
+  text: string;
+}> = [
+  {
+    id: "gray-light",
+    label: "Gray light",
+    color: "gray",
+    theme: "light",
+    leadingAddon: "Version 4.0",
+    trailingAddon: "Version 4.0",
+    text: "We’ve just released a new feature",
+  },
+  {
+    id: "brand-light",
+    label: "Brand light",
+    color: "brand",
+    theme: "light",
+    leadingAddon: "New feature",
+    trailingAddon: "New feature",
+    text: "We’ve just released a new feature",
+  },
+  {
+    id: "error-light",
+    label: "Error light",
+    color: "error",
+    theme: "light",
+    leadingAddon: "Error",
+    trailingAddon: "Fix now",
+    text: "There was a problem with that action",
+  },
+  {
+    id: "warning-light",
+    label: "Warning light",
+    color: "warning",
+    theme: "light",
+    leadingAddon: "Warning",
+    trailingAddon: "Warning",
+    text: "Just to let you know this might be a problem",
+  },
+  {
+    id: "success-light",
+    label: "Success light",
+    color: "success",
+    theme: "light",
+    leadingAddon: "Success",
+    trailingAddon: "Success",
+    text: "You’ve updated your profile and details",
+  },
+  {
+    id: "gray-modern",
+    label: "Gray modern",
+    color: "gray",
+    theme: "modern",
+    leadingAddon: "Version 4.0",
+    trailingAddon: "Version 4.0",
+    text: "We’ve just released a new feature",
+  },
+  {
+    id: "brand-modern",
+    label: "Brand modern",
+    color: "brand",
+    theme: "modern",
+    leadingAddon: "New feature",
+    trailingAddon: "New feature",
+    text: "We’ve just released a new feature",
+  },
+  {
+    id: "error-modern",
+    label: "Error modern",
+    color: "error",
+    theme: "modern",
+    leadingAddon: "Error",
+    trailingAddon: "Fix now",
+    text: "There was a problem with that action",
+  },
+  {
+    id: "warning-modern",
+    label: "Warning modern",
+    color: "warning",
+    theme: "modern",
+    leadingAddon: "Warning",
+    trailingAddon: "Warning",
+    text: "Just to let you know this might be a problem",
+  },
+  {
+    id: "success-modern",
+    label: "Success modern",
+    color: "success",
+    theme: "modern",
+    leadingAddon: "Success",
+    trailingAddon: "Success",
+    text: "You’ve updated your profile and details",
+  },
+];
+
+const badgeGroupAlignments: Array<{ align: "leading" | "trailing"; label: string }> = [
+  { align: "leading", label: "Leading (md / lg)" },
+  { align: "trailing", label: "Trailing (md / lg)" },
+];
+
+function getBadgeProps(
+  variant: BadgeVariant,
+  color: BadgeColor,
+  colorLabel: string,
+  size: BadgeSize,
+  accessory: AccessoryType,
+) {
+  return {
+    variant,
+    color,
+    size,
+    dot: accessory === "dot",
+    countryFlagSrc: accessory === "country" ? "/assets/misc-icons/country-flag-icons/au.svg" : undefined,
+    placeholderAvatar: accessory === "avatar",
+    dismissible: accessory === "dismissible",
+    closeLabel: accessory === "dismissible" ? `Remove ${colorLabel} badge` : undefined,
+    trailingIcon: accessory === "icon-trailing" ? "arrows/arrow-right" : undefined,
+    leadingIcon: accessory === "icon-leading" || accessory === "icon-only" ? (accessory === "icon-only" ? "general/plus" : "arrows/arrows-42") : undefined,
+    iconOnly: accessory === "icon-only",
+    ariaLabel: accessory === "icon-only" ? `${colorLabel} add badge (${size})` : undefined,
+  };
+}
 ---
 
 <DocsLayout title={item.label} shellOnly>
   <PageTemplate
-  title={item.label}
-  group="Base Components"
-  description="Odznaki Pill, Badge, Modern oraz grupy odznak (komponujące Icon, Avatar i CloseButton)."
->
-  <ComponentPreview title="Pill Color Badges" description="Wszystkie kolory i rozmiary sm, md, lg.">
-    <div class="flex flex-wrap items-center gap-2.5">
-      {colors.map((c) => (
-        <Badge variant="pill" color={c} size="md" dot>{c}</Badge>
+    title={item.label}
+    group="Base Components"
+    description="Badges help highlight important information, such as notifications or new and unread messages. They are primarily used for communicating secondary or additional information to text."
+  >
+    <div class="flex flex-col gap-8">
+      {badgeSections.map((section) => (
+        <section
+          id={section.id}
+          class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6"
+          data-badge-section
+        >
+          <div class="space-y-1">
+            <h2 class="text-lg font-semibold text-neutral-900">{section.title}</h2>
+            <p class="body-sm text-neutral-600">{section.description}</p>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            {accessorySubTables.map((subTable) => (
+              <div class="flex flex-col">
+                <div class="hidden sm:grid sm:grid-cols-[96px_repeat(2,minmax(0,1fr))] items-center gap-4 pb-2 border-b border-neutral-200">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Color</div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{subTable.columns[0].label}</div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{subTable.columns[1].label}</div>
+                </div>
+
+                {section.colors.map((c) => (
+                  <div class="grid grid-cols-1 sm:grid-cols-[96px_repeat(2,minmax(0,1fr))] items-start sm:items-center gap-2.5 sm:gap-4 py-2.5 border-b border-neutral-100 last:border-b-0">
+                    <span class="text-xs font-medium text-neutral-500">{c.label}</span>
+
+                    {subTable.columns.map((col) => (
+                      <div class="flex flex-col gap-1 min-w-0">
+                        <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                          {col.label}
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                          {sizes.map((size) => (
+                            <Badge {...getBadgeProps(section.variant, c.id, c.label, size, col.id)}>
+                              {col.id !== "icon-only" && "Label"}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div
+            class="border-t border-neutral-200 pt-4 mt-2"
+            data-badge-demo-container
+          >
+            <div class="rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-3.5 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                  <span class="text-xs text-neutral-500">Click × on a dismissible badge to test fade &amp; restore</span>
+                </div>
+                <span
+                  class="text-xs font-medium text-neutral-500"
+                  role="status"
+                  aria-live="polite"
+                  data-badge-demo-status
+                >
+                  Ready
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <Badge variant={section.variant} color="brand" size="md">Label</Badge>
+                <Badge variant={section.variant} color="brand" size="md" dot>Label</Badge>
+                <Badge
+                  variant={section.variant}
+                  color="brand"
+                  size="md"
+                  countryFlagSrc="/assets/misc-icons/country-flag-icons/au.svg"
+                >
+                  Label
+                </Badge>
+                <Badge variant={section.variant} color="brand" size="md" placeholderAvatar>Label</Badge>
+                <Badge
+                  variant={section.variant}
+                  color="brand"
+                  size="md"
+                  dismissible
+                  closeLabel={`Remove Brand ${section.variant} badge`}
+                >
+                  Label
+                </Badge>
+                <Badge variant={section.variant} color="brand" size="md" trailingIcon="arrows/arrow-right">Label</Badge>
+                {section.variant === "pill" && (
+                  <Badge
+                    variant="pill"
+                    color="brand"
+                    size="lg"
+                    avatarSrc="/assets/avatars-users/Image-1.jpg"
+                    avatarAlt="Olivia Rhye"
+                    dismissible
+                    closeLabel="Remove Olivia Rhye badge"
+                  >
+                    Olivia Rhye
+                  </Badge>
+                )}
+                <Badge
+                  variant={section.variant}
+                  color="brand"
+                  size="md"
+                  leadingIcon="general/plus"
+                  iconOnly
+                  ariaLabel={`Add Brand ${section.variant} badge`}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
       ))}
-    </div>
-  </ComponentPreview>
 
-  <ComponentPreview title="Badge Modern & Accessories" description="Warianty z ikoną, awatarem oraz zamykane.">
-    <div class="flex flex-wrap items-center gap-3">
-      <Badge variant="modern" color="gray" size="sm" dot>Badge modern sm</Badge>
-      <Badge variant="modern" color="brand" size="md" leadingIcon="general/zap">Featured</Badge>
-      <Badge variant="badge" color="success" size="md" trailingIcon="arrows/arrows-32">+12.5%</Badge>
-      <Badge variant="pill" color="brand" size="lg" avatarSrc="/assets/avatars-users/Image-1.jpg" dismissible>
-        Olivia Rhye
-      </Badge>
-    </div>
-  </ComponentPreview>
+      <section
+        id="badge-groups"
+        class="rounded-xl border border-neutral-200 bg-white p-4 sm:p-6 flex flex-col gap-6"
+        data-badge-section
+      >
+        <div class="space-y-1">
+          <h2 class="text-lg font-semibold text-neutral-900">Badge groups</h2>
+          <p class="body-sm text-neutral-600">
+            Combined badge and announcement link across 5 semantic colors, Light and Modern themes, Leading and Trailing layouts, and md / lg sizes.
+          </p>
+        </div>
 
-  <ComponentPreview title="Badge Groups" description="Połączenie Badge i tekstu z ikoną strzałki.">
-    <div class="flex flex-col items-start gap-3">
-      <BadgeGroup addonText="New feature" color="brand" theme="light" align="leading" href="#">
-        We’ve just released a new update
-      </BadgeGroup>
-      <BadgeGroup addonText="v4.1" color="gray" theme="modern" align="trailing" href="#">
-        Check out the team dashboard
-      </BadgeGroup>
+        <div class="flex flex-col gap-6">
+          {badgeGroupAlignments.map((alignment) => (
+            <div class="flex flex-col">
+              <div class="hidden sm:grid sm:grid-cols-[120px_minmax(0,1fr)] items-center gap-4 pb-2 border-b border-neutral-200">
+                <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Theme</div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{alignment.label}</div>
+              </div>
+
+              {badgeGroupThemes.map((row) => {
+                const addon = alignment.align === "leading" ? row.leadingAddon : row.trailingAddon;
+                return (
+                  <div class="grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] items-start sm:items-center gap-2.5 sm:gap-4 py-3 border-b border-neutral-100 last:border-b-0">
+                    <span class="text-xs font-medium text-neutral-500">{row.label}</span>
+                    <div class="flex flex-col items-start gap-2.5 min-w-0">
+                      <span class="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                        {alignment.label}
+                      </span>
+                      {(["md", "lg"] as const).map((size) => (
+                        <BadgeGroup
+                          addonText={addon}
+                          color={row.color}
+                          theme={row.theme}
+                          align={alignment.align}
+                          size={size}
+                          type="button"
+                          data-badge-group-demo={`${row.label} · ${alignment.align} · ${size}`}
+                          class:list={[
+                            "max-w-full text-left max-sm:flex-wrap max-sm:whitespace-normal",
+                            row.theme === "modern" ? "max-sm:rounded-xl" : "max-sm:rounded-2xl",
+                          ]}
+                        >
+                          {row.text}
+                        </BadgeGroup>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+
+        <div
+          id="badge-groups-demo"
+          class="border-t border-neutral-200 pt-4 mt-2"
+          data-badge-demo-container
+        >
+          <div class="rounded-lg border border-neutral-200/80 bg-neutral-50 px-4 py-3.5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Working example</span>
+                <span class="text-xs text-neutral-500">Hover, Tab, or click interactive badge group buttons</span>
+              </div>
+              <span
+                class="text-xs font-medium text-neutral-500"
+                role="status"
+                aria-live="polite"
+                data-badge-demo-status
+              >
+                Ready
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <BadgeGroup
+                addonText="New feature"
+                color="brand"
+                theme="light"
+                align="leading"
+                size="md"
+                type="button"
+                data-badge-group-demo="Brand light · leading · md"
+                class="max-w-full text-left max-sm:flex-wrap max-sm:whitespace-normal max-sm:rounded-2xl"
+              >
+                We’ve just released a new feature
+              </BadgeGroup>
+              <BadgeGroup
+                addonText="New feature"
+                color="brand"
+                theme="modern"
+                align="trailing"
+                size="md"
+                type="button"
+                data-badge-group-demo="Brand modern · trailing · md"
+                class="max-w-full text-left max-sm:flex-wrap max-sm:whitespace-normal max-sm:rounded-xl"
+              >
+                We’ve just released a new feature
+              </BadgeGroup>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </ComponentPreview>
   </PageTemplate>
 </DocsLayout>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-badge-close]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      btn.closest("[data-badge-root]")?.remove();
-    });
+  const restoreTimers = new WeakMap<HTMLElement, number>();
+  const statusTimers = new WeakMap<HTMLElement, number>();
+
+  function setStatus(container: Element | null, message: string, restoreAfterMs = 1500) {
+    const statusEl = container?.querySelector<HTMLElement>("[data-badge-demo-status]");
+    if (!statusEl) return;
+
+    const existing = statusTimers.get(statusEl);
+    if (existing) window.clearTimeout(existing);
+
+    statusEl.textContent = message;
+    const timer = window.setTimeout(() => {
+      statusEl.textContent = "Ready";
+      statusTimers.delete(statusEl);
+    }, restoreAfterMs);
+    statusTimers.set(statusEl, timer);
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const closeBtn = target.closest<HTMLButtonElement>("[data-badge-close]");
+    if (closeBtn) {
+      const badgeEl = closeBtn.closest<HTMLElement>("[data-badge-root], .badge");
+      if (!badgeEl) return;
+
+      const existing = restoreTimers.get(badgeEl);
+      if (existing) window.clearTimeout(existing);
+
+      badgeEl.style.opacity = "0.25";
+      const label = closeBtn.getAttribute("aria-label") || "badge";
+      const section = closeBtn.closest("[data-badge-section]");
+      const statusHost = closeBtn.closest("[data-badge-demo-container]") ?? section?.querySelector("[data-badge-demo-container]") ?? null;
+      setStatus(statusHost, `Dismissed (${label}) — restoring…`, 1200);
+
+      const timer = window.setTimeout(() => {
+        badgeEl.style.opacity = "";
+        restoreTimers.delete(badgeEl);
+      }, 1200);
+      restoreTimers.set(badgeEl, timer);
+      return;
+    }
+
+    const groupBtn = target.closest<HTMLButtonElement>("[data-badge-group-demo]");
+    if (groupBtn) {
+      const description = groupBtn.getAttribute("data-badge-group-demo") || "Badge group";
+      const section = groupBtn.closest("[data-badge-section]");
+      const statusHost = groupBtn.closest("[data-badge-demo-container]") ?? section?.querySelector("[data-badge-demo-container]") ?? null;
+      setStatus(statusHost, `Selected: ${description}`, 2000);
+    }
   });
 </script>

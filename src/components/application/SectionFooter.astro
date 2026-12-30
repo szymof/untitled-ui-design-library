@@ -1,10 +1,11 @@
 ---
 import Button from "@/components/base/Button.astro";
-import ButtonGroup from "@/components/base/ButtonGroup.astro";
+import Icon from "@/components/foundations/Icon.astro";
 
 export interface Props {
   cardPadded?: boolean;
   showTimeframe?: boolean;
+  compact?: boolean;
   primaryLabel?: string;
   secondaryLabel?: string;
   linkLabel?: string;
@@ -14,40 +15,84 @@ export interface Props {
 const {
   cardPadded = false,
   showTimeframe = false,
+  compact = false,
   primaryLabel = "Save changes",
   secondaryLabel = "Cancel",
   linkLabel = "Learn more",
   class: className = "",
 } = Astro.props;
+
+const footerSpacingClass = cardPadded
+  ? compact
+    ? "pt-3 pb-3 gap-3"
+    : "pt-4 pb-4 gap-4"
+  : compact
+    ? "gap-4"
+    : "gap-5";
+
+const rowClass = cardPadded
+  ? compact
+    ? "px-4 gap-4"
+    : "px-6 gap-4"
+  : "gap-4 sm:gap-5";
+
+const leftGroupGapClass = cardPadded ? "gap-4" : "gap-4 sm:gap-5";
 ---
 
-<footer
-  class:list={[
-    "flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200",
-    cardPadded ? "px-6 py-4" : "pt-4",
-    className,
-  ]}
->
-  <div class="flex flex-wrap items-center gap-4">
-    {showTimeframe && (
-      <ButtonGroup
-        size="sm"
-        items={[
-          { id: "12m", label: "12 months", active: true },
-          { id: "30d", label: "30 days" },
-          { id: "7d", label: "7 days" },
-          { id: "custom", label: "Custom", icon: "general/plus" },
-        ]}
-      />
-    )}
-    {linkLabel && (
-      <Button variant="link-gray" size="sm">
-        {linkLabel}
-      </Button>
-    )}
-  </div>
-  <div class="flex items-center gap-3">
-    {secondaryLabel && <Button variant="secondary" size="sm">{secondaryLabel}</Button>}
-    {primaryLabel && <Button variant="primary" size="sm">{primaryLabel}</Button>}
+<footer class:list={["w-full min-w-0 flex flex-col", footerSpacingClass, className]}>
+  <div class="h-px bg-neutral-200" aria-hidden="true"></div>
+  <div class:list={["flex flex-wrap items-center justify-between min-w-0", rowClass]}>
+    <div class:list={["flex flex-wrap items-center min-w-0", leftGroupGapClass]}>
+      {showTimeframe && (
+        <div
+          class="btn-group btn-group-sm flex-wrap max-w-full"
+          role="group"
+          aria-label="Timeframe"
+          data-sf-btn-group
+        >
+          <button type="button" class="btn-group-item is-active" aria-pressed="true">
+            {compact ? "12m" : "12 months"}
+          </button>
+          <button type="button" class="btn-group-item" aria-pressed="false">
+            {compact ? "30d" : "30 days"}
+          </button>
+          <button type="button" class="btn-group-item" aria-pressed="false">
+            {compact ? "7d" : "7 days"}
+          </button>
+          {compact ? (
+            <button
+              type="button"
+              class="btn-group-item px-2.5"
+              aria-label="Custom range"
+              aria-pressed="false"
+            >
+              <Icon name="general/plus" size="sm" class="text-neutral-400" />
+            </button>
+          ) : (
+            <button type="button" class="btn-group-item" aria-pressed="false">
+              <Icon name="general/plus" size="sm" class="text-neutral-400" />
+              <span>Custom</span>
+            </button>
+          )}
+        </div>
+      )}
+      {linkLabel && (
+        <Button variant="link-gray" size="sm">
+          {linkLabel}
+        </Button>
+      )}
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      {secondaryLabel && (
+        <Button variant="secondary" size="sm">
+          {secondaryLabel}
+        </Button>
+      )}
+      {primaryLabel && (
+        <Button variant="primary" size="sm">
+          {primaryLabel}
+        </Button>
+      )}
+    </div>
   </div>
 </footer>
